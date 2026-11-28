@@ -1,4 +1,5 @@
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { countsErrors } from "./counts.mjs";
 
 // Pull requests, tests and local work build from a fixed test release: their checks never depend on
 // release timing. The deployment reads the latest release first, and --sample then keeps it.
@@ -37,17 +38,21 @@ const assets = release.assets
 if (assets.length === 0) throw new Error("no asset of the latest release is listed in SHA256SUMS");
 
 // Counted each day by bonk-packages: Bonk's program files on GitHub and the packages its repositories serve.
-const counts = await fetch(
+const read = await fetch(
   "https://raw.githubusercontent.com/FantasmaGlad/bonk-packages/compteurs/telechargements.json",
 ).then(
   (response) => (response.ok ? response.json() : null),
   () => null,
 );
+const errors = read === null ? ["not read"] : countsErrors(read);
+const counts = errors.length === 0 ? read : null;
 if (counts) {
   mkdirSync("public/api", { recursive: true });
   writeFileSync("public/api/downloads.json", `${JSON.stringify(counts, null, 2)}\n`);
 } else {
-  console.warn("download counts not read: no badge and no /api/downloads.json");
+  console.warn(
+    `download counts refused (${errors.join("; ")}): no badge and no /api/downloads.json`,
+  );
 }
 const downloads = counts?.total ?? null;
 
