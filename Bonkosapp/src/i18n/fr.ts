@@ -61,8 +61,7 @@ export const fr: Dictionary = {
     lead: "Bonk écrit les images Linux, BSD et Windows qui viennent directement de leurs éditeurs.",
     download: "Télécharger Bonk",
     downloads: "Téléchargements",
-    downloadsTitle:
-      "Téléchargements depuis GitHub et les dépôts de paquets, mis à jour chaque jour",
+    downloadsTitle: "Téléchargements de tous les fichiers des releases de Bonk, comptés par GitHub",
     downloadFor: (system) => `Télécharger pour ${system}`,
     detected: "Détecté :",
     unknown: "Votre navigateur n'indique pas quel est cet ordinateur.",
