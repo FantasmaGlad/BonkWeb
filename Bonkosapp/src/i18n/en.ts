@@ -61,6 +61,8 @@ export const en = {
     download: "Download Bonk",
     downloads: "Downloads",
     downloadsTitle: "Downloads of every file of Bonk's releases, as GitHub counts them",
+    version: "Version",
+    versionTitle: "Latest release of Bonk and its release day",
     downloadFor: (system: string) => `Download for ${system}`,
     detected: "Detected:",
     unknown: "Your browser does not say which computer this is.",

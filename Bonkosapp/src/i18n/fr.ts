@@ -62,6 +62,8 @@ export const fr: Dictionary = {
     download: "Télécharger Bonk",
     downloads: "Téléchargements",
     downloadsTitle: "Téléchargements de tous les fichiers des releases de Bonk, comptés par GitHub",
+    version: "Version",
+    versionTitle: "Dernière release de Bonk et son jour de publication",
     downloadFor: (system) => `Télécharger pour ${system}`,
     detected: "Détecté :",
     unknown: "Votre navigateur n'indique pas quel est cet ordinateur.",
