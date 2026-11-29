@@ -102,6 +102,14 @@ describe("accueil", () => {
     }
   });
 
+  it("shows the latest release with its day, linked to it", () => {
+    open("/");
+    const badge = screen.getByRole("link", {
+      name: `Version ${RELEASE.version} (${RELEASE.published})`,
+    });
+    expect(badge.getAttribute("href")).toBe("https://github.com/FantasmaGlad/Bonk/releases/latest");
+  });
+
   it("laisse choisir un autre système et s'en souvient", () => {
     browseAs(UBUNTU_FIREFOX, "Linux x86_64");
     const { unmount } = open("/");
