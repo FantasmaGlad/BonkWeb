@@ -60,7 +60,8 @@ export const en = {
     lead: "Bonk writes Linux, BSD and Windows images that come straight from their publishers.",
     download: "Download Bonk",
     downloads: "Downloads",
-    downloadsTitle: "Downloads of every file of Bonk's releases, as GitHub counts them",
+    downloadsTitle:
+      "Downloads of every file of Bonk's releases, removed releases included, counted each day",
     version: "Version",
     versionTitle: "Latest release of Bonk and its release day",
     downloadFor: (system: string) => `Download for ${system}`,

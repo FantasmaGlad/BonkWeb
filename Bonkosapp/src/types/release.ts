@@ -8,7 +8,7 @@ export type Release = {
   published: string;
   base: string;
   assets: ReleaseAsset[];
-  /** Downloads of Bonk's program files on GitHub and of the packages its repositories serve; null when unread. */
+  /** Downloads of every release file, deleted releases included, from the daily ledger; null when unread. */
   downloads: number | null;
 };
 
