@@ -37,7 +37,7 @@ const assets = release.assets
   .sort((a, b) => a.name.localeCompare(b.name));
 if (assets.length === 0) throw new Error("no asset of the latest release is listed in SHA256SUMS");
 
-// Counted each day by bonk-packages, per channel: published under /api/downloads.json, not on the page.
+// Counted each day by bonk-packages: published under /api/downloads.json, and the homepage count.
 const read = await fetch(
   "https://raw.githubusercontent.com/FantasmaGlad/bonk-packages/compteurs/telechargements.json",
 ).then(
@@ -50,20 +50,13 @@ if (counts) {
   mkdirSync("public/api", { recursive: true });
   writeFileSync("public/api/downloads.json", `${JSON.stringify(counts, null, 2)}\n`);
 } else {
-  console.warn(`download counts refused (${errors.join("; ")}): no /api/downloads.json`);
+  console.warn(
+    `download counts refused (${errors.join("; ")}): no /api/downloads.json and no homepage count`,
+  );
 }
 
-// The figure GitHub's own downloads badge gives, as on the README: every file of every release.
-let downloads = 0;
-for (let page = 1; ; page++) {
-  const releases = await (
-    await get(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`)
-  ).json();
-  for (const { assets: files } of releases) {
-    for (const file of files) downloads += file.download_count;
-  }
-  if (releases.length < 100) break;
-}
+// Every file of every release, from the daily ledger, which keeps the downloads of a deleted release.
+const downloads = counts?.github?.all_files ?? null;
 
 const data = {
   version: release.tag_name.replace(/^v/, ""),
