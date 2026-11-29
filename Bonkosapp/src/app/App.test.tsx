@@ -87,7 +87,7 @@ describe("accueil", () => {
     expect(await violations(container)).toEqual([]);
   });
 
-  it("montre les téléchargements de GitHub lus à la construction, dans la langue de la page", () => {
+  it("shows the release download count read at build time, in the language of the page", () => {
     for (const [address, label, language] of [
       ["/", "Downloads", "en"],
       ["/?lang=fr", "Téléchargements", "fr"],
