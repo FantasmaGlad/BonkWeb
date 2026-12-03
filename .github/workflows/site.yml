@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
-  # Hourly: a new Bonk release reaches the site within the hour; otherwise a full rebuild once a day.
+  # Hourly: a new Bonk release or a new daily download count reaches the site at the next run that GitHub starts.
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
@@ -21,33 +21,36 @@ defaults:
     shell: bash
 
 jobs:
-  nouveau:
-    name: nouveau
+  changes:
+    name: changes
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
-      a_faire: ${{ steps.controle.outputs.a_faire }}
+      build: ${{ steps.compare.outputs.build }}
     steps:
-      - name: Nouvelle version de Bonk ?
-        id: controle
+      # GitHub drops many scheduled runs: compare what the site serves with its sources rather than trust the hour.
+      - name: Compare the served site with the latest release and download counts
+        id: compare
         env:
-          EVENEMENT: ${{ github.event_name }}
+          EVENT: ${{ github.event_name }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          derniere=$(gh release view --repo FantasmaGlad/Bonk --json tagName --jq '.tagName | ltrimstr("v")')
-          publiee=$(curl -fsSL https://bonk-os.app/version.txt || true)
-          if [ "$EVENEMENT" != schedule ] || [ "$derniere" != "$publiee" ] || [ "$(date -u +%H)" = 05 ]; then
-            a_faire=true
+          latest=$(gh release view --repo FantasmaGlad/Bonk --json tagName --jq '.tagName | ltrimstr("v")')
+          served=$(curl -fsSL https://bonk-os.app/version.txt || true)
+          counted=$(curl -fsSL https://raw.githubusercontent.com/FantasmaGlad/bonk-packages/compteurs/telechargements.json | jq -r '.counted_until // empty' || true)
+          counted_served=$(curl -fsSL https://bonk-os.app/api/downloads.json | jq -r '.counted_until // empty' || true)
+          if [ "$EVENT" != schedule ] || [ "$latest" != "$served" ] || [ "$counted" != "$counted_served" ] || [ "$(date -u +%H)" = 05 ]; then
+            build=true
           else
-            a_faire=false
+            build=false
           fi
-          echo "derniere=$derniere publiee=$publiee a_faire=$a_faire"
-          echo "a_faire=$a_faire" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest served=$served counted=$counted counted_served=$counted_served build=$build"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
 
   controle:
     name: controle
-    needs: nouveau
-    if: needs.nouveau.outputs.a_faire == 'true'
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     defaults:
