@@ -1,5 +1,6 @@
 import {
   CATALOG_URL,
+  COLLABORATION,
   COMMANDS_PAGE,
   MIRROR,
   PACKAGES,
@@ -40,6 +41,7 @@ const COLUMNS: readonly { title: keyof FooterText; links: readonly FooterLink[] 
     links: [
       { href: SOURCE, label: "source" },
       { href: MIRROR, label: "mirror" },
+      { href: COLLABORATION, label: "collaboration" },
       { href: SECURITY_POLICY, label: "policy" },
       { href: `mailto:${SECURITY_MAIL}`, label: "security" },
     ],
