@@ -6,4 +6,5 @@
 - [Download](https://bonk-os.app/install/): packages and commands
 - [Source](https://github.com/FantasmaGlad/Bonk)
 - [Backup copy on GitLab](https://gitlab.com/FantasmaGlad/Bonk)
+- [Team documentation](https://github.com/FantasmaGlad/bonk-collaboration)
 - [Catalog (JSON, signed)](https://catalog.bonk-os.app/v2/catalog.json)

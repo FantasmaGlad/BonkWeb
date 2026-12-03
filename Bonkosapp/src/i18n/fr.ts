@@ -34,6 +34,7 @@ export const fr: Dictionary = {
     commands: "Commandes",
     source: "Code source",
     mirror: "Copie de secours sur GitLab",
+    collaboration: "Documentation de l'équipe",
     mirrorReleases: "copie de secours sur GitLab",
     releases: "Tous les fichiers et empreintes",
     allCommands: "Toutes les commandes",
