@@ -39,7 +39,7 @@ if (assets.length === 0) throw new Error("no asset of the latest release is list
 
 // Counted each day by bonk-packages: published under /api/downloads.json, and the homepage count.
 const read = await fetch(
-  "https://raw.githubusercontent.com/FantasmaGlad/bonk-packages/compteurs/telechargements.json",
+  "https://raw.githubusercontent.com/FantasmaGlad/bonk-packages/counters/downloads.json",
 ).then(
   (response) => (response.ok ? response.json() : null),
   () => null,
