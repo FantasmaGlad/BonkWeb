@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { redirectOf, viewOf } from "../app/routes";
+import { viewOf } from "../app/routes";
 import { buildHref, patchSearch } from "./address";
 
 it("garde dans les liens la langue de l'adresse, et elle seule", () => {
@@ -18,11 +18,10 @@ it("change des paramètres sans perdre les autres", () => {
   expect(patchSearch("?q=x", { q: "" })).toBe("");
 });
 
-it("reconnaît les trois vues et renvoie l'ancienne page des commandes", () => {
+it("reconnaît les quatre vues", () => {
   expect(viewOf("/")).toBe("home");
   expect(viewOf("/images")).toBe("marketplace");
+  expect(viewOf("/docs")).toBe("docs");
+  expect(viewOf("/docs/")).toBe("docs");
   expect(viewOf("/install/")).toBe("download");
-  expect(redirectOf("/docs/")).toBe("/install/#commands");
-  expect(redirectOf("/docs")).toBe("/install/#commands");
-  expect(redirectOf("/install/")).toBeUndefined();
 });

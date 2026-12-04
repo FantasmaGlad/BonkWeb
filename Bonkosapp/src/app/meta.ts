@@ -19,8 +19,12 @@ const description = (text: Dictionary, view: View, catalog: Catalog | null): str
     : text.titles.marketplace;
 };
 
-const trailName = (text: Dictionary, view: View): string =>
-  view === "marketplace" ? text.nav.systems : `${text.nav.download}${text.nav.downloadMore}`;
+const trailName = (text: Dictionary, view: Exclude<View, "home">): string =>
+  ({
+    marketplace: text.nav.systems,
+    docs: text.nav.docs,
+    download: `${text.nav.download}${text.nav.downloadMore}`,
+  })[view];
 
 /** Structured data limited to what the page states: the application on the home page, the trail elsewhere. */
 const structured = (text: Dictionary, view: View, summary: string, facts: Facts): object =>

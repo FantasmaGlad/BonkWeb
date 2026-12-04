@@ -1,15 +1,18 @@
+import { guidesEn } from "./docs/en";
 import { systemsEn } from "./systems/en";
 
 export const en = {
   titles: {
     home: "Bonk: write bootable images to USB drives",
     marketplace: "Bonk: systems",
+    docs: "Bonk: guide",
     download: "Bonk: download and commands",
   },
   descriptions: {
     home: "Bonk writes Linux, BSD and Windows installation images to USB drives, from each publisher's own files checked by SHA-256. MIT licence; Linux, Windows, macOS and Android.",
     marketplace: (systems: number, images: number) =>
       `Official links and SHA-256 hashes of ${images} images of ${systems} systems, read every day from each publisher.`,
+    docs: "How to write a bootable drive with Bonk, in the window or on the command line, check it, and what to do when something goes wrong.",
     download: "Bonk packages for Linux, Windows, macOS and Android, and its commands.",
   },
   breadcrumb: "Breadcrumb",
@@ -17,6 +20,7 @@ export const en = {
   nav: {
     label: "Bonk",
     systems: "Systems",
+    docs: "Guide",
     download: "Download",
     downloadMore: " and commands",
     gitlab: "Backup copy on GitLab",
@@ -29,6 +33,7 @@ export const en = {
     resources: "Resources",
     project: "Project",
     systems: "Systems",
+    docs: "Guide",
     download: "Download",
     commands: "Commands",
     source: "Source code",
@@ -179,6 +184,13 @@ export const en = {
     dvdOnly: "DVD or virtual machine only: this file does not boot from a USB drive.",
     notes: {} as Record<string, string>,
     systems: systemsEn,
+  },
+  docs: {
+    title: "Guide",
+    intro:
+      "From a blank drive to a written and verified one, in the window or on the command line.",
+    contents: "Contents",
+    guides: guidesEn,
   },
   install: {
     title: "Download and commands",

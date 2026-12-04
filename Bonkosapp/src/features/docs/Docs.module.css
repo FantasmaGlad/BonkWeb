@@ -1,0 +1,52 @@
+.page {
+  padding-top: 2.5rem;
+}
+
+.page > h1 {
+  margin: 1rem 0 0.75rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 4rem;
+  align-items: start;
+  margin-top: 3.5rem;
+}
+
+.contents {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.contents ol {
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--line);
+  list-style: none;
+}
+
+.contents a {
+  display: block;
+  padding: 0.4375rem 0 0.4375rem 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.contents a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+@media (max-width: 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .contents {
+    position: static;
+  }
+}

@@ -1,0 +1,227 @@
+import type { Guide } from "../../types/guide";
+
+export const guidesEn: readonly Guide[] = [
+  {
+    id: "start",
+    title: "Before you start",
+    summary: "What Bonk does, and what it needs.",
+    blocks: [
+      {
+        kind: "text",
+        text: "Bonk writes a bootable image to a USB drive or an SD card: a Linux, BSD or Windows installer, a live system, a rescue tool. Writing erases the whole drive: copy what you want to keep first.",
+      },
+      {
+        kind: "text",
+        text: "Get Bonk from the [download page](/install/). One program carries the window and the `bonk` command on Linux, Windows and macOS; on Android, the Bonk app writes the drive. Images come from the [catalog](/images/): official links and SHA-256 hashes, read every day from each publisher.",
+      },
+      {
+        kind: "text",
+        text: "You need a drive at least as large as the image, and a network connection unless the image is already on this computer. Bonk asks the system for the right to write to a disk when it needs it.",
+      },
+    ],
+  },
+  {
+    id: "window",
+    title: "Write a drive with the window",
+    summary: "Choose a drive, then an image, then confirm.",
+    blocks: [
+      {
+        kind: "steps",
+        items: [
+          "Plug in the drive and open Bonk. The list shows the drives Bonk can write to; the disk your system runs from is never among them.",
+          'Select the drive, then choose a system in the catalog menu. For a file of this computer or an https:// address, open "Other image or options..." instead.',
+          "For a file or an address, give the publisher's SHA-256 hash, or the path or address of its SHA256SUMS file: Bonk checks it before touching the drive. An address requires it.",
+          'Read the summary: the image, the drive and the warning. The button "Write and erase this disk" becomes active after three seconds.',
+          "Bonk writes, then reads the drive back. When it is done, the drive is written and verified.",
+        ],
+      },
+      {
+        kind: "text",
+        text: 'The "Catalog" button lists every system. "Incognito" sends Bonk\'s network traffic through Tor, once Tor Browser, Orbot or the tor service is running.',
+      },
+    ],
+  },
+  {
+    id: "command-line",
+    title: "Write from the command line",
+    summary: "Three commands from a blank drive to a written one.",
+    blocks: [
+      {
+        kind: "text",
+        text: "List the drives and note the stable identifier of yours, written `<DISK>` below.",
+      },
+      { kind: "command", value: "bonk disk list" },
+      {
+        kind: "text",
+        text: "Find an image in the catalog and note its identifier, written `<ID>` below.",
+      },
+      { kind: "command", value: "bonk catalog list --search ubuntu" },
+      { kind: "text", text: "Write it. The link and the hash come from the signed catalog." },
+      { kind: "command", value: "bonk disk write <DISK> --image <ID> --yes" },
+      {
+        kind: "text",
+        text: "Without `--yes` Bonk writes nothing: it never asks a question, so a script cannot hang on one. `--dry-run` describes what would be done, without writing.",
+      },
+      {
+        kind: "text",
+        text: "A file or an https:// address works too; the format is detected from the content: .img, .iso, .gz, .xz, .zst. Give the published hash with `--sha256`, or the publisher's checksum file with `--sha256-file`.",
+      },
+      { kind: "command", value: "bonk disk write <DISK> ubuntu.iso --sha256 <HEX> --yes" },
+      {
+        kind: "text",
+        text: "Every command and option is in the [command reference](/commands/).",
+      },
+    ],
+  },
+  {
+    id: "verify",
+    title: "Check a drive",
+    summary: "Read back after writing, or compare later.",
+    blocks: [
+      {
+        kind: "text",
+        text: "After a write, Bonk reads the drive back and compares it with the image. A Windows drive is always read back file by file; for other images, `--no-verify` skips the read-back.",
+      },
+      {
+        kind: "text",
+        text: "To compare a drive with an image later, without writing anything:",
+      },
+      { kind: "command", value: "bonk disk verify <DISK> ubuntu.iso" },
+      {
+        kind: "text",
+        text: "An image carries its backup partition table at its own end, not at the end of a larger drive. Bonk repairs it after writing; `bonk disk repair-gpt <DISK> --dry-run` says whether a drive needs it.",
+      },
+    ],
+  },
+  {
+    id: "windows",
+    title: "Windows installation images",
+    summary: "Extracted to a drive that boots, or refused.",
+    blocks: [
+      {
+        kind: "text",
+        text: "Bonk analyzes each image before writing. A Windows ISO is extracted to a drive the computer can start from; an image that would not boot from a drive is refused.",
+      },
+      {
+        kind: "text",
+        text: 'In the window, the box "Windows drive: MBR table" gives a drive that boots in BIOS and UEFI, up to 2 TiB; unchecked, the table is GPT and the drive boots in UEFI only. On the command line, `--table` makes the same choice.',
+      },
+      {
+        kind: "text",
+        text: 'To write the bytes of an image as they are, without this check, tick "Write the bytes as they are" in the window, or give `--mode raw`.',
+      },
+    ],
+  },
+  {
+    id: "vault",
+    title: "Several systems on one drive",
+    summary: "The vault keeps ISO images side by side and starts them from a menu.",
+    blocks: [
+      {
+        kind: "text",
+        text: "A vault starts in BIOS and UEFI with Secure Boot turned off. On a Windows PC encrypted with BitLocker, suspend BitLocker before changing Secure Boot.",
+      },
+      {
+        kind: "text",
+        text: "Prepare the drive. This erases it and creates an exFAT data partition and an EFI boot partition; the default MBR table boots drives up to 2 TiB, `--table gpt` is needed beyond.",
+      },
+      { kind: "command", value: "bonk vault init <DISK> --yes" },
+      {
+        kind: "text",
+        text: "Add an ISO. Bonk checks that the menu can start it, copies it in one piece and reads it back. `bonk disk info debian.iso` names the family of an image; `--image <ID>` takes it from the catalog instead.",
+      },
+      { kind: "command", value: "bonk vault add <DISK> debian.iso --yes" },
+      { kind: "text", text: "`bonk vault list <DISK>` lists the ISO images of the vault." },
+      { kind: "text", text: "`bonk vault remove <DISK> <NAME> --yes` removes one." },
+      {
+        kind: "text",
+        text: "`bonk vault update <DISK> --yes` replaces GRUB and the menu with those of the catalog when they differ; the ISO images stay.",
+      },
+    ],
+  },
+  {
+    id: "format",
+    title: "Use a drive for files again",
+    summary: "Give the drive back its full size.",
+    blocks: [
+      {
+        kind: "text",
+        text: "After a system image, a drive no longer shows its full size. `bonk format` gives it a partition table, one partition and a file system: FAT32 up to 32 GiB, exFAT above.",
+      },
+      { kind: "command", value: "bonk format <DISK> --label DATA --yes" },
+    ],
+  },
+  {
+    id: "safety",
+    title: "What Bonk refuses",
+    summary: "The rules no option can bypass, and the ones that need one.",
+    blocks: [
+      {
+        kind: "text",
+        text: "Bonk never writes to the disk the system runs from: the safety filter always wins, `--force` included. Another internal disk needs `--show-internal`, and the warning is then stronger.",
+      },
+      {
+        kind: "text",
+        text: "Nothing is written without confirmation: the window waits three seconds, the command line needs `--yes`.",
+      },
+      {
+        kind: "text",
+        text: "An image whose hash differs from the published one is refused before the drive is touched, and so is a catalog without a valid signature, wherever it comes from.",
+      },
+      {
+        kind: "text",
+        text: "With `--proxy`, all traffic goes through the proxy and never around it; `socks5h://` sends it through Tor.",
+      },
+    ],
+  },
+  {
+    id: "systems",
+    title: "Notes by system",
+    summary: "Permissions and setup that depend on the computer.",
+    blocks: [
+      {
+        kind: "text",
+        text: "Linux and Windows: writing a drive asks the system for authorization; installing the command line alone does not need administrator rights.",
+      },
+      {
+        kind: "text",
+        text: "macOS: allow Bonk to access removable volumes when the system asks. The .dmg holds the window app; the command line comes from Homebrew or the install script.",
+      },
+      {
+        kind: "text",
+        text: "Android: the Bonk app writes the drive. In Termux, the command line works without root, with the Termux:API app from the same source as Termux.",
+      },
+      {
+        kind: "text",
+        text: "Chromebook: in the Linux development environment, enable the drive for Linux first (ChromeOS settings, Linux development environment, Manage USB devices). A drive goes to one environment at a time: for the Android app, share it with Google Play Store instead.",
+      },
+    ],
+  },
+  {
+    id: "problems",
+    title: "When something goes wrong",
+    summary: "Error codes, missing drives, and reports.",
+    blocks: [
+      {
+        kind: "text",
+        text: "Every error has a code: `bonk explain E1003` explains one, `bonk explain` lists them all.",
+      },
+      {
+        kind: "text",
+        text: "A drive is missing from the list: `bonk disk list --all` also shows the excluded disks, with the reason.",
+      },
+      {
+        kind: "text",
+        text: "`bonk capabilities` says what this computer allows, and why not the rest.",
+      },
+      {
+        kind: "text",
+        text: "`bonk diagnose --output report.json` writes a support report; serial numbers and the user name are hidden by default. Attach it to an issue on [GitHub](https://github.com/FantasmaGlad/Bonk/issues).",
+      },
+      {
+        kind: "text",
+        text: "A security flaw is reported privately, never in a public issue: see [security.bonk-os.app](https://security.bonk-os.app).",
+      },
+    ],
+  },
+];

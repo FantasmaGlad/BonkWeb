@@ -50,4 +50,14 @@
   .more {
     display: none;
   }
+
+  /* The logo alone fits four entries on a phone; the name stays for screen readers. */
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
