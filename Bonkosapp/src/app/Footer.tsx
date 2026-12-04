@@ -23,6 +23,7 @@ const COLUMNS: readonly { title: keyof FooterText; links: readonly FooterLink[] 
     title: "product",
     links: [
       { href: PATHS.marketplace, label: "systems", internal: true },
+      { href: PATHS.docs, label: "docs", internal: true },
       { href: PATHS.download, label: "download", internal: true },
       { href: `${PATHS.download}#${COMMANDS_ANCHOR}`, label: "commands", internal: true },
     ],

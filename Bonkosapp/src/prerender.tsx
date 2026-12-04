@@ -9,7 +9,7 @@ import { en } from "./i18n/en";
 import type { Catalog } from "./types/catalog";
 
 /** Pages written as HTML at build time, in English: the language of an address without `lang`. */
-export const PAGES = (["home", "marketplace", "download"] as const).map((view) => ({
+export const PAGES = (["home", "marketplace", "docs", "download"] as const).map((view) => ({
   view,
   path: PATHS[view],
 }));

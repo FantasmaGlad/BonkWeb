@@ -8,6 +8,7 @@ const ENTRY = new URL("../dist-ssr/prerender.js", import.meta.url);
 const FILES = {
   "/": "index.html",
   "/images/": "images/index.html",
+  "/docs/": "docs/index.html",
   "/install/": "install/index.html",
 };
 

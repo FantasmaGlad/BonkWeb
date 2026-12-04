@@ -3,6 +3,7 @@
 > Writes bootable images (Linux, BSD, Windows) to USB drives, from each publisher's own files checked by SHA-256. MIT licence. Linux, Windows, macOS, Android (beta).
 
 - [Systems](https://bonk-os.app/images/): catalog of images, official links and hashes
+- [Guide](https://bonk-os.app/docs/): writing, checking and reusing a drive, in the window and on the command line
 - [Download](https://bonk-os.app/install/): packages and commands
 - [Source](https://github.com/FantasmaGlad/Bonk)
 - [Backup copy on GitLab](https://gitlab.com/FantasmaGlad/Bonk)

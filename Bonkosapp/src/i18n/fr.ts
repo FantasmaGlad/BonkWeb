@@ -1,3 +1,4 @@
+import { guidesFr } from "./docs/fr";
 import type { Dictionary } from "./en";
 import { systemsFr } from "./systems/fr";
 
@@ -5,12 +6,14 @@ export const fr: Dictionary = {
   titles: {
     home: "Bonk : écrire des images amorçables sur clé USB",
     marketplace: "Bonk : systèmes",
+    docs: "Bonk : guide",
     download: "Bonk : téléchargement et commandes",
   },
   descriptions: {
     home: "Bonk écrit sur clé USB les images d'installation Linux, BSD et Windows, depuis les fichiers de chaque éditeur contrôlés par SHA-256. Licence MIT ; Linux, Windows, macOS et Android.",
     marketplace: (systems: number, images: number) =>
       `Liens officiels et empreintes SHA-256 de ${images} images de ${systems} systèmes, relus chaque jour chez chaque éditeur.`,
+    docs: "Écrire une clé amorçable avec Bonk, dans la fenêtre ou en ligne de commande, la vérifier, et que faire en cas de problème.",
     download: "Paquets de Bonk pour Linux, Windows, macOS et Android, et ses commandes.",
   },
   breadcrumb: "Fil d'Ariane",
@@ -18,6 +21,7 @@ export const fr: Dictionary = {
   nav: {
     label: "Bonk",
     systems: "Systèmes",
+    docs: "Guide",
     download: "Télécharger",
     downloadMore: " et commandes",
     gitlab: "Copie de secours sur GitLab",
@@ -30,6 +34,7 @@ export const fr: Dictionary = {
     resources: "Ressources",
     project: "Projet",
     systems: "Systèmes",
+    docs: "Guide",
     download: "Télécharger",
     commands: "Commandes",
     source: "Code source",
@@ -195,6 +200,12 @@ export const fr: Dictionary = {
       "Hash computed from the publisher's file.": "Empreinte calculée sur le fichier de l'éditeur.",
     },
     systems: systemsFr,
+  },
+  docs: {
+    title: "Guide",
+    intro: "De la clé vierge à la clé écrite et relue, dans la fenêtre ou en ligne de commande.",
+    contents: "Sommaire",
+    guides: guidesFr,
   },
   install: {
     title: "Télécharger et commandes",

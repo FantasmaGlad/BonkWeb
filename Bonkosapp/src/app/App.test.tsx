@@ -60,12 +60,22 @@ describe("navigation", () => {
     expect(container.firstChild).toBe(root);
   });
 
-  it("renvoie l'ancienne page des commandes vers leur section, langue comprise", () => {
+  it("sert le guide sous /docs/, langue comprise, avec un sommaire vers chaque section", () => {
     open("/docs/?lang=fr");
-    expect(`${location.pathname}${location.search}${location.hash}`).toBe(
-      "/install/?lang=fr#commands",
+    expect(`${location.pathname}${location.search}`).toBe("/docs/?lang=fr");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Guide");
+    expect(document.title).toBe("Bonk : guide");
+    const contents = within(screen.getByRole("navigation", { name: "Sommaire" }));
+    for (const link of contents.getAllByRole("link")) {
+      const id = link.getAttribute("href")?.slice(1) ?? "";
+      expect(document.getElementById(id)?.tagName).toBe("SECTION");
+    }
+    expect(screen.getByRole("link", { name: "page de téléchargement" }).getAttribute("href")).toBe(
+      "/install/?lang=fr",
     );
-    expect(screen.getByRole("heading", { level: 2, name: "Commandes" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "référence des commandes" }).getAttribute("href")).toBe(
+      "/commands/",
+    );
   });
 });
 

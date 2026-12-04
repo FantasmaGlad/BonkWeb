@@ -1,0 +1,50 @@
+.guide {
+  padding: 0 0 3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide + .guide {
+  padding-top: 3rem;
+}
+
+.guide:last-child {
+  border-bottom: 0;
+}
+
+.guide > h2 {
+  margin-bottom: 0.5rem;
+}
+
+.summary {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+.guide > p,
+.guide > ol {
+  max-width: 46rem;
+  line-height: 1.7;
+}
+
+.guide > p {
+  margin-bottom: 1rem;
+}
+
+.guide > ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.guide li + li {
+  margin-top: 0.625rem;
+}
+
+.guide > ol > li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.guide > div {
+  max-width: 46rem;
+  margin: 0 0 1.25rem;
+}
