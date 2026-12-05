@@ -1,8 +1,8 @@
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { JSDOM } from "jsdom";
+import { CATALOG_URL, SITE } from "../src/data/links.ts";
 
-const SITE = "https://bonk-os.app";
-const CATALOG = "https://catalog.bonk-os.app/v2/catalog.json";
+const CATALOG = `${CATALOG_URL}catalog.json`;
 const DIST = new URL("../dist/", import.meta.url);
 const ENTRY = new URL("../dist-ssr/prerender.js", import.meta.url);
 
@@ -30,7 +30,7 @@ function browser(catalog) {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   window.HTMLElement.prototype.scrollIntoView = () => undefined;
   const page = async (url) =>
-    catalog && String(url).startsWith(CATALOG.replace("catalog.json", ""))
+    catalog && String(url).startsWith(CATALOG_URL)
       ? new Response(JSON.stringify(catalog))
       : new Response("", { status: 404 });
   const values = [
@@ -112,10 +112,13 @@ function sitemap(paths) {
 const catalog = await readCatalog();
 const dom = browser(catalog);
 const entry = await import(ENTRY.href);
+// One template for every page: Vite builds only index.html, each path gets a filled copy.
+const template = await readFile(new URL("index.html", DIST), "utf8");
 for (const { view, path } of entry.PAGES) {
-  const file = new URL(`${path.slice(1)}index.html`, DIST);
+  const folder = new URL(path.slice(1), DIST);
+  await mkdir(folder, { recursive: true });
   const html = await render(dom, entry, path);
-  await writeFile(file, fill(await readFile(file, "utf8"), html, entry.head(view, catalog)));
+  await writeFile(new URL("index.html", folder), fill(template, html, entry.head(view, catalog)));
   console.log(`${path}: ${html.length} characters`);
 }
 await writeFile(
