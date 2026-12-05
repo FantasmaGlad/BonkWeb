@@ -5,7 +5,7 @@ import { Link } from "../../../router/Link";
 import { Logo } from "../../../shared/components/Logo";
 import { useCatalog } from "../../../shared/hooks/useCatalog";
 import { dateLabel } from "../../../shared/lib/format";
-import { recentReleases, summarize } from "../../../shared/lib/summary";
+import { figuresOf, recentReleases, summarize } from "../../../shared/lib/summary";
 import styles from "./CatalogPreview.module.css";
 
 const LOGOS = 9;
@@ -27,7 +27,7 @@ export function CatalogPreview({ id }: { id: string }) {
           ))}
         </p>
         <Link className={styles.all} to={PATHS.marketplace}>
-          {catalog ? text.home.seeAll(catalog.families.length) : text.home.explore}
+          {catalog ? text.home.seeAll(figuresOf(systems).systems) : text.home.explore}
         </Link>
       </div>
       <div>

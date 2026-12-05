@@ -54,6 +54,14 @@ export const summarize = (catalog: Catalog): SystemSummary[] =>
     .flatMap((family) => summaryOf(family, imagesOf(catalog, family)) ?? [])
     .sort((a, b) => a.family.name.localeCompare(b.family.name));
 
+export type CatalogFigures = { systems: number; images: number };
+
+/** The counts every page states: the systems listed, and their images. */
+export const figuresOf = (systems: readonly SystemSummary[]): CatalogFigures => ({
+  systems: systems.length,
+  images: systems.reduce((total, system) => total + system.images.length, 0),
+});
+
 /** Newest releases, one per system, so a single publisher's batch does not fill the list. */
 export const recentReleases = (systems: readonly SystemSummary[], count: number): SystemSummary[] =>
   systems

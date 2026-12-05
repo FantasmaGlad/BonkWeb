@@ -5,6 +5,7 @@ import { Breadcrumb } from "../../shared/components/Breadcrumb";
 import { useCatalog } from "../../shared/hooks/useCatalog";
 import { useOsDetection } from "../../shared/hooks/useOsDetection";
 import { architecturesOf, basesOf, desktopsOf } from "../../shared/lib/facets";
+import { figuresOf } from "../../shared/lib/summary";
 import type { Catalog } from "../../types/catalog";
 import { CategoryRail } from "./components/CategoryRail";
 import { SpecFilters } from "./components/SpecFilters";
@@ -62,6 +63,7 @@ function Results({ catalog, store }: { catalog: Catalog; store: Store }) {
   const market = text.market;
   const { filter, systems } = store;
   const { fitting, unstated } = splitByRam(systems, filter);
+  const shown = figuresOf(systems);
   const taxonomy = taxonomyOf(catalog);
   return (
     <>
@@ -73,10 +75,7 @@ function Results({ catalog, store }: { catalog: Catalog; store: Store }) {
         onChange={store.setFilter}
       />
       <p className={styles.count} aria-live="polite">
-        {text.common.stats(
-          systems.length,
-          systems.reduce((total, system) => total + system.images.length, 0),
-        )}
+        {text.common.stats(shown.systems, shown.images)}
       </p>
       {fitting.length ? <Grid systems={fitting} store={store} /> : null}
       {unstated.length ? (
