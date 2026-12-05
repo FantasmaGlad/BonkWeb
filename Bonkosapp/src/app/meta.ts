@@ -1,6 +1,6 @@
 import { SITE } from "../data/links";
 import type { Dictionary } from "../i18n/en";
-import { catalogFigures } from "../shared/lib/figures";
+import { figuresOf, summarize } from "../shared/lib/summary";
 import type { Catalog } from "../types/catalog";
 import { PATHS, type View } from "./routes";
 
@@ -16,7 +16,7 @@ const description = (text: Dictionary, view: View, catalog: Catalog | null): str
   if (!catalog) {
     return text.titles.marketplace;
   }
-  const { systems, images } = catalogFigures(catalog);
+  const { systems, images } = figuresOf(summarize(catalog));
   return text.descriptions.marketplace(systems, images);
 };
 

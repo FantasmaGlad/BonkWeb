@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { recentReleases, summarize, summaryOf } from "../../../shared/lib/summary";
+import { figuresOf, recentReleases, summarize, summaryOf } from "../../../shared/lib/summary";
 import { CATALOG, image } from "../../../test/fixtures";
 import type { CatalogFilter } from "../../../types/system";
 import {
@@ -27,6 +27,18 @@ const named = (id: string) => {
 };
 
 describe("summary", () => {
+  it("counts only listed systems and their images", () => {
+    const counted = figuresOf(
+      summarize({
+        ...CATALOG,
+        families: [...CATALOG.families, { id: "empty", name: "Empty", icon: "", category: "" }],
+        images: [...CATALOG.images, image("orphan", "unknown", "1.0")],
+      }),
+    );
+    expect(counted).toEqual(figuresOf(ALL));
+    expect(counted.systems).toBe(ALL.length);
+  });
+
   it("summarizes each system by its latest maintained release, sorted by name", () => {
     expect(ALL.map((system) => system.family.id)).toEqual(["fedora", "haiku", "tails", "ubuntu"]);
     expect(ubuntu?.latest.id).toBe("u26");

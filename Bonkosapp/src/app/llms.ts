@@ -11,7 +11,7 @@ import {
 import { SCRIPTS } from "../data/packageManagers";
 import { OS_GROUPS } from "../data/platforms";
 import type { Dictionary } from "../i18n/en";
-import { catalogFigures } from "../shared/lib/figures";
+import { figuresOf, summarize } from "../shared/lib/summary";
 import type { Catalog } from "../types/catalog";
 import type { CommandSet } from "../types/command";
 import type { Guide, GuideBlock } from "../types/guide";
@@ -55,7 +55,7 @@ const figures = ({ text, catalog, release }: LlmsSources): string[] => {
   const hosts = OS_GROUPS.map((group) => group.name).join(", ");
   const lines = [`${text.install.intro(release.version, release.published)} Runs on ${hosts}.`];
   if (catalog) {
-    const { systems, images } = catalogFigures(catalog);
+    const { systems, images } = figuresOf(summarize(catalog));
     lines.push(text.descriptions.marketplace(systems, images));
   }
   if (release.downloads !== null) {
