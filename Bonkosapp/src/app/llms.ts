@@ -23,6 +23,8 @@ export type LlmsSources = {
   catalog: Catalog | null;
   release: Release;
   commands: CommandSet;
+  /** Section ids of the command page built with this release: a command it lacks gets no link. */
+  anchors: ReadonlySet<string>;
 };
 
 const INTRO_GUIDES = ["start", "safety", "command-line"];
@@ -36,6 +38,9 @@ const link = (label: string, url: string, note?: string): string =>
 /** Same rule as the anchors of the command reference page: the words after `bonk`, joined by dashes. */
 export const commandAnchor = (command: string): string =>
   command.split(" ").slice(1).join("-") || "bonk";
+
+export const pageAnchors = (page: string): Set<string> =>
+  new Set([...page.matchAll(/<section id="([^"]+)">/g)].map((match) => match[1] ?? ""));
 
 const block = (item: GuideBlock): string => {
   switch (item.kind) {
@@ -76,7 +81,8 @@ const install = ({ text }: LlmsSources): string[] => [
 ];
 
 const sections = (sources: LlmsSources): string[] => {
-  const { text, commands } = sources;
+  const { text, commands, anchors } = sources;
+  const published = commands.commands.filter((entry) => anchors.has(commandAnchor(entry.command)));
   return [
     "## Guide",
     "",
@@ -86,7 +92,7 @@ const sections = (sources: LlmsSources): string[] => {
     "",
     "## Commands",
     "",
-    ...commands.commands.map((entry) =>
+    ...published.map((entry) =>
       link(
         `\`${entry.command}\``,
         `${SITE}${COMMANDS_PAGE}#${commandAnchor(entry.command)}`,

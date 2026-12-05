@@ -125,6 +125,7 @@ await writeFile(
   new URL("sitemap.xml", DIST),
   sitemap([...entry.PAGES.map((page) => page.path), "/commands/"]),
 );
-await writeFile(new URL("llms.txt", DIST), entry.llms(catalog));
+const commandPage = await readFile(new URL("commands/index.html", DIST), "utf8");
+await writeFile(new URL("llms.txt", DIST), entry.llms(catalog, commandPage));
 await rm(new URL("../dist-ssr/", import.meta.url), { recursive: true, force: true });
 dom.window.close();

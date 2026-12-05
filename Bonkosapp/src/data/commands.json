@@ -45,8 +45,8 @@
     {
       "flag": "--proxy <URL>",
       "text": {
-        "en": "Sends all network traffic through this proxy (BONK_PROXY); socks5h:// for Tor. Never falls back to a direct connection",
-        "fr": "Fait passer tout le trafic réseau par ce proxy (BONK_PROXY) ; socks5h:// pour Tor. Jamais de repli vers une connexion directe"
+        "en": "Sends all network traffic through this proxy instead of the `proxy` setting (`BONK_PROXY`, `bonk config set proxy`): socks5h:// or http://, user:password@ allowed; socks5h:// for Tor. Never falls back to a direct connection",
+        "fr": "Fait passer tout le trafic réseau par ce proxy au lieu du réglage `proxy` (`BONK_PROXY`, `bonk config set proxy`) : socks5h:// ou http://, user:password@ permis ; socks5h:// pour Tor. Jamais de repli vers une connexion directe"
       }
     },
     {
@@ -289,6 +289,13 @@
           "text": {
             "en": "Confirms like --yes, and allows an internal disk admitted by --show-internal, without asking. Never a system disk: the safety filter always wins",
             "fr": "Confirme comme --yes, et autorise un disque interne admis par --show-internal, sans question. Jamais un disque système : le filtre de sécurité reste souverain"
+          }
+        },
+        {
+          "flag": "--file-name <NAME>",
+          "text": {
+            "en": "Name to keep a downloaded address under, when the address does not end with it (a share link)",
+            "fr": "Nom sous lequel garder une adresse téléchargée, quand l'adresse ne finit pas par lui (lien de partage)"
           }
         },
         {
@@ -622,6 +629,23 @@
           }
         }
       ]
+    },
+    {
+      "command": "bonk catalog check",
+      "text": {
+        "en": "Checks an unsigned catalog file against the rules this Bonk reads it with, before it is signed",
+        "fr": "Contrôle un fichier de catalogue non signé avec les règles par lesquelles ce Bonk le lit, avant sa signature"
+      },
+      "args": [
+        {
+          "flag": "<FILE>",
+          "text": {
+            "en": "Catalog file (`catalog.json`)",
+            "fr": "Fichier du catalogue (`catalog.json`)"
+          }
+        }
+      ],
+      "options": []
     },
     {
       "command": "bonk cache list",
@@ -1883,6 +1907,13 @@
             "en": "JSON output",
             "fr": "Sortie JSON"
           }
+        },
+        {
+          "flag": "--trace-io[=<TRACE_IO>]",
+          "text": {
+            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+          }
         }
       ]
     },
@@ -1915,6 +1946,13 @@
             "en": "Number of bytes (decimal or 0x...), 4096 by default, 1048576 at most [default: 4096]",
             "fr": "Nombre d'octets (décimal ou 0x...), 4096 par défaut, 1048576 au plus [default: 4096]"
           }
+        },
+        {
+          "flag": "--trace-io[=<TRACE_IO>]",
+          "text": {
+            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+          }
         }
       ]
     },
@@ -1939,6 +1977,23 @@
           "text": {
             "en": "JSON output",
             "fr": "Sortie JSON"
+          }
+        }
+      ]
+    },
+    {
+      "command": "bonk network check",
+      "text": {
+        "en": "Reaches the catalog server through the route every command takes, and shows that route",
+        "fr": "Joint le serveur du catalogue par la route que prend chaque commande, et affiche cette route"
+      },
+      "args": [],
+      "options": [
+        {
+          "flag": "--json",
+          "text": {
+            "en": "JSON output, for scripts",
+            "fr": "Sortie JSON, pour les scripts"
           }
         }
       ]

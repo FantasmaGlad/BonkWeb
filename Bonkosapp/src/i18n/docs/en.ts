@@ -170,7 +170,7 @@ export const guidesEn: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "With `--proxy`, all traffic goes through the proxy and never around it; `socks5h://` sends it through Tor.",
+        text: "With `--proxy` or the `proxy` setting (`bonk config set proxy`), all traffic goes through the proxy and never around it; `socks5h://` sends it through Tor. `bonk network check` shows the route and reaches the catalog through it.",
       },
     ],
   },
