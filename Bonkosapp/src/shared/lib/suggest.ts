@@ -2,7 +2,7 @@ import type { Distro, Machine } from "../../types/machine";
 import type { Build, PackageManager, Platform } from "../../types/release";
 
 /** Most browsers hide the distribution; the most common package format stands in until the visitor chooses. */
-export const DEFAULT_DISTRO: Distro = "debian";
+const DEFAULT_DISTRO: Distro = "debian";
 
 export type Suggestion = { platform: Platform; build: Build };
 

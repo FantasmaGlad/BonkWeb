@@ -7,7 +7,6 @@ import type { Arch } from "../../../types/machine";
 import { BuildLinks, BuildList } from "./BuildLinks";
 import styles from "./CliOnly.module.css";
 
-/** Three ways to the windowless build: the script, the bonk-cli package, the archives. */
 const TERMUX = CLIS.some((platform) => platform.id === "cli-termux");
 
 export function CliOnly({ arch }: { arch: Arch | undefined }) {

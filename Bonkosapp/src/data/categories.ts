@@ -43,7 +43,6 @@ export const taxonomyOf = (catalog: Catalog | null): Required<Taxonomy> => ({
   bases: catalog?.taxonomy?.bases?.length ? catalog.taxonomy.bases : FALLBACK_TAXONOMY.bases,
 });
 
-/** A name the list lacks is shown as it is. */
 export const termLabel = (list: readonly Term[], id: string, language: Language): string =>
   list.find((term) => term.id === id)?.[language] ?? id;
 

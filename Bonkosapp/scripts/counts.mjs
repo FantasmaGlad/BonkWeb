@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 1;
 
 const FIELDS = [
   "schema_version",
