@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { bonkLink } from "../features/marketplace/hooks/useBonkLink";
 import { writeCommand } from "../features/marketplace/hooks/useCommandBuilder";
 import { compareVersions } from "../shared/lib/catalog";
-import { LOCAL_LOGOS } from "./catalogService";
 import { FALLBACK_TAXONOMY, taxonomyOf, termLabel } from "./categories";
 import {
   COMMON_FLAGS,
@@ -13,6 +12,7 @@ import {
   REFERENCE_COMMANDS,
   WRITE_COMMAND,
 } from "./commands";
+import { LOCAL_LOGOS } from "./logos";
 import { PACKAGE_MANAGERS } from "./packageManagers";
 import { APP_PLATFORMS, CLI_PLATFORMS, DEEP_LINK, OS_GROUPS } from "./platforms";
 import { APPS, CLIS, RELEASE } from "./releases";

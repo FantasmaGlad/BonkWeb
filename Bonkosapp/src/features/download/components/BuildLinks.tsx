@@ -1,4 +1,4 @@
-import { localLogo } from "../../../data/catalogService";
+import { localLogo } from "../../../data/logos";
 import { ARCH_LABELS } from "../../../data/platforms";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { Logo } from "../../../shared/components/Logo";

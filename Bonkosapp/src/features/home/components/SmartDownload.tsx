@@ -1,5 +1,5 @@
 import { PATHS } from "../../../app/routes";
-import { localLogo } from "../../../data/catalogService";
+import { localLogo } from "../../../data/logos";
 import { ARCH_LABELS, OS_GROUPS } from "../../../data/platforms";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { Link } from "../../../router/Link";
