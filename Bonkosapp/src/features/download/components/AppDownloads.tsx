@@ -3,7 +3,7 @@ import { APPS } from "../../../data/releases";
 import { useText } from "../../../i18n/I18nProvider";
 import type { Arch } from "../../../types/machine";
 import styles from "./AppDownloads.module.css";
-import { BuildLinks } from "./BuildLinks";
+import { BuildLinks, BuildList } from "./BuildLinks";
 
 export function AppDownloads({ arch }: { arch: Arch | undefined }) {
   const text = useText();
@@ -19,7 +19,7 @@ export function AppDownloads({ arch }: { arch: Arch | undefined }) {
                 .filter(Boolean)
                 .join(" ")}
             </p>
-            <ul className={styles.rows}>
+            <BuildList>
               {platforms.map((platform) => (
                 <BuildLinks
                   key={platform.id}
@@ -30,7 +30,7 @@ export function AppDownloads({ arch }: { arch: Arch | undefined }) {
                   arch={arch}
                 />
               ))}
-            </ul>
+            </BuildList>
           </section>
         ) : null;
       })}

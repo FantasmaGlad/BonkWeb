@@ -4,8 +4,7 @@ import { CLIS } from "../../../data/releases";
 import { useText } from "../../../i18n/I18nProvider";
 import { CommandBlock } from "../../../shared/components/CommandBlock";
 import type { Arch } from "../../../types/machine";
-import rows from "./AppDownloads.module.css";
-import { BuildLinks } from "./BuildLinks";
+import { BuildLinks, BuildList } from "./BuildLinks";
 import styles from "./CliOnly.module.css";
 
 /** Three ways to the windowless build: the script, the bonk-cli package, the archives. */
@@ -49,7 +48,7 @@ export function CliOnly({ arch }: { arch: Arch | undefined }) {
         ))}
       </dl>
       <h3 className={styles.title}>{text.cliArchives}</h3>
-      <ul className={rows.rows}>
+      <BuildList>
         {CLIS.map((platform) => (
           <BuildLinks
             key={platform.id}
@@ -62,7 +61,7 @@ export function CliOnly({ arch }: { arch: Arch | undefined }) {
             arch={arch}
           />
         ))}
-      </ul>
+      </BuildList>
     </>
   );
 }

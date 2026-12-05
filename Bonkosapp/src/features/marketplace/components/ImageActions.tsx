@@ -91,12 +91,12 @@ function Verification({
       <dl className={styles.facts}>
         {image.size_bytes ? (
           <div>
-            <dt>{text.size}</dt>
+            <dt className="note">{text.size}</dt>
             <dd>{`${text.bytes(wholeNumber(image.size_bytes, language))} (${size})`}</dd>
           </div>
         ) : null}
         <div>
-          <dt>SHA-256</dt>
+          <dt className="note">SHA-256</dt>
           <dd>
             <code>{sha256}</code> <CopyButton value={sha256} />
           </dd>

@@ -104,6 +104,11 @@ optgroup {
   color: var(--muted);
 }
 
+.note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
 .lead {
   max-width: 40rem;
   color: var(--muted);

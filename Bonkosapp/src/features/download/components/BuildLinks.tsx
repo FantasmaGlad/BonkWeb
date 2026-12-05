@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { localLogo } from "../../../data/logos";
 import { ARCH_LABELS } from "../../../data/platforms";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
@@ -6,6 +7,10 @@ import { sizeLabel } from "../../../shared/lib/format";
 import type { Arch } from "../../../types/machine";
 import type { Platform } from "../../../types/release";
 import styles from "./BuildLinks.module.css";
+
+export function BuildList({ children }: { children: ReactNode }) {
+  return <ul className={styles.rows}>{children}</ul>;
+}
 
 /** One row per package: its format, then a download per processor with its size, the visitor's own marked. */
 export function BuildLinks({

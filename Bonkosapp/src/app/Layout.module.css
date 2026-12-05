@@ -11,17 +11,6 @@
   top: 0.5rem;
 }
 
-.bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-  max-width: var(--width);
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
 .main {
   flex: 1;
   width: 100%;

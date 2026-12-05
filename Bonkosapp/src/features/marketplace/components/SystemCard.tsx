@@ -49,7 +49,7 @@ export function SystemCard({
           {text.systems[family.id] ? (
             <span className={styles.description}>{text.systems[family.id]}</span>
           ) : null}
-          <span className={styles.specs}>{specs.join(" · ")}</span>
+          <span className="note">{specs.join(" · ")}</span>
         </span>
       </Link>
     </li>
