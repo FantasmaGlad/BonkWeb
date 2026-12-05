@@ -173,7 +173,7 @@ export const guidesFr: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "Avec `--proxy`, tout le trafic passe par le proxy, jamais à côté ; `socks5h://` le fait passer par Tor.",
+        text: "Avec `--proxy` ou le réglage `proxy` (`bonk config set proxy`), tout le trafic passe par le proxy, jamais à côté ; `socks5h://` le fait passer par Tor. `bonk network check` affiche la route et joint le catalogue par elle.",
       },
     ],
   },

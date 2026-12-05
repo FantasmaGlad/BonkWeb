@@ -4,7 +4,7 @@ import { COMMANDS } from "../data/commands";
 import { en } from "../i18n/en";
 import { CATALOG } from "../test/fixtures";
 import type { Release } from "../types/release";
-import { commandAnchor, llmsText } from "./llms";
+import { commandAnchor, llmsText, pageAnchors } from "./llms";
 
 const RELEASE: Release = {
   version: "0.1.8",
@@ -14,8 +14,16 @@ const RELEASE: Release = {
   assets: [],
   downloads: 3993,
 };
+const PAGE = readFileSync("public/commands/index.html", "utf8");
 const text = (overrides: Partial<Parameters<typeof llmsText>[0]> = {}) =>
-  llmsText({ text: en, catalog: CATALOG, release: RELEASE, commands: COMMANDS, ...overrides });
+  llmsText({
+    text: en,
+    catalog: CATALOG,
+    release: RELEASE,
+    commands: COMMANDS,
+    anchors: pageAnchors(PAGE),
+    ...overrides,
+  });
 
 describe("llms.txt", () => {
   it("follows the llmstxt.org layout: title, summary, then link lists", () => {
@@ -47,10 +55,16 @@ describe("llms.txt", () => {
     expect(out).not.toContain("docs.bonk-os.app");
   });
 
-  it("points every command at an anchor of the command reference page", () => {
-    const page = readFileSync("public/commands/index.html", "utf8");
-    for (const { command } of COMMANDS.commands) {
-      expect(page).toContain(`id="${commandAnchor(command)}"`);
-    }
+  it("links each command to its anchor on the command page, and only those it has", () => {
+    const anchors = pageAnchors(PAGE);
+    const linked = [...text().matchAll(/\/commands\/#([\w-]+)/g)].map((match) => match[1]);
+    expect(linked.length).toBeGreaterThan(10);
+    for (const anchor of linked) expect(anchors.has(anchor ?? ""), anchor).toBe(true);
+    const missing = text({ anchors: new Set() });
+    expect(missing).not.toMatch(/\/commands\/#/);
+    const first = COMMANDS.commands[0]?.command ?? "";
+    expect(text({ anchors: new Set([commandAnchor(first)]) })).toContain(
+      `#${commandAnchor(first)})`,
+    );
   });
 });
