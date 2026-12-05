@@ -1,3 +1,4 @@
+import { DRIVE_SIZES_GB } from "../../data/categories";
 import type { Language } from "../../i18n/language";
 
 const UNITS: Record<Language, { mb: string; gb: string }> = {
@@ -21,8 +22,6 @@ export const ramLabel = (megabytes: number, language: Language): string =>
   megabytes < 1024
     ? `${megabytes} ${UNITS[language].mb}`
     : `${decimal(String(Number((megabytes / 1024).toFixed(1))), language)} ${UNITS[language].gb}`;
-
-const DRIVE_SIZES_GB = [1, 2, 4, 8, 16, 32, 64, 128];
 
 /** Smallest drive sold that holds the image. */
 export const driveFor = (bytes: number): number | undefined =>
