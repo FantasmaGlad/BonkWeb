@@ -2,7 +2,7 @@ import type { Dictionary } from "../i18n/en";
 import type { Catalog } from "../types/catalog";
 import { PATHS, type View } from "./routes";
 
-export const SITE = "https://bonk-os.app";
+const SITE = "https://bonk-os.app";
 
 const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

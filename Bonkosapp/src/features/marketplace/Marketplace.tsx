@@ -4,7 +4,7 @@ import { useText } from "../../i18n/I18nProvider";
 import { Breadcrumb } from "../../shared/components/Breadcrumb";
 import { useCatalog } from "../../shared/hooks/useCatalog";
 import { useOsDetection } from "../../shared/hooks/useOsDetection";
-import { architecturesOf, basesOf, desktopsOf } from "../../shared/lib/catalog";
+import { architecturesOf, basesOf, desktopsOf } from "../../shared/lib/facets";
 import type { Catalog } from "../../types/catalog";
 import { CategoryRail } from "./components/CategoryRail";
 import { SpecFilters } from "./components/SpecFilters";

@@ -1,6 +1,6 @@
 import type { Arch, Distro, Os } from "./machine";
 
-export type ReleaseAsset = { name: string; size: number; sha256: string };
+type ReleaseAsset = { name: string; size: number; sha256: string };
 
 export type Release = {
   version: string;
@@ -15,16 +15,15 @@ export type Release = {
 export type BuildArch = Arch | "universal";
 
 /** real: tried on a physical drive; ci: proven on virtual disks only; shared: sees a drive once it is shared with the environment in the system settings; untested: never run on that device. */
-export type Status = "real" | "ci" | "shared" | "untested";
+type Status = "real" | "ci" | "shared" | "untested";
 
-export type BuildTemplate = { arch: BuildArch; format: string; file: string; status?: Status };
+type BuildTemplate = { arch: BuildArch; format: string; file: string; status?: Status };
 
 export type PlatformDefinition = {
   id: string;
   os: Os;
   name?: string;
   logos: readonly string[];
-  /** Linux package families the platform serves. */
   distros?: readonly Distro[];
   /** First release that carries it: absent from older ones without being an error. */
   from?: string;

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { APPS } from "../../../data/releases";
 import { useOsDetection } from "../../../shared/hooks/useOsDetection";
-import { type Suggestion, suggestBuild } from "../../../shared/lib/machine";
+import { type Suggestion, suggestBuild } from "../../../shared/lib/suggest";
 
 export type DownloadChoice = Suggestion & { id: string };
 

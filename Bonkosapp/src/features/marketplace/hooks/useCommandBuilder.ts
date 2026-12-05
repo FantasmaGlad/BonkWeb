@@ -1,5 +1,5 @@
 import { DISK_PLACEHOLDER, WRITE_TEMPLATE } from "../../../data/commands";
-import { writable } from "../../../shared/lib/catalog";
+import { writable } from "../../../shared/lib/images";
 import type { CatalogImage } from "../../../types/catalog";
 
 export const writeCommand = (image: string): string =>

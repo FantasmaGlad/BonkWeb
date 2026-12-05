@@ -26,11 +26,6 @@
   font-size: 0.9375rem;
 }
 
-.facts dt {
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
 .facts dd {
   margin: 0;
 }

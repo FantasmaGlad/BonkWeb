@@ -73,9 +73,9 @@ function VariantRow({
     <button type="button" className={styles.row} aria-pressed={chosen} onClick={onChoose}>
       <span className={styles.title}>
         <strong>{title}</strong>
-        {hint ? <span>{hint}</span> : null}
+        {hint ? <span className="note">{hint}</span> : null}
       </span>
-      <span className={styles.details}>{details.join(" · ")}</span>
+      <span className="note">{details.join(" · ")}</span>
     </button>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { PATHS } from "../../../app/routes";
-import { logoOf } from "../../../data/catalogService";
 import { taxonomyOf, termLabel } from "../../../data/categories";
+import { logoOf } from "../../../data/logos";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { Breadcrumb } from "../../../shared/components/Breadcrumb";
 import { Logo } from "../../../shared/components/Logo";

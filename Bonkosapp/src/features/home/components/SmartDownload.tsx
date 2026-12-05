@@ -1,12 +1,12 @@
 import { PATHS } from "../../../app/routes";
-import { localLogo } from "../../../data/catalogService";
+import { localLogo } from "../../../data/logos";
 import { ARCH_LABELS, OS_GROUPS } from "../../../data/platforms";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { Link } from "../../../router/Link";
 import { buttonClass } from "../../../shared/components/button";
 import { Logo } from "../../../shared/components/Logo";
+import { isOtherDevice } from "../../../shared/lib/detect";
 import { sizeLabel } from "../../../shared/lib/format";
-import { isOtherDevice } from "../../../shared/lib/machine";
 import { useSmartDownload } from "../hooks/useSmartDownload";
 import styles from "./SmartDownload.module.css";
 import { SystemMenu } from "./SystemMenu";

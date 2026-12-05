@@ -5,7 +5,6 @@ import { useLocation } from "../router/Router";
 import { GitHubMark } from "../shared/components/GitHubMark";
 import { GitLabMark } from "../shared/components/GitLabMark";
 import styles from "./Header.module.css";
-import bar from "./Layout.module.css";
 import { PATHS, type View, viewOf } from "./routes";
 
 export function Header() {
@@ -19,7 +18,7 @@ export function Header() {
   );
   return (
     <header className={styles.header}>
-      <div className={bar.bar}>
+      <div className={styles.bar}>
         <Link
           className={styles.brand}
           to={PATHS.home}

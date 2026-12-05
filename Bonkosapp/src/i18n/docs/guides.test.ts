@@ -37,7 +37,7 @@ const entryOf = (line: string) => {
 };
 
 describe("guide", () => {
-  it("a les mêmes sections, blocs et commandes en anglais et en français", () => {
+  it("has the same sections, blocks and commands in English and French", () => {
     expect(shape(guidesFr)).toEqual(shape(guidesEn));
     expect(commandLines(guidesFr)).toEqual(commandLines(guidesEn));
   });
@@ -51,7 +51,7 @@ describe("guide", () => {
     }
   });
 
-  it("garde des identifiants de section uniques", () => {
+  it("keeps section identifiers unique", () => {
     expect(new Set(guidesEn.map((guide) => guide.id)).size).toBe(guidesEn.length);
   });
 });

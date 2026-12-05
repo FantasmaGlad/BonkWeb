@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useText } from "../../../i18n/I18nProvider";
 import { useSearchParams } from "../../../router/Router";
-import { summarize } from "../../../shared/lib/catalog";
+import { summarize } from "../../../shared/lib/summary";
 import type { Catalog } from "../../../types/catalog";
 import type { CatalogFilter } from "../../../types/system";
 import { filterFromParams, filterSystems, NO_FILTER, paramsOfFilter } from "../lib/filter";

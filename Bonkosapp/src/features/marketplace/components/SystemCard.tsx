@@ -1,5 +1,5 @@
 import { PATHS } from "../../../app/routes";
-import { logoOf } from "../../../data/catalogService";
+import { logoOf } from "../../../data/logos";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import type { Params } from "../../../router/address";
 import { Link } from "../../../router/Link";
@@ -49,7 +49,7 @@ export function SystemCard({
           {text.systems[family.id] ? (
             <span className={styles.description}>{text.systems[family.id]}</span>
           ) : null}
-          <span className={styles.specs}>{specs.join(" · ")}</span>
+          <span className="note">{specs.join(" · ")}</span>
         </span>
       </Link>
     </li>

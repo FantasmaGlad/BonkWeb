@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { contrastRatio } from "../shared/lib/contrast";
 
-it("calcule le rapport de la norme", () => {
+it("computes the ratio of the standard", () => {
   expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21);
   expect(contrastRatio("#777777", "#ffffff")).toBeCloseTo(4.48, 1);
 });

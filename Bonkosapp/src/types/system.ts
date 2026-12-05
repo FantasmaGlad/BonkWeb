@@ -1,7 +1,7 @@
 import type { CatalogFamily, CatalogImage } from "./catalog";
 
 /** `all`, or a usage of the catalog's taxonomy. */
-export type CategoryId = string;
+type CategoryId = string;
 
 /** A figure the publisher states, with the page it was read on. */
 export type Stated = { value: number; source: string };

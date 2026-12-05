@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { countsErrors } from "./counts.mjs";
+import { parseSha256Sums } from "./sha256sums.mjs";
 
 // Pull requests, tests and local work build from a fixed test release: their checks never depend on
 // release timing. The deployment reads the latest release first, and --sample then keeps it.
@@ -26,9 +27,7 @@ const get = async (url) => {
 const release = await (await get(`https://api.github.com/repos/${REPO}/releases/latest`)).json();
 const base = `https://github.com/${REPO}/releases/download/${release.tag_name}`;
 const sums = await (await get(`${base}/SHA256SUMS`)).text();
-const hashes = new Map(
-  [...sums.matchAll(/^([0-9a-f]{64})\s+\*?(\S+)$/gm)].map(([, hash, name]) => [name, hash]),
-);
+const hashes = parseSha256Sums(sums);
 
 // Only files listed in SHA256SUMS: a download the site offers always has a published hash.
 const assets = release.assets

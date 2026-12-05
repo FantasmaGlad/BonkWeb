@@ -5,8 +5,8 @@ import { Link } from "../../../router/Link";
 import { buttonClass } from "../../../shared/components/button";
 import { CommandBlock } from "../../../shared/components/CommandBlock";
 import { CopyButton } from "../../../shared/components/CopyButton";
-import { writable } from "../../../shared/lib/catalog";
 import { sizeLabel, wholeNumber } from "../../../shared/lib/format";
+import { writable } from "../../../shared/lib/images";
 import type { CatalogImage } from "../../../types/catalog";
 import { useBonkLink } from "../hooks/useBonkLink";
 import { useCommandBuilder } from "../hooks/useCommandBuilder";
@@ -91,12 +91,12 @@ function Verification({
       <dl className={styles.facts}>
         {image.size_bytes ? (
           <div>
-            <dt>{text.size}</dt>
+            <dt className="note">{text.size}</dt>
             <dd>{`${text.bytes(wholeNumber(image.size_bytes, language))} (${size})`}</dd>
           </div>
         ) : null}
         <div>
-          <dt>SHA-256</dt>
+          <dt className="note">SHA-256</dt>
           <dd>
             <code>{sha256}</code> <CopyButton value={sha256} />
           </dd>

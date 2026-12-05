@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { parseSha256Sums } from "./sha256sums.mjs";
 
 const { version: VERSION } = JSON.parse(readFileSync("src/data/releases.json", "utf8"));
 if (!VERSION) throw new Error("version not found in src/data/releases.json");
@@ -16,9 +17,7 @@ async function download() {
     return Buffer.from(await response.arrayBuffer());
   };
   const sums = (await get("SHA256SUMS")).toString();
-  const expected = sums.match(
-    new RegExp(`^([0-9a-f]{64})\\s+\\*?${name.replace(/\./g, "\\.")}$`, "m"),
-  )?.[1];
+  const expected = parseSha256Sums(sums).get(name);
   const archive = await get(name);
   if (!expected || createHash("sha256").update(archive).digest("hex") !== expected) {
     throw new Error(`${name}: hash does not match SHA256SUMS`);

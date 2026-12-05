@@ -4,6 +4,17 @@
   border-bottom: 1px solid var(--line);
 }
 
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;

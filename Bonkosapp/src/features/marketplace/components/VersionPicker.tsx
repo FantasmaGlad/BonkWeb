@@ -26,7 +26,7 @@ export function VersionPicker({ selection }: { selection: Selection }) {
   return (
     <div className={styles.picker}>
       <label>
-        <span>{text.version}</span>
+        <span className="note">{text.version}</span>
         <select value={selected.id} onChange={(event) => selection.setVersion(event.target.value)}>
           {current.map(option)}
           {archived.length ? (
@@ -35,7 +35,7 @@ export function VersionPicker({ selection }: { selection: Selection }) {
         </select>
       </label>
       <label>
-        <span>{text.architecture}</span>
+        <span className="note">{text.architecture}</span>
         <select value={selected.arch} onChange={(event) => selection.setArch(event.target.value)}>
           {choices.architectures.map((arch) => (
             <option key={arch}>{arch}</option>

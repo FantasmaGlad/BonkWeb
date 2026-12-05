@@ -5,12 +5,6 @@ const SITE = "https://bonk-os.app";
 const CATALOG = "https://catalog.bonk-os.app/v2/catalog.json";
 const DIST = new URL("../dist/", import.meta.url);
 const ENTRY = new URL("../dist-ssr/prerender.js", import.meta.url);
-const FILES = {
-  "/": "index.html",
-  "/images/": "images/index.html",
-  "/docs/": "docs/index.html",
-  "/install/": "install/index.html",
-};
 
 async function readCatalog() {
   try {
@@ -119,7 +113,7 @@ const catalog = await readCatalog();
 const dom = browser(catalog);
 const entry = await import(ENTRY.href);
 for (const { view, path } of entry.PAGES) {
-  const file = new URL(FILES[path], DIST);
+  const file = new URL(`${path.slice(1)}index.html`, DIST);
   const html = await render(dom, entry, path);
   await writeFile(file, fill(await readFile(file, "utf8"), html, entry.head(view, catalog)));
   console.log(`${path}: ${html.length} characters`);
