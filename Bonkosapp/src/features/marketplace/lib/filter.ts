@@ -84,26 +84,32 @@ export const splitByRam = (
 };
 
 /** Marketplace state carried in the address, so a view can be linked and the back button works. */
-export const filterFromParams = (params: URLSearchParams): CatalogFilter => {
-  return {
-    query: params.get("q") ?? "",
-    category: params.get("category") || "all",
-    base: params.get("base") ?? "",
-    arch: params.get("arch") ?? "",
-    ramMb: Number(params.get("ram")) || 0,
-    driveGb: Number(params.get("drive")) || 0,
-    desktop: params.get("desktop") ?? "",
-    media: params.get("media") ?? "",
-  };
+const PARAMS: Record<keyof CatalogFilter, string> = {
+  query: "q",
+  category: "category",
+  base: "base",
+  arch: "arch",
+  ramMb: "ram",
+  driveGb: "drive",
+  desktop: "desktop",
+  media: "media",
 };
 
-export const paramsOfFilter = (filter: CatalogFilter): Record<string, string | undefined> => ({
-  q: filter.query || undefined,
-  category: filter.category === "all" ? undefined : filter.category,
-  base: filter.base || undefined,
-  arch: filter.arch || undefined,
-  ram: filter.ramMb ? String(filter.ramMb) : undefined,
-  drive: filter.driveGb ? String(filter.driveGb) : undefined,
-  desktop: filter.desktop || undefined,
-  media: filter.media || undefined,
-});
+const FILTER_KEYS = Object.keys(PARAMS) as (keyof CatalogFilter)[];
+
+export const filterFromParams = (params: URLSearchParams): CatalogFilter =>
+  Object.fromEntries(
+    FILTER_KEYS.map((key) => {
+      const raw = params.get(PARAMS[key]);
+      const empty = NO_FILTER[key];
+      return [key, typeof empty === "number" ? Number(raw) || empty : raw || empty];
+    }),
+  ) as CatalogFilter;
+
+export const paramsOfFilter = (filter: CatalogFilter): Record<string, string | undefined> =>
+  Object.fromEntries(
+    FILTER_KEYS.map((key) => [
+      PARAMS[key],
+      filter[key] === NO_FILTER[key] ? undefined : String(filter[key]),
+    ]),
+  );
