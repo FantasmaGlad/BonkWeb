@@ -1,8 +1,8 @@
+import { SITE } from "../data/links";
 import type { Dictionary } from "../i18n/en";
+import { catalogFigures } from "../shared/lib/figures";
 import type { Catalog } from "../types/catalog";
 import { PATHS, type View } from "./routes";
-
-const SITE = "https://bonk-os.app";
 
 const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -13,10 +13,11 @@ const description = (text: Dictionary, view: View, catalog: Catalog | null): str
   if (view !== "marketplace") {
     return text.descriptions[view];
   }
-  const systems = new Set(catalog?.images.map((image) => image.family)).size;
-  return catalog
-    ? text.descriptions.marketplace(systems, catalog.images.length)
-    : text.titles.marketplace;
+  if (!catalog) {
+    return text.titles.marketplace;
+  }
+  const { systems, images } = catalogFigures(catalog);
+  return text.descriptions.marketplace(systems, images);
 };
 
 const trailName = (text: Dictionary, view: Exclude<View, "home">): string =>

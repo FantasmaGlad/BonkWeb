@@ -1,8 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
+import { llmsText } from "./app/llms";
 import { headFor } from "./app/meta";
 import { PATHS, type View } from "./app/routes";
+import { COMMANDS } from "./data/commands";
 import { SOURCE } from "./data/links";
 import { RELEASE } from "./data/releases";
 import { en } from "./i18n/en";
@@ -26,3 +28,6 @@ export const mount = (container: HTMLElement) => {
 
 export const head = (view: View, catalog: Catalog | null): string =>
   headFor(en, view, catalog, { version: RELEASE.version, source: SOURCE });
+
+export const llms = (catalog: Catalog | null): string =>
+  llmsText({ text: en, catalog, release: RELEASE, commands: COMMANDS });
