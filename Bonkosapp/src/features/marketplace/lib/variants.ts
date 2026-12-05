@@ -1,4 +1,4 @@
-import { memoryOf, supported, writable } from "../../../shared/lib/catalog";
+import { memoryOf, supported, writable } from "../../../shared/lib/images";
 import type { CatalogFamily, CatalogImage } from "../../../types/catalog";
 import type { Stated } from "../../../types/system";
 import { choicesFor, defaultImage, editionKey, reselect } from "./selection";

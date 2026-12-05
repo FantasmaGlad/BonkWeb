@@ -1,5 +1,5 @@
 import { PUBLISHER_DRIVES } from "../../../data/systems";
-import { summaryOf } from "../../../shared/lib/catalog";
+import { summaryOf } from "../../../shared/lib/summary";
 import type { CatalogImage } from "../../../types/catalog";
 import type { CatalogFilter, SystemSummary } from "../../../types/system";
 

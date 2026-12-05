@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bonkLink } from "../features/marketplace/hooks/useBonkLink";
 import { writeCommand } from "../features/marketplace/hooks/useCommandBuilder";
-import { compareVersions } from "../shared/lib/catalog";
+import { compareVersions } from "../shared/lib/images";
 import { FALLBACK_TAXONOMY, taxonomyOf, termLabel } from "./categories";
 import {
   COMMON_FLAGS,

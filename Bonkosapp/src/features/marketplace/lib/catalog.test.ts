@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { recentReleases, summarize, summaryOf } from "../../../shared/lib/catalog";
+import { recentReleases, summarize, summaryOf } from "../../../shared/lib/summary";
 import { CATALOG, image } from "../../../test/fixtures";
 import type { CatalogFilter } from "../../../types/system";
 import {

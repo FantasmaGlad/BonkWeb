@@ -1,4 +1,5 @@
-import { distinct, supported, writable } from "../../../shared/lib/catalog";
+import { distinct } from "../../../shared/lib/facets";
+import { supported, writable } from "../../../shared/lib/images";
 import type { CatalogImage } from "../../../types/catalog";
 
 /** An edition is a product name and its variant: "Ubuntu desktop", "Kubuntu". */

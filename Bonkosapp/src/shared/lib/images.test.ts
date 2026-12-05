@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import type { CatalogImage } from "../../types/catalog";
-import { writable } from "./catalog";
+import { writable } from "./images";
 
 const image = (extra: Partial<CatalogImage>): CatalogImage => ({
   id: "a",
