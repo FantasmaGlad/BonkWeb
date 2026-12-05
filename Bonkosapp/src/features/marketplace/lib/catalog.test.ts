@@ -26,22 +26,22 @@ const named = (id: string) => {
   return found;
 };
 
-describe("résumé", () => {
-  it("résume chaque système par sa dernière version maintenue, triés par nom", () => {
+describe("summary", () => {
+  it("summarizes each system by its latest maintained release, sorted by name", () => {
     expect(ALL.map((system) => system.family.id)).toEqual(["fedora", "haiku", "tails", "ubuntu"]);
     expect(ubuntu?.latest.id).toBe("u26");
     expect(ubuntu?.architectures).toEqual(["aarch64", "x86_64"]);
     expect(ubuntu?.memory).toEqual({ value: 6144, source: "https://ubuntu.example/desktop" });
   });
 
-  it("donne la clé nécessaire : celle de l'image, ou celle que l'éditeur demande", () => {
+  it("gives the drive needed: the image's, or the one the publisher asks for", () => {
     expect(ubuntu?.driveGb).toBe(2);
     expect(ALL.find((system) => system.family.id === "tails")?.driveGb).toBe(8);
   });
 });
 
-describe("dernières sorties", () => {
-  it("donne une sortie par système, la plus récente d'abord, jamais une version en fin de vie", () => {
+describe("latest releases", () => {
+  it("gives one release per system, newest first, never an end-of-life version", () => {
     const dated = summarize({
       families: CATALOG.families,
       images: CATALOG.images.map((image) =>
@@ -54,8 +54,8 @@ describe("dernières sorties", () => {
   });
 });
 
-describe("filtres", () => {
-  it("classe par les usages que le catalogue donne à chaque famille", () => {
+describe("filters", () => {
+  it("groups by the uses the catalog gives each family", () => {
     expect(ids({ category: "office" })).toEqual(["fedora", "ubuntu"]);
     expect(ids({ category: "server" })).toEqual(["ubuntu"]);
     expect(ids({ category: "privacy" })).toEqual(["tails"]);
@@ -65,14 +65,14 @@ describe("filtres", () => {
     expect(ids({ category: "office", base: "fedora" })).toEqual(["fedora"]);
   });
 
-  it("prend la mémoire la plus basse parmi les variantes, celle de l'image avant celle du système", () => {
+  it("takes the lowest memory among variants, the image's before the system's", () => {
     const tails = CATALOG.families.find((family) => family.id === "tails");
     const light = { ...named("u26srv"), ram_mb: 1024, ram_source: "https://x.example/light" };
     expect(tails && summaryOf(tails, [named("u24"), light])?.memory?.value).toBe(1024);
     expect(tails && summaryOf(tails, [named("u24")])?.memory?.value).toBe(3072);
   });
 
-  it("cherche sans accent ni casse, aussi dans les éditions et la description", () => {
+  it("searches ignoring accents and case, also in editions and the description", () => {
     expect(ids({ query: "KUBUNTU" })).toEqual(["ubuntu"]);
     expect(ids({ query: "workstation" })).toEqual(["fedora"]);
     expect(ids({ query: "nothing" })).toEqual([]);
@@ -82,7 +82,7 @@ describe("filtres", () => {
     expect(described.map((system) => system.family.id)).toEqual(["tails"]);
   });
 
-  it("filtre par processeur, mémoire et clé, sans promettre ce que l'éditeur ne dit pas", () => {
+  it("filters by processor, memory and drive, without promising what the publisher does not say", () => {
     expect(ids({ arch: "aarch64" })).toEqual(["ubuntu"]);
     expect(ids({ ramMb: 4096 })).toEqual(["fedora", "haiku", "tails"]);
     expect(ids({ ramMb: 8192 })).toEqual(["fedora", "haiku", "tails", "ubuntu"]);
@@ -91,7 +91,7 @@ describe("filtres", () => {
     expect(small.find((system) => system.family.id === "ubuntu")?.latest.id).toBe("u26arm");
   });
 
-  it("met à part, sans les cacher, les systèmes dont l'éditeur ne publie pas la mémoire", () => {
+  it("sets apart, without hiding them, systems whose publisher does not state the memory", () => {
     const filter = { ...NO_FILTER, ramMb: 4096 };
     const { fitting, unstated } = splitByRam(filterSystems(ALL, filter), filter);
     expect(fitting.map((system) => system.family.id)).toEqual(["tails"]);
@@ -99,7 +99,7 @@ describe("filtres", () => {
     expect(splitByRam(ALL, NO_FILTER).unstated).toEqual([]);
   });
 
-  it("lit et écrit l'état dans l'adresse", () => {
+  it("reads and writes the state in the address", () => {
     const params = new URLSearchParams(
       "q=pro&category=server&base=debian&arch=aarch64&ram=2048&drive=8",
     );
@@ -126,14 +126,14 @@ describe("filtres", () => {
   });
 });
 
-describe("cascade édition, architecture, version", () => {
-  it("part de la dernière image inscriptible, au processeur demandé s'il existe", () => {
+describe("edition, architecture, version cascade", () => {
+  it("starts from the latest writable image, for the requested processor if it exists", () => {
     expect(defaultImage(images, undefined)?.id).toBe("u26");
     expect(defaultImage(images, "aarch64")?.id).toBe("u26arm");
     expect(defaultImage(images, "riscv64")?.id).toBe("u26");
   });
 
-  it("n'offre à chaque étape que ce qui existe pour les précédentes", () => {
+  it("offers at each step only what exists for the previous ones", () => {
     const choices = choicesFor(images, named("u26"));
     expect(choices.editions.map(editionKey)).toEqual([
       "Ubuntu|desktop",
@@ -145,7 +145,7 @@ describe("cascade édition, architecture, version", () => {
     expect(choicesFor(images, named("k26")).architectures).toEqual(["x86_64"]);
   });
 
-  it("propose d'abord une édition que Bonk sait écrire", () => {
+  it("offers first an edition that Bonk can write", () => {
     const dvd = { ...named("u26srv"), id: "dvd", edition: "dvd", usb_boot: false };
     const live = { ...named("u26"), id: "live", edition: "live" };
     expect(choicesFor([dvd, live], dvd).editions.map((image) => image.id)).toEqual(["live", "dvd"]);
@@ -153,7 +153,7 @@ describe("cascade édition, architecture, version", () => {
     expect(family && summaryOf(family, [dvd, live])?.latest.id).toBe("live");
   });
 
-  it("garde la version quand on change de processeur, sinon retombe sur la plus récente", () => {
+  it("keeps the version when the processor changes, else falls back to the newest", () => {
     expect(reselect(images, named("u26"), { arch: "aarch64" }).id).toBe("u26arm");
     expect(reselect(images, named("u24"), { arch: "aarch64" }).id).toBe("u26arm");
     expect(reselect(images, named("u26arm"), { edition: "Kubuntu|" }).id).toBe("k26");
@@ -161,7 +161,7 @@ describe("cascade édition, architecture, version", () => {
   });
 });
 
-describe("variantes", () => {
+describe("variants", () => {
   const family = { id: "debian", name: "Debian", icon: "icons/debian.png" };
   const debian = [
     image("netinst", "debian", "13", { name: "Debian", edition: "netinst", desktop: "choice" }),
@@ -177,7 +177,7 @@ describe("variantes", () => {
   ];
   const first = debian[0] ?? named("u26");
 
-  it("range les variantes par groupe, les bureaux d'abord et les CD à la fin", () => {
+  it("orders variants by group, desktops first and CDs last", () => {
     const variants = variantsOf(family, debian, first);
     expect(variants.map((variant) => [variant.image.id, variant.group])).toEqual([
       ["xfce", "desktop"],
@@ -188,7 +188,7 @@ describe("variantes", () => {
     ]);
   });
 
-  it("donne à chaque variante la mémoire de son image, sinon celle du système", () => {
+  it("gives each variant the memory of its image, else the system's", () => {
     const stated = { ...family, ram_mb: 1024, ram_source: "https://debian.example/" };
     const memory = Object.fromEntries(
       variantsOf(stated, debian, first).map((variant) => [variant.image.id, variant.memory?.value]),
@@ -197,13 +197,13 @@ describe("variantes", () => {
     expect(memory.xfce).toBe(1024);
   });
 
-  it("classe une image sans indication comme une variante avec bureau", () => {
+  it("classes an image without indication as a desktop variant", () => {
     expect(groupOf(named("u26"))).toBe("desktop");
   });
 });
 
-describe("variante proposée d'abord", () => {
-  it("propose le premier bureau qui s'écrit, pas le DVD ni l'installateur", () => {
+describe("variant offered first", () => {
+  it("offers the first writable desktop, not the DVD or the installer", () => {
     const family = { id: "debian", name: "Debian", icon: "icons/debian.png" };
     const debian = [
       image("dvd", "debian", "13", { name: "Debian", edition: "DVD", desktop: "choice" }),
@@ -220,15 +220,15 @@ describe("variante proposée d'abord", () => {
   });
 });
 
-describe("nom d'édition", () => {
-  it("ne garde que ce que le nom de l'éditeur ajoute au bureau", () => {
+describe("edition name", () => {
+  it("keeps only what the publisher's name adds to the desktop", () => {
     expect(editionBeyond("live xfce", "xfce")).toBeUndefined();
     expect(editionBeyond("steam gaming mode gnome", "gnome")).toBe("steam gaming mode");
     expect(editionBeyond("nvidia", "kde")).toBe("nvidia");
   });
 });
 
-describe("bureau, support et archives", () => {
+describe("desktop, medium and archives", () => {
   const family = { id: "debian", name: "Debian", icon: "icons/debian.png" };
   const debian = [
     image("xfce", "debian", "13", { name: "Debian", edition: "live xfce", desktop: "xfce" }),
@@ -248,19 +248,19 @@ describe("bureau, support et archives", () => {
       system.images.map((candidate) => candidate.id),
     );
 
-  it("ne garde que les images du bureau ou du support demandés", () => {
+  it("keeps only images of the requested desktop or medium", () => {
     expect(kept({ desktop: "xfce" })).toEqual(["xfce", "old"]);
     expect(kept({ media: "sd" })).toEqual(["pi"]);
     expect(kept({ desktop: "kde" })).toEqual([]);
   });
 
-  it("ne présente jamais une archive comme la version du système", () => {
+  it("never presents an archive as the system's version", () => {
     expect(
       summaryOf(family, [debian[3] ?? named("u26"), debian[0] ?? named("u26")])?.latest.id,
     ).toBe("xfce");
   });
 
-  it("déduit le support d'un catalogue qui ne le donne pas", () => {
+  it("infers the medium from a catalog that does not give it", () => {
     expect(mediaOf(named("u26"))).toBe("usb");
     expect(mediaOf({ ...named("u26"), usb_boot: false })).toBe("optical");
   });

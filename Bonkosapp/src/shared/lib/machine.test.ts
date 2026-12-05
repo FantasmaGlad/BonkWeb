@@ -21,7 +21,7 @@ const release = (version: string, without: string[] = []): Release => ({
 const ALL = resolvePlatforms(APP_PLATFORMS, release("9.9.9"));
 const ARM_ONLY_APK = resolvePlatforms(APP_PLATFORMS, release("9.9.9", ["android-x86_64"]));
 
-it("lit le système et le processeur sans inventer la distribution", () => {
+it("reads the system and processor without inventing the distribution", () => {
   const chrome = "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 Chrome/140 Safari/537.36";
   expect(detect(chrome, "Linux aarch64")).toEqual({
     os: "linux",
@@ -40,7 +40,7 @@ it("lit le système et le processeur sans inventer la distribution", () => {
   expect(detect("Mozilla/5.0 (X11; CrOS x86_64 16000.0.0)", "Linux x86_64").os).toBe("other");
 });
 
-it("choisit le paquet de la distribution et refuse de deviner le processeur", () => {
+it("picks the distribution's package and refuses to guess the processor", () => {
   const format = (machine: Parameters<typeof suggestBuild>[1]) =>
     suggestBuild(ALL, machine)?.build.format;
   expect(format({ os: "linux", arch: "x86_64", distro: "debian" })).toBe(".deb");
@@ -52,7 +52,7 @@ it("choisit le paquet de la distribution et refuse de deviner le processeur", ()
   expect(format({ os: "other" })).toBeUndefined();
 });
 
-it("ne propose l'application Android qu'aux processeurs que la release couvre", () => {
+it("offers the Android app only to processors the release covers", () => {
   const apk = (platforms: typeof ALL, arch?: "x86_64" | "aarch64" | "i686") =>
     suggestBuild(platforms, { os: "android", arch })?.build.name;
   expect(apk(ARM_ONLY_APK, "aarch64")).toContain("android-arm64.apk");
@@ -62,7 +62,7 @@ it("ne propose l'application Android qu'aux processeurs que la release couvre", 
   expect(apk(ALL, "i686")).toBeUndefined();
 });
 
-it("ouvre sur le gestionnaire de paquets de la machine", () => {
+it("opens on the machine's package manager", () => {
   const manager = (machine: Parameters<typeof suggestManager>[1]) =>
     suggestManager(PACKAGE_MANAGERS, machine)?.id;
   expect(manager({ os: "linux", distro: "suse" })).toBe("zypper");

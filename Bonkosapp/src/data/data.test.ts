@@ -18,9 +18,9 @@ import { APP_PLATFORMS, CLI_PLATFORMS, DEEP_LINK, OS_GROUPS } from "./platforms"
 import { APPS, CLIS, RELEASE } from "./releases";
 import { PUBLISHER_DRIVES } from "./systems";
 
-describe("dernière version", () => {
+describe("latest release", () => {
   // A declared file missing from the release is hidden until published (the next version's builds).
-  it("chaque plateforme déclarée a au moins un fichier publié, sous son nom publié", () => {
+  it("every declared platform has at least one published file, under its published name", () => {
     expect(APPS.map((platform) => platform.id)).toEqual(APP_PLATFORMS.map(({ id }) => id));
     const due = ({ from }: { from?: string }) =>
       !from || compareVersions(RELEASE.version, from) <= 0;
@@ -37,7 +37,7 @@ describe("dernière version", () => {
     }
   });
 
-  it("chaque système d'exploitation a ses fichiers et chaque logo son image", () => {
+  it("every operating system has its files and every logo its image", () => {
     for (const group of OS_GROUPS) {
       expect(
         APPS.some((platform) => platform.os === group.os),
@@ -51,23 +51,23 @@ describe("dernière version", () => {
   });
 });
 
-describe("gestionnaires de paquets", () => {
-  it("donnent installer, sans fenêtre, mettre à jour et retirer", () => {
+describe("package managers", () => {
+  it("give install, windowless, update and remove", () => {
     for (const manager of PACKAGE_MANAGERS) {
       expect(manager.install && manager.update && manager.remove, manager.id).toBeTruthy();
       expect(manager.cli).toContain("bonk-cli");
     }
   });
 
-  it("donne à Zypper le dépôt du processeur de la machine, jamais un dépôt x86_64 écrit en dur", () => {
+  it("gives Zypper the repository of the machine's processor, never a hardcoded x86_64 one", () => {
     const zypper = PACKAGE_MANAGERS.find((manager) => manager.id === "zypper");
     expect(zypper?.install).toContain("/rpm/bonk.repo");
     expect(zypper?.install).not.toContain("/rpm/x86_64");
   });
 });
 
-describe("commandes", () => {
-  it("le flux et la référence ne citent que des commandes et des options qui existent", () => {
+describe("commands", () => {
+  it("the flow and the reference name only commands and options that exist", () => {
     for (const name of [...REFERENCE_COMMANDS, ...ESSENTIAL_FLOW.map((step) => step.command)]) {
       const entry = commandNamed(name);
       expect(entry?.text.en && entry.text.fr, name).toBeTruthy();
@@ -83,7 +83,7 @@ describe("commandes", () => {
     expect(isCommonFlag("--sha256-file <PATH_OR_URL>")).toBe(false);
   });
 
-  it("la commande d'écriture ne devine aucun disque et n'emploie que des options de bonk", () => {
+  it("the write command guesses no disk and uses only bonk options", () => {
     expect(writeCommand("ubuntu-26.04-desktop-x86_64")).toBe(
       "bonk disk write <DISK> --image ubuntu-26.04-desktop-x86_64 --yes",
     );
@@ -93,14 +93,14 @@ describe("commandes", () => {
   });
 });
 
-describe("lien bonk://", () => {
-  it("apparaît avec la 0.0.6, la première version qui gère le schéma", () => {
+describe("bonk:// link", () => {
+  it("appears with 0.0.6, the first release that handles the scheme", () => {
     expect(DEEP_LINK.since).toBe("0.0.6");
     expect(bonkLink("mint", "0.0.5", DEEP_LINK)).toBeUndefined();
     expect(bonkLink("mint", "0.0.6", DEEP_LINK)).toBe("bonk://install/mint");
   });
 
-  it("apparaît à partir de la version qui le déclare", () => {
+  it("appears from the release that declares it", () => {
     const config = { since: "0.1.0", template: "bonk://install/{image}" };
     expect(bonkLink("linuxmint-22.3", "0.0.9", config)).toBeUndefined();
     expect(bonkLink("linuxmint-22.3", "0.1.0", config)).toBe("bonk://install/linuxmint-22.3");
@@ -108,14 +108,14 @@ describe("lien bonk://", () => {
   });
 });
 
-describe("fiches des systèmes", () => {
-  it("toute valeur matérielle cite la page de l'éditeur", () => {
+describe("system records", () => {
+  it("every hardware value cites the publisher's page", () => {
     for (const [id, drive] of Object.entries(PUBLISHER_DRIVES)) {
       expect(drive.source, id).toMatch(/^https:\/\//);
     }
   });
 
-  it("la taxonomie du catalogue remplace la copie intégrée, terme par terme absent", () => {
+  it("the catalog taxonomy replaces the built-in copy, missing term by missing term", () => {
     const own = taxonomyOf(null);
     expect(own.uses.map((term) => term.id)).toContain("security");
     const published = taxonomyOf({

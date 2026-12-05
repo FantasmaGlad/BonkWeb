@@ -20,8 +20,8 @@ const signer = async () => {
   return { hex, sign };
 };
 
-describe("signature du catalogue", () => {
-  it("un catalogue signé et en cours de validité se lit", async () => {
+describe("catalog signature", () => {
+  it("a signed catalog within its validity is read", async () => {
     const { hex, sign } = await signer();
     const { manifest, signature } = await sign(`{"expires_unix":${NOW + 1},"images":[]}`);
     expect(await verifiedText(manifest, signature, ["00".repeat(32), hex], NOW)).toContain(
@@ -29,7 +29,7 @@ describe("signature du catalogue", () => {
     );
   });
 
-  it("un octet changé, une autre clé ou un catalogue expiré sont refusés", async () => {
+  it("a changed byte, another key or an expired catalog is refused", async () => {
     const { hex, sign } = await signer();
     const autre = await signer();
     const { manifest, signature } = await sign(`{"expires_unix":${NOW + 1}}`);
@@ -43,7 +43,7 @@ describe("signature du catalogue", () => {
     );
   });
 
-  it("les deux clés de Bonk sont distinctes et de 32 octets", async () => {
+  it("Bonk's two keys are distinct and 32 bytes long", async () => {
     const { TRUSTED_KEYS } = await vi.importActual<typeof import("./catalogKeys")>("./catalogKeys");
     expect(new Set(TRUSTED_KEYS).size).toBe(2);
     for (const key of TRUSTED_KEYS) {

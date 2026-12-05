@@ -4,7 +4,7 @@ import { RELEASE } from "./releases";
 
 const page = readFileSync("public/commands/index.html", "utf8");
 
-it("la page des commandes vient de la version proposée au téléchargement, sans script", () => {
+it("the commands page comes from the release offered for download, without script", () => {
   expect(page).toContain(`as printed by Bonk ${RELEASE.version}`);
   expect(page).toContain('id="errors"');
   expect(page).toContain("<h2>bonk write</h2>");
@@ -13,7 +13,7 @@ it("la page des commandes vient de la version proposée au téléchargement, san
   expect(page).not.toContain("<style");
 });
 
-it("l'ancienne adresse /reference/ renvoie vers /commands/, sans script", () => {
+it("the former /reference/ address redirects to /commands/, without script", () => {
   const redirect = readFileSync("public/reference/index.html", "utf8");
   expect(redirect).toContain('content="0; url=/commands/"');
   expect(redirect).toContain('rel="canonical" href="https://bonk-os.app/commands/"');

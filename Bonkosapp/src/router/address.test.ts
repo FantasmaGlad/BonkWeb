@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { viewOf } from "../app/routes";
 import { buildHref, patchSearch } from "./address";
 
-it("garde dans les liens la langue de l'adresse, et elle seule", () => {
+it("keeps the address language in links, and only it", () => {
   expect(buildHref("/images/", "")).toBe("/images/");
   expect(buildHref("/images/", "?lang=fr&q=x", { system: "ubuntu" })).toBe(
     "/images/?system=ubuntu&lang=fr",
@@ -11,14 +11,14 @@ it("garde dans les liens la langue de l'adresse, et elle seule", () => {
   expect(buildHref("/", "?lang=xx")).toBe("/");
 });
 
-it("change des paramètres sans perdre les autres", () => {
+it("changes parameters without losing the others", () => {
   expect(patchSearch("?lang=fr&q=x", { q: undefined, system: "ubuntu" })).toBe(
     "?lang=fr&system=ubuntu",
   );
   expect(patchSearch("?q=x", { q: "" })).toBe("");
 });
 
-it("reconnaît les quatre vues", () => {
+it("recognizes the four views", () => {
   expect(viewOf("/")).toBe("home");
   expect(viewOf("/images")).toBe("marketplace");
   expect(viewOf("/docs")).toBe("docs");

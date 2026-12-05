@@ -15,7 +15,7 @@ const image = (extra: Partial<CatalogImage>): CatalogImage => ({
   ...extra,
 });
 
-it("n'écrit sur une clé qu'une image avec un lien, qui démarre d'une clé et n'est pas réservée au disque optique", () => {
+it("writes to a drive only an image with a link, that boots from a drive and is not optical-only", () => {
   expect(writable(image({}))).toBe(true);
   const { url, ...noLink } = image({});
   expect(url).toBeDefined();
