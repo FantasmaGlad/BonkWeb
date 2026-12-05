@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { PACKAGE_MANAGERS } from "../../../data/packageManagers";
-import { suggestManager } from "../../../shared/lib/machine";
+import { suggestManager } from "../../../shared/lib/suggest";
 import type { Machine } from "../../../types/machine";
 
 /** Opens on the package manager of this computer, the first one when none is known. */

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Machine } from "../../types/machine";
-import { detect, readHints } from "../lib/machine";
+import { detect, readHints } from "../lib/detect";
 
 /** What the browser says about this computer, refined once Chromium answers its client hints. */
 export function useOsDetection(): Machine {
