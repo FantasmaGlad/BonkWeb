@@ -38,7 +38,7 @@ export const en = {
     commands: "Commands",
     source: "Source code",
     mirror: "Backup copy on GitLab",
-    collaboration: "Team documentation",
+    collaboration: "Project documentation",
     mirrorReleases: "backup copy on GitLab",
     releases: "All files and checksums",
     allCommands: "All commands",
