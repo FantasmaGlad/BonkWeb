@@ -110,7 +110,7 @@ const sections = (sources: LlmsSources): string[] => {
     "## Contributing",
     "",
     link(text.footer.source, SOURCE, "Rust, MIT licence"),
-    link("Contributing guide", `${SOURCE}/blob/main/CONTRIBUTING.md`),
+    link("Contributing guide", `${SOURCE}/blob/main/docs/CONTRIBUTING.md`),
     link(
       "Issues",
       `${SOURCE}/issues`,
