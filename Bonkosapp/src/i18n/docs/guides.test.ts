@@ -42,7 +42,7 @@ describe("guide", () => {
     expect(commandLines(guidesFr)).toEqual(commandLines(guidesEn));
   });
 
-  it.each(commandLines(guidesEn))("%s existe dans les commandes publiées", (line) => {
+  it.each(commandLines(guidesEn))("%s is a published command", (line) => {
     const entry = entryOf(line);
     expect(entry, line).toBeDefined();
     const known = new Set([...flagsOf(entry?.options ?? []), ...flagsOf(COMMANDS.global)]);
