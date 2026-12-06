@@ -173,7 +173,40 @@ export const guidesFr: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "Avec `--proxy` ou le réglage `proxy` (`bonk config set proxy`), tout le trafic passe par le proxy, jamais à côté ; `socks5h://` le fait passer par Tor. `bonk network check` affiche la route et joint le catalogue par elle.",
+        text: "Un proxy ou Tor qui ne répond pas arrête la connexion : Bonk ne passe jamais à côté.",
+      },
+    ],
+  },
+  {
+    id: "network",
+    title: "Proxy et Tor",
+    summary: "Faire passer tout le trafic par un proxy ou par Tor.",
+    blocks: [
+      {
+        kind: "text",
+        text: "Bonk peut faire passer tout son trafic par un proxy : `socks5h://`, `http://` ou `https://`, avec un utilisateur et un mot de passe si besoin. Le proxy résout les noms : un proxy qui ne sort qu'en IPv6 fonctionne aussi. Si le proxy ne répond pas, Bonk s'arrête sur une erreur et rien ne part en direct.",
+      },
+      {
+        kind: "text",
+        text: "Dans la fenêtre, ouvrez « Paramètres », puis « Relais proxy » : saisissez l'adresse, l'utilisateur et le mot de passe, « Tester », puis « Enregistrer ». « Mettre en pause » connecte en direct et garde l'adresse jusqu'à « Reprendre » ; « Retirer » l'oublie. Tant qu'« Incognito » utilise Tor, le proxy attend.",
+      },
+      {
+        kind: "text",
+        text: "En ligne de commande, enregistrez-le une fois. Bonk lit l'adresse sur l'entrée standard, jamais depuis un terminal : le mot de passe reste hors de l'historique du shell. Écrivez-la dans un fichier lisible par vous seul.",
+      },
+      { kind: "command", value: "bonk config set proxy < proxy.txt" },
+      {
+        kind: "text",
+        text: "`--proxy` vaut pour une commande et la variable `BONK_PROXY` pour une session ; les deux passent avant le réglage enregistré, pause comprise. Pour se connecter en direct sans oublier le proxy :",
+      },
+      { kind: "command", value: "bonk config set network.proxy_paused true" },
+      {
+        kind: "text",
+        text: "`bonk network check` affiche la route en service et joint le catalogue par elle ; `bonk config reset proxy` retire le proxy.",
+      },
+      {
+        kind: "text",
+        text: "Tor : dans la fenêtre ou l'application Android, « Incognito » utilise le navigateur Tor, Orbot ou le service tor dès qu'il tourne. En ligne de commande, donnez Tor comme proxy, par exemple `socks5h://127.0.0.1:9050`.",
       },
     ],
   },
