@@ -1,5 +1,6 @@
 import { PATHS } from "../../../app/routes";
 import { DISK_PLACEHOLDER, ESSENTIAL_FLOW } from "../../../data/commands";
+import { DEEP_LINK } from "../../../data/platforms";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { Link } from "../../../router/Link";
 import { buttonClass } from "../../../shared/components/button";
@@ -23,7 +24,9 @@ export function ImageActions({ image }: { image: CatalogImage }) {
   return (
     <>
       <Links image={image} link={link} size={size} />
-      {link ? <p className={styles.note}>{text.linkUntested}</p> : null}
+      {link && DEEP_LINK.since ? (
+        <p className={styles.note}>{text.linkUntested(DEEP_LINK.since)}</p>
+      ) : null}
       {image.usb_boot === false ? <p className="notice">{text.dvdOnly}</p> : null}
       {image.note && image.usb_boot !== false ? (
         <p className={styles.note}>{text.notes[image.note] ?? image.note}</p>

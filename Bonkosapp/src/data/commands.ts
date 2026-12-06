@@ -11,7 +11,10 @@ export const WRITE_TEMPLATE = `${WRITE_COMMAND} {disk} --image {image} --yes`;
 export const ESSENTIAL_FLOW: readonly { command: string; line: string }[] = [
   { command: "bonk disk list", line: "bonk disk list" },
   { command: "bonk catalog list", line: "bonk catalog list" },
-  { command: WRITE_COMMAND, line: `${WRITE_COMMAND} ${DISK_PLACEHOLDER} --image <ID> --yes` },
+  {
+    command: WRITE_COMMAND,
+    line: WRITE_TEMPLATE.replace("{disk}", DISK_PLACEHOLDER).replace("{image}", "<ID>"),
+  },
 ];
 
 export const REFERENCE_COMMANDS: readonly string[] = [

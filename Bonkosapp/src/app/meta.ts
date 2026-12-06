@@ -1,4 +1,5 @@
 import { SITE } from "../data/links";
+import { OS_GROUPS } from "../data/platforms";
 import type { Dictionary } from "../i18n/en";
 import { figuresOf, summarize } from "../shared/lib/summary";
 import type { Catalog } from "../types/catalog";
@@ -37,7 +38,7 @@ const structured = (text: Dictionary, view: View, summary: string, facts: Facts)
         description: summary,
         url: `${SITE}/`,
         applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Linux, Windows, macOS, Android",
+        operatingSystem: OS_GROUPS.map((group) => group.name).join(", "),
         softwareVersion: facts.version,
         license: "https://opensource.org/license/mit",
         downloadUrl: `${SITE}${PATHS.download}`,
