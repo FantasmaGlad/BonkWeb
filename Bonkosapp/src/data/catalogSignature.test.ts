@@ -31,14 +31,16 @@ describe("catalog signature", () => {
 
   it("a changed byte, another key or an expired catalog is refused", async () => {
     const { hex, sign } = await signer();
-    const autre = await signer();
+    const otherSigner = await signer();
     const { manifest, signature } = await sign(`{"expires_unix":${NOW + 1}}`);
     const change = manifest.slice();
     change[2] = (change[2] ?? 0) ^ 1;
     await expect(verifiedText(change, signature, [hex], NOW)).rejects.toThrow("signature");
-    await expect(verifiedText(manifest, signature, [autre.hex], NOW)).rejects.toThrow("signature");
-    const vieux = await sign(`{"expires_unix":${NOW}}`);
-    await expect(verifiedText(vieux.manifest, vieux.signature, [hex], NOW)).rejects.toThrow(
+    await expect(verifiedText(manifest, signature, [otherSigner.hex], NOW)).rejects.toThrow(
+      "signature",
+    );
+    const expired = await sign(`{"expires_unix":${NOW}}`);
+    await expect(verifiedText(expired.manifest, expired.signature, [hex], NOW)).rejects.toThrow(
       "expired",
     );
   });
