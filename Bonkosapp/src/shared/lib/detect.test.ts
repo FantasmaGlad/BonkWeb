@@ -20,3 +20,33 @@ it("reads the system and processor without inventing the distribution", () => {
   expect(detect("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)", "iPhone").os).toBe("other");
   expect(detect("Mozilla/5.0 (X11; CrOS x86_64 16000.0.0)", "Linux x86_64").os).toBe("other");
 });
+
+it("sees a tablet asking for the desktop site through its touch-only screen", () => {
+  const desktopChrome =
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140 Safari/537.36";
+  const lyingHints = { architecture: "x86", bitness: "64" };
+  expect(detect(desktopChrome, "Linux x86_64", lyingHints, true)).toEqual({
+    os: "android",
+    arch: undefined,
+    distro: undefined,
+  });
+  expect(detect(desktopChrome, "Linux x86_64", lyingHints, false).os).toBe("linux");
+  const ipad =
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15";
+  expect(detect(ipad, "MacIntel", {}, true).os).toBe("other");
+  const windowsTablet = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
+  expect(detect(windowsTablet, "Win32", {}, true).os).toBe("windows");
+});
+
+it("reads a 64-bit ARM processor behind a 32-bit Android browser", () => {
+  const phone =
+    "Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36";
+  expect(detect(phone, "Linux armv8l", { architecture: "", bitness: "" }, true).arch).toBe(
+    "aarch64",
+  );
+  expect(detect(phone, "Linux aarch64", {}, true)).toEqual({
+    os: "android",
+    arch: "aarch64",
+    distro: undefined,
+  });
+});
