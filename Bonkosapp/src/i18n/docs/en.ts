@@ -170,7 +170,40 @@ export const guidesEn: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "With `--proxy` or the `proxy` setting (`bonk config set proxy`), all traffic goes through the proxy and never around it; `socks5h://` sends it through Tor. `bonk network check` shows the route and reaches the catalog through it.",
+        text: "A proxy or Tor that does not answer stops the connection: Bonk never goes around it.",
+      },
+    ],
+  },
+  {
+    id: "network",
+    title: "Proxy and Tor",
+    summary: "Send all traffic through a proxy or through Tor.",
+    blocks: [
+      {
+        kind: "text",
+        text: "Bonk can send all its traffic through a proxy: `socks5h://`, `http://` or `https://`, with a user and a password if needed. The proxy resolves the names, so a proxy that only reaches IPv6 still works. If the proxy does not answer, Bonk stops with an error and nothing goes out directly.",
+      },
+      {
+        kind: "text",
+        text: 'In the window, open "Settings", then "Proxy relay": type the address, the user and the password, "Test", then "Save". "Pause" connects directly and keeps the address until "Resume"; "Remove" forgets it. While "Incognito" uses Tor, the proxy waits.',
+      },
+      {
+        kind: "text",
+        text: "On the command line, save it once. Bonk reads the address from standard input, never from a terminal, so the password stays out of the shell history: write it in a file only you can read.",
+      },
+      { kind: "command", value: "bonk config set proxy < proxy.txt" },
+      {
+        kind: "text",
+        text: "`--proxy` applies to one command and the `BONK_PROXY` variable to a session; both come before the saved setting, pause included. To connect directly without forgetting the proxy:",
+      },
+      { kind: "command", value: "bonk config set network.proxy_paused true" },
+      {
+        kind: "text",
+        text: "`bonk network check` shows the route in use and reaches the catalog through it; `bonk config reset proxy` removes the proxy.",
+      },
+      {
+        kind: "text",
+        text: 'Tor: in the window or the Android app, "Incognito" uses Tor Browser, Orbot or the tor service once it runs. On the command line, give Tor as a proxy, for example `socks5h://127.0.0.1:9050`.',
       },
     ],
   },
