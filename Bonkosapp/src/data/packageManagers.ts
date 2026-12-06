@@ -97,8 +97,10 @@ sudo pacman -Sy bonk`,
   },
 ];
 
+const UNIX_INSTALL = `curl -fsSL ${URL}/install.sh | sh`;
+
 export const SCRIPTS = {
-  unix: { install: `curl -fsSL ${URL}/install.sh | sh` },
+  unix: { install: UNIX_INSTALL },
   windows: { install: `irm ${URL}/install.ps1 | iex` },
-  termux: { install: `curl -fsSL ${URL}/install.sh | sh` },
+  termux: { install: UNIX_INSTALL },
 } as const;

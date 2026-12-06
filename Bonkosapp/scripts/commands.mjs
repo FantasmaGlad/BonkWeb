@@ -3,13 +3,14 @@ import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { CATALOG_URL, COMMANDS_PAGE, MIRROR, PACKAGES, SITE, SOURCE } from "../src/data/links.ts";
 import { parseSha256Sums } from "./sha256sums.mjs";
 
 const { version: VERSION } = JSON.parse(readFileSync("src/data/releases.json", "utf8"));
 if (!VERSION) throw new Error("version not found in src/data/releases.json");
 
 async function download() {
-  const base = `https://github.com/FantasmaGlad/Bonk/releases/download/v${VERSION}`;
+  const base = `${SOURCE}/releases/download/v${VERSION}`;
   const name = `bonk-cli-${VERSION}-linux-x86_64.tar.gz`;
   const get = async (file) => {
     const response = await fetch(`${base}/${file}`);
@@ -65,7 +66,7 @@ const page = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonk commands</title>
 <meta name="description" content="Every Bonk command, its options and its error codes, as printed by Bonk ${VERSION}.">
-<link rel="canonical" href="https://bonk-os.app/commands/">
+<link rel="canonical" href="${SITE}${COMMANDS_PAGE}">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/commands/site.css">
@@ -104,7 +105,7 @@ ${errors
 </section>
 </main>
 <footer>
-<p><a href="https://bonk-os.app">bonk-os.app</a> · <a href="https://bonk-os.app/install/">Install</a> · <a href="https://catalog.bonk-os.app">catalog</a> · <a href="https://packages.bonk-os.app">packages</a> · <a href="https://github.com/FantasmaGlad/Bonk">GitHub</a> · <a href="https://gitlab.com/FantasmaGlad/Bonk">GitLab (backup)</a></p>
+<p><a href="${SITE}">${new URL(SITE).host}</a> · <a href="${SITE}/install/">Install</a> · <a href="${new URL(CATALOG_URL).origin}">catalog</a> · <a href="${PACKAGES}">packages</a> · <a href="${SOURCE}">GitHub</a> · <a href="${MIRROR}">GitLab (backup)</a></p>
 </footer>
 </body>
 </html>
