@@ -45,8 +45,8 @@
     {
       "flag": "--proxy <URL>",
       "text": {
-        "en": "Sends all network traffic through this proxy instead of the `proxy` setting (`BONK_PROXY`, `bonk config set proxy`): socks5h:// or http://, user:password@ allowed; socks5h:// for Tor. Never falls back to a direct connection",
-        "fr": "Fait passer tout le trafic réseau par ce proxy au lieu du réglage `proxy` (`BONK_PROXY`, `bonk config set proxy`) : socks5h:// ou http://, user:password@ permis ; socks5h:// pour Tor. Jamais de repli vers une connexion directe"
+        "en": "Sends all network traffic through this proxy instead of the `proxy` setting (`BONK_PROXY`, `bonk config set proxy`): socks5h://, http:// or https://, user:password@ allowed; socks5h:// for Tor. Never falls back to a direct connection",
+        "fr": "Fait passer tout le trafic réseau par ce proxy au lieu du réglage `proxy` (`BONK_PROXY`, `bonk config set proxy`) : socks5h://, http:// ou https://, user:password@ permis ; socks5h:// pour Tor. Jamais de repli vers une connexion directe"
       }
     },
     {
