@@ -11,6 +11,7 @@ export const ARCH_LABELS: Record<BuildArch, string> = {
   x86_64: "x86_64",
   aarch64: "ARM64",
   i686: "x86",
+  riscv64: "RISC-V",
   universal: "Universal",
 };
 
@@ -25,6 +26,12 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     builds: [
       { arch: "x86_64", format: ".deb", file: "bonk_{version}-1_amd64.deb" },
       { arch: "aarch64", format: ".deb", file: "bonk_{version}-1_arm64.deb" },
+      {
+        arch: "riscv64",
+        format: ".deb",
+        file: "bonk_{version}-1_riscv64.deb",
+        status: "untested",
+      },
     ],
   },
   {
@@ -36,6 +43,12 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     builds: [
       { arch: "x86_64", format: ".rpm", file: "bonk-{version}-1.x86_64.rpm" },
       { arch: "aarch64", format: ".rpm", file: "bonk-{version}-1.aarch64.rpm" },
+      {
+        arch: "riscv64",
+        format: ".rpm",
+        file: "bonk-{version}-1.riscv64.rpm",
+        status: "untested",
+      },
     ],
   },
   {
@@ -61,6 +74,12 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
         arch: "i686",
         format: ".tar.gz",
         file: "bonk-{version}-linux-i686.tar.gz",
+        status: "untested",
+      },
+      {
+        arch: "riscv64",
+        format: ".tar.gz",
+        file: "bonk-{version}-linux-riscv64.tar.gz",
         status: "untested",
       },
     ],
@@ -101,6 +120,7 @@ export const CLI_PLATFORMS: readonly PlatformDefinition[] = [
       { arch: "x86_64", format: ".tar.gz", file: "bonk-cli-{version}-linux-x86_64.tar.gz" },
       { arch: "aarch64", format: ".tar.gz", file: "bonk-cli-{version}-linux-aarch64.tar.gz" },
       { arch: "i686", format: ".tar.gz", file: "bonk-cli-{version}-linux-i686.tar.gz" },
+      { arch: "riscv64", format: ".tar.gz", file: "bonk-cli-{version}-linux-riscv64.tar.gz" },
     ],
   },
   {

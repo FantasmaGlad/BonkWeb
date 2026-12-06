@@ -10,6 +10,8 @@ it("reads the system and processor without inventing the distribution", () => {
     distro: undefined,
   });
   expect(detect(UBUNTU_FIREFOX, "Linux x86_64").distro).toBe("debian");
+  const riscv = "Mozilla/5.0 (X11; Linux riscv64; rv:140.0) Gecko/20100101 Firefox/140.0";
+  expect(detect(riscv, "Linux riscv64").arch).toBe("riscv64");
   const windows = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
   expect(detect(windows, "Win32").arch).toBe("x86_64");
   expect(detect(windows, "Win32", { architecture: "arm", bitness: "64" }).arch).toBe("aarch64");
