@@ -1,0 +1,23 @@
+name: Site problem
+description: A page of bonk-os.app is wrong, broken or unclear.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Its address, for example https://bonk-os.app/install/.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      description: For example Firefox 140 on Windows 11.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong, and what the page should say or do.
+    validations:
+      required: true
