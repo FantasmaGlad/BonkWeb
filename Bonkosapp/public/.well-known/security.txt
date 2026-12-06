@@ -13,11 +13,11 @@ Preferred-Languages: en, fr
 Canonical: https://bonk-os.app/.well-known/security.txt
 Canonical: https://security.bonk-os.app/.well-known/security.txt
 Policy: https://security.bonk-os.app/
-Policy: https://github.com/FantasmaGlad/Bonk/blob/main/SECURITY.md
+Policy: https://github.com/FantasmaGlad/Bonk/security/policy
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSngqxXMhqGLC7Y8Ps08VMy4qB6MAUCauZ0EwAKCRA08VMy4qB6
-MBTWAP43bsvhc44Cuhof8qV+igfrmjQYoA81Vjqs5PCOCrgigQD/Qj/Su9ZJLSKw
-IqRYKSUFjtWo8fbUgcI/Qpch+0c66Q4=
-=q/y1
+iHUEARYKAB0WIQSngqxXMhqGLC7Y8Ps08VMy4qB6MAUCaxWZDgAKCRA08VMy4qB6
+MHnDAP9eBuCrRM/Lv3FY0WQrvxvLX57f3dB5wWNPRLlYtWSgRwEAjIvg786+EfF5
+DXmzadxeAEcJJp+Vo583zi7aWjoVngI=
+=CbYu
 -----END PGP SIGNATURE-----
