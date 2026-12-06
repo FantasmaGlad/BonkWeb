@@ -185,7 +185,7 @@ export const guidesEn: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: 'In the window, open "Settings", then "Proxy relay": type the address, the user and the password, "Test", then "Save". "Pause" connects directly and keeps the address until "Resume"; "Remove" forgets it. While "Incognito" uses Tor, the proxy waits.',
+        text: 'In the window or the Android app, open "Settings", then "Proxy relay": type the address, the user and the password, "Test", then "Save". "Pause" connects directly and keeps the address until "Resume"; "Remove" forgets it. While "Incognito" uses Tor, the proxy waits.',
       },
       {
         kind: "text",
@@ -203,7 +203,7 @@ export const guidesEn: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: 'Tor: in the window or the Android app, "Incognito" uses Tor Browser, Orbot or the tor service once it runs. On the command line, give Tor as a proxy, for example `socks5h://127.0.0.1:9050`.',
+        text: 'Tor: "Incognito" uses Tor once it runs: Tor Browser or the tor service in the window, Orbot in the Android app. On the command line, give Tor as a proxy, for example `socks5h://127.0.0.1:9050`.',
       },
     ],
   },
