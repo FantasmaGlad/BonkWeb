@@ -16,6 +16,9 @@ const archOf = (agent: string, platform: string, hints: Hints): Arch | undefined
   if (/x86_64|x86-64|x64|amd64|wow64/i.test(text)) {
     return "x86_64";
   }
+  if (/riscv64/i.test(text)) {
+    return "riscv64";
+  }
   return /i[3-6]86/i.test(text) ? "i686" : undefined;
 };
 

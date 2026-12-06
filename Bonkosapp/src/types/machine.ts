@@ -1,5 +1,5 @@
 export type Os = "linux" | "windows" | "macos" | "android";
-export type Arch = "x86_64" | "aarch64" | "i686";
+export type Arch = "x86_64" | "aarch64" | "i686" | "riscv64";
 export type Distro = "debian" | "fedora" | "suse" | "arch" | "manjaro" | "other";
 
 export type Machine = {

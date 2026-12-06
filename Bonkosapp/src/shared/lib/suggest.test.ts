@@ -18,6 +18,7 @@ const release = (version: string, without: string[] = []): Release => ({
 });
 
 const ALL = resolvePlatforms(APP_PLATFORMS, release("9.9.9"));
+const NO_RISCV = resolvePlatforms(APP_PLATFORMS, release("9.9.9", ["riscv64"]));
 const ARM_ONLY_APK = resolvePlatforms(APP_PLATFORMS, release("9.9.9", ["android-x86_64"]));
 
 it("picks the distribution's package and refuses to guess the processor", () => {
@@ -30,6 +31,16 @@ it("picks the distribution's package and refuses to guess the processor", () => 
   expect(format({ os: "macos" })).toBe(".dmg");
   expect(format({ os: "windows" })).toBeUndefined();
   expect(format({ os: "other" })).toBeUndefined();
+});
+
+it("offers RISC-V once the release carries its files", () => {
+  const name = (platforms: typeof ALL, distro?: "debian" | "fedora" | "other") =>
+    suggestBuild(platforms, { os: "linux", arch: "riscv64", distro })?.build.name;
+  expect(name(ALL, "debian")).toBe("bonk_9.9.9-1_riscv64.deb");
+  expect(name(ALL, "fedora")).toBe("bonk-9.9.9-1.riscv64.rpm");
+  expect(name(ALL, "other")).toBe("bonk-9.9.9-linux-riscv64.tar.gz");
+  expect(name(NO_RISCV, "debian")).toBeUndefined();
+  expect(name(NO_RISCV, "other")).toBeUndefined();
 });
 
 it("offers the Android app only to processors the release covers", () => {
