@@ -188,7 +188,7 @@ export const guidesFr: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "Dans la fenêtre, ouvrez « Paramètres », puis « Relais proxy » : saisissez l'adresse, l'utilisateur et le mot de passe, « Tester », puis « Enregistrer ». « Mettre en pause » connecte en direct et garde l'adresse jusqu'à « Reprendre » ; « Retirer » l'oublie. Tant qu'« Incognito » utilise Tor, le proxy attend.",
+        text: "Dans la fenêtre ou l'application Android, ouvrez « Paramètres », puis « Relais proxy » : saisissez l'adresse, l'utilisateur et le mot de passe, « Tester », puis « Enregistrer ». « Mettre en pause » connecte en direct et garde l'adresse jusqu'à « Reprendre » ; « Retirer » l'oublie. Tant qu'« Incognito » utilise Tor, le proxy attend.",
       },
       {
         kind: "text",
@@ -206,7 +206,7 @@ export const guidesFr: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "Tor : dans la fenêtre ou l'application Android, « Incognito » utilise le navigateur Tor, Orbot ou le service tor dès qu'il tourne. En ligne de commande, donnez Tor comme proxy, par exemple `socks5h://127.0.0.1:9050`.",
+        text: "Tor : « Incognito » utilise Tor dès qu'il tourne : le navigateur Tor ou le service tor dans la fenêtre, Orbot dans l'application Android. En ligne de commande, donnez Tor comme proxy, par exemple `socks5h://127.0.0.1:9050`.",
       },
     ],
   },
