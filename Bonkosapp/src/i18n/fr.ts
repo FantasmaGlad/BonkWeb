@@ -55,7 +55,6 @@ export const fr: Dictionary = {
     stats: (systems, images) => `${systems} systèmes, ${images} images`,
     status: {
       real: "Essayé sur de vraies clés.",
-      ci: "Éprouvé en intégration continue, pas encore sur une vraie clé.",
       shared:
         "Voit une clé USB une fois celle-ci activée pour Linux dans les paramètres de ChromeOS (environnement de développement Linux, Gérer les périphériques USB).",
       untested: "Pas encore essayé sur cet appareil.",
@@ -171,8 +170,7 @@ export const fr: Dictionary = {
     version: "Version",
     standard: "Standard",
     openInBonk: "Ouvrir dans Bonk",
-    linkUntested: (since: string) =>
-      `Demande Bonk ${since} ou plus récent. Pas encore essayé depuis un navigateur sous Windows, macOS et Android.`,
+    linkSince: (since: string) => `Demande Bonk ${since} ou plus récent.`,
     getBonk: "Bonk n'est pas installé ? L'obtenir",
     needsBonk: "Obtenir Bonk pour l'écrire",
     downloadImage: "Télécharger l'image",

@@ -3,7 +3,7 @@ import type { BuildArch, OsGroup, PlatformDefinition } from "../types/release";
 export const OS_GROUPS: readonly OsGroup[] = [
   { os: "linux", name: "Linux", logo: "linux", status: "real" },
   { os: "windows", name: "Windows 10+", logo: "windows", status: "real" },
-  { os: "macos", name: "macOS 12+", logo: "apple", status: "ci" },
+  { os: "macos", name: "macOS 12+", logo: "apple", status: "real" },
   { os: "android", name: "Android 8+", logo: "android", status: "real" },
 ];
 
@@ -70,12 +70,7 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     builds: [
       { arch: "x86_64", format: ".tar.gz", file: "bonk-{version}-linux-x86_64.tar.gz" },
       { arch: "aarch64", format: ".tar.gz", file: "bonk-{version}-linux-aarch64.tar.gz" },
-      {
-        arch: "i686",
-        format: ".tar.gz",
-        file: "bonk-{version}-linux-i686.tar.gz",
-        status: "untested",
-      },
+      { arch: "i686", format: ".tar.gz", file: "bonk-{version}-linux-i686.tar.gz" },
       {
         arch: "riscv64",
         format: ".tar.gz",
