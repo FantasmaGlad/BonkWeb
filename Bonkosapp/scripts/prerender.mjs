@@ -114,11 +114,11 @@ const dom = browser(catalog);
 const entry = await import(ENTRY.href);
 // One template for every page: Vite builds only index.html, each path gets a filled copy.
 const template = await readFile(new URL("index.html", DIST), "utf8");
-for (const { view, path } of entry.PAGES) {
+for (const { route, path } of entry.PAGES) {
   const folder = new URL(path.slice(1), DIST);
   await mkdir(folder, { recursive: true });
   const html = await render(dom, entry, path);
-  await writeFile(new URL("index.html", folder), fill(template, html, entry.head(view, catalog)));
+  await writeFile(new URL("index.html", folder), fill(template, html, entry.head(route, catalog)));
   console.log(`${path}: ${html.length} characters`);
 }
 await writeFile(

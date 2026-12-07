@@ -1,12 +1,13 @@
-import type { Platform, PlatformDefinition, Release } from "../types/release";
-import { APP_PLATFORMS, CLI_PLATFORMS } from "./platforms";
+import type { Arch } from "../types/machine";
+import type { Platform, PlatformDefinition, Release, ReleaseFiles } from "../types/release";
+import { APP_PLATFORMS, CLI_PLATFORMS, UNIVERSAL } from "./platforms";
 import snapshot from "./releases.json";
 
 export const RELEASE: Release = snapshot;
 
 export const resolvePlatforms = (
   definitions: readonly PlatformDefinition[],
-  release: Release,
+  release: ReleaseFiles,
 ): Platform[] =>
   definitions
     .map((definition) => ({
@@ -33,3 +34,13 @@ export const resolvePlatforms = (
 
 export const APPS = resolvePlatforms(APP_PLATFORMS, RELEASE);
 export const CLIS = resolvePlatforms(CLI_PLATFORMS, RELEASE);
+
+export const forProcessor = (platforms: readonly Platform[], arch: Arch): Platform[] =>
+  platforms
+    .map((platform) => ({
+      ...platform,
+      builds: platform.builds.filter(
+        (build) => build.arch === arch || (build.arch === "universal" && UNIVERSAL.includes(arch)),
+      ),
+    }))
+    .filter((platform) => platform.builds.length > 0);

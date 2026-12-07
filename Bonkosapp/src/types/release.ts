@@ -2,12 +2,15 @@ import type { Arch, Distro, Os } from "./machine";
 
 type ReleaseAsset = { name: string; size: number; sha256: string };
 
-export type Release = {
+export type ReleaseFiles = {
   version: string;
   tag: string;
   published: string;
   base: string;
   assets: ReleaseAsset[];
+};
+
+export type Release = ReleaseFiles & {
   /** Downloads of every release file, deleted releases included, from the daily ledger; null when unread. */
   downloads: number | null;
 };

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { viewOf } from "../app/routes";
+import { pathOf, routeOf, viewOf } from "../app/routes";
 import { buildHref, patchSearch } from "./address";
 
 it("keeps the address language in links, and only it", () => {
@@ -18,10 +18,26 @@ it("changes parameters without losing the others", () => {
   expect(patchSearch("?q=x", { q: "" })).toBe("");
 });
 
-it("recognizes the four views", () => {
+it("recognizes the views", () => {
   expect(viewOf("/")).toBe("home");
   expect(viewOf("/images")).toBe("marketplace");
   expect(viewOf("/docs")).toBe("docs");
   expect(viewOf("/docs/")).toBe("docs");
   expect(viewOf("/install/")).toBe("download");
+  expect(viewOf("/releases")).toBe("releases");
+});
+
+it("reads a processor or a version from the address, and writes it back", () => {
+  const processor = routeOf("/install/x86");
+  expect(processor).toMatchObject({ view: "processor", processor: { arch: "i686" } });
+  expect(pathOf(processor)).toBe("/install/x86/");
+  expect(viewOf("/install/riscv/")).toBe("download");
+  expect(routeOf("/releases/0.1.12/")).toEqual({ view: "release", version: "0.1.12" });
+  expect(pathOf({ view: "release", version: "0.1.12" })).toBe("/releases/0.1.12/");
+  expect(viewOf("/releases/0.1.12")).toBe("releases");
+});
+
+it("sends an unknown address to the home page", () => {
+  expect(routeOf("/install/sparc/")).toEqual({ view: "home" });
+  expect(routeOf("/releases/latest/")).toEqual({ view: "home" });
 });

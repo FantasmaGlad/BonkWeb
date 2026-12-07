@@ -1,6 +1,8 @@
 export const SITE = "https://bonk-os.app";
 export const SOURCE = "https://github.com/FantasmaGlad/Bonk";
 export const RELEASES = `${SOURCE}/releases/latest`;
+export const releaseNotes = (tag: string): string => `${SOURCE}/releases/tag/${tag}`;
+export const checksums = (tag: string): string => `${SOURCE}/releases/download/${tag}/SHA256SUMS`;
 export const MIRROR = "https://gitlab.com/FantasmaGlad/Bonk";
 export const MIRROR_RELEASES = `${MIRROR}/-/releases`;
 export const COLLABORATION = "https://docs.bonk-os.app";

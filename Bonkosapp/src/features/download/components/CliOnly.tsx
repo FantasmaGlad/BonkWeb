@@ -1,10 +1,9 @@
 import { PACKAGE_MANAGERS, SCRIPTS } from "../../../data/packageManagers";
-import { OS_GROUPS } from "../../../data/platforms";
 import { CLIS } from "../../../data/releases";
 import { useText } from "../../../i18n/I18nProvider";
 import { CommandBlock } from "../../../shared/components/CommandBlock";
 import type { Arch } from "../../../types/machine";
-import { BuildLinks, BuildList } from "./BuildLinks";
+import { CliArchives } from "./CliArchives";
 import styles from "./CliOnly.module.css";
 
 const TERMUX = CLIS.some((platform) => platform.id === "cli-termux");
@@ -47,20 +46,7 @@ export function CliOnly({ arch }: { arch: Arch | undefined }) {
         ))}
       </dl>
       <h3 className={styles.title}>{text.cliArchives}</h3>
-      <BuildList>
-        {CLIS.map((platform) => (
-          <BuildLinks
-            key={platform.id}
-            platform={platform}
-            name={
-              platform.name ??
-              OS_GROUPS.find((group) => group.os === platform.os)?.name ??
-              platform.id
-            }
-            arch={arch}
-          />
-        ))}
-      </BuildList>
+      <CliArchives platforms={CLIS} arch={arch} />
     </>
   );
 }
