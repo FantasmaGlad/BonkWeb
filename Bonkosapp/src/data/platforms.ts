@@ -59,7 +59,7 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     distros: ["arch", "manjaro"],
     builds: [
       { arch: "x86_64", format: ".pkg.tar.zst", file: "bonk-{version}-1-x86_64.pkg.tar.zst" },
-      { arch: "aarch64", format: ".tar.gz", file: "bonk-{version}-linux-aarch64.tar.gz" },
+      { arch: "aarch64", format: ".pkg.tar.zst", file: "bonk-{version}-1-aarch64.pkg.tar.zst" },
     ],
   },
   {
