@@ -152,8 +152,8 @@
         {
           "flag": "[SOURCE]",
           "text": {
-            "en": "Image to write: a file (.img, .iso, .gz, .xz, .zst; the format is detected from its content) or an https:// URL to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its checksum",
-            "fr": "Image à écrire : un fichier (.img, .iso, .gz, .xz, .zst ; le format se reconnaît à son contenu) ou une adresse https:// à télécharger (http:// seulement sur cet ordinateur : localhost, 127.0.0.1, [::1]), avec son empreinte"
+            "en": "Image to write: a file (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk; the format is detected from its content) or an https:// URL to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its checksum",
+            "fr": "Image à écrire : un fichier (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk ; le format se reconnaît à son contenu) ou une adresse https:// à télécharger (http:// seulement sur cet ordinateur : localhost, 127.0.0.1, [::1]), avec son empreinte"
           }
         }
       ],
@@ -311,6 +311,13 @@
             "en": "Catalog address; its signature is checked wherever it comes from",
             "fr": "Adresse du catalogue ; sa signature est contrôlée d'où qu'il vienne"
           }
+        },
+        {
+          "flag": "--entry <NAME>",
+          "text": {
+            "en": "File to take as the image in a zip archive that holds several",
+            "fr": "Fichier à prendre comme image dans une archive zip qui en contient plusieurs"
+          }
         }
       ]
     },
@@ -391,6 +398,20 @@
           "text": {
             "en": "Result as JSON",
             "fr": "Résultat en JSON"
+          }
+        },
+        {
+          "flag": "--entry <NAME>",
+          "text": {
+            "en": "File to take as the image in a zip archive that holds several",
+            "fr": "Fichier à prendre comme image dans une archive zip qui en contient plusieurs"
+          }
+        },
+        {
+          "flag": "--notify",
+          "text": {
+            "en": "Shows each step and the end in the system's notifications (Linux, Windows)",
+            "fr": "Affiche chaque étape et la fin dans les notifications du système (Linux, Windows)"
           }
         }
       ]
@@ -627,6 +648,13 @@
             "en": "JSON output, for scripts",
             "fr": "Sortie JSON, pour les scripts"
           }
+        },
+        {
+          "flag": "--notify",
+          "text": {
+            "en": "Shows each step and the end in the system's notifications (Linux, Windows)",
+            "fr": "Affiche chaque étape et la fin dans les notifications du système (Linux, Windows)"
+          }
         }
       ]
     },
@@ -796,8 +824,8 @@
         {
           "flag": "[SOURCE]",
           "text": {
-            "en": "Image to write: a file (.img, .iso, .gz, .xz, .zst; the format is detected from its content) or an https:// URL to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its checksum",
-            "fr": "Image à écrire : un fichier (.img, .iso, .gz, .xz, .zst ; le format se reconnaît à son contenu) ou une adresse https:// à télécharger (http:// seulement sur cet ordinateur : localhost, 127.0.0.1, [::1]), avec son empreinte"
+            "en": "Image to write: a file (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk; the format is detected from its content) or an https:// URL to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its checksum",
+            "fr": "Image à écrire : un fichier (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk ; le format se reconnaît à son contenu) ou une adresse https:// à télécharger (http:// seulement sur cet ordinateur : localhost, 127.0.0.1, [::1]), avec son empreinte"
           }
         }
       ],
@@ -955,6 +983,13 @@
             "en": "Catalog address; its signature is checked wherever it comes from",
             "fr": "Adresse du catalogue ; sa signature est contrôlée d'où qu'il vienne"
           }
+        },
+        {
+          "flag": "--entry <NAME>",
+          "text": {
+            "en": "File to take as the image in a zip archive that holds several",
+            "fr": "Fichier à prendre comme image dans une archive zip qui en contient plusieurs"
+          }
         }
       ]
     },
@@ -1035,6 +1070,20 @@
           "text": {
             "en": "Result as JSON",
             "fr": "Résultat en JSON"
+          }
+        },
+        {
+          "flag": "--entry <NAME>",
+          "text": {
+            "en": "File to take as the image in a zip archive that holds several",
+            "fr": "Fichier à prendre comme image dans une archive zip qui en contient plusieurs"
+          }
+        },
+        {
+          "flag": "--notify",
+          "text": {
+            "en": "Shows each step and the end in the system's notifications (Linux, Windows)",
+            "fr": "Affiche chaque étape et la fin dans les notifications du système (Linux, Windows)"
           }
         }
       ]
@@ -1251,6 +1300,119 @@
       ]
     },
     {
+      "command": "bonk backup",
+      "text": {
+        "en": "Copies a whole disk to an image file, writing nothing to the disk",
+        "fr": "Copie un disque entier dans un fichier image, sans rien écrire sur le disque"
+      },
+      "args": [
+        {
+          "flag": "<TARGET>",
+          "text": {
+            "en": "Stable disk identifier (see `bonk list`); with --simulate, path of the target image file",
+            "fr": "Identifiant stable du disque (voir `bonk list`) ; avec --simulate, chemin du fichier image cible"
+          }
+        },
+        {
+          "flag": "<FILE>",
+          "text": {
+            "en": "Image file to create, raw, as large as the disk; an existing file is never replaced",
+            "fr": "Fichier image à créer, brut, de la taille du disque ; un fichier existant n'est jamais remplacé"
+          }
+        }
+      ],
+      "options": [
+        {
+          "flag": "--simulate",
+          "text": {
+            "en": "The target is an image file (created if missing, with --size), not a disk: replays the operation without hardware",
+            "fr": "La cible est un fichier image (créé s'il n'existe pas, avec --size) et non un disque : rejoue l'opération sans matériel"
+          }
+        },
+        {
+          "flag": "--size <BYTES>",
+          "text": {
+            "en": "Size of the target image created by --simulate (decimal or 0x...); by default the source image's size when raw",
+            "fr": "Taille de l'image cible créée par --simulate (décimal ou 0x...) ; par défaut celle de l'image source quand elle est brute"
+          }
+        },
+        {
+          "flag": "--show-internal",
+          "text": {
+            "en": "Allows non-system internal disks (stronger warning)",
+            "fr": "Autorise les disques internes non système (avertissement renforcé)"
+          }
+        },
+        {
+          "flag": "--allow-virtual",
+          "text": {
+            "en": "Test mode: allows virtual disks",
+            "fr": "Mode test : autorise les disques virtuels"
+          }
+        },
+        {
+          "flag": "--trace-io[=<TRACE_IO>]",
+          "text": {
+            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+          }
+        },
+        {
+          "flag": "--elevate <ELEVATE>",
+          "text": {
+            "en": "Missing rights: auto (asks the system) or never (the caller's rights only)",
+            "fr": "Droits manquants : auto (demande au système) ou never (droits de l'appelant seulement)"
+          }
+        },
+        {
+          "flag": "--progress <PROGRESS>",
+          "text": {
+            "en": "Progress: auto, json (one event per line) or none",
+            "fr": "Progression : auto, json (un événement par ligne) ou none"
+          }
+        },
+        {
+          "flag": "--json",
+          "text": {
+            "en": "Result as JSON",
+            "fr": "Résultat en JSON"
+          }
+        },
+        {
+          "flag": "--notify",
+          "text": {
+            "en": "Shows each step and the end in the system's notifications (Linux, Windows)",
+            "fr": "Affiche chaque étape et la fin dans les notifications du système (Linux, Windows)"
+          }
+        }
+      ]
+    },
+    {
+      "command": "bonk hash",
+      "text": {
+        "en": "Gives the hashes of an image file, to compare with those its publisher lists",
+        "fr": "Donne les empreintes d'un fichier image, à comparer à celles que publie son éditeur"
+      },
+      "args": [
+        {
+          "flag": "<FILE>",
+          "text": {
+            "en": "Image file, hashed as it is stored: a compressed image gives the hashes of its archive",
+            "fr": "Fichier image, haché tel qu'il est stocké : une image compressée donne les empreintes de son archive"
+          }
+        }
+      ],
+      "options": [
+        {
+          "flag": "--json",
+          "text": {
+            "en": "JSON output, for scripts",
+            "fr": "Sortie JSON, pour les scripts"
+          }
+        }
+      ]
+    },
+    {
       "command": "bonk vault init",
       "text": {
         "en": "Prepare a disk to carry several ISO images: exFAT data partition and EFI boot partition, started in BIOS and UEFI with Secure Boot off (suspend BitLocker first on an encrypted Windows PC). Erases everything",
@@ -1376,6 +1538,13 @@
           "text": {
             "en": "Vault families from this JSON file, checked by the catalog's rules, instead of the catalog's: for a family not published yet",
             "fr": "Familles du coffre lues dans ce fichier JSON, contrôlées par les règles du catalogue, à la place de celles du catalogue : pour une famille pas encore publiée"
+          }
+        },
+        {
+          "flag": "--notify",
+          "text": {
+            "en": "Shows each step and the end in the system's notifications (Linux, Windows)",
+            "fr": "Affiche chaque étape et la fin dans les notifications du système (Linux, Windows)"
           }
         }
       ]
@@ -1566,6 +1735,13 @@
           "text": {
             "en": "Vault families from this JSON file, checked by the catalog's rules, instead of the catalog's: for a family not published yet",
             "fr": "Familles du coffre lues dans ce fichier JSON, contrôlées par les règles du catalogue, à la place de celles du catalogue : pour une famille pas encore publiée"
+          }
+        },
+        {
+          "flag": "--notify",
+          "text": {
+            "en": "Shows each step and the end in the system's notifications (Linux, Windows)",
+            "fr": "Affiche chaque étape et la fin dans les notifications du système (Linux, Windows)"
           }
         }
       ]

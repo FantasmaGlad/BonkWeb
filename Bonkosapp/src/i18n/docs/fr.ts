@@ -67,7 +67,7 @@ export const guidesFr: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "Un fichier ou une adresse https:// convient aussi ; le format est reconnu d'après le contenu : .img, .iso, .gz, .xz, .zst. Donnez l'empreinte publiée avec `--sha256`, ou le fichier de sommes de l'éditeur avec `--sha256-file`.",
+        text: "Un fichier ou une adresse https:// convient aussi ; le format est reconnu d'après le contenu : .img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk. Donnez l'empreinte publiée avec `--sha256`, ou le fichier de sommes de l'éditeur avec `--sha256-file`.",
       },
       { kind: "command", value: "bonk disk write <DISK> ubuntu.iso --sha256 <HEX> --yes" },
       {
