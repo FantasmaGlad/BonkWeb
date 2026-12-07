@@ -2,8 +2,8 @@ import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { countsErrors } from "./counts.mjs";
 import { parseSha256Sums } from "./sha256sums.mjs";
 
-// Pull requests, tests and local work build from a fixed test release: their checks never depend on
-// release timing. The deployment reads the latest release first, and --sample then keeps it.
+// Checks build from a fixed test release so they never depend on release timing; a deployment reads the
+// latest release first and --sample keeps it.
 if (process.argv.includes("--sample")) {
   if (!existsSync("src/data/releases.json")) {
     copyFileSync("src/data/releases.sample.json", "src/data/releases.json");
