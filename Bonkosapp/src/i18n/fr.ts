@@ -216,7 +216,7 @@ export const fr: Dictionary = {
     },
     sectionTexts: {
       apps: "La fenêtre et la ligne de commande, pour Linux, Windows, macOS et Android.",
-      terminal: "Dépôts APT, DNF, Zypper, pacman, Homebrew et Scoop.",
+      terminal: "Dépôts APT, DNF, Zypper, pacman, Portage, Homebrew et Scoop.",
       cli: "Le même programme, sans fenêtre ni bibliothèque graphique.",
       commands: "D'une clé vierge à une clé écrite, puis toutes les commandes.",
     },
@@ -243,7 +243,7 @@ export const fr: Dictionary = {
       "Sans root, par termux-usb : l'application Termux:API vient de la même source que Termux (F-Droid ou GitHub). Le script ajoute le dépôt de Bonk à pkg, qui l'installe puis le met à jour (pkg install bonk, pkg upgrade).",
     cliPackages: "Paquet bonk-cli",
     cliSwitch:
-      "bonk et bonk-cli installent la même commande. APT, DNF, Zypper et pacman remplacent l'un par l'autre ; avec Homebrew et Scoop, retirez l'autre d'abord.",
+      "bonk et bonk-cli installent la même commande. APT, DNF, Zypper et pacman remplacent l'un par l'autre ; avec Portage, Homebrew et Scoop, retirez l'autre d'abord.",
     cliArchives: "Archives",
     commandsText: "bonk seul ouvre la fenêtre. Le même travail se fait depuis un terminal.",
     flowTitle: "D'une clé vierge à une clé écrite",

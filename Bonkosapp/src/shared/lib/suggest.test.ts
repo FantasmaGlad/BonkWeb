@@ -28,6 +28,7 @@ it("picks the distribution's package and refuses to guess the processor", () => 
   expect(format({ os: "linux", arch: "x86_64" })).toBe(".deb");
   expect(format({ os: "linux", arch: "x86_64", distro: "manjaro" })).toBe(".pkg.tar.zst");
   expect(format({ os: "linux", arch: "i686", distro: "other" })).toBe(".tar.gz");
+  expect(format({ os: "linux", arch: "x86_64", distro: "gentoo" })).toBe(".tar.gz");
   expect(format({ os: "macos" })).toBe(".dmg");
   expect(format({ os: "windows" })).toBeUndefined();
   expect(format({ os: "other" })).toBeUndefined();
@@ -41,6 +42,15 @@ it("offers RISC-V once the release carries its files", () => {
   expect(name(ALL, "other")).toBe("bonk-9.9.9-linux-riscv64.tar.gz");
   expect(name(NO_RISCV, "debian")).toBeUndefined();
   expect(name(NO_RISCV, "other")).toBeUndefined();
+});
+
+it("offers 32-bit x86 its distribution's package", () => {
+  const name = (distro: "debian" | "fedora" | "arch" | "other") =>
+    suggestBuild(ALL, { os: "linux", arch: "i686", distro })?.build.name;
+  expect(name("debian")).toBe("bonk_9.9.9-1_i386.deb");
+  expect(name("fedora")).toBe("bonk-9.9.9-1.i686.rpm");
+  expect(name("arch")).toBe("bonk-9.9.9-1-pentium4.pkg.tar.zst");
+  expect(name("other")).toBe("bonk-9.9.9-linux-i686.tar.gz");
 });
 
 it("offers the Android app only to processors the release covers", () => {
@@ -57,6 +67,7 @@ it("opens on the machine's package manager", () => {
   const manager = (machine: Parameters<typeof suggestManager>[1]) =>
     suggestManager(PACKAGE_MANAGERS, machine)?.id;
   expect(manager({ os: "linux", distro: "suse" })).toBe("zypper");
+  expect(manager({ os: "linux", distro: "gentoo" })).toBe("portage");
   expect(manager({ os: "linux" })).toBe("apt");
   expect(manager({ os: "macos" })).toBe("brew");
   expect(manager({ os: "windows" })).toBe("scoop");

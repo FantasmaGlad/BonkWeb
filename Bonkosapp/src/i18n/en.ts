@@ -200,7 +200,7 @@ export const en = {
     },
     sectionTexts: {
       apps: "The window and the command line, for Linux, Windows, macOS and Android.",
-      terminal: "APT, DNF, Zypper, pacman, Homebrew and Scoop repositories.",
+      terminal: "APT, DNF, Zypper, pacman, Portage, Homebrew and Scoop repositories.",
       cli: "The same program without a window or graphics libraries.",
       commands: "From a blank drive to a written one, then every command.",
     },
@@ -226,7 +226,7 @@ export const en = {
       "Without root, through termux-usb: the Termux:API app comes from the same source as Termux (F-Droid or GitHub). The script adds Bonk's repository to pkg, which then installs and updates it (pkg install bonk, pkg upgrade).",
     cliPackages: "bonk-cli package",
     cliSwitch:
-      "bonk and bonk-cli install the same command. APT, DNF, Zypper and pacman replace one with the other; with Homebrew and Scoop, remove the other first.",
+      "bonk and bonk-cli install the same command. APT, DNF, Zypper and pacman replace one with the other; with Portage, Homebrew and Scoop, remove the other first.",
     cliArchives: "Archives",
     commandsText: "Run bonk alone to open the window. The same work is done from a terminal.",
     flowTitle: "From a blank drive to a written one",

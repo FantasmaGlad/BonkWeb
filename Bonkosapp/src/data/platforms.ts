@@ -26,6 +26,7 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     builds: [
       { arch: "x86_64", format: ".deb", file: "bonk_{version}-1_amd64.deb" },
       { arch: "aarch64", format: ".deb", file: "bonk_{version}-1_arm64.deb" },
+      { arch: "i686", format: ".deb", file: "bonk_{version}-1_i386.deb" },
       {
         arch: "riscv64",
         format: ".deb",
@@ -43,6 +44,7 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     builds: [
       { arch: "x86_64", format: ".rpm", file: "bonk-{version}-1.x86_64.rpm" },
       { arch: "aarch64", format: ".rpm", file: "bonk-{version}-1.aarch64.rpm" },
+      { arch: "i686", format: ".rpm", file: "bonk-{version}-1.i686.rpm" },
       {
         arch: "riscv64",
         format: ".rpm",
@@ -60,13 +62,14 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     builds: [
       { arch: "x86_64", format: ".pkg.tar.zst", file: "bonk-{version}-1-x86_64.pkg.tar.zst" },
       { arch: "aarch64", format: ".pkg.tar.zst", file: "bonk-{version}-1-aarch64.pkg.tar.zst" },
+      { arch: "i686", format: ".pkg.tar.zst", file: "bonk-{version}-1-pentium4.pkg.tar.zst" },
     ],
   },
   {
     id: "linux-tar",
     os: "linux",
     logos: ["linux"],
-    distros: ["other"],
+    distros: ["other", "gentoo"],
     builds: [
       { arch: "x86_64", format: ".tar.gz", file: "bonk-{version}-linux-x86_64.tar.gz" },
       { arch: "aarch64", format: ".tar.gz", file: "bonk-{version}-linux-aarch64.tar.gz" },

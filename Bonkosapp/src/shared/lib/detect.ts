@@ -29,6 +29,7 @@ const distroOf = (agent: string): Distro | undefined => {
     [/ubuntu|debian|mint/i, "debian"],
     [/fedora|red hat|rocky|alma/i, "fedora"],
     [/suse/i, "suse"],
+    [/gentoo/i, "gentoo"],
   ];
   return names.find(([name]) => name.test(agent))?.[1];
 };
