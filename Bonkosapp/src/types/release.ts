@@ -14,8 +14,8 @@ export type Release = {
 
 export type BuildArch = Arch | "universal";
 
-/** real: tried on a physical drive; shared: sees a drive once it is shared with the environment in the system settings; untested: never run on that device. */
-type Status = "real" | "shared" | "untested";
+/** real: tested on physical hardware; shared: sees a drive once it is shared with the environment in the system settings; emulated: run under emulation only. */
+type Status = "real" | "shared" | "emulated";
 
 type BuildTemplate = { arch: BuildArch; format: string; file: string; status?: Status };
 
