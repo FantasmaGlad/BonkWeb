@@ -67,7 +67,7 @@ export const fr: Dictionary = {
     download: "Télécharger Bonk",
     downloads: "Téléchargements",
     downloadsTitle:
-      "Téléchargements de tous les fichiers des releases de Bonk, releases retirées comprises, comptés chaque jour",
+      "Téléchargements de tous les fichiers des releases de Bonk, comptés chaque jour",
     version: "Version",
     versionTitle: "Dernière release de Bonk et son jour de publication",
     downloadFor: (system) => `Télécharger pour ${system}`,
