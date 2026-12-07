@@ -6,7 +6,6 @@ import { Link } from "../../../router/Link";
 import type { Arch } from "../../../types/machine";
 import styles from "./ProcessorNav.module.css";
 
-/** One page per processor; the visitor's own is named when the browser tells it. */
 export function ProcessorNav({
   current,
   detected,
