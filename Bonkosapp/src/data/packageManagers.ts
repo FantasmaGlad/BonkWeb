@@ -1,5 +1,5 @@
 import type { PackageManager } from "../types/release";
-import { PACKAGES as URL } from "./links";
+import { OVERLAY, PACKAGES as URL } from "./links";
 
 const KEY = "8DE680FFBE475B663E8B019A757866E34D67014B";
 
@@ -64,6 +64,20 @@ sudo pacman -Sy bonk`,
     cli: "sudo pacman -S bonk-cli",
     update: "sudo pacman -Syu",
     remove: "sudo pacman -R bonk",
+  },
+  {
+    id: "portage",
+    name: "Portage",
+    scope: "Gentoo",
+    os: "linux",
+    distros: ["gentoo"],
+    status: "real",
+    install: `sudo eselect repository add bonk git ${OVERLAY}.git
+sudo emaint sync --repo bonk
+sudo emerge --autounmask sys-apps/bonk-bin`,
+    cli: "sudo emerge --autounmask sys-apps/bonk-cli-bin",
+    update: "sudo emaint sync --repo bonk && sudo emerge --update sys-apps/bonk-bin",
+    remove: "sudo emerge --unmerge sys-apps/bonk-bin",
   },
   {
     id: "brew",
