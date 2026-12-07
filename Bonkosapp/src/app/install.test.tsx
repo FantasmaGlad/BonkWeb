@@ -46,7 +46,9 @@ describe("download and commands", () => {
     expect(screen.getByRole("tabpanel").textContent).toContain("sudo pacman -R bonk");
     fireEvent.keyDown(screen.getByRole("tab", { name: "pacman" }), { key: "ArrowRight" });
     expect(screen.getByRole("tab", { selected: true }).textContent).toBe("Portage");
-    expect(screen.getByRole("tabpanel").textContent).toContain("sudo emerge --unmerge sys-apps/bonk-bin");
+    expect(screen.getByRole("tabpanel").textContent).toContain(
+      "sudo emerge --unmerge sys-apps/bonk-bin",
+    );
     expect(screen.getByRole("tabpanel").textContent).not.toContain("bonk-cli");
   });
 
