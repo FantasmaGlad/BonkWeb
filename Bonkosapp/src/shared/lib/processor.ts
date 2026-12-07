@@ -3,7 +3,6 @@ import type { Processor } from "../../data/processors";
 import { APPS, forProcessor } from "../../data/releases";
 import type { Dictionary } from "../../i18n/en";
 
-/** One sentence on what a processor gets, from the builds of the latest release. */
 export const processorSummary = (text: Dictionary, { arch }: Processor): string => {
   const platforms = forProcessor(APPS, arch);
   const systems = OS_GROUPS.filter((group) => platforms.some((item) => item.os === group.os));
