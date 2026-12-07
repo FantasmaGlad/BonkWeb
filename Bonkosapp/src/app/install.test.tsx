@@ -22,13 +22,13 @@ describe("download and commands", () => {
     expect(await violations(container)).toEqual([]);
   });
 
-  it("says what was not tried on a real drive", () => {
+  it("says what was tried on a real drive", () => {
     open("/install/");
     const heading = (name: string) =>
       screen.getByRole("heading", { level: 3, name }).parentElement?.textContent ?? "";
     expect(heading("Linux")).toContain("Tried on real drives.");
     expect(heading("Windows 10+")).toContain("Tried on real drives.");
-    expect(heading("macOS 12+")).toContain("not yet on a real drive");
+    expect(heading("macOS 12+")).toContain("Tried on real drives.");
     expect(heading("macOS 12+")).toContain("the command line comes from Homebrew or the script");
     expect(heading("Android 8+")).toContain("Tried on real drives.");
     expect(heading("Android 8+")).toContain("Tried on five phones.");

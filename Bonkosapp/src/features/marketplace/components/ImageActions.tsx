@@ -25,7 +25,7 @@ export function ImageActions({ image }: { image: CatalogImage }) {
     <>
       <Links image={image} link={link} size={size} />
       {link && DEEP_LINK.since ? (
-        <p className={styles.note}>{text.linkUntested(DEEP_LINK.since)}</p>
+        <p className={styles.note}>{text.linkSince(DEEP_LINK.since)}</p>
       ) : null}
       {image.usb_boot === false ? <p className="notice">{text.dvdOnly}</p> : null}
       {image.note && image.usb_boot !== false ? (

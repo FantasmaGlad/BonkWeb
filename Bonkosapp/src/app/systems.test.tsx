@@ -77,7 +77,7 @@ describe("systems", () => {
     const button = within(page).queryByRole("link", { name: "Open in Bonk" });
     if (bonkLink("u26", RELEASE.version, DEEP_LINK)) {
       expect(button?.getAttribute("href")).toBe("bonk://install/u26");
-      expect(read()).toContain("Not yet tried from a browser");
+      expect(read()).toContain(`Needs Bonk ${DEEP_LINK.since} or later.`);
     } else {
       expect(button).toBeNull();
     }

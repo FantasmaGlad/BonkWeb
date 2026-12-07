@@ -54,7 +54,6 @@ export const en = {
     stats: (systems: number, images: number) => `${systems} systems, ${images} images`,
     status: {
       real: "Tried on real drives.",
-      ci: "Tested in continuous integration, not yet on a real drive.",
       shared:
         "Sees a USB drive once it is enabled for Linux in the ChromeOS settings (Linux development environment, Manage USB devices).",
       untested: "Not yet tried on this device.",
@@ -169,8 +168,7 @@ export const en = {
     version: "Version",
     standard: "Standard",
     openInBonk: "Open in Bonk",
-    linkUntested: (since: string) =>
-      `Needs Bonk ${since} or later. Not yet tried from a browser on Windows, macOS and Android.`,
+    linkSince: (since: string) => `Needs Bonk ${since} or later.`,
     getBonk: "Bonk is not installed? Get it",
     needsBonk: "Get Bonk to write it",
     downloadImage: "Download the image",
