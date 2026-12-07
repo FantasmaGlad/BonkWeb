@@ -56,7 +56,6 @@ export const summarize = (catalog: Catalog): SystemSummary[] =>
 
 export type CatalogFigures = { systems: number; images: number };
 
-/** The counts every page states: the systems listed, and their images. */
 export const figuresOf = (systems: readonly SystemSummary[]): CatalogFigures => ({
   systems: systems.length,
   images: systems.reduce((total, system) => total + system.images.length, 0),

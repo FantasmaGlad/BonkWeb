@@ -1,6 +1,7 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { PACKAGE_MANAGERS } from "../data/packageManagers";
+import { OS_GROUPS } from "../data/platforms";
 import { APPS, CLIS, RELEASE } from "../data/releases";
 import { open, prepareAppTests, violations } from "../test/app";
 import { browseAs, UBUNTU_FIREFOX } from "../test/fixtures";
@@ -22,16 +23,14 @@ describe("download and commands", () => {
     expect(await violations(container)).toEqual([]);
   });
 
-  it("says what was tried on a real drive", () => {
+  it("shows every system as tested on real hardware", () => {
     open("/install/");
     const heading = (name: string) =>
       screen.getByRole("heading", { level: 3, name }).parentElement?.textContent ?? "";
-    expect(heading("Linux")).toContain("Tried on real drives.");
-    expect(heading("Windows 10+")).toContain("Tried on real drives.");
-    expect(heading("macOS 12+")).toContain("Tried on real drives.");
+    for (const group of OS_GROUPS) {
+      expect(heading(group.name)).toContain("Tested on real hardware.");
+    }
     expect(heading("macOS 12+")).toContain("the command line comes from Homebrew or the script");
-    expect(heading("Android 8+")).toContain("Tried on real drives.");
-    expect(heading("Android 8+")).toContain("Tried on five phones.");
     fireEvent.click(screen.getByRole("tab", { name: "Chromebook" }));
     expect(document.body.textContent).toContain(
       "once it is enabled for Linux in the ChromeOS settings",

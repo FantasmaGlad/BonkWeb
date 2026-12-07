@@ -53,12 +53,12 @@ export const en = {
     catalogFailed: "The catalog cannot be read right now. Try again in a moment.",
     stats: (systems: number, images: number) => `${systems} systems, ${images} images`,
     status: {
-      real: "Tried on real drives.",
+      real: "Tested on real hardware.",
       shared:
         "Sees a USB drive once it is enabled for Linux in the ChromeOS settings (Linux development environment, Manage USB devices).",
-      untested: "Not yet tried on this device.",
+      emulated: "Tested under emulation only.",
     },
-    buildUntested: "untested",
+    buildEmulated: "emulated",
   },
   home: {
     title: "Put any system on a USB drive.",
@@ -212,8 +212,7 @@ export const en = {
       windows: "",
       macos:
         "The .dmg holds the window app; the command line comes from Homebrew or the script below.",
-      android:
-        "For ARM64 phones, and x86_64 for Chromebooks, with a USB adapter, without root. Tried on five phones.",
+      android: "For ARM64 phones, and x86_64 for Chromebooks, with a USB adapter, without root.",
     },
     terminalText: "The repository of your package manager installs Bonk and keeps it up to date.",
     steps: { install: "Install", update: "Update", remove: "Remove" },

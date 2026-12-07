@@ -72,7 +72,6 @@ export function SystemMenu({
   );
 }
 
-/** Closes on a pointer press outside `root` or on Escape. */
 function useDismiss(
   open: boolean,
   root: RefObject<HTMLDivElement | null>,

@@ -33,7 +33,7 @@ const distroOf = (agent: string): Distro | undefined => {
   return names.find(([name]) => name.test(agent))?.[1];
 };
 
-/** A phone or tablet Bonk does not run on: the visitor is choosing for another machine. */
+/** iPhone, iPad and ChromeOS get no suggested download: the visitor is choosing for another machine. */
 export const isOtherDevice = (agent: string): boolean => /iphone|ipad|cros/i.test(agent);
 
 const osOf = (agent: string): Machine["os"] =>

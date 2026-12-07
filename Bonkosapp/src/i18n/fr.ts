@@ -54,12 +54,12 @@ export const fr: Dictionary = {
     catalogFailed: "Le catalogue ne peut pas être lu pour le moment. Réessayez dans un instant.",
     stats: (systems, images) => `${systems} systèmes, ${images} images`,
     status: {
-      real: "Essayé sur de vraies clés.",
+      real: "Essayé sur du matériel réel.",
       shared:
         "Voit une clé USB une fois celle-ci activée pour Linux dans les paramètres de ChromeOS (environnement de développement Linux, Gérer les périphériques USB).",
-      untested: "Pas encore essayé sur cet appareil.",
+      emulated: "Essayé sous émulation seulement.",
     },
-    buildUntested: "non essayé",
+    buildEmulated: "émulé",
   },
   home: {
     title: "Mettez n'importe quel système sur une clé USB.",
@@ -228,7 +228,7 @@ export const fr: Dictionary = {
       macos:
         "Le .dmg contient l'application avec sa fenêtre ; la ligne de commande vient de Homebrew ou du script ci-dessous.",
       android:
-        "Pour les téléphones ARM64, et x86_64 pour les Chromebooks, avec un adaptateur USB, sans root. Essayée sur cinq téléphones.",
+        "Pour les téléphones ARM64, et x86_64 pour les Chromebooks, avec un adaptateur USB, sans root.",
     },
     terminalText: "Le dépôt de votre gestionnaire de paquets installe Bonk et le tient à jour.",
     steps: { install: "Installer", update: "Mettre à jour", remove: "Retirer" },

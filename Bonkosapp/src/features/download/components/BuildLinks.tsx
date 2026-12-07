@@ -42,7 +42,9 @@ export function BuildLinks({
             </a>{" "}
             <small>
               {sizeLabel(build.size, language)}
-              {build.status === "untested" ? `, ${text.common.buildUntested}` : ""}
+              {build.status === "emulated" ? (
+                <span title={text.common.status.emulated}>{`, ${text.common.buildEmulated}`}</span>
+              ) : null}
             </small>
           </span>
         ))}
