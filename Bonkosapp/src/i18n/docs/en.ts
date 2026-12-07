@@ -64,7 +64,7 @@ export const guidesEn: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "A file or an https:// address works too; the format is detected from the content: .img, .iso, .gz, .xz, .zst. Give the published hash with `--sha256`, or the publisher's checksum file with `--sha256-file`.",
+        text: "A file or an https:// address works too; the format is detected from the content: .img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk. Give the published hash with `--sha256`, or the publisher's checksum file with `--sha256-file`.",
       },
       { kind: "command", value: "bonk disk write <DISK> ubuntu.iso --sha256 <HEX> --yes" },
       {
