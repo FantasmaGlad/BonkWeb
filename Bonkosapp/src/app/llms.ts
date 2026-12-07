@@ -10,13 +10,15 @@ import {
 } from "../data/links";
 import { SCRIPTS } from "../data/packageManagers";
 import { OS_GROUPS } from "../data/platforms";
+import { PROCESSORS } from "../data/processors";
 import type { Dictionary } from "../i18n/en";
+import { processorSummary } from "../shared/lib/processor";
 import { figuresOf, summarize } from "../shared/lib/summary";
 import type { Catalog } from "../types/catalog";
 import type { CommandSet } from "../types/command";
 import type { Guide, GuideBlock } from "../types/guide";
 import type { Release } from "../types/release";
-import { PATHS } from "./routes";
+import { PATHS, processorPath } from "./routes";
 
 export type LlmsSources = {
   text: Dictionary;
@@ -73,6 +75,14 @@ const install = ({ text }: LlmsSources): string[] => [
   "## Install",
   "",
   link(text.nav.download, `${SITE}${PATHS.download}`, text.descriptions.download),
+  ...PROCESSORS.map((processor) =>
+    link(
+      text.processors.heading(text.processors.names[processor.arch]),
+      `${SITE}${processorPath(processor)}`,
+      processorSummary(text, processor),
+    ),
+  ),
+  link(text.nav.releases, `${SITE}${PATHS.releases}`, text.descriptions.releases),
   link(text.footer.packages, PACKAGES, text.install.sectionTexts.terminal),
   link(text.footer.releases, RELEASES),
   `- ${text.install.unix}, ${SCRIPT_NOTE}: \`${SCRIPTS.unix.install}\``,

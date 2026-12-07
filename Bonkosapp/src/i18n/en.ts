@@ -7,6 +7,9 @@ export const en = {
     marketplace: "Bonk: systems",
     docs: "Bonk: guide",
     download: "Bonk: download and commands",
+    releases: "Bonk: versions",
+    processor: (name: string) => `Bonk for ${name} processors: download`,
+    release: (version: string) => `Bonk ${version}: downloads`,
   },
   descriptions: {
     home: "Bonk writes Linux, BSD and Windows installation images to USB drives, from each publisher's own files checked by SHA-256. MIT licence; Linux, Windows, macOS and Android.",
@@ -14,6 +17,12 @@ export const en = {
       `Official links and SHA-256 hashes of ${images} images of ${systems} systems, read every day from each publisher.`,
     docs: "How to write a bootable drive with Bonk, in the window or on the command line, check it, and what to do when something goes wrong.",
     download: "Bonk packages for Linux, Windows, macOS and Android, and its commands.",
+    releases:
+      "Every published version of Bonk, with its files for Linux, Windows, macOS and Android by processor.",
+    processor: (name: string, systems: string) =>
+      `Bonk for ${name} processors: the window and the command line for ${systems}.`,
+    release: (version: string) =>
+      `Files of Bonk ${version} by system and processor, with its release notes and checksums.`,
   },
   breadcrumb: "Breadcrumb",
   skip: "Skip to content",
@@ -23,6 +32,7 @@ export const en = {
     docs: "Guide",
     download: "Download",
     downloadMore: " and commands",
+    releases: "Versions",
     gitlab: "Backup copy on GitLab",
     github: "Source code on GitHub",
   },
@@ -36,6 +46,7 @@ export const en = {
     docs: "Guide",
     download: "Download",
     commands: "Commands",
+    versions: "Versions",
     source: "Source code",
     mirror: "Backup copy on GitLab",
     collaboration: "Project documentation",
@@ -189,6 +200,35 @@ export const en = {
     contents: "Contents",
     guides: guidesEn,
   },
+  processors: {
+    nav: "Processors",
+    detected: "yours",
+    heading: (name: string) => `Bonk for ${name} processors`,
+    names: {
+      x86_64: "64-bit x86 (x86_64, AMD64)",
+      aarch64: "ARM64 (AArch64)",
+      i686: "32-bit x86 (i686, i386)",
+      riscv64: "RISC-V (riscv64)",
+    },
+    notes: {
+      x86_64: "",
+      aarch64: "",
+      i686: "Needs a processor with SSE2.",
+      riscv64: "",
+    },
+    managers: "The package managers and the install script choose the processor themselves:",
+  },
+  releases: {
+    title: "Versions",
+    intro: "Every published version, with its files by system and processor.",
+    all: "every version",
+    latest: "latest",
+    files: (count: number) => `${count} files`,
+    notes: "Release notes",
+    neighbours: "Other versions",
+    older: "Older",
+    newer: "Newer",
+  },
   install: {
     title: "Download and commands",
     intro: (version: string, date: string) => `Bonk ${version}, published on ${date}.`,
@@ -210,7 +250,7 @@ export const en = {
       linux: "",
       windows: "",
       macos:
-        "The .dmg holds the window app; the command line comes from Homebrew or the script below.",
+        "The .dmg holds the window app; the command line comes from Homebrew or the install script.",
       android: "For ARM64 phones, and x86_64 for Chromebooks, with a USB adapter, without root.",
     },
     terminalText: "The repository of your package manager installs Bonk and keeps it up to date.",

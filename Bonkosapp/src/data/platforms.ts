@@ -1,3 +1,4 @@
+import type { Arch } from "../types/machine";
 import type { BuildArch, OsGroup, PlatformDefinition } from "../types/release";
 
 export const OS_GROUPS: readonly OsGroup[] = [
@@ -15,7 +16,10 @@ export const ARCH_LABELS: Record<BuildArch, string> = {
   universal: "Universal",
 };
 
-/** `{version}` is replaced by the latest release; a file the release lacks is not offered. */
+/** The processors a macOS universal binary holds. */
+export const UNIVERSAL: readonly Arch[] = ["x86_64", "aarch64"];
+
+/** `{version}` is replaced by the version of the release; a file the release lacks is not offered. */
 export const APP_PLATFORMS: readonly PlatformDefinition[] = [
   {
     id: "linux-deb",

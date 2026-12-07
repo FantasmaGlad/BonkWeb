@@ -30,7 +30,9 @@ describe("download and commands", () => {
     for (const group of OS_GROUPS) {
       expect(heading(group.name)).toContain("Tested on real hardware.");
     }
-    expect(heading("macOS 12+")).toContain("the command line comes from Homebrew or the script");
+    expect(heading("macOS 12+")).toContain(
+      "the command line comes from Homebrew or the install script",
+    );
     fireEvent.click(screen.getByRole("tab", { name: "Chromebook" }));
     expect(document.body.textContent).toContain(
       "once it is enabled for Linux in the ChromeOS settings",

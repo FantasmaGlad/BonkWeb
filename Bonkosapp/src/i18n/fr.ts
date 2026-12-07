@@ -8,6 +8,9 @@ export const fr: Dictionary = {
     marketplace: "Bonk : systèmes",
     docs: "Bonk : guide",
     download: "Bonk : téléchargement et commandes",
+    releases: "Bonk : versions",
+    processor: (name) => `Bonk pour processeurs ${name} : téléchargement`,
+    release: (version) => `Bonk ${version} : téléchargements`,
   },
   descriptions: {
     home: "Bonk écrit sur clé USB les images d'installation Linux, BSD et Windows, depuis les fichiers de chaque éditeur contrôlés par SHA-256. Licence MIT ; Linux, Windows, macOS et Android.",
@@ -15,6 +18,12 @@ export const fr: Dictionary = {
       `Liens officiels et empreintes SHA-256 de ${images} images de ${systems} systèmes, relus chaque jour chez chaque éditeur.`,
     docs: "Écrire une clé amorçable avec Bonk, dans la fenêtre ou en ligne de commande, la vérifier, et que faire en cas de problème.",
     download: "Paquets de Bonk pour Linux, Windows, macOS et Android, et ses commandes.",
+    releases:
+      "Toutes les versions publiées de Bonk, avec leurs fichiers pour Linux, Windows, macOS et Android par processeur.",
+    processor: (name, systems) =>
+      `Bonk pour les processeurs ${name} : la fenêtre et la ligne de commande pour ${systems}.`,
+    release: (version) =>
+      `Fichiers de Bonk ${version} par système et par processeur, avec ses notes de version et ses empreintes.`,
   },
   breadcrumb: "Fil d'Ariane",
   skip: "Aller au contenu",
@@ -24,6 +33,7 @@ export const fr: Dictionary = {
     docs: "Guide",
     download: "Télécharger",
     downloadMore: " et commandes",
+    releases: "Versions",
     gitlab: "Copie de secours sur GitLab",
     github: "Code source sur GitHub",
   },
@@ -37,6 +47,7 @@ export const fr: Dictionary = {
     docs: "Guide",
     download: "Télécharger",
     commands: "Commandes",
+    versions: "Versions",
     source: "Code source",
     mirror: "Copie de secours sur GitLab",
     collaboration: "Documentation du projet",
@@ -205,6 +216,36 @@ export const fr: Dictionary = {
     contents: "Sommaire",
     guides: guidesFr,
   },
+  processors: {
+    nav: "Processeurs",
+    detected: "le vôtre",
+    heading: (name) => `Bonk pour les processeurs ${name}`,
+    names: {
+      x86_64: "x86 64 bits (x86_64, AMD64)",
+      aarch64: "ARM64 (AArch64)",
+      i686: "x86 32 bits (i686, i386)",
+      riscv64: "RISC-V (riscv64)",
+    },
+    notes: {
+      x86_64: "",
+      aarch64: "",
+      i686: "Demande un processeur avec SSE2.",
+      riscv64: "",
+    },
+    managers:
+      "Les gestionnaires de paquets et le script d'installation choisissent eux-mêmes le processeur :",
+  },
+  releases: {
+    title: "Versions",
+    intro: "Toutes les versions publiées, avec leurs fichiers par système et par processeur.",
+    all: "toutes les versions",
+    latest: "dernière",
+    files: (count) => `${count} fichiers`,
+    notes: "Notes de version",
+    neighbours: "Autres versions",
+    older: "Plus ancienne",
+    newer: "Plus récente",
+  },
   install: {
     title: "Télécharger et commandes",
     intro: (version, date) => `Bonk ${version}, publié le ${date}.`,
@@ -226,7 +267,7 @@ export const fr: Dictionary = {
       linux: "",
       windows: "",
       macos:
-        "Le .dmg contient l'application avec sa fenêtre ; la ligne de commande vient de Homebrew ou du script ci-dessous.",
+        "Le .dmg contient l'application avec sa fenêtre ; la ligne de commande vient de Homebrew ou du script d'installation.",
       android:
         "Pour les téléphones ARM64, et x86_64 pour les Chromebooks, avec un adaptateur USB, sans root.",
     },

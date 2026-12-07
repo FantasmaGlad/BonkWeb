@@ -26,6 +26,7 @@ const COLUMNS: readonly { title: keyof FooterText; links: readonly FooterLink[] 
       { href: PATHS.docs, label: "docs", internal: true },
       { href: PATHS.download, label: "download", internal: true },
       { href: `${PATHS.download}#${COMMANDS_ANCHOR}`, label: "commands", internal: true },
+      { href: PATHS.releases, label: "versions", internal: true },
     ],
   },
   {

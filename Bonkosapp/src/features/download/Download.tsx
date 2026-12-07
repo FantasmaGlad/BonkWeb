@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { COMMANDS_ANCHOR, PATHS } from "../../app/routes";
 import { MIRROR_RELEASES, RELEASES } from "../../data/links";
-import { RELEASE } from "../../data/releases";
+import { APPS, RELEASE } from "../../data/releases";
 import { useLanguage, useText } from "../../i18n/I18nProvider";
+import { Link } from "../../router/Link";
 import { Breadcrumb } from "../../shared/components/Breadcrumb";
 import { FirstScreen } from "../../shared/components/FirstScreen";
 import { useOsDetection } from "../../shared/hooks/useOsDetection";
@@ -10,6 +11,7 @@ import { dateLabel } from "../../shared/lib/format";
 import { AppDownloads } from "./components/AppDownloads";
 import { CliOnly } from "./components/CliOnly";
 import { CommandReference } from "./components/CommandReference";
+import { ProcessorNav } from "./components/ProcessorNav";
 import { TerminalInstall } from "./components/TerminalInstall";
 import styles from "./Download.module.css";
 
@@ -39,7 +41,8 @@ export function Download() {
         <p className="lead">
           {text.intro(RELEASE.version, dateLabel(RELEASE.published, language))}{" "}
           <a href={RELEASES}>{all.footer.releases}</a>,{" "}
-          <a href={MIRROR_RELEASES}>{all.footer.mirrorReleases}</a>
+          <a href={MIRROR_RELEASES}>{all.footer.mirrorReleases}</a>,{" "}
+          <Link to={PATHS.releases}>{all.releases.all}</Link>
         </p>
         <nav aria-label={text.title}>
           <ul className={styles.contents}>
@@ -55,7 +58,8 @@ export function Download() {
         </nav>
       </FirstScreen>
       <Section section="apps" description={text.appsText}>
-        <AppDownloads arch={machine.arch} />
+        <ProcessorNav detected={machine.arch} />
+        <AppDownloads platforms={APPS} arch={machine.arch} />
       </Section>
       <Section section="terminal" description={text.terminalText}>
         <TerminalInstall machine={machine} />

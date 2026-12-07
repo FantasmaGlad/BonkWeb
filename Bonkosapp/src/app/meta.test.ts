@@ -9,7 +9,7 @@ const structured = (head: string) =>
 
 describe("head of prerendered pages", () => {
   it("describes the Systems page by the catalog figures, at its canonical address", () => {
-    const head = headFor(en, "marketplace", CATALOG, FACTS);
+    const head = headFor(en, { view: "marketplace" }, CATALOG, FACTS);
     expect(head).toContain("of 9 images of 4 systems, read every day");
     expect(head).toContain('<link rel="canonical" href="https://bonk-os.app/images/" />');
     expect(structured(head)["@type"]).toBe("BreadcrumbList");
@@ -17,20 +17,40 @@ describe("head of prerendered pages", () => {
   });
 
   it("gives only verifiable facts about the app", () => {
-    const app = structured(headFor(en, "home", null, FACTS));
+    const app = structured(headFor(en, { view: "home" }, null, FACTS));
     expect(app).toMatchObject({ "@type": "SoftwareApplication", softwareVersion: "0.1.0" });
     expect(Object.keys(app)).not.toContain("aggregateRating");
     expect(Object.keys(app)).not.toContain("offers");
   });
 
+  it("gives a processor and a version their own title, address and trail", () => {
+    const processor = headFor(
+      en,
+      { view: "processor", processor: { arch: "i686", slug: "x86" } },
+      null,
+      FACTS,
+    );
+    expect(processor).toContain(
+      "<title>Bonk for 32-bit x86 (i686, i386) processors: download</title>",
+    );
+    expect(processor).toContain('<link rel="canonical" href="https://bonk-os.app/install/x86/" />');
+    expect(processor).toContain("Needs a processor with SSE2.");
+    expect(
+      structured(processor).itemListElement.map((step: { name: string }) => step.name),
+    ).toEqual(["Bonk", "Download and commands", "x86"]);
+    const release = headFor(en, { view: "release", version: "0.1.8" }, null, FACTS);
+    expect(release).toContain("<title>Bonk 0.1.8: downloads</title>");
+    expect(structured(release).itemListElement[2].item).toBe("https://bonk-os.app/releases/0.1.8/");
+  });
+
   it("escapes the text and works without a catalog", () => {
     const head = headFor(
       { ...en, titles: { ...en.titles, download: 'a "b" <c>' } },
-      "download",
+      { view: "download" },
       null,
       FACTS,
     );
     expect(head).toContain("<title>a &quot;b&quot; &lt;c&gt;</title>");
-    expect(headFor(en, "marketplace", null, FACTS)).toContain('content="Bonk: systems"');
+    expect(headFor(en, { view: "marketplace" }, null, FACTS)).toContain('content="Bonk: systems"');
   });
 });

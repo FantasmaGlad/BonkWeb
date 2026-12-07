@@ -1,36 +1,71 @@
 import { SITE } from "../data/links";
-import { OS_GROUPS } from "../data/platforms";
+import { ARCH_LABELS, OS_GROUPS } from "../data/platforms";
 import type { Dictionary } from "../i18n/en";
+import { processorSummary } from "../shared/lib/processor";
 import { figuresOf, summarize } from "../shared/lib/summary";
 import type { Catalog } from "../types/catalog";
-import { PATHS, type View } from "./routes";
+import { PATHS, pathOf, type Route } from "./routes";
 
 const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 type Facts = { version: string; source: string };
+type Step = { name: string; path: string };
 
-const description = (text: Dictionary, view: View, catalog: Catalog | null): string => {
-  if (view !== "marketplace") {
-    return text.descriptions[view];
+export const titleOf = (text: Dictionary, route: Route): string => {
+  switch (route.view) {
+    case "processor":
+      return text.titles.processor(text.processors.names[route.processor.arch]);
+    case "release":
+      return text.titles.release(route.version);
+    default:
+      return text.titles[route.view];
   }
-  if (!catalog) {
-    return text.titles.marketplace;
-  }
-  const { systems, images } = figuresOf(summarize(catalog));
-  return text.descriptions.marketplace(systems, images);
 };
 
-const trailName = (text: Dictionary, view: Exclude<View, "home">): string =>
-  ({
-    marketplace: text.nav.systems,
-    docs: text.nav.docs,
-    download: `${text.nav.download}${text.nav.downloadMore}`,
-  })[view];
+const description = (text: Dictionary, route: Route, catalog: Catalog | null): string => {
+  switch (route.view) {
+    case "processor":
+      return processorSummary(text, route.processor);
+    case "release":
+      return text.descriptions.release(route.version);
+    case "marketplace": {
+      if (!catalog) {
+        return text.titles.marketplace;
+      }
+      const { systems, images } = figuresOf(summarize(catalog));
+      return text.descriptions.marketplace(systems, images);
+    }
+    default:
+      return text.descriptions[route.view];
+  }
+};
+
+const trail = (text: Dictionary, route: Route): Step[] => {
+  const install = { name: `${text.nav.download}${text.nav.downloadMore}`, path: PATHS.download };
+  const releases = { name: text.nav.releases, path: PATHS.releases };
+  const page = pathOf(route);
+  switch (route.view) {
+    case "home":
+      return [];
+    case "marketplace":
+      return [{ name: text.nav.systems, path: page }];
+    case "docs":
+      return [{ name: text.nav.docs, path: page }];
+    case "download":
+      return [install];
+    case "processor":
+      return [install, { name: ARCH_LABELS[route.processor.arch], path: page }];
+    case "releases":
+      return [releases];
+    case "release":
+      return [releases, { name: `Bonk ${route.version}`, path: page }];
+  }
+};
 
 /** Structured data limited to what the page states: the application on the home page, the trail elsewhere. */
-const structured = (text: Dictionary, view: View, summary: string, facts: Facts): object =>
-  view === "home"
+const structured = (text: Dictionary, route: Route, summary: string, facts: Facts): object =>
+  route.view === "home"
     ? {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
@@ -47,34 +82,34 @@ const structured = (text: Dictionary, view: View, summary: string, facts: Facts)
     : {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Bonk", item: `${SITE}/` },
-          {
+        itemListElement: [{ name: "Bonk", path: PATHS.home }, ...trail(text, route)].map(
+          (step, index) => ({
             "@type": "ListItem",
-            position: 2,
-            name: trailName(text, view),
-            item: `${SITE}${PATHS[view]}`,
-          },
-        ],
+            position: index + 1,
+            name: step.name,
+            item: `${SITE}${step.path}`,
+          }),
+        ),
       };
 
 /** The head of a prerendered page: what search engines and link previews read without running scripts. */
 export const headFor = (
   text: Dictionary,
-  view: View,
+  route: Route,
   catalog: Catalog | null,
   facts: Facts,
 ): string => {
-  const url = `${SITE}${PATHS[view]}`;
-  const summary = description(text, view, catalog);
-  const json = JSON.stringify(structured(text, view, summary, facts)).replace(/</g, "\\u003c");
+  const url = `${SITE}${pathOf(route)}`;
+  const title = escapeHtml(titleOf(text, route));
+  const summary = description(text, route, catalog);
+  const json = JSON.stringify(structured(text, route, summary, facts)).replace(/</g, "\\u003c");
   return [
-    `<title>${escapeHtml(text.titles[view])}</title>`,
+    `<title>${title}</title>`,
     `<meta name="description" content="${escapeHtml(summary)}" />`,
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Bonk" />`,
-    `<meta property="og:title" content="${escapeHtml(text.titles[view])}" />`,
+    `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${escapeHtml(summary)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${SITE}/logo.png" />`,
