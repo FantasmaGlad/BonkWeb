@@ -2,7 +2,6 @@ import type { Catalog, Term } from "../../types/catalog";
 
 export const distinct = (values: string[]): string[] => [...new Set(values)].sort();
 
-/** Desktops present in the catalog, in a stable order. */
 export const desktopsOf = (catalog: Catalog): string[] =>
   distinct(catalog.images.flatMap((image) => image.desktop ?? []));
 
