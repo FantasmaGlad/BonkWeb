@@ -20,7 +20,16 @@ export type BuildArch = Arch | "universal";
 /** real: tested on physical hardware; shared: sees a drive once it is shared with the environment in the system settings; emulated: run under emulation only. */
 type Status = "real" | "shared" | "emulated";
 
-type BuildTemplate = { arch: BuildArch; format: string; file: string; status?: Status };
+/** The Macs a build is for, when one system holds several. */
+export type MacHost = "intel" | "appleSilicon";
+
+type BuildTemplate = {
+  arch: BuildArch;
+  format: string;
+  file: string;
+  status?: Status;
+  host?: MacHost;
+};
 
 export type PlatformDefinition = {
   id: string;
@@ -41,6 +50,7 @@ export type Build = {
   size: number;
   sha256: string;
   status?: Status | undefined;
+  host?: MacHost | undefined;
 };
 
 export type Platform = Omit<PlatformDefinition, "builds"> & { builds: Build[] };

@@ -12,7 +12,7 @@ export const resolvePlatforms = (
   definitions
     .map((definition) => ({
       ...definition,
-      builds: definition.builds.flatMap(({ arch, format, file, status }) => {
+      builds: definition.builds.flatMap(({ arch, format, file, status, host }) => {
         const name = file.replaceAll("{version}", release.version);
         const asset = release.assets.find((candidate) => candidate.name === name);
         return asset
@@ -25,6 +25,7 @@ export const resolvePlatforms = (
                 size: asset.size,
                 sha256: asset.sha256,
                 status,
+                host,
               },
             ]
           : [];

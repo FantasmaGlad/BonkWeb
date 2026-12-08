@@ -38,6 +38,7 @@ export function SystemMenu({
       key={choice.id}
       logos={choice.platform.logos}
       name={
+        (choice.build.host && text.install.macHost[choice.build.host]) ??
         choice.platform.name ??
         (choice.platform.distros ? text.install.anyDistribution : group?.name)
       }
