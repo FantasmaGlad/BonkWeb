@@ -1,213 +1,278 @@
 {
-  "version": "0.1.0",
-  "tag": "v0.1.0",
-  "published": "2026-11-18",
-  "base": "https://github.com/FantasmaGlad/Bonk/releases/download/v0.1.0",
+  "version": "0.1.12",
+  "tag": "v0.1.12",
+  "published": "2026-12-07",
+  "base": "https://github.com/FantasmaGlad/Bonk/releases/download/v0.1.12",
   "assets": [
     {
-      "name": "bonk_0.1.0-1_amd64.deb",
-      "size": 7108044,
-      "sha256": "f1f4f79d240993fb50ccbe2c59f69c3d1df99b10a4e4341b844b3050f566ddbb"
+      "name": "bonk_0.1.12-1_amd64.deb",
+      "size": 7531604,
+      "sha256": "af789210ae37f36762955a0b00cfd44f47fb02b656ffa2134ffd5884f9c9ab8c"
     },
     {
-      "name": "bonk_0.1.0-1_arm64.deb",
-      "size": 6328356,
-      "sha256": "895b7c58de82bbb77b5255083c794ed7e1b08fe42aa0548010a252981fe0fd6a"
+      "name": "bonk_0.1.12-1_arm64.deb",
+      "size": 6641976,
+      "sha256": "653cf913537d9a37ca58061cc0853dd645f9833c1056650751ced18f47dda8d5"
     },
     {
-      "name": "bonk-0.1.0-1-x86_64.pkg.tar.zst",
-      "size": 9637694,
-      "sha256": "81a062974ccc29cef5e9600928b3755db5b5fb8a5d37151f37c703e0f09e928f"
+      "name": "bonk_0.1.12-1_i386.deb",
+      "size": 7936188,
+      "sha256": "a329b56025df01c371673a59596d2d9044502d5d511257f33e9acef253437a98"
     },
     {
-      "name": "bonk-0.1.0-1.aarch64.rpm",
-      "size": 7306677,
-      "sha256": "17b19859506f6a7ad5199bc56b63a4e655c5bf26651e6ffafd7f4210fb399f83"
+      "name": "bonk_0.1.12-1_riscv64.deb",
+      "size": 7316072,
+      "sha256": "31fdc7d60e72cf5ae8bdf670b24017360fa9a0841d1ae932edfb4bb3ad6823b5"
     },
     {
-      "name": "bonk-0.1.0-1.x86_64.rpm",
-      "size": 7699421,
-      "sha256": "c4f1d2ac2848e9eeada1d5db43b7f5025ca4e2099ca0cd16b606430c8a52d1d3"
+      "name": "bonk-0.1.12-1-aarch64.pkg.tar.zst",
+      "size": 9689089,
+      "sha256": "6ae871a53adf96d652b499b0da68b175fae228de2e73534c6575455e167f30fc"
     },
     {
-      "name": "bonk-0.1.0-android-arm64.apk",
-      "size": 3713706,
-      "sha256": "5f095250f01add484de93760fc03e6537e4542ba38a73c15b8ba5e4c31753d1c"
+      "name": "bonk-0.1.12-1-pentium4.pkg.tar.zst",
+      "size": 10698974,
+      "sha256": "7861fca1bf81959656917aa6e5d761012a7c24caac6ec49e58327e573185546a"
     },
     {
-      "name": "bonk-0.1.0-android-x86_64.apk",
-      "size": 4008636,
-      "sha256": "b4db660a50ec40bc66dd2da294163ab9c75c48f9864faf55774e1fae1570fd9d"
+      "name": "bonk-0.1.12-1-x86_64.pkg.tar.zst",
+      "size": 10239225,
+      "sha256": "edbba922275f11d6863be9c013c9763d2ec27b6c18aff668969f46e194b15a70"
     },
     {
-      "name": "bonk-0.1.0-linux-aarch64.tar.gz",
-      "size": 9357468,
-      "sha256": "b53e41dc52eb6567064b5c61591af3c8b99b95fb7b0e89c705249975da831edd"
+      "name": "bonk-0.1.12-1.aarch64.rpm",
+      "size": 7697382,
+      "sha256": "e2580b31efffa582e4c3d5530a20cc211052c93eacbb83a918ec84ddba491f19"
     },
     {
-      "name": "bonk-0.1.0-linux-i686.tar.gz",
-      "size": 10319371,
-      "sha256": "0b8a833added980ba585106b951f4a0b34211d7e58ead6929b455ec6d52a7803"
+      "name": "bonk-0.1.12-1.i686.rpm",
+      "size": 8573718,
+      "sha256": "0f73fe4efe91378c40ef271f4053bbb9e4810fa2b5206e1895ef898ef8076d0e"
     },
     {
-      "name": "bonk-0.1.0-linux-x86_64.tar.gz",
-      "size": 9930164,
-      "sha256": "b77c406a483b5a6a4c9a43d89f4646b93bbd8953c2cb0ee415a5961698839845"
+      "name": "bonk-0.1.12-1.riscv64.rpm",
+      "size": 8201182,
+      "sha256": "b4554bbd87f543226d093f4af98d8a0df8110e068b586fcc5f9ce889a1ed9051"
     },
     {
-      "name": "bonk-0.1.0-macos-aarch64.tar.gz",
-      "size": 6878631,
-      "sha256": "b824e1a10933e168bcffda06988d1608c338b37ee2e901a0d6a88ce4c859ea29"
+      "name": "bonk-0.1.12-1.x86_64.rpm",
+      "size": 8151092,
+      "sha256": "01d631c5b793e1f6af0254b62274c3fcc0a01af014fefb2434ec3963a361a496"
     },
     {
-      "name": "bonk-0.1.0-macos-universal.dmg",
-      "size": 16475037,
-      "sha256": "2d89e91ea4bfd3c936b35f9f001bdc7fc075b6c774e38e881f15d734071f76a5"
+      "name": "bonk-0.1.12-android-arm64.apk",
+      "size": 6178466,
+      "sha256": "3d6fec7c4a16d8c46a03b90b17c0d05beba9eb51222d6ed3235d1fdb5a3b2a51"
     },
     {
-      "name": "bonk-0.1.0-macos-universal.tar.gz",
-      "size": 14116246,
-      "sha256": "f4217bbf95ed15d4b8fa8ff2578c8f9743d3bc345ffdc4f59ab9ca27aadeb543"
+      "name": "bonk-0.1.12-android-x86_64.apk",
+      "size": 6811180,
+      "sha256": "fbe4b87ccda1de7201491ff528ef3fa2007948174e366bd1e48251508473832b"
     },
     {
-      "name": "bonk-0.1.0-macos-x86_64.tar.gz",
-      "size": 7239004,
-      "sha256": "32c4ccd4dabf4948044f2771c8c90099de4c774793f5bcb72cd0bd5f13c6b42c"
+      "name": "bonk-0.1.12-linux-aarch64.tar.gz",
+      "size": 9950169,
+      "sha256": "ce81338f7ba5c621524ac3d2c531439df665163b948f92cd34a40c6100a33d23"
     },
     {
-      "name": "bonk-0.1.0-windows-aarch64-setup.exe",
-      "size": 7240937,
-      "sha256": "b7629bf3b19d7eeb632932f51b45065ac464e9fa25e3cc6cc1914747cc3d9ab6"
+      "name": "bonk-0.1.12-linux-i686.tar.gz",
+      "size": 11047008,
+      "sha256": "5033d378016096af4c94c916a0149521e2768de8e7e6081675a6248d2d5878c7"
     },
     {
-      "name": "bonk-0.1.0-windows-aarch64.exe",
-      "size": 18281984,
-      "sha256": "2ba40d21dc5d39a597ef6d5d42b45e6fec26e311ecd176471d317044a45d8bd7"
+      "name": "bonk-0.1.12-linux-riscv64.tar.gz",
+      "size": 10448505,
+      "sha256": "2ace3b72dff707f87f985aa73e99708667705445cfeaa505d57d0dd4b56b8146"
     },
     {
-      "name": "bonk-0.1.0-windows-aarch64.zip",
-      "size": 7416870,
-      "sha256": "33f0d6219bfd8544f7c32eb2380b4d5f1a99d08846f30492ca20f62ba92bc275"
+      "name": "bonk-0.1.12-linux-x86_64.tar.gz",
+      "size": 10606799,
+      "sha256": "e04bd6e97f47ab71080c927e1c2c9491388f66dadb66196a4482437dcbae5816"
     },
     {
-      "name": "bonk-0.1.0-windows-i686-setup.exe",
-      "size": 7224699,
-      "sha256": "02ae8e80c9fbd9a9817d0fcee9d69bedee5cf4ae64d2b46bee14469ccfc81bdd"
+      "name": "bonk-0.1.12-macos-aarch64.tar.gz",
+      "size": 7382022,
+      "sha256": "574a299cbd1ffc2fd71a9601b8f48c82d5d6409c98f4748bd8cb7df6c6f31269"
     },
     {
-      "name": "bonk-0.1.0-windows-i686.exe",
-      "size": 17179136,
-      "sha256": "9f0693169729c5afc1c37f88ee2b1f5de4730da17424d9d19c9ff562892a2fc6"
+      "name": "bonk-0.1.12-macos-universal.dmg",
+      "size": 17408156,
+      "sha256": "0eb2c54504fa87f8ad52513c87868723a278028ef95bf64a3f7f24fb108d8304"
     },
     {
-      "name": "bonk-0.1.0-windows-i686.zip",
-      "size": 7158572,
-      "sha256": "08c5ab50e6a7e8a72ae3f8682fa0163f6df3d83148fc8964f3c5f7a8501af64b"
+      "name": "bonk-0.1.12-macos-universal.tar.gz",
+      "size": 15192459,
+      "sha256": "78bc3b85c42c86242eeceb79fb5b1baa6e8306960421bf20cd711924bdc4f114"
     },
     {
-      "name": "bonk-0.1.0-windows-x86_64-setup.exe",
-      "size": 7645996,
-      "sha256": "f18f906ef9812a86181618af3be845b890257d866e4a7ee06d4fa7bc87ce9a72"
+      "name": "bonk-0.1.12-macos-x86_64.tar.gz",
+      "size": 7810890,
+      "sha256": "799984c9fdfad7c27c1cf838a741f2ba8c9b3c4fd11d4a858476f38d23abc97a"
     },
     {
-      "name": "bonk-0.1.0-windows-x86_64.exe",
-      "size": 20830720,
-      "sha256": "9364fa4b3ee724a57a1ea9521b1fff75397cf735aa3531c9c55a7b3fdee623b5"
+      "name": "bonk-0.1.12-windows-aarch64-setup.exe",
+      "size": 7596146,
+      "sha256": "e78c5f6de90bed9650a1156d1b6542b76e627735cdd5eff533bb23fefaa65eb3"
     },
     {
-      "name": "bonk-0.1.0-windows-x86_64.zip",
-      "size": 7870719,
-      "sha256": "d3b513ab50f812b591ed233f76fb7f1a59fda5ea41982106e8bb9147cbfde0f3"
+      "name": "bonk-0.1.12-windows-aarch64.exe",
+      "size": 19939840,
+      "sha256": "17dc2ae3069c09829c295edca31b7c1c6eb1aaead0b052075a49daad06b79414"
     },
     {
-      "name": "bonk-cli_0.1.0-1_amd64.deb",
-      "size": 2841632,
-      "sha256": "3e8134a21f33f511ea0b971c198a76f1ab002d234bc76a45a2ee5d90fd8262a0"
+      "name": "bonk-0.1.12-windows-aarch64.zip",
+      "size": 8021933,
+      "sha256": "48f50df53e21e83711cf16ddfbc4b79dc8e4becdde3459528af30073da758fe9"
     },
     {
-      "name": "bonk-cli_0.1.0-1_arm64.deb",
-      "size": 2700426,
-      "sha256": "fe34ae385d874b9163f27a412c447841da6d7e4d6789c1f1ab95a9b7fce570ff"
+      "name": "bonk-0.1.12-windows-i686-setup.exe",
+      "size": 7596525,
+      "sha256": "28aa164c853293573c06aafb5e1f1bdc16a36b0cc11cdb4e5b46be0193b70d0c"
     },
     {
-      "name": "bonk-cli_0.1.0-1_i386.deb",
-      "size": 2759002,
-      "sha256": "9314a98bc6566f972bf23dc612d0d0d561caaf3da3e9d1900b9c9a0b58477406"
+      "name": "bonk-0.1.12-windows-i686.exe",
+      "size": 18825216,
+      "sha256": "ea0dcad4e9fd03fdc6d5640d5ea4f1f7e501cd5f610f2a79b12358e9db50a6c4"
     },
     {
-      "name": "bonk-cli-0.1.0-1-x86_64.pkg.tar.zst",
-      "size": 3509144,
-      "sha256": "6b04c3b06978c6a1a7b66dbc5aba144a4093b7525abbb192468e34bcf0136244"
+      "name": "bonk-0.1.12-windows-i686.zip",
+      "size": 7819526,
+      "sha256": "5a55985c5f5138bba69b3a5bdec6c66fd1abf8b62ef0a59a755314c5d1674e5f"
     },
     {
-      "name": "bonk-cli-0.1.0-1.aarch64.rpm",
-      "size": 3474032,
-      "sha256": "4cccddd3748d91ee2a7934664f72c12e966f4b56b465955a8c5faca92868b7c5"
+      "name": "bonk-0.1.12-windows-x86_64-setup.exe",
+      "size": 8057049,
+      "sha256": "01da5bb196d51fd090f3c068dca548888b94d39aa9da6815c4836622b87b59f0"
     },
     {
-      "name": "bonk-cli-0.1.0-1.x86_64.rpm",
-      "size": 3722509,
-      "sha256": "c5a76411fbdaa2ff8277d63c2be299314885134970a3953a5606ab220be7ed9e"
+      "name": "bonk-0.1.12-windows-x86_64.exe",
+      "size": 22802432,
+      "sha256": "63daadba656190fe9aa32e0c10bfd759899f70660220881c322e17dea47e4d01"
     },
     {
-      "name": "bonk-cli-0.1.0-android-aarch64.tar.gz",
-      "size": 2688239,
-      "sha256": "eeaea24c8217c5fcf669b8ebe8657ee9591298a66182fa411d9286dda4a03e24"
+      "name": "bonk-0.1.12-windows-x86_64.zip",
+      "size": 8590311,
+      "sha256": "97146ced3d007bc4467e92185e15abfc7bb2a7881cab45a6a576f82eaf4ded01"
     },
     {
-      "name": "bonk-cli-0.1.0-android-x86_64.tar.gz",
-      "size": 2905159,
-      "sha256": "1637db2753c31cf85f9b011b509fd8ad02cf11dabc0891d81d3067a124eed7f6"
+      "name": "bonk-cli_0.1.12-1_amd64.deb",
+      "size": 3158496,
+      "sha256": "a3613f17b612238f73ba9e907b1c840bbca08a68166be2ef97d26555af3341d8"
     },
     {
-      "name": "bonk-cli-0.1.0-linux-aarch64.tar.gz",
-      "size": 3421393,
-      "sha256": "27f3b2b5d2e4504a041c43743b29dba5aabf58fe6202a401e35d17e423546e24"
+      "name": "bonk-cli_0.1.12-1_arm64.deb",
+      "size": 2989168,
+      "sha256": "497eeb6952e92485a765f98a320d8e1961a331d1c6c021eb752f11591d0bab6f"
     },
     {
-      "name": "bonk-cli-0.1.0-linux-i686.tar.gz",
-      "size": 3518521,
-      "sha256": "8e2a257d232cd686914868c9e963e2dd105ed5bd16cf69b4ddde7e3c58e68f91"
+      "name": "bonk-cli_0.1.12-1_i386.deb",
+      "size": 3098262,
+      "sha256": "69e9908d9ba305a36c2b37352626a3cab7158d55510d8c61f144e1cca8666729"
     },
     {
-      "name": "bonk-cli-0.1.0-linux-x86_64.tar.gz",
-      "size": 3681083,
-      "sha256": "716473b012ea01c219e4a177f352c080161cf3507b684323d7f7131e9d6a8694"
+      "name": "bonk-cli_0.1.12-1_riscv64.deb",
+      "size": 3029810,
+      "sha256": "d00fdd8e994cbc939ec28187eab291d98939cdb14ea338bdf780c029b4f80591"
     },
     {
-      "name": "bonk-cli-0.1.0-macos-aarch64.tar.gz",
-      "size": 2618244,
-      "sha256": "5b5686da603ace577df2e6b6402ffac4d4678176cd4ef68dcfdef41937bf8d37"
+      "name": "bonk-cli-0.1.12-1-aarch64.pkg.tar.zst",
+      "size": 3660052,
+      "sha256": "f25128bb3e87740db3014234b62d85a716178ae2a8a75a9058004545c347947b"
     },
     {
-      "name": "bonk-cli-0.1.0-macos-universal.tar.gz",
-      "size": 5425036,
-      "sha256": "a4744952e90c954a15c8151198c577cc6b1b6e86c6b2f4f38585fa4060d4b0a7"
+      "name": "bonk-cli-0.1.12-1-pentium4.pkg.tar.zst",
+      "size": 3812306,
+      "sha256": "b67af0df1ecf5ec5bc30585a6a5826c3ca3c4be0070f3aed730b98d439174da8"
     },
     {
-      "name": "bonk-cli-0.1.0-macos-x86_64.tar.gz",
-      "size": 2807297,
-      "sha256": "0edd33e8d9d38643ee79b4cddc274b509320536ee25fcca9ba35035eee3b9a5a"
+      "name": "bonk-cli-0.1.12-1-x86_64.pkg.tar.zst",
+      "size": 3918327,
+      "sha256": "d318eb391c880f5fa9b0da553aff46bd98b1534e8df4b47913c6c225354b96be"
     },
     {
-      "name": "bonk-cli-0.1.0-windows-aarch64.zip",
-      "size": 2664197,
-      "sha256": "68251327a09f5f963d2865d1e9125049393146ca2b8eda0935c51a65dcb36617"
+      "name": "bonk-cli-0.1.12-1.aarch64.rpm",
+      "size": 3892605,
+      "sha256": "c6d3f567c1fb8680bc15345f1375a49a00ceccc9f7e16900cc708a140c37d814"
     },
     {
-      "name": "bonk-cli-0.1.0-windows-i686.zip",
-      "size": 2419441,
-      "sha256": "47fdb41b445e579a587b21f3fd152be38a09d9e9d9de27147e1c9382d7fbc28b"
+      "name": "bonk-cli-0.1.12-1.i686.rpm",
+      "size": 4054165,
+      "sha256": "449dfc117b9ba7a3f92a4201941a81be876babee1b4ab279116379cdc805c596"
     },
     {
-      "name": "bonk-cli-0.1.0-windows-x86_64.zip",
-      "size": 2829716,
-      "sha256": "3b45b0601787671a1a3f25888cdc2e87c11cd541b750dc2f6145b95487794b0d"
+      "name": "bonk-cli-0.1.12-1.riscv64.rpm",
+      "size": 3946391,
+      "sha256": "d5987b3fe1743c197d2837db1962012ee65b1c8938fda93c66461fe390146f8c"
+    },
+    {
+      "name": "bonk-cli-0.1.12-1.x86_64.rpm",
+      "size": 4179576,
+      "sha256": "4e2fde1b8c74ce4fdf22672b69e967cfe607573ddd77ed4f288d8eb383dee689"
+    },
+    {
+      "name": "bonk-cli-0.1.12-android-aarch64.tar.gz",
+      "size": 2974196,
+      "sha256": "9e8456ed2293b65a06bd994ed379430158fd414c3d2ecadd21b53e9e419747d2"
+    },
+    {
+      "name": "bonk-cli-0.1.12-android-x86_64.tar.gz",
+      "size": 3215749,
+      "sha256": "308482eb8ab73b067c1a43797d5de67da294c1a1f8175b73edfd55bb83521a8f"
+    },
+    {
+      "name": "bonk-cli-0.1.12-linux-aarch64.tar.gz",
+      "size": 3830206,
+      "sha256": "71074d93f9864ee64cdb5eda12a99ffc5b08efcf67c35957e54d69511316fd0f"
+    },
+    {
+      "name": "bonk-cli-0.1.12-linux-i686.tar.gz",
+      "size": 3993472,
+      "sha256": "c1e7e2ccd356e9584bc8b29fbc81188a70a50929c7b4b312a59583ab8f6a817e"
+    },
+    {
+      "name": "bonk-cli-0.1.12-linux-riscv64.tar.gz",
+      "size": 3891246,
+      "sha256": "e1be85755624b84af9efa0699fcc426bf6a0c4be65a116f944849ad84abf2486"
+    },
+    {
+      "name": "bonk-cli-0.1.12-linux-x86_64.tar.gz",
+      "size": 4128406,
+      "sha256": "c13622bedec9e22df505f7bf4eb37163ceae0475aa2e0d9be05352f74be46043"
+    },
+    {
+      "name": "bonk-cli-0.1.12-macos-aarch64.tar.gz",
+      "size": 2972359,
+      "sha256": "af41bf924d747bc757e92fb089b71e164a1da84443c56d930936c7e0d26fb649"
+    },
+    {
+      "name": "bonk-cli-0.1.12-macos-universal.tar.gz",
+      "size": 6166242,
+      "sha256": "c518049cd9ffd624a3ac1cff4c0728fd6b3eeef2d30806b02e6de42ec77efe37"
+    },
+    {
+      "name": "bonk-cli-0.1.12-macos-x86_64.tar.gz",
+      "size": 3194678,
+      "sha256": "0a5729f9d371908bc83d98d9e39b8cb3eb46aff9838b7bcfb8f5f52ce94f8f71"
+    },
+    {
+      "name": "bonk-cli-0.1.12-windows-aarch64.zip",
+      "size": 3040466,
+      "sha256": "5b968aa94936fc13b3ae93742d6dcf3f0b5c434fa5119601393e5088c6358968"
+    },
+    {
+      "name": "bonk-cli-0.1.12-windows-i686.zip",
+      "size": 2826654,
+      "sha256": "60cb72e4b5a1106cbfc02aba019c58ce1faccb22bf8c86029ded7f91b4626933"
+    },
+    {
+      "name": "bonk-cli-0.1.12-windows-x86_64.zip",
+      "size": 3257361,
+      "sha256": "d7bf38caca436cd621d929f6c9e865c68965823314637c2edac78819f46df7d4"
     },
     {
       "name": "bonk.cdx.json",
-      "size": 379645,
-      "sha256": "d0cd2fcc82635ad21d24f9e8b9bdc92832cfd3707429a6b59acaf313ac71ce25"
+      "size": 379867,
+      "sha256": "2164c41856fcb69e640797122cf74b95dde53b14bf4dcfd3f7f1f872cde5cdea"
     }
   ],
   "downloads": 1637
