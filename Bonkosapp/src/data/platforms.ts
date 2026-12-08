@@ -67,6 +67,12 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
       { arch: "x86_64", format: ".pkg.tar.zst", file: "bonk-{version}-1-x86_64.pkg.tar.zst" },
       { arch: "aarch64", format: ".pkg.tar.zst", file: "bonk-{version}-1-aarch64.pkg.tar.zst" },
       { arch: "i686", format: ".pkg.tar.zst", file: "bonk-{version}-1-pentium4.pkg.tar.zst" },
+      {
+        arch: "riscv64",
+        format: ".pkg.tar.zst",
+        file: "bonk-{version}-1-riscv64.pkg.tar.zst",
+        status: "emulated",
+      },
     ],
   },
   {

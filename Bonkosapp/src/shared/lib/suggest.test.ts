@@ -35,10 +35,11 @@ it("picks the distribution's package and refuses to guess the processor", () => 
 });
 
 it("offers RISC-V once the release carries its files", () => {
-  const name = (platforms: typeof ALL, distro?: "debian" | "fedora" | "other") =>
+  const name = (platforms: typeof ALL, distro?: "debian" | "fedora" | "arch" | "other") =>
     suggestBuild(platforms, { os: "linux", arch: "riscv64", distro })?.build.name;
   expect(name(ALL, "debian")).toBe("bonk_9.9.9-1_riscv64.deb");
   expect(name(ALL, "fedora")).toBe("bonk-9.9.9-1.riscv64.rpm");
+  expect(name(ALL, "arch")).toBe("bonk-9.9.9-1-riscv64.pkg.tar.zst");
   expect(name(ALL, "other")).toBe("bonk-9.9.9-linux-riscv64.tar.gz");
   expect(name(NO_RISCV, "debian")).toBeUndefined();
   expect(name(NO_RISCV, "other")).toBeUndefined();

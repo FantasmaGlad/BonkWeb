@@ -250,7 +250,7 @@ export const en = {
       linux: "",
       windows: "",
       macos:
-        "The .dmg holds the window app; the command line comes from Homebrew or the install script.",
+        "The .dmg holds the window app; the command line comes from Homebrew or the install script. On an Intel Mac, macOS 12 to 26, the last version Apple makes for them.",
       android: "For ARM64 phones, and x86_64 for Chromebooks, with a USB adapter, without root.",
     },
     terminalText: "The repository of your package manager installs Bonk and keeps it up to date.",

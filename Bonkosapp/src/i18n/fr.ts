@@ -267,7 +267,7 @@ export const fr: Dictionary = {
       linux: "",
       windows: "",
       macos:
-        "Le .dmg contient l'application avec sa fenêtre ; la ligne de commande vient de Homebrew ou du script d'installation.",
+        "Le .dmg contient l'application avec sa fenêtre ; la ligne de commande vient de Homebrew ou du script d'installation. Sur un Mac Intel, macOS 12 à 26, la dernière version qu'Apple leur destine.",
       android:
         "Pour les téléphones ARM64, et x86_64 pour les Chromebooks, avec un adaptateur USB, sans root.",
     },
