@@ -20,8 +20,7 @@ export type BuildArch = Arch | "universal";
 /** real: tested on physical hardware; shared: sees a drive once it is shared with the environment in the system settings; emulated: run under emulation only. */
 type Status = "real" | "shared" | "emulated";
 
-/** The Macs a build is for, when one system holds several. */
-export type MacHost = "intel" | "appleSilicon";
+type MacHost = "intel" | "appleSilicon";
 
 type BuildTemplate = {
   arch: BuildArch;

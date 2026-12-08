@@ -5,7 +5,7 @@ import {
   termLabel,
 } from "../../../data/categories";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
-import { ramLabel } from "../../../shared/lib/format";
+import { ramLabel } from "../../../shared/catalog/format";
 import type { Term } from "../../../types/catalog";
 import type { CatalogFilter } from "../../../types/system";
 import styles from "./SpecFilters.module.css";

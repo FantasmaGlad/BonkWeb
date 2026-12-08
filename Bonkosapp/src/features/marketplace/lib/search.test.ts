@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { summaryOf } from "../../../shared/lib/summary";
+import { summaryOf } from "../../../shared/catalog/summary";
 import table from "../../../test/search-cases.json";
 import type { CatalogFamily, CatalogImage } from "../../../types/catalog";
 import type { SystemSummary } from "../../../types/system";

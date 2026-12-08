@@ -3,8 +3,8 @@ import { logoOf } from "../../../data/logos";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import type { Params } from "../../../router/address";
 import { Link } from "../../../router/Link";
+import { ramLabel } from "../../../shared/catalog/format";
 import { Logo } from "../../../shared/components/Logo";
-import { ramLabel } from "../../../shared/lib/format";
 import type { SystemSummary } from "../../../types/system";
 import styles from "./SystemCard.module.css";
 

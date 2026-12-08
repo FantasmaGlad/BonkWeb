@@ -54,7 +54,7 @@ export const summarize = (catalog: Catalog): SystemSummary[] =>
     .flatMap((family) => summaryOf(family, imagesOf(catalog, family)) ?? [])
     .sort((a, b) => a.family.name.localeCompare(b.family.name));
 
-export type CatalogFigures = { systems: number; images: number };
+type CatalogFigures = { systems: number; images: number };
 
 export const figuresOf = (systems: readonly SystemSummary[]): CatalogFigures => ({
   systems: systems.length,

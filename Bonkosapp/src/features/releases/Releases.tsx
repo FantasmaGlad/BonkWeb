@@ -2,8 +2,8 @@ import { PATHS, releasePath } from "../../app/routes";
 import { HISTORY } from "../../data/history";
 import { useLanguage, useText } from "../../i18n/I18nProvider";
 import { Link } from "../../router/Link";
+import { dateLabel } from "../../shared/catalog/format";
 import { Breadcrumb } from "../../shared/components/Breadcrumb";
-import { dateLabel } from "../../shared/lib/format";
 import styles from "./Releases.module.css";
 
 export function Releases() {

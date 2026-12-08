@@ -1,8 +1,8 @@
 import { SITE } from "../data/links";
 import { ARCH_LABELS, OS_GROUPS } from "../data/platforms";
 import type { Dictionary } from "../i18n/en";
-import { processorSummary } from "../shared/lib/processor";
-import { figuresOf, summarize } from "../shared/lib/summary";
+import { figuresOf, summarize } from "../shared/catalog/summary";
+import { processorSummary } from "../shared/machine/processor";
 import type { Catalog } from "../types/catalog";
 import { PATHS, pathOf, type Route } from "./routes";
 

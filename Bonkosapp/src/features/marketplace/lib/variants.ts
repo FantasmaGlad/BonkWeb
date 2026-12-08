@@ -1,4 +1,4 @@
-import { memoryOf, supported, writable } from "../../../shared/lib/images";
+import { memoryOf, supported, writable } from "../../../shared/catalog/images";
 import type { CatalogFamily, CatalogImage } from "../../../types/catalog";
 import type { Stated } from "../../../types/system";
 import { choicesFor, defaultImage, editionKey, reselect } from "./selection";
@@ -42,7 +42,6 @@ const desktopRank = (image: CatalogImage): number => {
 export type Variant = {
   key: string;
   group: VariantGroup;
-  /** What choosing this variant gives: same version and processor when they exist. */
   image: CatalogImage;
   memory: Stated | undefined;
 };
@@ -60,7 +59,6 @@ export const groupOf = (image: CatalogImage): VariantGroup => {
   return image.desktop === "choice" ? "choice" : "desktop";
 };
 
-/** Every variant of a system, grouped, the writable ones first within each group. */
 export const variantsOf = (
   family: CatalogFamily,
   images: readonly CatalogImage[],

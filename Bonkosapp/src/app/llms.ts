@@ -12,15 +12,15 @@ import { SCRIPTS } from "../data/packageManagers";
 import { OS_GROUPS } from "../data/platforms";
 import { PROCESSORS } from "../data/processors";
 import type { Dictionary } from "../i18n/en";
-import { processorSummary } from "../shared/lib/processor";
-import { figuresOf, summarize } from "../shared/lib/summary";
+import { figuresOf, summarize } from "../shared/catalog/summary";
+import { processorSummary } from "../shared/machine/processor";
 import type { Catalog } from "../types/catalog";
 import type { CommandSet } from "../types/command";
 import type { Guide, GuideBlock } from "../types/guide";
 import type { Release } from "../types/release";
 import { PATHS, processorPath } from "./routes";
 
-export type LlmsSources = {
+type LlmsSources = {
   text: Dictionary;
   catalog: Catalog | null;
   release: Release;

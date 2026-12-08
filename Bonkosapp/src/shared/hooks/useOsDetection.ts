@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Machine } from "../../types/machine";
-import { detect, isTouchOnly, readHints } from "../lib/detect";
+import { detect, isTouchOnly, readHints } from "../machine/detect";
 
-/** What the browser says about this computer, refined once Chromium answers its client hints. */
 export function useOsDetection(): Machine {
   const [machine, setMachine] = useState(() =>
     detect(navigator.userAgent, navigator.platform, {}, isTouchOnly()),

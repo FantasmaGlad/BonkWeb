@@ -21,7 +21,6 @@ export const supported = (image: CatalogImage) =>
 export const writable = (image: CatalogImage) =>
   Boolean(image.url) && image.usb_boot !== false && image.media !== "optical";
 
-/** A variant's own figure, else the system's. */
 export const memoryOf = (
   image: CatalogImage,
   family: SystemSummary["family"],

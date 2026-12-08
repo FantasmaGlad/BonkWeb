@@ -1,4 +1,3 @@
-/** GitHub's own mark, drawn from its published path. */
 export function GitHubMark({ size = 22 }: { size?: number }) {
   return (
     <svg viewBox="0 0 16 16" width={size} height={size} fill="currentColor" aria-hidden="true">

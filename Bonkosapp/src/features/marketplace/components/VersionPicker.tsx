@@ -5,7 +5,6 @@ import styles from "./VersionPicker.module.css";
 
 type Selection = NonNullable<ReturnType<typeof useImageSelection>>;
 
-/** Version and processor of the chosen variant; the variant itself is picked in the list beside. */
 export function VersionPicker({ selection }: { selection: Selection }) {
   const text = useText().market;
   const { selected, choices } = selection;

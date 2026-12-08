@@ -2,10 +2,10 @@ import { PATHS } from "../../../app/routes";
 import { logoOf } from "../../../data/logos";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { Link } from "../../../router/Link";
+import { dateLabel } from "../../../shared/catalog/format";
+import { figuresOf, recentReleases, summarize } from "../../../shared/catalog/summary";
 import { Logo } from "../../../shared/components/Logo";
 import { useCatalog } from "../../../shared/hooks/useCatalog";
-import { dateLabel } from "../../../shared/lib/format";
-import { figuresOf, recentReleases, summarize } from "../../../shared/lib/summary";
 import styles from "./CatalogPreview.module.css";
 
 const LOGOS = 9;

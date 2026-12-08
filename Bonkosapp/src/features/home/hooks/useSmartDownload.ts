@@ -7,7 +7,7 @@ import {
   type Suggestion,
   suggestBuild,
   suggestManager,
-} from "../../../shared/lib/suggest";
+} from "../../../shared/machine/suggest";
 import type { PackageManager } from "../../../types/release";
 
 export type DownloadChoice = Suggestion & { id: string };
