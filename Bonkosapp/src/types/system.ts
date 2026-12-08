@@ -9,7 +9,6 @@ export type Stated = { value: number; source: string };
 export type SystemSummary = {
   family: CatalogFamily;
   images: CatalogImage[];
-  /** Newest supported image: it stands for the system on its card. */
   latest: CatalogImage;
   architectures: string[];
   /** Least memory among its variants, in MiB, when the publisher states one. */

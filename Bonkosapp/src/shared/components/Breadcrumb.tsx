@@ -4,14 +4,13 @@ import type { Params } from "../../router/address";
 import { Link } from "../../router/Link";
 import styles from "./Breadcrumb.module.css";
 
-export type Crumb = {
+type Crumb = {
   label: string;
   to?: string;
   params?: Params;
   onFollow?: (event: MouseEvent) => void;
 };
 
-/** Where the page sits; the last step is the page itself, not a link. */
 export function Breadcrumb({ trail }: { trail: readonly Crumb[] }) {
   const text = useText();
   return (

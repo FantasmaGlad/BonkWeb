@@ -1,5 +1,5 @@
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
-import { ramLabel, sizeLabel } from "../../../shared/lib/format";
+import { ramLabel, sizeLabel } from "../../../shared/catalog/format";
 import { editionLabel } from "../lib/selection";
 import { editionBeyond, GROUPS, type Variant } from "../lib/variants";
 import styles from "./VariantList.module.css";

@@ -10,7 +10,7 @@ import {
 } from "react";
 import { buildHref, type Params, patchSearch } from "./address";
 
-export type Location = { path: string; search: string; hash: string };
+type Location = { path: string; search: string; hash: string };
 type NavigateOptions = { replace?: boolean };
 type RouterValue = Location & { navigate: (to: string, options?: NavigateOptions) => void };
 

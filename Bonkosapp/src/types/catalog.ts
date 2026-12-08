@@ -41,7 +41,6 @@ export type CatalogImage = {
   ram_source?: string;
 };
 
-/** A closed name of the catalog with its labels. */
 export type Term = { id: string; en: string; fr: string };
 
 /** Usage categories and bases in menu order: a new one needs no site release. */

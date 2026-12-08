@@ -23,7 +23,6 @@ export const ramLabel = (megabytes: number, language: Language): string =>
     ? `${megabytes} ${UNITS[language].mb}`
     : `${decimal(String(Number((megabytes / 1024).toFixed(1))), language)} ${UNITS[language].gb}`;
 
-/** Smallest drive sold that holds the image. */
 export const driveFor = (bytes: number): number | undefined =>
   DRIVE_SIZES_GB.find((size) => size * 1e9 >= bytes);
 

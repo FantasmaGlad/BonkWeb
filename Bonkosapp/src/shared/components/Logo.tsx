@@ -8,7 +8,6 @@ export function Logo({
 }: {
   src: string;
   size?: 28 | 40 | 56;
-  /** Shown at once (a panel that opens), not when scrolled into view. */
   eager?: boolean;
 }) {
   return (

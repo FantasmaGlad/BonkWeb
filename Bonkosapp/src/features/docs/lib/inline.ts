@@ -1,4 +1,4 @@
-export type Inline =
+type Inline =
   | { kind: "text"; text: string }
   | { kind: "code"; text: string }
   | { kind: "link"; text: string; href: string };

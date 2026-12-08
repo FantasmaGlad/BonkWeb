@@ -2,7 +2,6 @@ import type { ReleaseFiles } from "../types/release";
 import older from "./history.json";
 import { RELEASE } from "./releases";
 
-/** Every published release, the latest first. */
 export const HISTORY: readonly ReleaseFiles[] = [RELEASE, ...older];
 
 export const neighbours = (

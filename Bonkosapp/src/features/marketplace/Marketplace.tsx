@@ -1,11 +1,11 @@
 import { PATHS } from "../../app/routes";
 import { taxonomyOf } from "../../data/categories";
 import { useText } from "../../i18n/I18nProvider";
+import { architecturesOf, basesOf, desktopsOf } from "../../shared/catalog/facets";
+import { figuresOf } from "../../shared/catalog/summary";
 import { Breadcrumb } from "../../shared/components/Breadcrumb";
 import { useCatalog } from "../../shared/hooks/useCatalog";
 import { useOsDetection } from "../../shared/hooks/useOsDetection";
-import { architecturesOf, basesOf, desktopsOf } from "../../shared/lib/facets";
-import { figuresOf } from "../../shared/lib/summary";
 import type { Catalog } from "../../types/catalog";
 import { CategoryRail } from "./components/CategoryRail";
 import { SpecFilters } from "./components/SpecFilters";

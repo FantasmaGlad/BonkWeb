@@ -52,7 +52,6 @@ export const routeOf = (path: string): Route => {
 
 const SECTIONS = { processor: "download", release: "releases" } as const;
 
-/** The header entry a page belongs to. */
 export const viewOf = (path: string): View => {
   const { view } = routeOf(path);
   return view === "processor" || view === "release" ? SECTIONS[view] : view;

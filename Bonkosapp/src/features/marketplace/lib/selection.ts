@@ -1,5 +1,5 @@
-import { distinct } from "../../../shared/lib/facets";
-import { supported, writable } from "../../../shared/lib/images";
+import { distinct } from "../../../shared/catalog/facets";
+import { supported, writable } from "../../../shared/catalog/images";
 import type { CatalogImage } from "../../../types/catalog";
 
 /** An edition is a product name and its variant: "Ubuntu desktop", "Kubuntu". */
@@ -10,13 +10,12 @@ export const editionLabel = (image: CatalogImage, familyName: string, standard: 
     ? (image.edition ?? standard)
     : [image.name, image.edition].filter(Boolean).join(" ");
 
-export type ImageChoices = {
+type ImageChoices = {
   editions: CatalogImage[];
   architectures: string[];
   versions: CatalogImage[];
 };
 
-/** What each step of the cascade offers once the steps before it are fixed. */
 export const choicesFor = (
   images: readonly CatalogImage[],
   selected: CatalogImage,

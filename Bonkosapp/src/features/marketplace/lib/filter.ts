@@ -1,5 +1,5 @@
 import { PUBLISHER_DRIVES } from "../../../data/systems";
-import { summaryOf } from "../../../shared/lib/summary";
+import { summaryOf } from "../../../shared/catalog/summary";
 import type { CatalogImage } from "../../../types/catalog";
 import type { CatalogFilter, SystemSummary } from "../../../types/system";
 
@@ -83,7 +83,7 @@ export const splitByRam = (
   };
 };
 
-/** Marketplace state carried in the address, so a view can be linked and the back button works. */
+/** Filters live in the address: a view can be shared, reloaded and left with the back button. */
 const PARAMS: Record<keyof CatalogFilter, string> = {
   query: "q",
   category: "category",

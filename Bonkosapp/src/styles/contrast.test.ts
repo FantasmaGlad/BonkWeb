@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { contrastRatio } from "../shared/lib/contrast";
+import { contrastRatio } from "./contrast";
 
 it("computes the ratio of the standard", () => {
   expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21);
