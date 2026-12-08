@@ -46,6 +46,9 @@ a {
   color: #000;
   text-underline-offset: 0.2em;
 }
+td a {
+  overflow-wrap: anywhere;
+}
 a:hover {
   text-decoration-thickness: 2px;
 }
@@ -100,9 +103,6 @@ td {
   padding: 0.1em 1.2em 0.1em 0;
   text-align: left;
   vertical-align: top;
-}
-td a {
-  overflow-wrap: anywhere;
 }
 td:nth-child(-n + 2),
 td:nth-child(-n + 2) code {
