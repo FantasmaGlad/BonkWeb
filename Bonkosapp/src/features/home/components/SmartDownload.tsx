@@ -4,6 +4,7 @@ import { ARCH_LABELS, OS_GROUPS } from "../../../data/platforms";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { Link } from "../../../router/Link";
 import { buttonClass } from "../../../shared/components/button";
+import { CommandBlock } from "../../../shared/components/CommandBlock";
 import { Logo } from "../../../shared/components/Logo";
 import { isOtherDevice } from "../../../shared/lib/detect";
 import { sizeLabel } from "../../../shared/lib/format";
@@ -14,15 +15,16 @@ import { SystemMenu } from "./SystemMenu";
 export function SmartDownload() {
   const text = useText();
   const language = useLanguage();
-  const { machine, suggestion, choices, choose } = useSmartDownload();
+  const { machine, suggestion, manager, choices, managers, choose } = useSmartDownload();
   const group =
     suggestion && OS_GROUPS.find((candidate) => candidate.os === suggestion.platform.os);
   const detected = OS_GROUPS.find((candidate) => candidate.os === machine.os);
 
   return (
     <div className={styles.smart}>
+      {manager ? <CommandBlock value={manager.manager.install} /> : null}
       <p className={styles.actions}>
-        {suggestion && group ? (
+        {manager ? null : suggestion && group ? (
           <a className={buttonClass("primary", true)} href={suggestion.build.url}>
             <Logo src={localLogo(group.logo)} size={28} />
             {text.home.downloadFor(group.name)}
@@ -38,7 +40,9 @@ export function SmartDownload() {
         </Link>
       </p>
       <div className={styles.detail}>
-        {suggestion && group ? (
+        {manager ? (
+          <span>{`${manager.manager.scope} · ${manager.manager.name}`}</span>
+        ) : suggestion && group ? (
           <span>
             {[
               ARCH_LABELS[suggestion.build.arch],
@@ -55,7 +59,13 @@ export function SmartDownload() {
             {isOtherDevice(navigator.userAgent) ? text.home.otherDevice : text.home.unknown}
           </span>
         )}
-        <SystemMenu choices={choices} selected={suggestion} onChoose={choose} />
+        <SystemMenu
+          choices={choices}
+          managers={managers}
+          selected={manager?.id ?? suggestion?.id}
+          os={manager?.manager.os ?? suggestion?.platform.os}
+          onChoose={choose}
+        />
       </div>
     </div>
   );

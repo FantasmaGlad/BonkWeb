@@ -5,16 +5,20 @@ import { useText } from "../../../i18n/I18nProvider";
 import { Logo } from "../../../shared/components/Logo";
 import { Tabs } from "../../../shared/components/Tabs";
 import type { Os } from "../../../types/machine";
-import type { DownloadChoice } from "../hooks/useSmartDownload";
+import type { DownloadChoice, ManagerChoice } from "../hooks/useSmartDownload";
 import styles from "./SystemMenu.module.css";
 
 export function SystemMenu({
   choices,
+  managers,
   selected,
+  os: selectedOs,
   onChoose,
 }: {
   choices: readonly DownloadChoice[];
-  selected: DownloadChoice | undefined;
+  managers: readonly ManagerChoice[];
+  selected: string | undefined;
+  os: Os | undefined;
   onChoose: (id: string) => void;
 }) {
   const text = useText();
@@ -22,7 +26,12 @@ export function SystemMenu({
   const root = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [os, setOs] = useState<Os | null>(null);
-  const shown = os ?? selected?.platform.os ?? "linux";
+  const shown = os ?? selectedOs ?? "linux";
+  const group = OS_GROUPS.find((candidate) => candidate.os === shown);
+  const pick = (id: string) => {
+    onChoose(id);
+    setOpen(false);
+  };
 
   useDismiss(open, root, setOpen);
 
@@ -55,13 +64,27 @@ export function SystemMenu({
                 .map((choice) => (
                   <ChoiceRow
                     key={choice.id}
-                    choice={choice}
-                    os={shown}
-                    pressed={choice.id === selected?.id}
-                    onChoose={() => {
-                      onChoose(choice.id);
-                      setOpen(false);
-                    }}
+                    logos={choice.platform.logos}
+                    name={
+                      choice.platform.name ??
+                      (choice.platform.distros ? text.install.anyDistribution : group?.name)
+                    }
+                    format={choice.build.format}
+                    arch={ARCH_LABELS[choice.build.arch]}
+                    pressed={choice.id === selected}
+                    onChoose={() => pick(choice.id)}
+                  />
+                ))}
+              {managers
+                .filter(({ manager }) => manager.os === shown)
+                .map(({ id, manager }) => (
+                  <ChoiceRow
+                    key={id}
+                    logos={manager.distros ?? []}
+                    name={manager.scope}
+                    format={manager.name}
+                    pressed={id === selected}
+                    onChoose={() => pick(id)}
                   />
                 ))}
             </ul>
@@ -101,33 +124,31 @@ function useDismiss(
 }
 
 function ChoiceRow({
-  choice,
-  os,
+  logos,
+  name,
+  format,
+  arch,
   pressed,
   onChoose,
 }: {
-  choice: DownloadChoice;
-  os: Os;
+  logos: readonly string[];
+  name: string | undefined;
+  format: string;
+  arch?: string;
   pressed: boolean;
   onChoose: () => void;
 }) {
-  const text = useText();
   return (
     <li>
       <button type="button" aria-pressed={pressed} onClick={onChoose}>
         <span className={styles.logos}>
-          {choice.platform.logos.map((logo) => (
+          {logos.map((logo) => (
             <Logo key={logo} src={localLogo(logo)} size={28} />
           ))}
         </span>
-        <span className={styles.name}>
-          {choice.platform.name ??
-            (choice.platform.distros
-              ? text.install.anyDistribution
-              : OS_GROUPS.find((group) => group.os === os)?.name)}
-        </span>
-        <span className={styles.format}>{choice.build.format}</span>
-        <span className={styles.arch}>{ARCH_LABELS[choice.build.arch]}</span>
+        <span className={styles.name}>{name}</span>
+        <span className={styles.format}>{format}</span>
+        <span className={styles.arch}>{arch}</span>
       </button>
     </li>
   );

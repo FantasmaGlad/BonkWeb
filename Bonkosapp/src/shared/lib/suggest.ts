@@ -23,6 +23,19 @@ export const suggestBuild = (
   return platform && build ? { platform, build } : undefined;
 };
 
+/** A distribution without a package file of its own installs through its manager. */
+export const nativeManagers = (
+  managers: readonly PackageManager[],
+  platforms: readonly Platform[],
+): PackageManager[] =>
+  managers.filter(
+    (manager) =>
+      manager.distros?.length &&
+      !manager.distros.some((distro) =>
+        platforms.some((platform) => platform.distros?.includes(distro)),
+      ),
+  );
+
 export const suggestManager = (
   managers: readonly PackageManager[],
   machine: Machine,

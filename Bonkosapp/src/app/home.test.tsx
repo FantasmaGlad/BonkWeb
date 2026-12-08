@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { PACKAGE_MANAGERS } from "../data/packageManagers";
 import { APPS, RELEASE } from "../data/releases";
 import { open, prepareAppTests, violations } from "../test/app";
 import { browseAs, UBUNTU_FIREFOX } from "../test/fixtures";
@@ -63,6 +64,20 @@ describe("home", () => {
     unmount();
     open("/");
     expect(screen.getByRole("link", { name: /Download for macOS/ })).toBeTruthy();
+  });
+
+  it("gives a distribution without a package file the command of its manager", () => {
+    browseAs(UBUNTU_FIREFOX, "Linux x86_64");
+    const { container, unmount } = open("/");
+    fireEvent.click(screen.getByRole("button", { name: "Another system" }));
+    fireEvent.click(screen.getByRole("button", { name: /Gentoo/ }));
+    const portage = PACKAGE_MANAGERS.find((manager) => manager.id === "portage");
+    expect(container.querySelector("pre")?.textContent).toBe(portage?.install.replaceAll("\n", ""));
+    expect(screen.queryByRole("link", { name: /Download for/ })).toBeNull();
+    unmount();
+    open("/");
+    fireEvent.click(screen.getByRole("button", { name: "Another system" }));
+    expect(screen.getByRole("button", { pressed: true }).textContent).toBe("GentooPortage");
   });
 
   it("points to the downloads when the processor is unknown", () => {
