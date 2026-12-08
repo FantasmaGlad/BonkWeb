@@ -263,6 +263,10 @@ export const fr: Dictionary = {
     },
     appsText: "Un seul programme : la fenêtre et la ligne de commande.",
     anyDistribution: "Toute distribution",
+    macHost: {
+      intel: "Mac Intel, macOS 12 à 26",
+      appleSilicon: "Mac Apple silicon, macOS 12+",
+    },
     osNote: {
       linux: "",
       windows: "",

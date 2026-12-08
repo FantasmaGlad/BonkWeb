@@ -15,7 +15,7 @@ import {
 import { LOCAL_LOGOS } from "./logos";
 import { PACKAGE_MANAGERS } from "./packageManagers";
 import { APP_PLATFORMS, CLI_PLATFORMS, DEEP_LINK, OS_GROUPS } from "./platforms";
-import { APPS, CLIS, RELEASE } from "./releases";
+import { APPS, CLIS, RELEASE, resolvePlatforms } from "./releases";
 import { PUBLISHER_DRIVES } from "./systems";
 
 describe("latest release", () => {
@@ -35,6 +35,26 @@ describe("latest release", () => {
         expect(build.size).toBeGreaterThan(0);
       }
     }
+  });
+
+  it("a macOS file for one processor names the Macs it is for, the universal one does not", () => {
+    const names = ["universal", "aarch64", "x86_64"].map((arch) => `bonk-1.0.0-macos-${arch}.dmg`);
+    const release = {
+      version: "1.0.0",
+      tag: "v1.0.0",
+      published: "2026-01-01",
+      base: "https://example.org",
+      assets: names.map((name) => ({ name, size: 1, sha256: "0".repeat(64) })),
+    };
+    const [macos] = resolvePlatforms(
+      APP_PLATFORMS.filter(({ id }) => id === "macos"),
+      release,
+    );
+    expect(macos?.builds.map(({ arch, host }) => [arch, host])).toEqual([
+      ["universal", undefined],
+      ["aarch64", "appleSilicon"],
+      ["x86_64", "intel"],
+    ]);
   });
 
   it("every operating system has its files and every logo its image", () => {

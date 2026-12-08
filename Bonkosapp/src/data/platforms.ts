@@ -108,8 +108,18 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     logos: ["apple"],
     builds: [
       { arch: "universal", format: ".dmg", file: "bonk-{version}-macos-universal.dmg" },
-      { arch: "aarch64", format: ".dmg", file: "bonk-{version}-macos-aarch64.dmg" },
-      { arch: "x86_64", format: ".dmg", file: "bonk-{version}-macos-x86_64.dmg" },
+      {
+        arch: "aarch64",
+        format: ".dmg",
+        file: "bonk-{version}-macos-aarch64.dmg",
+        host: "appleSilicon",
+      },
+      {
+        arch: "x86_64",
+        format: ".dmg",
+        file: "bonk-{version}-macos-x86_64.dmg",
+        host: "intel",
+      },
     ],
   },
   {
@@ -156,8 +166,18 @@ export const CLI_PLATFORMS: readonly PlatformDefinition[] = [
     logos: ["apple"],
     builds: [
       { arch: "universal", format: ".tar.gz", file: "bonk-cli-{version}-macos-universal.tar.gz" },
-      { arch: "x86_64", format: ".tar.gz", file: "bonk-cli-{version}-macos-x86_64.tar.gz" },
-      { arch: "aarch64", format: ".tar.gz", file: "bonk-cli-{version}-macos-aarch64.tar.gz" },
+      {
+        arch: "x86_64",
+        format: ".tar.gz",
+        file: "bonk-cli-{version}-macos-x86_64.tar.gz",
+        host: "intel",
+      },
+      {
+        arch: "aarch64",
+        format: ".tar.gz",
+        file: "bonk-cli-{version}-macos-aarch64.tar.gz",
+        host: "appleSilicon",
+      },
     ],
   },
   {

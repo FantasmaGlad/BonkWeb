@@ -246,6 +246,10 @@ export const en = {
     },
     appsText: "One program: the window, and the command line.",
     anyDistribution: "Any distribution",
+    macHost: {
+      intel: "Intel Mac, macOS 12 to 26",
+      appleSilicon: "Apple silicon Mac, macOS 12+",
+    },
     osNote: {
       linux: "",
       windows: "",
