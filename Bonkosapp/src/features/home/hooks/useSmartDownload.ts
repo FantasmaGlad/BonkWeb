@@ -1,14 +1,26 @@
 import { useState } from "react";
+import { PACKAGE_MANAGERS } from "../../../data/packageManagers";
 import { APPS } from "../../../data/releases";
 import { useOsDetection } from "../../../shared/hooks/useOsDetection";
-import { type Suggestion, suggestBuild } from "../../../shared/lib/suggest";
+import {
+  nativeManagers,
+  type Suggestion,
+  suggestBuild,
+  suggestManager,
+} from "../../../shared/lib/suggest";
+import type { PackageManager } from "../../../types/release";
 
 export type DownloadChoice = Suggestion & { id: string };
+export type ManagerChoice = { id: string; manager: PackageManager };
 
 const SAVED = "bonk-download";
 
 const CHOICES: readonly DownloadChoice[] = APPS.flatMap((platform) =>
   platform.builds.map((build) => ({ id: `${platform.id}/${build.arch}`, platform, build })),
+);
+
+const MANAGERS: readonly ManagerChoice[] = nativeManagers(PACKAGE_MANAGERS, APPS).map(
+  (manager) => ({ id: `manager/${manager.id}`, manager }),
 );
 
 const saved = (): string | null => {
@@ -27,20 +39,31 @@ const save = (id: string) => {
   }
 };
 
-/** The installer for this computer; a choice made by hand wins and is kept on the device. */
+/** The installer or the package manager for this computer; a choice made by hand wins and is kept on the device. */
 export function useSmartDownload() {
   const machine = useOsDetection();
   const [chosen, setChosen] = useState(saved);
   const byHand = CHOICES.find((choice) => choice.id === chosen);
   const detected = suggestBuild(APPS, machine);
+  const native = suggestManager(
+    MANAGERS.map((choice) => choice.manager),
+    machine,
+  );
+  const manager = byHand
+    ? undefined
+    : MANAGERS.find((choice) => choice.id === chosen || choice.manager === native);
   const suggestion: DownloadChoice | undefined =
     byHand ??
-    (detected &&
-      CHOICES.find((c) => c.build === detected.build && c.platform === detected.platform));
+    (manager
+      ? undefined
+      : detected &&
+        CHOICES.find((c) => c.build === detected.build && c.platform === detected.platform));
   return {
     machine,
     suggestion,
+    manager,
     choices: CHOICES,
+    managers: MANAGERS,
     choose: (id: string) => {
       save(id);
       setChosen(id);

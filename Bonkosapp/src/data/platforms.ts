@@ -73,7 +73,7 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     id: "linux-tar",
     os: "linux",
     logos: ["linux"],
-    distros: ["other", "gentoo"],
+    distros: ["other"],
     builds: [
       { arch: "x86_64", format: ".tar.gz", file: "bonk-{version}-linux-x86_64.tar.gz" },
       { arch: "aarch64", format: ".tar.gz", file: "bonk-{version}-linux-aarch64.tar.gz" },

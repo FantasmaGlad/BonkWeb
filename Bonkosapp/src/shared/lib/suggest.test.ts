@@ -28,7 +28,7 @@ it("picks the distribution's package and refuses to guess the processor", () => 
   expect(format({ os: "linux", arch: "x86_64" })).toBe(".deb");
   expect(format({ os: "linux", arch: "x86_64", distro: "manjaro" })).toBe(".pkg.tar.zst");
   expect(format({ os: "linux", arch: "i686", distro: "other" })).toBe(".tar.gz");
-  expect(format({ os: "linux", arch: "x86_64", distro: "gentoo" })).toBe(".tar.gz");
+  expect(format({ os: "linux", arch: "x86_64", distro: "gentoo" })).toBeUndefined();
   expect(format({ os: "macos" })).toBe(".dmg");
   expect(format({ os: "windows" })).toBeUndefined();
   expect(format({ os: "other" })).toBeUndefined();
