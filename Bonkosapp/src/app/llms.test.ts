@@ -21,6 +21,7 @@ const text = (overrides: Partial<Parameters<typeof llmsText>[0]> = {}) =>
     catalog: CATALOG,
     release: RELEASE,
     commands: COMMANDS,
+    history: [RELEASE],
     anchors: pageAnchors(PAGE),
     ...overrides,
   });
@@ -30,7 +31,16 @@ describe("llms.txt", () => {
     const lines = text().split("\n");
     expect(lines[0]).toBe("# Bonk");
     expect(lines[2]).toBe(`> ${en.descriptions.home}`);
-    for (const heading of ["## Guide", "## Commands", "## Install", "## Contributing"]) {
+    for (const heading of [
+      "## Guide",
+      "## Commands",
+      "## Install",
+      "## Catalog",
+      "## Documentation",
+      "## Security",
+      "## Contributing",
+      "## Optional",
+    ]) {
       expect(lines).toContain(heading);
     }
   });
@@ -49,10 +59,29 @@ describe("llms.txt", () => {
     expect(out).toContain("Bonk 0.1.8, published on 2026-12-04.");
   });
 
-  it("links only absolute addresses of public pages", () => {
+  it("links only absolute addresses, every site of the project included", () => {
     const out = text();
     expect(out).not.toMatch(/\]\(\//);
-    expect(out).not.toContain("docs.bonk-os.app");
+    for (const host of ["packages", "catalog", "docs", "security"]) {
+      expect(out).toContain(`](https://${host}.bonk-os.app`);
+    }
+  });
+
+  it("gives every link a note without a final period", () => {
+    const links = text()
+      .split("\n")
+      .filter((line) => /^\s*- \[/.test(line));
+    expect(links.length).toBeGreaterThan(50);
+    for (const line of links) expect(line, line).toMatch(/^\s*- \[[^\]]+\]\([^)]+\): .*[^.]$/);
+  });
+
+  it("lists every published version", () => {
+    const out = text({
+      history: [RELEASE, { ...RELEASE, version: "0.1.7", published: "2026-12-01" }],
+    });
+    expect(out).toContain(
+      "[Bonk 0.1.7](https://bonk-os.app/releases/0.1.7/): Published on 2026-12-01",
+    );
   });
 
   it("links each command to its anchor on the command page, and only those it has", () => {
