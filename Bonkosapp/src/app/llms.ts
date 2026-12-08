@@ -1,29 +1,36 @@
 import {
+  CATALOG_SITE,
   CATALOG_URL,
+  COLLABORATION,
   COMMANDS_PAGE,
   MIRROR,
+  OVERLAY,
   PACKAGES,
   RELEASES,
+  SECURITY_MAIL,
   SECURITY_POLICY,
   SITE,
   SOURCE,
+  TAP,
 } from "../data/links";
-import { SCRIPTS } from "../data/packageManagers";
+import { PACKAGE_MANAGERS, SCRIPTS } from "../data/packageManagers";
 import { OS_GROUPS } from "../data/platforms";
 import { PROCESSORS } from "../data/processors";
 import type { Dictionary } from "../i18n/en";
 import { figuresOf, summarize } from "../shared/catalog/summary";
-import { processorSummary } from "../shared/machine/processor";
+import { processorNotes, processorSystems } from "../shared/machine/processor";
 import type { Catalog } from "../types/catalog";
 import type { CommandSet } from "../types/command";
 import type { Guide, GuideBlock } from "../types/guide";
-import type { Release } from "../types/release";
-import { PATHS, processorPath } from "./routes";
+import type { Release, ReleaseFiles } from "../types/release";
+import { PATHS, processorPath, releasePath } from "./routes";
 
 type LlmsSources = {
   text: Dictionary;
   catalog: Catalog | null;
   release: Release;
+  /** Published versions, newest first. */
+  history: readonly ReleaseFiles[];
   commands: CommandSet;
   /** Section ids of the command page built with this release: a command it lacks gets no link. */
   anchors: ReadonlySet<string>;
@@ -34,8 +41,9 @@ const SCRIPT_NOTE = "command line only, without administrator rights";
 
 const absolute = (markdown: string): string => markdown.replace(/\]\(\//g, `](${SITE}/`);
 
-const link = (label: string, url: string, note?: string): string =>
-  `- [${label}](${url})${note ? `: ${note}` : ""}`;
+/** llmstxt.org list entry: every link carries a note, without a final period. */
+const link = (label: string, url: string, note: string): string =>
+  `- [${label}](${url}): ${note.replace(/\.$/, "")}`;
 
 /** Same rule as the anchors of the command reference page: the words after `bonk`, joined by dashes. */
 export const commandAnchor = (command: string): string =>
@@ -71,7 +79,38 @@ const figures = ({ text, catalog, release }: LlmsSources): string[] => {
   return lines;
 };
 
-const install = ({ text }: LlmsSources): string[] => [
+const guide = ({ text }: LlmsSources): string[] => [
+  "## Guide",
+  "",
+  link(text.nav.docs, `${SITE}${PATHS.docs}`, text.descriptions.docs),
+  ...text.docs.guides.map((entry) =>
+    link(entry.title, `${SITE}${PATHS.docs}#${entry.id}`, entry.summary),
+  ),
+];
+
+const commands = ({ commands, anchors }: LlmsSources): string[] => [
+  "## Commands",
+  "",
+  link(
+    "Command reference",
+    `${SITE}${COMMANDS_PAGE}`,
+    "Every command, its options and its error codes, as printed by the latest release",
+  ),
+  ...commands.commands
+    .filter((entry) => anchors.has(commandAnchor(entry.command)))
+    .map((entry) =>
+      link(
+        `\`${entry.command}\``,
+        `${SITE}${COMMANDS_PAGE}#${commandAnchor(entry.command)}`,
+        entry.text.en,
+      ),
+    ),
+];
+
+const scopeOf = (id: string): string =>
+  PACKAGE_MANAGERS.find((entry) => entry.id === id)?.scope ?? id;
+
+const install = ({ text, history }: LlmsSources): string[] => [
   "## Install",
   "",
   link(text.nav.download, `${SITE}${PATHS.download}`, text.descriptions.download),
@@ -79,71 +118,136 @@ const install = ({ text }: LlmsSources): string[] => [
     link(
       text.processors.heading(text.processors.names[processor.arch]),
       `${SITE}${processorPath(processor)}`,
-      processorSummary(text, processor),
+      [processorSystems(processor), processorNotes(text, processor)].filter(Boolean).join(". "),
     ),
   ),
+  link(
+    text.footer.packages,
+    PACKAGES,
+    "Signed APT, DNF, Zypper, pacman and Termux repositories, Scoop manifests and install scripts",
+  ),
+  link("Homebrew tap", TAP, scopeOf("brew")),
+  link("Gentoo overlay", OVERLAY, scopeOf("portage")),
+  link(text.footer.releases, RELEASES, "Every file of the latest release, with SHA256SUMS"),
   link(text.nav.releases, `${SITE}${PATHS.releases}`, text.descriptions.releases),
-  link(text.footer.packages, PACKAGES, text.install.sectionTexts.terminal),
-  link(text.footer.releases, RELEASES),
+  ...history.map(
+    ({ version, published }) =>
+      `  ${link(`Bonk ${version}`, `${SITE}${releasePath(version)}`, `Published on ${published}`)}`,
+  ),
   `- ${text.install.unix}, ${SCRIPT_NOTE}: \`${SCRIPTS.unix.install}\``,
   `- ${text.install.windows}, ${SCRIPT_NOTE}: \`${SCRIPTS.windows.install}\``,
   `- ${text.install.termux}: \`${SCRIPTS.termux.install}\``,
 ];
 
-const sections = (sources: LlmsSources): string[] => {
-  const { text, commands, anchors } = sources;
-  const published = commands.commands.filter((entry) => anchors.has(commandAnchor(entry.command)));
+const catalog = ({ text, catalog: live }: LlmsSources): string[] => {
+  const counts = live ? figuresOf(summarize(live)) : null;
   return [
-    "## Guide",
+    "## Catalog",
     "",
-    ...text.docs.guides.map((guide) =>
-      link(guide.title, `${SITE}${PATHS.docs}#${guide.id}`, guide.summary),
+    link(
+      text.nav.systems,
+      `${SITE}${PATHS.marketplace}`,
+      counts ? text.descriptions.marketplace(counts.systems, counts.images) : text.home.catalogText,
     ),
-    "",
-    "## Commands",
-    "",
-    ...published.map((entry) =>
-      link(
-        `\`${entry.command}\``,
-        `${SITE}${COMMANDS_PAGE}#${commandAnchor(entry.command)}`,
-        entry.text.en,
-      ),
+    link(
+      "Catalog page",
+      `${CATALOG_SITE}/`,
+      "Signed list of the images Bonk can write, with each publisher's link",
     ),
-    "",
-    ...install(sources),
-    "",
-    "## Data",
-    "",
     link(text.footer.catalog, `${CATALOG_URL}catalog.json`, text.home.catalogText),
+    link(
+      "Catalog signature",
+      `${CATALOG_URL}catalog.json.sig`,
+      "Ed25519, over the exact bytes of catalog.json",
+    ),
+    link(
+      "Catalog updates",
+      `${CATALOG_URL}updates.json`,
+      "Newer releases found at publishers, not yet in the catalog",
+    ),
     link(`${text.home.downloads} (JSON)`, `${SITE}/api/downloads.json`, text.home.downloadsTitle),
-    "",
-    "## Contributing",
-    "",
-    link(text.footer.source, SOURCE, "Rust, MIT license"),
-    link("Contributing guide", `${SOURCE}/blob/main/docs/CONTRIBUTING.md`),
-    link("Discussions", `${SOURCE}/discussions`, "questions, in English or French"),
-    link("Issues", `${SOURCE}/issues`, "bug reports and proposals, in English or French"),
-    link(text.footer.security, SECURITY_POLICY, text.footer.policy),
-    "",
-    "## Optional",
-    "",
-    link(text.nav.gitlab, MIRROR),
-    link("French version of the site", `${SITE}/?lang=fr`),
   ];
 };
+
+const documentation = (): string[] => [
+  "## Documentation",
+  "",
+  link(
+    "Project documentation",
+    `${COLLABORATION}/`,
+    "Status, decisions, releases, procedures and technical reference of the project",
+  ),
+  link(
+    "Project documentation index",
+    `${COLLABORATION}/llms.txt`,
+    "Every page of the project documentation",
+  ),
+  link(
+    "Repositories",
+    `${COLLABORATION}/docs/repositories.html`,
+    "Every repository of the project and what it holds",
+  ),
+];
+
+const security = ({ text }: LlmsSources): string[] => [
+  "## Security",
+  "",
+  link(
+    text.footer.security,
+    SECURITY_POLICY,
+    "How to report a vulnerability privately, with the OpenPGP key fingerprint",
+  ),
+  link("security.txt", `${SITE}/.well-known/security.txt`, "Signed contact file, RFC 9116"),
+  link(
+    "OpenPGP key",
+    `${SITE}/.well-known/security.asc`,
+    `For encrypted reports to ${SECURITY_MAIL}`,
+  ),
+];
+
+const contributing = ({ text }: LlmsSources): string[] => [
+  "## Contributing",
+  "",
+  link(text.footer.source, SOURCE, "Rust, MIT license"),
+  link(
+    "Contributing guide",
+    `${SOURCE}/blob/main/docs/CONTRIBUTING.md`,
+    "How to propose a change, in English or French",
+  ),
+  link("Discussions", `${SOURCE}/discussions`, "Questions, in English or French"),
+  link("Issues", `${SOURCE}/issues`, "Bug reports and proposals, in English or French"),
+];
+
+const optional = ({ text }: LlmsSources): string[] => [
+  "## Optional",
+  "",
+  link(text.nav.gitlab, MIRROR, "Copy of the source code, its branches and tags"),
+  link("French version of the site", `${SITE}/?lang=fr`, "The same pages, in French"),
+];
+
+const SECTIONS = [
+  guide,
+  commands,
+  install,
+  catalog,
+  documentation,
+  security,
+  contributing,
+  optional,
+];
 
 /** The llms.txt of the site (llmstxt.org): written at build time from the same data as its pages. */
 export const llmsText = (sources: LlmsSources): string => {
   const { text } = sources;
   const intro = INTRO_GUIDES.flatMap((id) => {
-    const guide = text.docs.guides.find((candidate) => candidate.id === id);
-    return guide ? [guideBody(guide)] : [];
+    const entry = text.docs.guides.find((candidate) => candidate.id === id);
+    return entry ? [guideBody(entry)] : [];
   });
   return `${[
     "# Bonk",
     `> ${text.descriptions.home}`,
     figures(sources).join(" "),
     ...intro,
-    sections(sources).join("\n"),
+    ...SECTIONS.map((section) => section(sources).join("\n")),
   ].join("\n\n")}\n`;
 };

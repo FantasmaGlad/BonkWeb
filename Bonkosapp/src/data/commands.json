@@ -99,8 +99,8 @@
     {
       "command": "bonk disk info",
       "text": {
-        "en": "Details of a disk (read only)",
-        "fr": "Détail d'un disque (lecture seule)"
+        "en": "Shows the details of a disk (read only)",
+        "fr": "Affiche le détail d'un disque (lecture seule)"
       },
       "args": [
         {
@@ -138,8 +138,8 @@
     {
       "command": "bonk disk write",
       "text": {
-        "en": "Writes an image to a disk, then verifies it",
-        "fr": "Écrit une image sur un disque, puis la vérifie"
+        "en": "Writes an image to a disk, then verifies it (`--simulate`: to an image file)",
+        "fr": "Écrit une image sur un disque, puis la vérifie (`--simulate` : sur un fichier image)"
       },
       "args": [
         {
@@ -771,8 +771,8 @@
     {
       "command": "bonk info",
       "text": {
-        "en": "Details of a disk (shortcut for `disk info`)",
-        "fr": "Détail d'un disque (raccourci de `disk info`)"
+        "en": "Shows the details of a disk (shortcut for `disk info`)",
+        "fr": "Affiche le détail d'un disque (raccourci de `disk info`)"
       },
       "args": [
         {
@@ -810,8 +810,8 @@
     {
       "command": "bonk write",
       "text": {
-        "en": "Writes an image to a disk, then verifies it (`--simulate`: to an image file)",
-        "fr": "Écrit une image sur un disque, puis la vérifie (`--simulate` : sur un fichier image)"
+        "en": "Writes an image to a disk, then verifies it (shortcut for `disk write`)",
+        "fr": "Écrit une image sur un disque, puis la vérifie (raccourci de `disk write`)"
       },
       "args": [
         {
@@ -996,8 +996,8 @@
     {
       "command": "bonk verify",
       "text": {
-        "en": "Compares a disk with an image, without writing anything",
-        "fr": "Compare un disque à une image, sans rien écrire"
+        "en": "Compares a disk with an image, without writing anything (shortcut for `disk verify`)",
+        "fr": "Compare un disque à une image, sans rien écrire (raccourci de `disk verify`)"
       },
       "args": [
         {
@@ -1091,8 +1091,8 @@
     {
       "command": "bonk repair-gpt",
       "text": {
-        "en": "Repairs the GPT of a disk or image",
-        "fr": "Répare le GPT d'un disque ou d'une image"
+        "en": "Repairs the GPT of a disk or image (shortcut for `disk repair-gpt`)",
+        "fr": "Répare le GPT d'un disque ou d'une image (raccourci de `disk repair-gpt`)"
       },
       "args": [
         {
@@ -1415,8 +1415,8 @@
     {
       "command": "bonk vault init",
       "text": {
-        "en": "Prepare a disk to carry several ISO images: exFAT data partition and EFI boot partition, started in BIOS and UEFI with Secure Boot off (suspend BitLocker first on an encrypted Windows PC). Erases everything",
-        "fr": "Prépare un disque pour porter plusieurs images ISO : partition de données exFAT et partition de démarrage EFI, démarrées en BIOS et en UEFI, Secure Boot désactivé (suspendre BitLocker avant sur un PC Windows chiffré). Efface tout"
+        "en": "Prepares a disk to carry several ISO images: exFAT data partition and EFI boot partition, started in BIOS and UEFI with Secure Boot off (suspend BitLocker first on an encrypted Windows PC); erases the whole disk",
+        "fr": "Prépare un disque pour porter plusieurs images ISO : partition de données exFAT et partition de démarrage EFI, démarrées en BIOS et en UEFI, Secure Boot désactivé (suspendre BitLocker avant sur un PC Windows chiffré) ; efface tout le disque"
       },
       "args": [
         {
@@ -1552,8 +1552,8 @@
     {
       "command": "bonk vault list",
       "text": {
-        "en": "ISO images on a vault (read-only)",
-        "fr": "Images ISO d'un coffre (lecture seule)"
+        "en": "Lists the ISO images of a vault (read only)",
+        "fr": "Liste les images ISO d'un coffre (lecture seule)"
       },
       "args": [
         {
@@ -1626,8 +1626,8 @@
     {
       "command": "bonk vault add",
       "text": {
-        "en": "Copy an ISO to the vault, in one piece, after checking the vault menu can start it; reads it back",
-        "fr": "Copie une ISO dans le coffre, d'un seul tenant, après avoir vérifié que le menu du coffre sait la démarrer ; la relit"
+        "en": "Copies an ISO to the vault, in one piece, after checking that the vault menu can start it, then reads it back",
+        "fr": "Copie une ISO dans le coffre, d'un seul tenant, après avoir vérifié que le menu du coffre sait la démarrer, puis la relit"
       },
       "args": [
         {
@@ -1749,7 +1749,7 @@
     {
       "command": "bonk vault remove",
       "text": {
-        "en": "Remove an ISO from the vault, by its name",
+        "en": "Removes an ISO from the vault, by its name",
         "fr": "Retire une ISO du coffre, par son nom"
       },
       "args": [
@@ -1837,7 +1837,7 @@
     {
       "command": "bonk vault update",
       "text": {
-        "en": "Replace GRUB and the vault menu with those of the signed catalog when they differ; ISO images stay",
+        "en": "Replaces GRUB and the vault menu with those of the signed catalog when they differ; ISO images stay",
         "fr": "Remplace GRUB et le menu du coffre par ceux du catalogue signé quand ils diffèrent ; les images ISO restent"
       },
       "args": [
@@ -1953,8 +1953,8 @@
     {
       "command": "bonk capabilities",
       "text": {
-        "en": "What this host can do, and why not the rest",
-        "fr": "Ce que cet hôte permet, et pourquoi pas le reste"
+        "en": "Tells what this host can do, and why not the rest",
+        "fr": "Indique ce que cet hôte permet, et pourquoi pas le reste"
       },
       "args": [],
       "options": [
@@ -1970,8 +1970,8 @@
     {
       "command": "bonk diagnose",
       "text": {
-        "en": "Support report in JSON: system, rendering, disks and verdicts, secrets hidden",
-        "fr": "Rapport de support en JSON : système, rendu, disques et verdicts, secrets masqués"
+        "en": "Prints a support report in JSON: system, rendering, disks and verdicts, secrets hidden",
+        "fr": "Produit un rapport de support en JSON : système, rendu, disques et verdicts, secrets masqués"
       },
       "args": [],
       "options": [
@@ -2001,8 +2001,8 @@
     {
       "command": "bonk debug sources",
       "text": {
-        "en": "Each system source read while listing disks, with its duration (and content with --content)",
-        "fr": "Chaque source système lue par l'énumération, avec sa durée (et son contenu avec --content)"
+        "en": "Shows each system source read while listing disks, with its duration (and its content with `--content`)",
+        "fr": "Affiche chaque source système lue par l'énumération, avec sa durée (et son contenu avec `--content`)"
       },
       "args": [],
       "options": [
@@ -2096,8 +2096,8 @@
     {
       "command": "bonk debug hexdump",
       "text": {
-        "en": "Raw bytes of an image, 16 per line",
-        "fr": "Octets bruts d'une image, par lignes de 16"
+        "en": "Shows the raw bytes of an image, 16 per line",
+        "fr": "Affiche les octets bruts d'une image, par lignes de 16"
       },
       "args": [
         {
@@ -2178,7 +2178,7 @@
       "command": "bonk config list",
       "text": {
         "en": "Lists settings with their effective value and origin",
-        "fr": "Liste les réglages avec leur valeur effective et son origine"
+        "fr": "Liste les réglages avec leur valeur effective et leur origine"
       },
       "args": [],
       "options": [
@@ -2194,8 +2194,8 @@
     {
       "command": "bonk config get",
       "text": {
-        "en": "Effective value of a setting",
-        "fr": "Valeur effective d'un réglage"
+        "en": "Gives the effective value of a setting",
+        "fr": "Donne la valeur effective d'un réglage"
       },
       "args": [
         {
@@ -2252,8 +2252,8 @@
     {
       "command": "bonk schema",
       "text": {
-        "en": "JSON Schema of a command's JSON output or of a service event",
-        "fr": "JSON Schema de la sortie JSON d'une commande ou d'un événement du service"
+        "en": "Prints the JSON Schema of a command's JSON output or of a service event",
+        "fr": "Affiche le JSON Schema de la sortie JSON d'une commande ou d'un événement du service"
       },
       "args": [
         {
@@ -2269,8 +2269,8 @@
     {
       "command": "bonk completions",
       "text": {
-        "en": "Shell completions: bash, zsh, fish, powershell, elvish",
-        "fr": "Complétions de shell : bash, zsh, fish, powershell, elvish"
+        "en": "Prints shell completions: bash, zsh, fish, powershell, elvish",
+        "fr": "Affiche les complétions de shell : bash, zsh, fish, powershell, elvish"
       },
       "args": [
         {
@@ -2286,8 +2286,8 @@
     {
       "command": "bonk serve",
       "text": {
-        "en": "Headless service: drives Bonk with JSON over standard input and output, without a window",
-        "fr": "Service headless : pilote Bonk en JSON sur l'entrée et la sortie standard, sans fenêtre"
+        "en": "Runs Bonk as a headless service, driven with JSON over standard input and output",
+        "fr": "Lance Bonk en service sans fenêtre, piloté en JSON sur l'entrée et la sortie standard"
       },
       "args": [],
       "options": []

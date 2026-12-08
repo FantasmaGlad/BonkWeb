@@ -39,6 +39,7 @@ export const llms = (catalog: Catalog | null, commandPage: string): string =>
     text: en,
     catalog,
     release: RELEASE,
+    history: HISTORY,
     commands: COMMANDS,
     anchors: pageAnchors(commandPage),
   });
