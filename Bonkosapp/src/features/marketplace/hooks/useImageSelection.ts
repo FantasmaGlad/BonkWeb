@@ -21,3 +21,5 @@ export function useImageSelection(
     setVersion: (image: string) => onSelect(image),
   };
 }
+
+export type ImageSelection = NonNullable<ReturnType<typeof useImageSelection>>;

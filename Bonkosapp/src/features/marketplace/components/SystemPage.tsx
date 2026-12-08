@@ -8,7 +8,7 @@ import { Breadcrumb } from "../../../shared/components/Breadcrumb";
 import { Logo } from "../../../shared/components/Logo";
 import { useCatalog } from "../../../shared/hooks/useCatalog";
 import type { SystemSummary } from "../../../types/system";
-import { useImageSelection } from "../hooks/useImageSelection";
+import { type ImageSelection, useImageSelection } from "../hooks/useImageSelection";
 import { editionKey } from "../lib/selection";
 import { firstVariant, variantsOf } from "../lib/variants";
 import { ImageActions } from "./ImageActions";
@@ -29,7 +29,7 @@ export function SystemPage({
   onSelect: (image: string) => void;
   onBack: () => void;
 }) {
-  const { market: text, nav } = useText();
+  const { nav } = useText();
   const { family } = system;
   const start = imageId || firstVariant(family, system.images, preferredArch)?.id || "";
   const selection = useImageSelection(system.images, start, preferredArch, onSelect);
@@ -53,25 +53,37 @@ export function SystemPage({
         ]}
       />
       <SystemHead system={system} />
-      {selection ? (
-        <div className={styles.columns}>
-          <section aria-labelledby="variants-title">
-            <h2 id="variants-title">{text.variants}</h2>
-            <VariantList
-              variants={variantsOf(family, system.images, selection.selected)}
-              selected={editionKey(selection.selected)}
-              familyName={family.name}
-              onChoose={selection.setEdition}
-            />
-          </section>
-          <section aria-labelledby="chosen-title">
-            <h2 id="chosen-title">{text.chosen}</h2>
-            <VersionPicker selection={selection} />
-            <ImageActions image={selection.selected} />
-          </section>
-        </div>
-      ) : null}
+      {selection ? <SystemColumns system={system} selection={selection} /> : null}
     </article>
+  );
+}
+
+function SystemColumns({
+  system,
+  selection,
+}: {
+  system: SystemSummary;
+  selection: ImageSelection;
+}) {
+  const text = useText().market;
+  const { family } = system;
+  return (
+    <div className={styles.columns}>
+      <section aria-labelledby="variants-title">
+        <h2 id="variants-title">{text.variants}</h2>
+        <VariantList
+          variants={variantsOf(family, system.images, selection.selected)}
+          selected={editionKey(selection.selected)}
+          familyName={family.name}
+          onChoose={selection.setEdition}
+        />
+      </section>
+      <section aria-labelledby="chosen-title">
+        <h2 id="chosen-title">{text.chosen}</h2>
+        <VersionPicker selection={selection} />
+        <ImageActions image={selection.selected} />
+      </section>
+    </div>
   );
 }
 
