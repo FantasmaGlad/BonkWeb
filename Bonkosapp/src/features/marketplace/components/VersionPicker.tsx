@@ -1,11 +1,9 @@
 import { useText } from "../../../i18n/I18nProvider";
 import type { CatalogImage } from "../../../types/catalog";
-import type { useImageSelection } from "../hooks/useImageSelection";
+import type { ImageSelection } from "../hooks/useImageSelection";
 import styles from "./VersionPicker.module.css";
 
-type Selection = NonNullable<ReturnType<typeof useImageSelection>>;
-
-export function VersionPicker({ selection }: { selection: Selection }) {
+export function VersionPicker({ selection }: { selection: ImageSelection }) {
   const text = useText().market;
   const { selected, choices } = selection;
   // Older versions from the publisher's archive come after the maintained ones, set apart.
