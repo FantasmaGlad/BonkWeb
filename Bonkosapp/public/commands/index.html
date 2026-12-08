@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonk commands</title>
-<meta name="description" content="Every Bonk command, its options and its error codes, as printed by Bonk 0.1.0.">
+<meta name="description" content="Every Bonk command, its options and its error codes, as printed by Bonk 0.1.12.">
 <link rel="canonical" href="https://bonk-os.app/commands/">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -14,11 +14,11 @@
 <main>
 <header>
 <h1>Bonk commands</h1>
-<p class="lead">Every command, its options and its error codes, as printed by Bonk 0.1.0: <code>bonk &lt;command&gt; --help</code> and <code>bonk explain --json</code>.</p>
+<p class="lead">Every command, its options and its error codes, as printed by Bonk 0.1.12: <code>bonk &lt;command&gt; --help</code> and <code>bonk explain --json</code>.</p>
 </header>
 <section>
 <h2>Commands</h2>
-<p><a href="#bonk">bonk</a> · <a href="#disk">bonk disk</a> · <a href="#disk-list">bonk disk list</a> · <a href="#disk-info">bonk disk info</a> · <a href="#disk-write">bonk disk write</a> · <a href="#disk-verify">bonk disk verify</a> · <a href="#disk-repair-gpt">bonk disk repair-gpt</a> · <a href="#catalog">bonk catalog</a> · <a href="#catalog-list">bonk catalog list</a> · <a href="#catalog-download">bonk catalog download</a> · <a href="#cache">bonk cache</a> · <a href="#cache-list">bonk cache list</a> · <a href="#cache-clean">bonk cache clean</a> · <a href="#list">bonk list</a> · <a href="#info">bonk info</a> · <a href="#write">bonk write</a> · <a href="#verify">bonk verify</a> · <a href="#repair-gpt">bonk repair-gpt</a> · <a href="#format">bonk format</a> · <a href="#vault">bonk vault</a> · <a href="#vault-init">bonk vault init</a> · <a href="#vault-list">bonk vault list</a> · <a href="#vault-add">bonk vault add</a> · <a href="#vault-remove">bonk vault remove</a> · <a href="#vault-update">bonk vault update</a> · <a href="#capabilities">bonk capabilities</a> · <a href="#diagnose">bonk diagnose</a> · <a href="#debug">bonk debug</a> · <a href="#debug-sources">bonk debug sources</a> · <a href="#debug-filter">bonk debug filter</a> · <a href="#debug-layout">bonk debug layout</a> · <a href="#debug-hexdump">bonk debug hexdump</a> · <a href="#explain">bonk explain</a> · <a href="#config">bonk config</a> · <a href="#config-list">bonk config list</a> · <a href="#config-get">bonk config get</a> · <a href="#config-set">bonk config set</a> · <a href="#config-reset">bonk config reset</a> · <a href="#schema">bonk schema</a> · <a href="#completions">bonk completions</a> · <a href="#serve">bonk serve</a> · <a href="#gui">bonk gui</a></p>
+<p><a href="#bonk">bonk</a> · <a href="#disk">bonk disk</a> · <a href="#disk-list">bonk disk list</a> · <a href="#disk-info">bonk disk info</a> · <a href="#disk-write">bonk disk write</a> · <a href="#disk-verify">bonk disk verify</a> · <a href="#disk-repair-gpt">bonk disk repair-gpt</a> · <a href="#catalog">bonk catalog</a> · <a href="#catalog-list">bonk catalog list</a> · <a href="#catalog-download">bonk catalog download</a> · <a href="#catalog-check">bonk catalog check</a> · <a href="#cache">bonk cache</a> · <a href="#cache-list">bonk cache list</a> · <a href="#cache-clean">bonk cache clean</a> · <a href="#list">bonk list</a> · <a href="#info">bonk info</a> · <a href="#write">bonk write</a> · <a href="#verify">bonk verify</a> · <a href="#repair-gpt">bonk repair-gpt</a> · <a href="#backup">bonk backup</a> · <a href="#hash">bonk hash</a> · <a href="#format">bonk format</a> · <a href="#vault">bonk vault</a> · <a href="#vault-init">bonk vault init</a> · <a href="#vault-list">bonk vault list</a> · <a href="#vault-add">bonk vault add</a> · <a href="#vault-remove">bonk vault remove</a> · <a href="#vault-update">bonk vault update</a> · <a href="#capabilities">bonk capabilities</a> · <a href="#diagnose">bonk diagnose</a> · <a href="#debug">bonk debug</a> · <a href="#debug-sources">bonk debug sources</a> · <a href="#debug-filter">bonk debug filter</a> · <a href="#debug-layout">bonk debug layout</a> · <a href="#debug-hexdump">bonk debug hexdump</a> · <a href="#explain">bonk explain</a> · <a href="#network">bonk network</a> · <a href="#network-check">bonk network check</a> · <a href="#config">bonk config</a> · <a href="#config-list">bonk config list</a> · <a href="#config-get">bonk config get</a> · <a href="#config-set">bonk config set</a> · <a href="#config-reset">bonk config reset</a> · <a href="#schema">bonk schema</a> · <a href="#completions">bonk completions</a> · <a href="#serve">bonk serve</a> · <a href="#gui">bonk gui</a></p>
 </section>
 <section id="bonk">
 <h2>bonk</h2>
@@ -27,7 +27,7 @@
 Usage: bonk [OPTIONS] [COMMAND]
 
 Commands:
-  disk          Disks: list and detail
+  disk          Disks: list, detail, write, verify, repair the GPT
   catalog       Images offered by the signed catalog
   cache         Downloaded images: list and cleanup
   list          List the disks Bonk can write (shortcut for `disk list`)
@@ -35,14 +35,17 @@ Commands:
   write         Write an image to a disk, then verify it (`--simulate`: to an image file)
   verify        Compare a disk to an image, writing nothing
   repair-gpt    Repair the GPT of a disk or an image
+  backup        Copy a whole disk to an image file, writing nothing to the disk
+  hash          Hashes of an image file, to compare with those its publisher lists
   format        Return a disk to storage use: table, partition, filesystem
-  vault         Disk carrying several ISO images: prepare, list
+  vault         Disk carrying several ISO images: prepare, list, add, remove, update
   capabilities  What this host allows, and why not the rest
   diagnose      Support report as JSON: system, rendering, disks and verdicts, secrets masked
   debug         Low-level disk view, read-only: system sources, step-by-step filter, partition tables
   explain       Explain an error code (`bonk explain E1003`) or list all codes
+  network       Network route: check that the catalog server is reached through it
   config        Persistent settings: list, get, set, reset
-  schema        JSON Schema of a command's `--json` output
+  schema        JSON Schema of a command's JSON output or of a service event
   completions   Shell completions: bash, zsh, fish, powershell, elvish
   serve         Headless service: drive Bonk with JSON on standard input and output, without a window
   gui           Open the window (like `bonk` alone)
@@ -50,11 +53,11 @@ Commands:
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-gui                   Never open the window: without a command, print the help and fail, for scripts
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help
@@ -62,7 +65,7 @@ Options:
 </section>
 <section id="disk">
 <h2>bonk disk</h2>
-<pre><code>Disks: list and detail
+<pre><code>Disks: list, detail, write, verify, repair the GPT
 
 Usage: bonk disk [OPTIONS] &lt;COMMAND&gt;
 
@@ -71,16 +74,16 @@ Commands:
   info        Detail of a disk (read-only)
   write       Write an image to a disk, then verify it
   verify      Compare a disk to an image, writing nothing
-  repair-gpt  Repair the GPT of a disk
+  repair-gpt  Repair the GPT of a disk or an image
   help        Print this message or the help of the given subcommand(s)
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -94,13 +97,13 @@ Options:
       --json                     JSON output, for scripts
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
       --all                      Also show excluded or hidden disks, with the reason
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --show-internal            Also offer internal non-system disks (stronger warning)
       --allow-virtual            Test mode: allow virtual disks (loop, zram, virtual machine)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -111,18 +114,18 @@ Options:
 Usage: bonk disk info [OPTIONS] &lt;TARGET&gt;
 
 Arguments:
-  &lt;TARGET&gt;  Stable identifier of the disk (see `bonk list --all`) or its path (`/dev/sdb`)
+  &lt;TARGET&gt;  Stable identifier of the disk (see `bonk list --all`), its path (`/dev/sdb`), an image file or its https:// address
 
 Options:
       --json                     JSON output, for scripts
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --show-internal            Evaluate the disk also offering internal non-system disks
       --allow-virtual            Evaluate the disk in test mode: virtual disks allowed
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -137,7 +140,7 @@ Arguments:
           Stable identifier of the disk (see `bonk list`); with --simulate, path of the target image file
 
   [SOURCE]
-          Image to write: a file (.img, .iso, .gz, .xz, .zst; the format is recognized by its content) or an https:// address to download, with its hash
+          Image to write: a file (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk; the format is recognized by its content) or an https:// address to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its hash
 
 Options:
       --simulate
@@ -147,7 +150,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -186,7 +189,7 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -200,6 +203,9 @@ Options:
 
       --json
           Result as JSON
+
+      --entry &lt;NAME&gt;
+          File to take as the image in a zip archive that holds several
 
       --image &lt;ID&gt;
           Image of the signed catalog (`bonk catalog list`): its official link and hash are used
@@ -222,13 +228,17 @@ Options:
       --cache-dir &lt;DIR&gt;
           Download directory; by default the user's cache directory
 
+      --file-name &lt;NAME&gt;
+          Name to keep a downloaded address under, when the address does not end with it (a share link)
+
       --mode &lt;MODE&gt;
-          auto: analyze the image, extract a Windows ISO and refuse what would not boot; raw: write the bytes as they are; extract: require a Windows ISO
+          auto: analyze the image, extract a Windows ISO and refuse what would not boot; raw: write the bytes as they are; extract: require a Windows ISO; hybrid: make a DVD-only ISO start from the drive
 
           Possible values:
           - auto:    Extract a Windows ISO; refuse a truncated image or one that would not boot as written
           - raw:     Write the bytes as they are, whatever the analysis says
           - extract: Copy the files of a Windows installation ISO to a FAT32 partition; auto chooses it by itself
+          - hybrid:  Write a DVD-only ISO as published, then an MBR naming its EFI boot image as an EFI system partition
           
           [default: auto]
 
@@ -277,7 +287,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -316,7 +326,7 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -331,6 +341,12 @@ Options:
       --json
           Result as JSON
 
+      --entry &lt;NAME&gt;
+          File to take as the image in a zip archive that holds several
+
+      --notify
+          Show each step and the end in the system's notifications (Linux, Windows)
+
       --no-color
           No color in the help and usage errors (`NO_COLOR` has the same effect)
 
@@ -339,7 +355,7 @@ Options:
 </section>
 <section id="disk-repair-gpt">
 <h2>bonk disk repair-gpt</h2>
-<pre><code>Repair the GPT of a disk
+<pre><code>Repair the GPT of a disk or an image
 
 Usage: bonk disk repair-gpt [OPTIONS] &lt;TARGET&gt;
 
@@ -355,7 +371,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -394,7 +410,7 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -433,15 +449,16 @@ Usage: bonk catalog [OPTIONS] &lt;COMMAND&gt;
 Commands:
   list      List the images offered, newest version of each system first
   download  Download an image into the cache and check its hash, without writing it
+  check     Check an unsigned catalog file against the rules this Bonk reads it with, before it is signed
   help      Print this message or the help of the given subcommand(s)
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -458,30 +475,45 @@ Options:
   -v, --verbose...
           Detailed log (-v), then very detailed (-vv) on standard error
 
-      --category &lt;BASE&gt;
-          Keep one base (`debian`, `ubuntu`, `arch`, `fedora`, `opensuse`, `independent`, `bsd`, `windows`)
-
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
-      --arch &lt;ARCH&gt;
-          Keep one architecture (`x86_64`, `aarch64`)
+      --search &lt;TEXT&gt;
+          Keep the images whose system or image name holds every word, any case or accent (`kubuntu`)
 
       --log-file &lt;PATH&gt;
           Also write the log to this file (appended)
 
-      --channel &lt;CHANNEL&gt;
-          Keep one life cycle
-          
-          [possible values: lts, stable, end_of_life, archive]
+      --use &lt;ID&gt;
+          Keep one usage category of the catalog (`office`, `server`)
+
+      --category &lt;BASE&gt;
+          Keep one base of the catalog (`debian`, `arch`)
 
       --log-format &lt;LOG_FORMAT&gt;
           Log format: text, or one JSON event per line
           
           [possible values: text, json]
 
+      --desktop &lt;ID&gt;
+          Keep one desktop (`gnome`, `kde`, `none`)
+
       --fixture &lt;FILE&gt;
           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
+
+      --media &lt;ID&gt;
+          Keep one medium (`usb`, `sd`, `optical`)
+
+      --proxy &lt;URL&gt;
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
+
+      --arch &lt;ARCH&gt;
+          Keep one architecture, as the catalog names it (`x86_64`, `aarch64`, `i686`, `riscv64`)
+
+      --channel &lt;CHANNEL&gt;
+          Keep one life cycle
+          
+          [possible values: lts, stable, end_of_life, archive]
 
       --sort &lt;SORT&gt;
           Order of the list
@@ -496,9 +528,6 @@ Options:
 
       --catalog-url &lt;URL&gt;
           Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from
-
-      --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
 
       --cache-dir &lt;DIR&gt;
           Download directory; by default the user's cache directory
@@ -533,7 +562,7 @@ Options:
           Download directory; by default the user's cache directory
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --log-file &lt;PATH&gt;
           Also write the log to this file (appended)
@@ -559,14 +588,36 @@ Options:
       --fixture &lt;FILE&gt;
           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
 
+      --notify
+          Show each step and the end in the system's notifications (Linux, Windows)
+
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --no-color
           No color in the help and usage errors (`NO_COLOR` has the same effect)
 
   -h, --help
           Print help (see a summary with '-h')</code></pre>
+</section>
+<section id="catalog-check">
+<h2>bonk catalog check</h2>
+<pre><code>Check an unsigned catalog file against the rules this Bonk reads it with, before it is signed
+
+Usage: bonk catalog check [OPTIONS] &lt;FILE&gt;
+
+Arguments:
+  &lt;FILE&gt;  Catalog file (`catalog.json`)
+
+Options:
+  -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
+      --log-file &lt;PATH&gt;          Also write the log to this file (appended)
+      --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
+      --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
+      --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
+  -h, --help                     Print help</code></pre>
 </section>
 <section id="cache">
 <h2>bonk cache</h2>
@@ -581,11 +632,11 @@ Commands:
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -599,11 +650,11 @@ Options:
       --cache-dir &lt;DIR&gt;          Download directory; by default the user's cache directory
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
       --json                     Result as JSON
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -620,12 +671,12 @@ Options:
       --cache-dir &lt;DIR&gt;          Download directory; by default the user's cache directory
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
       --dry-run                  Say what would be removed without removing anything
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --json                     Result as JSON
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -639,13 +690,13 @@ Options:
       --json                     JSON output, for scripts
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
       --all                      Also show excluded or hidden disks, with the reason
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --show-internal            Also offer internal non-system disks (stronger warning)
       --allow-virtual            Test mode: allow virtual disks (loop, zram, virtual machine)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -656,18 +707,18 @@ Options:
 Usage: bonk info [OPTIONS] &lt;TARGET&gt;
 
 Arguments:
-  &lt;TARGET&gt;  Stable identifier of the disk (see `bonk list --all`) or its path (`/dev/sdb`)
+  &lt;TARGET&gt;  Stable identifier of the disk (see `bonk list --all`), its path (`/dev/sdb`), an image file or its https:// address
 
 Options:
       --json                     JSON output, for scripts
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --show-internal            Evaluate the disk also offering internal non-system disks
       --allow-virtual            Evaluate the disk in test mode: virtual disks allowed
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -682,7 +733,7 @@ Arguments:
           Stable identifier of the disk (see `bonk list`); with --simulate, path of the target image file
 
   [SOURCE]
-          Image to write: a file (.img, .iso, .gz, .xz, .zst; the format is recognized by its content) or an https:// address to download, with its hash
+          Image to write: a file (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk; the format is recognized by its content) or an https:// address to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its hash
 
 Options:
       --simulate
@@ -692,7 +743,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -731,7 +782,7 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -745,6 +796,9 @@ Options:
 
       --json
           Result as JSON
+
+      --entry &lt;NAME&gt;
+          File to take as the image in a zip archive that holds several
 
       --image &lt;ID&gt;
           Image of the signed catalog (`bonk catalog list`): its official link and hash are used
@@ -767,13 +821,17 @@ Options:
       --cache-dir &lt;DIR&gt;
           Download directory; by default the user's cache directory
 
+      --file-name &lt;NAME&gt;
+          Name to keep a downloaded address under, when the address does not end with it (a share link)
+
       --mode &lt;MODE&gt;
-          auto: analyze the image, extract a Windows ISO and refuse what would not boot; raw: write the bytes as they are; extract: require a Windows ISO
+          auto: analyze the image, extract a Windows ISO and refuse what would not boot; raw: write the bytes as they are; extract: require a Windows ISO; hybrid: make a DVD-only ISO start from the drive
 
           Possible values:
           - auto:    Extract a Windows ISO; refuse a truncated image or one that would not boot as written
           - raw:     Write the bytes as they are, whatever the analysis says
           - extract: Copy the files of a Windows installation ISO to a FAT32 partition; auto chooses it by itself
+          - hybrid:  Write a DVD-only ISO as published, then an MBR naming its EFI boot image as an EFI system partition
           
           [default: auto]
 
@@ -822,7 +880,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -861,7 +919,7 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -875,6 +933,12 @@ Options:
 
       --json
           Result as JSON
+
+      --entry &lt;NAME&gt;
+          File to take as the image in a zip archive that holds several
+
+      --notify
+          Show each step and the end in the system's notifications (Linux, Windows)
 
       --no-color
           No color in the help and usage errors (`NO_COLOR` has the same effect)
@@ -900,7 +964,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -939,7 +1003,7 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -969,15 +1033,18 @@ Options:
   -h, --help
           Print help (see a summary with '-h')</code></pre>
 </section>
-<section id="format">
-<h2>bonk format</h2>
-<pre><code>Return a disk to storage use: table, partition, filesystem
+<section id="backup">
+<h2>bonk backup</h2>
+<pre><code>Copy a whole disk to an image file, writing nothing to the disk
 
-Usage: bonk format [OPTIONS] &lt;TARGET&gt;
+Usage: bonk backup [OPTIONS] &lt;TARGET&gt; &lt;FILE&gt;
 
 Arguments:
   &lt;TARGET&gt;
           Stable identifier of the disk (see `bonk list`); with --simulate, path of the target image file
+
+  &lt;FILE&gt;
+          Image file to create, raw, as large as the disk; an existing file is never replaced
 
 Options:
       --simulate
@@ -987,7 +1054,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -1026,7 +1093,108 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
+
+      --progress &lt;PROGRESS&gt;
+          Progress: auto, json (one event per line) or none
+
+          Possible values:
+          - auto: A progress line on standard error if it is a terminal, nothing otherwise
+          - json: One JSON event per line on standard output
+          - none: No progress
+          
+          [default: auto]
+
+      --json
+          Result as JSON
+
+      --notify
+          Show each step and the end in the system's notifications (Linux, Windows)
+
+      --no-color
+          No color in the help and usage errors (`NO_COLOR` has the same effect)
+
+  -h, --help
+          Print help (see a summary with '-h')</code></pre>
+</section>
+<section id="hash">
+<h2>bonk hash</h2>
+<pre><code>Hashes of an image file, to compare with those its publisher lists
+
+Usage: bonk hash [OPTIONS] &lt;FILE&gt;
+
+Arguments:
+  &lt;FILE&gt;  Image file, hashed as it is stored: a compressed image gives the hashes of its archive
+
+Options:
+      --json                     JSON output, for scripts
+  -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
+      --log-file &lt;PATH&gt;          Also write the log to this file (appended)
+      --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
+      --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
+      --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
+  -h, --help                     Print help</code></pre>
+</section>
+<section id="format">
+<h2>bonk format</h2>
+<pre><code>Return a disk to storage use: table, partition, filesystem
+
+Usage: bonk format [OPTIONS] &lt;TARGET&gt;
+
+Arguments:
+  &lt;TARGET&gt;
+          Stable identifier of the disk (see `bonk list`); with --simulate, path of the target image file
+
+Options:
+      --simulate
+          The target is an image file (created if missing, with --size), not a disk: replays the operation without hardware
+
+  -v, --verbose...
+          Detailed log (-v), then very detailed (-vv) on standard error
+
+  -q, --quiet
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
+
+      --size &lt;BYTES&gt;
+          Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
+
+      --log-file &lt;PATH&gt;
+          Also write the log to this file (appended)
+
+      --show-internal
+          Allow internal non-system disks (stronger warning)
+
+      --allow-virtual
+          Test mode: allow virtual disks
+
+      --log-format &lt;LOG_FORMAT&gt;
+          Log format: text, or one JSON event per line
+          
+          [possible values: text, json]
+
+      --fixture &lt;FILE&gt;
+          Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
+
+      --trace-io[=&lt;TRACE_IO&gt;]
+          Log each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only
+
+          Possible values:
+          - metadata: Offset, length, duration and checksum of each access
+          - data:     With the first 16 bytes: for image files only
+
+      --elevate &lt;ELEVATE&gt;
+          Missing rights: auto (ask the system) or never (the caller's rights only)
+
+          Possible values:
+          - auto:  Ask for system authorization when opening the disk
+          - never: The caller's rights only
+          
+          [default: auto]
+
+      --proxy &lt;URL&gt;
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -1072,12 +1240,12 @@ Options:
 </section>
 <section id="vault">
 <h2>bonk vault</h2>
-<pre><code>Disk carrying several ISO images: prepare, list
+<pre><code>Disk carrying several ISO images: prepare, list, add, remove, update
 
 Usage: bonk vault [OPTIONS] &lt;COMMAND&gt;
 
 Commands:
-  init    Prepare a disk to carry several ISO images: exFAT data partition and EFI boot partition. Erases everything
+  init    Prepare a disk to carry several ISO images: exFAT data partition and EFI boot partition, started in BIOS and UEFI with Secure Boot off. Erases everything
   list    ISO images on a vault (read-only)
   add     Copy an ISO to the vault, in one piece, after checking the vault menu can start it; reads it back
   remove  Remove an ISO from the vault, by its name
@@ -1086,17 +1254,17 @@ Commands:
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
 <section id="vault-init">
 <h2>bonk vault init</h2>
-<pre><code>Prepare a disk to carry several ISO images: exFAT data partition and EFI boot partition. Erases everything
+<pre><code>Prepare a disk to carry several ISO images: exFAT data partition and EFI boot partition, started in BIOS and UEFI with Secure Boot off. Erases everything
 
 Usage: bonk vault init [OPTIONS] &lt;TARGET&gt;
 
@@ -1112,7 +1280,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -1151,7 +1319,7 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -1175,6 +1343,9 @@ Options:
       --yes
           Confirm: without --yes or --force, Bonk does nothing
 
+      --notify
+          Show each step and the end in the system's notifications (Linux, Windows)
+
       --dry-run
           Describe what would be done without writing anything
 
@@ -1182,13 +1353,16 @@ Options:
           Confirm like --yes, and allow an internal disk admitted by --show-internal, without a question. Never a system disk: the safety filter stays in charge
 
       --grub-dir &lt;DIR&gt;
-          Folder holding the GRUB images (BOOTX64.EFI, BOOTAA64.EFI), for a machine without network: each checked against the hash of the last catalog seen
+          Folder holding the GRUB images (BOOTX64.EFI, BOOTAA64.EFI, bios/boot.img, bios/core.img), for a machine without network: each checked against the hash of the last catalog seen; without bios/core.img, the vault starts by UEFI only
 
       --catalog-url &lt;URL&gt;
           Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from
 
       --cache-dir &lt;DIR&gt;
           Download directory; by default the user's cache directory
+
+      --families &lt;FILE&gt;
+          Vault families from this JSON file, checked by the catalog's rules, instead of the catalog's: for a family not published yet
 
       --no-color
           No color in the help and usage errors (`NO_COLOR` has the same effect)
@@ -1214,7 +1388,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -1253,7 +1427,7 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -1278,14 +1452,14 @@ Options:
 <h2>bonk vault add</h2>
 <pre><code>Copy an ISO to the vault, in one piece, after checking the vault menu can start it; reads it back
 
-Usage: bonk vault add [OPTIONS] &lt;TARGET&gt; &lt;ISO&gt;
+Usage: bonk vault add [OPTIONS] &lt;TARGET&gt; [ISO]
 
 Arguments:
   &lt;TARGET&gt;
           Stable identifier of the disk (see `bonk list`); with --simulate, path of the target image file
 
-  &lt;ISO&gt;
-          ISO image to copy: Debian live, Ubuntu, Arch Linux or Fedora live; spaces in its name become _
+  [ISO]
+          ISO image to copy, of a family the vault menu starts (`bonk info &lt;iso&gt;` names it); spaces in its name become _
 
 Options:
       --simulate
@@ -1295,7 +1469,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -1334,7 +1508,7 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -1348,6 +1522,21 @@ Options:
 
       --json
           Result as JSON
+
+      --image &lt;ID&gt;
+          Image of the signed catalog (`bonk catalog list`): downloaded into the cache, checked, then added
+
+      --catalog-url &lt;URL&gt;
+          Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from
+
+      --cache-dir &lt;DIR&gt;
+          Download directory, where the saved catalog gives the vault families; by default the user's cache directory
+
+      --families &lt;FILE&gt;
+          Vault families from this JSON file, checked by the catalog's rules, instead of the catalog's: for a family not published yet
+
+      --notify
+          Show each step and the end in the system's notifications (Linux, Windows)
 
       --yes
           Confirm: without --yes, Bonk does nothing
@@ -1379,7 +1568,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -1418,7 +1607,7 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -1460,7 +1649,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --size &lt;BYTES&gt;
           Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw
@@ -1499,7 +1688,7 @@ Options:
           [default: auto]
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --progress &lt;PROGRESS&gt;
           Progress: auto, json (one event per line) or none
@@ -1521,13 +1710,16 @@ Options:
           Say whether an update is needed without writing anything
 
       --grub-dir &lt;DIR&gt;
-          Folder holding the GRUB images (BOOTX64.EFI, BOOTAA64.EFI), for a machine without network: each checked against the hash of the last catalog seen
+          Folder holding the GRUB images (BOOTX64.EFI, BOOTAA64.EFI, bios/boot.img, bios/core.img), for a machine without network: each checked against the hash of the last catalog seen; without bios/core.img, the vault starts by UEFI only
 
       --catalog-url &lt;URL&gt;
           Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from
 
       --cache-dir &lt;DIR&gt;
           Download directory; by default the user's cache directory
+
+      --families &lt;FILE&gt;
+          Vault families from this JSON file, checked by the catalog's rules, instead of the catalog's: for a family not published yet
 
       --no-color
           No color in the help and usage errors (`NO_COLOR` has the same effect)
@@ -1544,11 +1736,11 @@ Usage: bonk capabilities [OPTIONS]
 Options:
       --json                     Result as JSON
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1562,12 +1754,12 @@ Options:
       --output &lt;FILE&gt;            Write the report to this file (refuses to overwrite an existing file) instead of the output
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
       --include-serials          Keep serial numbers and the user name, masked by default
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --capture                  Attach the raw enumeration sources (anonymized), replayable elsewhere with --fixture
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1586,11 +1778,11 @@ Commands:
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1604,11 +1796,11 @@ Options:
       --json                     JSON output (always contains the source content)
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
       --content                  Also show the content of each source, as read
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1624,13 +1816,13 @@ Arguments:
 Options:
       --json                     JSON output
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --show-internal            Evaluate with internal non-system disks offered
       --allow-virtual            Evaluate in test mode: virtual disks allowed
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1652,7 +1844,7 @@ Options:
           Detailed log (-v), then very detailed (-vv) on standard error
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --trace-io[=&lt;TRACE_IO&gt;]
           Log each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only
@@ -1673,7 +1865,7 @@ Options:
           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --no-color
           No color in the help and usage errors (`NO_COLOR` has the same effect)
@@ -1706,7 +1898,7 @@ Options:
           [default: 4096]
 
   -q, --quiet
-          Keep only the result: no progress line, and only errors in the log
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
 
       --log-file &lt;PATH&gt;
           Also write the log to this file (appended)
@@ -1727,7 +1919,7 @@ Options:
           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
 
       --proxy &lt;URL&gt;
-          Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
 
       --no-color
           No color in the help and usage errors (`NO_COLOR` has the same effect)
@@ -1747,11 +1939,48 @@ Arguments:
 Options:
       --json                     JSON output
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
+      --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
+  -h, --help                     Print help</code></pre>
+</section>
+<section id="network">
+<h2>bonk network</h2>
+<pre><code>Network route: check that the catalog server is reached through it
+
+Usage: bonk network [OPTIONS] &lt;COMMAND&gt;
+
+Commands:
+  check  Reach the catalog server through the route every command takes, and show that route
+  help   Print this message or the help of the given subcommand(s)
+
+Options:
+  -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
+      --log-file &lt;PATH&gt;          Also write the log to this file (appended)
+      --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
+      --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
+      --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
+  -h, --help                     Print help</code></pre>
+</section>
+<section id="network-check">
+<h2>bonk network check</h2>
+<pre><code>Reach the catalog server through the route every command takes, and show that route
+
+Usage: bonk network check [OPTIONS]
+
+Options:
+      --json                     JSON output
+  -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
+      --log-file &lt;PATH&gt;          Also write the log to this file (appended)
+      --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
+      --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1764,17 +1993,17 @@ Usage: bonk config [OPTIONS] &lt;COMMAND&gt;
 Commands:
   list   List the settings with their effective value and its origin
   get    Effective value of a setting
-  set    Set a value in the configuration file
+  set    Set a value in the configuration file; without VALUE, one line is read from standard input
   reset  Restore a setting (or all) to its default value
   help   Print this message or the help of the given subcommand(s)
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1787,11 +2016,11 @@ Usage: bonk config list [OPTIONS]
 Options:
       --json                     JSON output
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1806,31 +2035,31 @@ Arguments:
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
 <section id="config-set">
 <h2>bonk config set</h2>
-<pre><code>Set a value in the configuration file
+<pre><code>Set a value in the configuration file; without VALUE, one line is read from standard input
 
-Usage: bonk config set [OPTIONS] &lt;KEY&gt; &lt;VALUE&gt;
+Usage: bonk config set [OPTIONS] &lt;KEY&gt; [VALUE]
 
 Arguments:
   &lt;KEY&gt;    
-  &lt;VALUE&gt;  
+  [VALUE]  
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1845,17 +2074,17 @@ Arguments:
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
 <section id="schema">
 <h2>bonk schema</h2>
-<pre><code>JSON Schema of a command's `--json` output
+<pre><code>JSON Schema of a command's JSON output or of a service event
 
 Usage: bonk schema [OPTIONS] [NAME]
 
@@ -1864,11 +2093,11 @@ Arguments:
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1883,11 +2112,11 @@ Arguments:
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1899,11 +2128,11 @@ Usage: bonk serve [OPTIONS]
 
 Options:
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1917,11 +2146,11 @@ Options:
       --image &lt;ID&gt;               Open with this image of the signed catalog chosen (`bonk catalog list`); nothing is written
   -v, --verbose...               Detailed log (-v), then very detailed (-vv) on standard error
       --link &lt;URL&gt;               Same, from a `bonk://install/&lt;ID&gt;` link: what the system passes when such a link is opened
-  -q, --quiet                    Keep only the result: no progress line, and only errors in the log
+  -q, --quiet                    Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
       --log-file &lt;PATH&gt;          Also write the log to this file (appended)
       --log-format &lt;LOG_FORMAT&gt;  Log format: text, or one JSON event per line [possible values: text, json]
       --fixture &lt;FILE&gt;           Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
-      --proxy &lt;URL&gt;              Send all network traffic through this proxy (`BONK_PROXY`): socks5h:// only, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly
+      --proxy &lt;URL&gt;              Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
       --no-color                 No color in the help and usage errors (`NO_COLOR` has the same effect)
   -h, --help                     Print help</code></pre>
 </section>
@@ -1932,7 +2161,7 @@ Options:
 <tbody>
 <tr><td><code>E0001</code></td><td>2</td><td>Invalid argument value</td><td>a number, offset or length outside the accepted limits</td><td>Read the command help (`bonk &lt;command&gt; --help`) and correct the value.</td></tr>
 <tr><td><code>E1001</code></td><td>1</td><td>Disk detection failed</td><td>a system source is unreadable (mount points, udev database, disk list)<br>udev database missing (minimal container, system without udev)</td><td>Run `bonk debug sources` to see which read fails, then `bonk diagnose` for a full report. Bonk offers nothing rather than guess.</td></tr>
-<tr><td><code>E1002</code></td><td>1</td><td>Disk detection is not available on this system</td><td>enumeration does not exist on this system in this version</td><td>Use a Linux, Windows or macOS host, or replay a capture with `--fixture`.</td></tr>
+<tr><td><code>E1002</code></td><td>1</td><td>Disk detection is not available on this system</td><td>enumeration does not exist on this system in this version</td><td>Use a Linux, Windows or macOS host, or replay a capture with `--fixture`; on Android, run Bonk through termux-usb.</td></tr>
 <tr><td><code>E1003</code></td><td>1</td><td>Disk not found</td><td>the identifier or path matches no detected disk<br>the disk was unplugged, or its identifier changed</td><td>List the identifiers with `bonk list --all` and try again.</td></tr>
 <tr><td><code>E1004</code></td><td>1</td><td>Raw disk read failed</td><td>the path is neither an image nor a disk<br>permission denied, or a system without raw access</td><td>Check the target with `bonk list --all`, accept the system authorization, or copy the start of the disk into an image.</td></tr>
 <tr><td><code>E2001</code></td><td>3</td><td>Target refused by the safety filter</td><td>the disk holds the system, the active ESP, a swap space or a mount outside user paths<br>the disk is a RAID, LVM or ZFS member, or holds a stacked volume<br>the disk is internal or virtual and the matching option is not set</td><td>See the reasons with `bonk debug filter &lt;disk&gt;`. A forbidden disk can never be written; unmount a manual mount or choose another disk.</td></tr>
@@ -1941,19 +2170,21 @@ Options:
 <tr><td><code>E2004</code></td><td>2</td><td>Confirmation required</td><td>a write without `--yes` or `--force`: Bonk never asks a question</td><td>First describe the operation with `--dry-run`, then run again with `--yes` or `--force`.</td></tr>
 <tr><td><code>E2005</code></td><td>2</td><td>Confirmation required for an internal disk</td><td>a write to an internal disk without `--force`: `--yes` is not enough</td><td>Check the target with `bonk info &lt;disk&gt;`: all its data will be lost. Run again with `--force` to confirm.</td></tr>
 <tr><td><code>E3001</code></td><td>6</td><td>Image unreadable</td><td>file missing, insufficient rights, or not a regular file</td><td>Check the path and the file permissions.</td></tr>
-<tr><td><code>E3002</code></td><td>6</td><td>Image format not supported</td><td>compressed format recognized but not supported (bzip2, zip...)</td><td>Decompress the image with a system tool, or provide it as .img, .iso, .gz, .xz or .zst.</td></tr>
+<tr><td><code>E3002</code></td><td>6</td><td>Image format not supported</td><td>compressed format recognized but not supported (bzip2...)<br>differencing VHD, which holds only the changes to another disk<br>VHDX that was not closed, or that holds only the changes to another disk<br>vmdk disk split over several files or backed by another disk, or the text descriptor of one<br>qcow2 disk that is encrypted, backed by another disk, or keeps its data in another file<br>zip archive that is encrypted, split, packed by another method than deflate, or holds several images<br>Windows install.esd with solid resources over 4 GiB</td><td>Decompress the image with a system tool, or provide it as .img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2 or .vmdk; for a zip archive of several files, name the image with --entry. For a Windows install.esd over 4 GiB: Microsoft's ISO of the same Windows.</td></tr>
 <tr><td><code>E3003</code></td><td>6</td><td>The image is larger than the target</td><td>the decompressed image exceeds the size of the target disk or image</td><td>Choose a larger drive. Nothing is written past the end of the drive.</td></tr>
 <tr><td><code>E3004</code></td><td>6</td><td>Decompression failed</td><td>truncated or corrupt compressed file</td><td>Download the image again and check its hash before retrying.</td></tr>
 <tr><td><code>E3005</code></td><td>6</td><td>The image hash does not match</td><td>corrupt or incomplete download<br>modified image, or a hash from another version</td><td>Download the image again from the publisher's site and take its official hash again. Nothing was written.</td></tr>
 <tr><td><code>E3006</code></td><td>6</td><td>The image would not boot if written as is</td><td>ISO without disk boot, like Windows installation ISOs<br>the file is not a disk image</td><td>Use an image intended for a USB drive. To write these bytes anyway: --mode raw. Nothing was written.</td></tr>
 <tr><td><code>E3007</code></td><td>6</td><td>The image is shorter than it declares</td><td>interrupted download</td><td>Download the image again and check its hash (--sha256). To write these bytes anyway: --mode raw. Nothing was written.</td></tr>
-<tr><td><code>E3008</code></td><td>6</td><td>The image download failed</td><td>network down or server unavailable<br>wrong address, or not https://<br>cache directory full or not writable</td><td>Run the same command again: the download resumes where it stopped. Nothing was written to the drive.</td></tr>
-<tr><td><code>E3009</code></td><td>6</td><td>The image catalog is unavailable or refused</td><td>network down, and no saved copy<br>signature that does not match: altered file, or wrong address<br>expired catalog: publishing has stopped<br>catalog older than the one already seen, or format newer than this version of Bonk</td><td>Try again later, or update Bonk. A local file or an address with --sha256 still works without the catalog.</td></tr>
+<tr><td><code>E3008</code></td><td>6</td><td>The image download failed</td><td>network down or server unavailable<br>proxy or Tor not answering, or network closed: nothing goes out around them<br>wrong address, or not https://<br>cache directory full or not writable</td><td>Check the route with `bonk network check`, then run the same command again: the download resumes where it stopped. Nothing was written to the drive.</td></tr>
+<tr><td><code>E3009</code></td><td>6</td><td>The image catalog is unavailable or refused</td><td>network down, and no saved copy<br>proxy or Tor not answering, and no saved copy: the catalog is never fetched around them<br>signature that does not match: altered file, or wrong address<br>expired catalog: publishing has stopped<br>catalog older than the one already seen, or format newer than this version of Bonk</td><td>Check the route with `bonk network check`, try again later, or update Bonk. A local file or an address with --sha256 still works without the catalog.</td></tr>
+<tr><td><code>E3010</code></td><td>6</td><td>The catalog server was not reached through the chosen route</td><td>proxy stopped, unreachable, or refusing its login<br>https:// proxy that does not answer in TLS, or whose certificate is not trusted: use http:// if it only takes plain CONNECT<br>network closed: configuration unreadable, so its proxy is unknown<br>network down or server unavailable</td><td>Check the route `bonk network check` shows, the proxy address and login (`bonk config get proxy`), and that the proxy runs.</td></tr>
 <tr><td><code>E4001</code></td><td>1</td><td>Write failed</td><td>drive I/O error (faulty drive, unplugged during the write)</td><td>The drive is in an undetermined state: write it again entirely, on another drive if the error returns.</td></tr>
-<tr><td><code>E4002</code></td><td>4</td><td>Verification after writing failed</td><td>the bytes read back do not match the image: faulty drive or partial write</td><td>Write the image again; if the error persists, replace the drive.</td></tr>
+<tr><td><code>E4002</code></td><td>4</td><td>Verification after writing failed</td><td>the bytes read back do not match the image: faulty drive or partial write<br>a card reader, hub or USB link that misplaces or alters data, sometimes only once</td><td>Write the image again; if the error returns, use another card reader or USB port, then another drive.</td></tr>
 <tr><td><code>E4003</code></td><td>5</td><td>Operation cancelled</td><td>cancellation requested (Ctrl+C or a cancel request)</td><td>The drive is partially written and not bootable: run the full write again.</td></tr>
 <tr><td><code>E4004</code></td><td>1</td><td>Opening the disk was refused</td><td>system authorization refused or cancelled<br>no polkit agent in the session, or UDisks2 service missing</td><td>Accept the system authorization when it appears. Without a polkit agent (SSH) or without UDisks2: run the command again with `sudo`.</td></tr>
 <tr><td><code>E4005</code></td><td>1</td><td>GPT repair failed</td><td>no valid GPT header can serve as a model<br>the drive is too small for the table<br>the repaired table did not read back: the drive does not keep what is written at its end (failing or counterfeit drive)</td><td>Inspect the drive with `bonk debug layout` and write the image again if needed.</td></tr>
+<tr><td><code>E4006</code></td><td>1</td><td>Reading the drive failed</td><td>drive I/O error (faulty drive or reader, unplugged during the read)</td><td>Nothing was written to the drive and the partial image file was removed: plug the drive into another port or reader and run the backup again.</td></tr>
 <tr><td><code>E5001</code></td><td>2</td><td>Invalid log setting</td><td>malformed `BONK_LOG` value (unknown component or level)</td><td>Use `component=level` with a component among cli, gui, hal, io, write, net, render and a level among off, error, warn, info, debug, trace.</td></tr>
 <tr><td><code>E5002</code></td><td>2</td><td>Invalid configuration</td><td>unknown key, refused value, or unreadable configuration file</td><td>List the keys with `bonk config list`; `bonk config reset` restores the defaults.</td></tr>
 <tr><td><code>E5003</code></td><td>1</td><td>The window could not be opened</td><td>no graphical display (SSH, server)<br>no usable renderer, not even software</td><td>Use the command line or the service (`bonk serve`), which need no display.</td></tr>
@@ -1964,7 +2195,7 @@ Options:
 <tr><td><code>E7001</code></td><td>1</td><td>Format failed</td><td>drive too small or too large for the requested table or filesystem<br>write error, or read-back different from what was written<br>system tool failure</td><td>See `bonk format --dry-run`: it says what would be done, writing nothing. Another `--fs` or `--table` may fit.</td></tr>
 <tr><td><code>E7002</code></td><td>1</td><td>Filesystem unavailable on this host</td><td>NTFS and ext4 go through system tools: the tool or service is missing<br>`--simulate`: only FAT32 and exFAT can be written to an image file</td><td>See `bonk capabilities`. Install the named tool, or choose `--fs fat32` or `--fs exfat`, written by Bonk itself.</td></tr>
 <tr><td><code>E7003</code></td><td>1</td><td>No readable Bonk vault on this disk</td><td>the disk was not prepared by `bonk vault init`<br>the first partition is not exFAT labelled BonkVault, or the second is not an EFI system partition<br>the exFAT volume is damaged</td><td>Prepare the disk with `bonk vault init`, which erases it. A damaged volume can be checked by the system's exFAT tool first.</td></tr>
-<tr><td><code>E7004</code></td><td>2</td><td>This ISO cannot start from the vault</td><td>not an ISO 9660 image<br>not a family the vault starts: Debian live, Ubuntu, Arch Linux, Fedora live<br>a name not ending in .iso: the vault menu would not list it</td><td>Write the image on its own drive with `bonk write`.</td></tr>
+<tr><td><code>E7004</code></td><td>2</td><td>This ISO cannot start from the vault</td><td>not an ISO 9660 image<br>not a family the vault starts (`bonk info &lt;iso&gt;` names the family of an ISO)<br>a name not ending in .iso: the vault menu would not list it</td><td>Write the image on its own drive with `bonk write`.</td></tr>
 <tr><td><code>E7005</code></td><td>1</td><td>Not enough room on the vault</td><td>no free contiguous space as large as the ISO: a live system needs it in one piece<br>the vault's root directory is full</td><td>Remove an ISO with `bonk vault remove`, or prepare a larger drive.</td></tr>
 <tr><td><code>E7006</code></td><td>2</td><td>ISO name already on the vault, or not on it</td><td>`bonk vault add`: an ISO of the same name, case aside, is already there<br>`bonk vault remove`: no ISO of that name at the root of the vault</td><td>List the vault with `bonk vault list`.</td></tr>
 </tbody>
