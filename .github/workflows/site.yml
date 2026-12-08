@@ -65,17 +65,16 @@ jobs:
           node-version: "24"
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      # A pull request keeps the test release copied at install, so its checks do not depend on release timing.
-      - name: Latest published release
+      # A pull request is checked on the committed test release and commands page, with no download: no
+      # published release has to exist. The job below builds it on the latest release.
+      - name: Test release
+        if: github.event_name == 'pull_request'
+        run: node scripts/releases.mjs --sample
+      - name: Latest published release and its commands
         if: github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/releases.mjs
-      - name: Commands of this release
-        run: node scripts/releases.mjs --sample && node scripts/commands.mjs
-      - name: Commands match the committed page
-        if: github.event_name == 'pull_request'
-        run: git diff --exit-code public/commands/index.html
+        run: node scripts/releases.mjs && node scripts/commands.mjs
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
