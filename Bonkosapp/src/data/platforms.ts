@@ -106,7 +106,11 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     id: "macos",
     os: "macos",
     logos: ["apple"],
-    builds: [{ arch: "universal", format: ".dmg", file: "bonk-{version}-macos-universal.dmg" }],
+    builds: [
+      { arch: "universal", format: ".dmg", file: "bonk-{version}-macos-universal.dmg" },
+      { arch: "aarch64", format: ".dmg", file: "bonk-{version}-macos-aarch64.dmg" },
+      { arch: "x86_64", format: ".dmg", file: "bonk-{version}-macos-x86_64.dmg" },
+    ],
   },
   {
     id: "android",
