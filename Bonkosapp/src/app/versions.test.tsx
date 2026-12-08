@@ -1,6 +1,6 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HISTORY, neighbours } from "../data/history";
+import { HISTORY, neighbors } from "../data/history";
 import { APP_PLATFORMS, CLI_PLATFORMS } from "../data/platforms";
 import { RELEASE, resolvePlatforms } from "../data/releases";
 import { open, prepareAppTests, violations } from "../test/app";
@@ -54,12 +54,12 @@ describe("versions", () => {
 
   it("finds the releases before and after one", () => {
     const releases = ["0.3.0", "0.2.0", "0.1.0"].map(release);
-    expect(neighbours(releases, "0.2.0")).toMatchObject({
+    expect(neighbors(releases, "0.2.0")).toMatchObject({
       newer: { version: "0.3.0" },
       older: { version: "0.1.0" },
     });
-    expect(neighbours(releases, "0.3.0").newer).toBeUndefined();
-    expect(neighbours(releases, "0.1.0").older).toBeUndefined();
-    expect(neighbours(releases, "9.9.9")).toEqual({});
+    expect(neighbors(releases, "0.3.0").newer).toBeUndefined();
+    expect(neighbors(releases, "0.1.0").older).toBeUndefined();
+    expect(neighbors(releases, "9.9.9")).toEqual({});
   });
 });

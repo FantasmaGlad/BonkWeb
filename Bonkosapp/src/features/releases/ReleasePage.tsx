@@ -1,5 +1,5 @@
 import { PATHS, releasePath } from "../../app/routes";
-import { HISTORY, neighbours } from "../../data/history";
+import { HISTORY, neighbors } from "../../data/history";
 import { checksums, releaseNotes } from "../../data/links";
 import { APP_PLATFORMS, CLI_PLATFORMS } from "../../data/platforms";
 import { resolvePlatforms } from "../../data/releases";
@@ -54,13 +54,13 @@ function Files({ release }: { release: ReleaseFiles }) {
 
 function Neighbours({ version }: { version: string }) {
   const text = useText().releases;
-  const { newer, older } = neighbours(HISTORY, version);
+  const { newer, older } = neighbors(HISTORY, version);
   const steps = [
     { label: text.older, release: older },
     { label: text.newer, release: newer },
   ];
   return (
-    <nav className={styles.neighbours} aria-label={text.neighbours}>
+    <nav className={styles.neighbors} aria-label={text.neighbors}>
       <ul>
         {steps.map(({ label, release }) =>
           release ? (

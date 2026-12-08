@@ -242,7 +242,7 @@ export const fr: Dictionary = {
     latest: "dernière",
     files: (count) => `${count} fichiers`,
     notes: "Notes de version",
-    neighbours: "Autres versions",
+    neighbors: "Autres versions",
     older: "Plus ancienne",
     newer: "Plus récente",
   },

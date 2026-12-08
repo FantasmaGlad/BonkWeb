@@ -25,7 +25,7 @@
   color: var(--muted);
 }
 
-.neighbours ul {
+.neighbors ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 2rem;
@@ -35,7 +35,7 @@
   font-size: 0.9375rem;
 }
 
-.neighbours span {
+.neighbors span {
   color: var(--muted);
 }
 
