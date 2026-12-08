@@ -14,11 +14,9 @@ import { SystemMenu } from "./SystemMenu";
 
 export function SmartDownload() {
   const text = useText();
-  const language = useLanguage();
   const { machine, suggestion, manager, choices, managers, choose } = useSmartDownload();
   const group =
     suggestion && OS_GROUPS.find((candidate) => candidate.os === suggestion.platform.os);
-  const detected = OS_GROUPS.find((candidate) => candidate.os === machine.os);
 
   return (
     <div className={styles.smart}>
@@ -40,25 +38,7 @@ export function SmartDownload() {
         </Link>
       </p>
       <div className={styles.detail}>
-        {manager ? (
-          <span>{`${manager.manager.scope} · ${manager.manager.name}`}</span>
-        ) : suggestion && group ? (
-          <span>
-            {[
-              ARCH_LABELS[suggestion.build.arch],
-              sizeLabel(suggestion.build.size, language),
-              group.status === "real" ? undefined : text.common.status[group.status],
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </span>
-        ) : detected ? (
-          <span>{`${text.home.detected} ${detected.name}`}</span>
-        ) : (
-          <span>
-            {isOtherDevice(navigator.userAgent) ? text.home.otherDevice : text.home.unknown}
-          </span>
-        )}
+        <Summary machine={machine} suggestion={suggestion} manager={manager} />
         <SystemMenu
           choices={choices}
           managers={managers}
@@ -68,5 +48,30 @@ export function SmartDownload() {
         />
       </div>
     </div>
+  );
+}
+
+function Summary({
+  machine,
+  suggestion,
+  manager,
+}: Pick<ReturnType<typeof useSmartDownload>, "machine" | "suggestion" | "manager">) {
+  const text = useText();
+  const language = useLanguage();
+  const group = OS_GROUPS.find((candidate) => candidate.os === suggestion?.platform.os);
+  const detected = OS_GROUPS.find((candidate) => candidate.os === machine.os);
+  if (manager) {
+    return <span>{`${manager.manager.scope} · ${manager.manager.name}`}</span>;
+  }
+  if (suggestion && group) {
+    const status = group.status === "real" ? undefined : text.common.status[group.status];
+    const facts = [ARCH_LABELS[suggestion.build.arch], sizeLabel(suggestion.build.size, language)];
+    return <span>{[...facts, status].filter(Boolean).join(" · ")}</span>;
+  }
+  if (detected) {
+    return <span>{`${text.home.detected} ${detected.name}`}</span>;
+  }
+  return (
+    <span>{isOtherDevice(navigator.userAgent) ? text.home.otherDevice : text.home.unknown}</span>
   );
 }
