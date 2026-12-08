@@ -70,6 +70,10 @@ describe("home", () => {
     browseAs(UBUNTU_FIREFOX, "Linux x86_64");
     const { container, unmount } = open("/");
     fireEvent.click(screen.getByRole("button", { name: "Another system" }));
+    const rows = screen.getAllByRole("listitem").map((row) => row.textContent ?? "");
+    expect(rows.findIndex((row) => row.startsWith("Gentoo"))).toBe(
+      rows.findIndex((row) => row.startsWith("Any distribution")) - 1,
+    );
     fireEvent.click(screen.getByRole("button", { name: /Gentoo/ }));
     const portage = PACKAGE_MANAGERS.find((manager) => manager.id === "portage");
     expect(container.querySelector("pre")?.textContent).toBe(portage?.install.replaceAll("\n", ""));
