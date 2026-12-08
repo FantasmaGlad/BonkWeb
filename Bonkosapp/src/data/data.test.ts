@@ -84,6 +84,15 @@ describe("package managers", () => {
     expect(zypper?.install).toContain("/rpm/bonk.repo");
     expect(zypper?.install).not.toContain("/rpm/x86_64");
   });
+
+  it("installs with pacman through a full upgrade, never a partial one", () => {
+    const pacman = PACKAGE_MANAGERS.find((manager) => manager.id === "pacman");
+    const installs = [pacman?.install, pacman?.cli]
+      .join("\n")
+      .split("\n")
+      .filter((line) => line.includes("pacman -S"));
+    expect(installs).toEqual(["sudo pacman -Syu bonk", "sudo pacman -Syu bonk-cli"]);
+  });
 });
 
 describe("commands", () => {

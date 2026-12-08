@@ -60,8 +60,8 @@ sudo zypper install bonk`,
     install: `curl -fsSL ${URL}/bonk.asc | sudo pacman-key --add -
 sudo pacman-key --lsign-key ${KEY}
 printf '\\n[bonk]\\nSigLevel = Required\\nServer = ${URL}/arch/$arch\\n' | sudo tee -a /etc/pacman.conf
-sudo pacman -Sy bonk`,
-    cli: "sudo pacman -S bonk-cli",
+sudo pacman -Syu bonk`,
+    cli: "sudo pacman -Syu bonk-cli",
     update: "sudo pacman -Syu",
     remove: "sudo pacman -R bonk",
   },

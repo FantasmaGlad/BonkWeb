@@ -73,14 +73,14 @@ export const fr: Dictionary = {
     buildEmulated: "émulé",
   },
   home: {
-    title: "Mettez n'importe quel système sur une clé USB.",
+    title: "Écrivez un système amorçable sur une clé USB.",
     lead: "Bonk écrit les images Linux, BSD et Windows qui viennent directement de leurs éditeurs.",
     download: "Télécharger Bonk",
     downloads: "Téléchargements",
     downloadsTitle:
-      "Téléchargements de tous les fichiers des releases de Bonk, comptés chaque jour",
+      "Téléchargements de tous les fichiers des versions publiées de Bonk, comptés chaque jour",
     version: "Version",
-    versionTitle: "Dernière release de Bonk et son jour de publication",
+    versionTitle: "Dernière version de Bonk et son jour de publication",
     downloadFor: (system) => `Télécharger pour ${system}`,
     detected: "Détecté :",
     unknown: "Votre navigateur n'indique pas quel est cet ordinateur.",
@@ -138,7 +138,7 @@ export const fr: Dictionary = {
       unity: "bureau historique d'Ubuntu",
       ukui: "bureau proche de Windows",
       gnome: "bureau complet",
-      kde: "bureau complet et très réglable",
+      kde: "bureau complet",
       xfce: "bureau léger",
       lxqt: "bureau très léger",
       lxde: "bureau très léger",
@@ -182,7 +182,7 @@ export const fr: Dictionary = {
     standard: "Standard",
     openInBonk: "Ouvrir dans Bonk",
     linkSince: (since: string) => `Demande Bonk ${since} ou plus récent.`,
-    getBonk: "Bonk n'est pas installé ? L'obtenir",
+    getBonk: "Obtenir d'abord Bonk",
     needsBonk: "Obtenir Bonk pour l'écrire",
     downloadImage: "Télécharger l'image",
     publisherPage: "Page de l'éditeur",
@@ -252,7 +252,7 @@ export const fr: Dictionary = {
     sections: {
       apps: "Applications",
       terminal: "Gestionnaires de paquets",
-      cli: "CLI seule",
+      cli: "Ligne de commande seule",
       commands: "Commandes",
     },
     sectionTexts: {
@@ -271,7 +271,7 @@ export const fr: Dictionary = {
       linux: "",
       windows: "",
       macos:
-        "Le .dmg contient l'application avec sa fenêtre ; la ligne de commande vient de Homebrew ou du script d'installation. Sur un Mac Intel, macOS 12 à 26, la dernière version qu'Apple leur destine.",
+        "Le .dmg contient l'application avec sa fenêtre ; la ligne de commande vient de Homebrew ou du script d'installation. Mac Intel : macOS 12 à 26, la dernière version qu'Apple leur destine.",
       android:
         "Pour les téléphones ARM64, et x86_64 pour les Chromebooks, avec un adaptateur USB, sans root.",
     },
