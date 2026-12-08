@@ -4,7 +4,7 @@ import { RELEASE } from "./releases";
 
 export const HISTORY: readonly ReleaseFiles[] = [RELEASE, ...older];
 
-export const neighbours = (
+export const neighbors = (
   releases: readonly ReleaseFiles[],
   version: string,
 ): { newer?: ReleaseFiles | undefined; older?: ReleaseFiles | undefined } => {

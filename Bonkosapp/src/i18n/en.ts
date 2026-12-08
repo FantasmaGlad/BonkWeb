@@ -225,7 +225,7 @@ export const en = {
     latest: "latest",
     files: (count: number) => `${count} files`,
     notes: "Release notes",
-    neighbours: "Other versions",
+    neighbors: "Other versions",
     older: "Older",
     newer: "Newer",
   },

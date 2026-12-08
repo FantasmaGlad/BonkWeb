@@ -13,7 +13,7 @@ const dark = css.slice(css.indexOf("prefers-color-scheme: dark"));
 it.each([
   ["light", css],
   ["dark", dark],
-])("theme %s: every text colour reaches 4.5:1 on every background, body text 7:1", (_, block) => {
+])("theme %s: every text color reaches 4.5:1 on every background, body text 7:1", (_, block) => {
   const token = (name: string) => {
     const value = block.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, "i"))?.[1];
     expect(value, name).toBeTruthy();
