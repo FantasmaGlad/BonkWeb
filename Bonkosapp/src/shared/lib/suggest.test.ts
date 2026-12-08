@@ -45,6 +45,14 @@ it("offers RISC-V once the release carries its files", () => {
   expect(name(NO_RISCV, "other")).toBeUndefined();
 });
 
+it("offers macOS an image per processor and suggests the universal one", () => {
+  const macos = ALL.find((platform) => platform.id === "macos");
+  expect(macos?.builds.map((build) => build.arch)).toEqual(["universal", "aarch64", "x86_64"]);
+  expect(suggestBuild(ALL, { os: "macos", arch: "x86_64" })?.build.name).toBe(
+    "bonk-9.9.9-macos-universal.dmg",
+  );
+});
+
 it("offers 32-bit x86 its distribution's package", () => {
   const name = (distro: "debian" | "fedora" | "arch" | "other") =>
     suggestBuild(ALL, { os: "linux", arch: "i686", distro })?.build.name;
