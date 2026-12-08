@@ -55,7 +55,9 @@ describe("home", () => {
     expect(screen.getByRole("tab", { selected: true }).textContent).toBe("Linux");
     expect(screen.getAllByRole("button", { pressed: true }).length).toBe(1);
     fireEvent.click(screen.getByRole("tab", { name: "macOS 12+" }));
-    fireEvent.click(screen.getByRole("button", { name: /\.dmg/ }));
+    const [image] = screen.getAllByRole("button", { name: /\.dmg/ });
+    if (!image) throw new Error("no macOS disk image offered");
+    fireEvent.click(image);
     expect(screen.queryByRole("tab")).toBeNull();
     const dmg = APPS.find((platform) => platform.id === "macos")?.builds[0];
     expect(screen.getByRole("link", { name: /Download for macOS/ }).getAttribute("href")).toBe(
