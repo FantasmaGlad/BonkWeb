@@ -12,7 +12,7 @@ export const en = {
     release: (version: string) => `Bonk ${version}: downloads`,
   },
   descriptions: {
-    home: "Bonk writes Linux, BSD and Windows installation images to USB drives, from each publisher's own files checked by SHA-256. MIT licence; Linux, Windows, macOS and Android.",
+    home: "Bonk writes Linux, BSD and Windows installation images to USB drives, from each publisher's own files checked by SHA-256. MIT license; Linux, Windows, macOS and Android.",
     marketplace: (systems: number, images: number) =>
       `Official links and SHA-256 hashes of ${images} images of ${systems} systems, read every day from each publisher.`,
     docs: "How to write a bootable drive with Bonk, in the window or on the command line, check it, and what to do when something goes wrong.",
@@ -72,7 +72,7 @@ export const en = {
     buildEmulated: "emulated",
   },
   home: {
-    title: "Put any system on a USB drive.",
+    title: "Write a bootable system to a USB drive.",
     lead: "Bonk writes Linux, BSD and Windows images that come straight from their publishers.",
     download: "Download Bonk",
     downloads: "Downloads",
@@ -135,7 +135,7 @@ export const en = {
       unity: "classic Ubuntu desktop",
       ukui: "desktop close to Windows",
       gnome: "full desktop",
-      kde: "full, highly adjustable desktop",
+      kde: "full desktop",
       xfce: "light desktop",
       lxqt: "very light desktop",
       lxde: "very light desktop",
@@ -179,7 +179,7 @@ export const en = {
     standard: "Standard",
     openInBonk: "Open in Bonk",
     linkSince: (since: string) => `Needs Bonk ${since} or later.`,
-    getBonk: "Bonk is not installed? Get it",
+    getBonk: "Get Bonk first",
     needsBonk: "Get Bonk to write it",
     downloadImage: "Download the image",
     publisherPage: "Publisher's page",
@@ -235,7 +235,7 @@ export const en = {
     sections: {
       apps: "Applications",
       terminal: "Package managers",
-      cli: "CLI only",
+      cli: "Command line only",
       commands: "Commands",
     },
     sectionTexts: {
@@ -254,7 +254,7 @@ export const en = {
       linux: "",
       windows: "",
       macos:
-        "The .dmg holds the window app; the command line comes from Homebrew or the install script. On an Intel Mac, macOS 12 to 26, the last version Apple makes for them.",
+        "The .dmg holds the window app; the command line comes from Homebrew or the install script. Intel Macs: macOS 12 to 26, the last version Apple makes for them.",
       android: "For ARM64 phones, and x86_64 for Chromebooks, with a USB adapter, without root.",
     },
     terminalText: "The repository of your package manager installs Bonk and keeps it up to date.",
