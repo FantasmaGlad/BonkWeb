@@ -32,6 +32,21 @@ export function SystemMenu({
     onChoose(id);
     setOpen(false);
   };
+  const listed = choices.filter((choice) => choice.platform.os === shown);
+  const fileRow = (choice: DownloadChoice) => (
+    <ChoiceRow
+      key={choice.id}
+      logos={choice.platform.logos}
+      name={
+        choice.platform.name ??
+        (choice.platform.distros ? text.install.anyDistribution : group?.name)
+      }
+      format={choice.build.format}
+      arch={ARCH_LABELS[choice.build.arch]}
+      pressed={choice.id === selected}
+      onChoose={() => pick(choice.id)}
+    />
+  );
 
   useDismiss(open, root, setOpen);
 
@@ -59,22 +74,7 @@ export function SystemMenu({
             onSelect={(id) => setOs(id as Os)}
           >
             <ul className={styles.list}>
-              {choices
-                .filter((choice) => choice.platform.os === shown)
-                .map((choice) => (
-                  <ChoiceRow
-                    key={choice.id}
-                    logos={choice.platform.logos}
-                    name={
-                      choice.platform.name ??
-                      (choice.platform.distros ? text.install.anyDistribution : group?.name)
-                    }
-                    format={choice.build.format}
-                    arch={ARCH_LABELS[choice.build.arch]}
-                    pressed={choice.id === selected}
-                    onChoose={() => pick(choice.id)}
-                  />
-                ))}
+              {listed.filter((choice) => !isArchive(choice)).map(fileRow)}
               {managers
                 .filter(({ manager }) => manager.os === shown)
                 .map(({ id, manager }) => (
@@ -87,6 +87,7 @@ export function SystemMenu({
                     onChoose={() => pick(id)}
                   />
                 ))}
+              {listed.filter(isArchive).map(fileRow)}
             </ul>
           </Tabs>
         </div>
@@ -94,6 +95,10 @@ export function SystemMenu({
     </div>
   );
 }
+
+/** The archive for any distribution closes the list, after every native package and manager. */
+const isArchive = ({ platform }: DownloadChoice) =>
+  platform.distros !== undefined && platform.name === undefined;
 
 function useDismiss(
   open: boolean,
