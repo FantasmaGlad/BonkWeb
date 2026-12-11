@@ -155,6 +155,30 @@ export const guidesFr: readonly Guide[] = [
     ],
   },
   {
+    id: "burn",
+    title: "Graver un CD, un DVD ou un BD",
+    summary: "Sous Linux, en ligne de commande.",
+    blocks: [
+      {
+        kind: "text",
+        text: "`bonk burn` grave un fichier image sur un CD, un DVD ou un BD vierge, puis relit le disque et le compare à l'image. La commande fonctionne sous Linux.",
+      },
+      {
+        kind: "text",
+        text: "`bonk list` affiche les graveurs après les disques, avec le disque que chacun contient. Notez l'identifiant stable du vôtre, écrit `<DRIVE>` ci-dessous.",
+      },
+      { kind: "command", value: "bonk burn <DRIVE> debian.iso --sha256 <HEX> --yes" },
+      {
+        kind: "text",
+        text: "Sans `--yes`, Bonk ne grave rien. `--dry-run` contrôle le graveur, le disque et l'image, sans écrire. `--sha256` compare le fichier à l'empreinte publiée avant la gravure ; `--no-verify` saute la relecture.",
+      },
+      {
+        kind: "text",
+        text: "Une gravure interrompue rend inutilisable un disque à écriture unique. Un disque qui ne peut pas être gravé est refusé, E2006 : aucun disque dans le graveur, un disque pressé ou d'un type que Bonk ne grave pas, un disque déjà écrit.",
+      },
+    ],
+  },
+  {
     id: "safety",
     title: "Ce que Bonk refuse",
     summary: "Les règles qu'aucune option ne contourne, et celles qui en demandent une.",
