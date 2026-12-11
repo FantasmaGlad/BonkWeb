@@ -152,6 +152,30 @@ export const guidesEn: readonly Guide[] = [
     ],
   },
   {
+    id: "burn",
+    title: "Burn a CD, DVD or BD",
+    summary: "On Linux, from the command line.",
+    blocks: [
+      {
+        kind: "text",
+        text: "`bonk burn` burns an image file to a blank CD, DVD or BD, then reads the disc back and compares it with the image. It runs on Linux.",
+      },
+      {
+        kind: "text",
+        text: "`bonk list` shows the optical drives after the disks, with the disc each one holds. Note the stable identifier of yours, written `<DRIVE>` below.",
+      },
+      { kind: "command", value: "bonk burn <DRIVE> debian.iso --sha256 <HEX> --yes" },
+      {
+        kind: "text",
+        text: "Without `--yes` Bonk burns nothing. `--dry-run` checks the drive, the disc and the image, without writing. `--sha256` checks the file against the published hash before the burn; `--no-verify` skips the read-back.",
+      },
+      {
+        kind: "text",
+        text: "An interrupted burn leaves a write-once disc unusable. A disc that cannot be burned is refused, E2006: no disc in the drive, a pressed disc or a kind Bonk does not burn, a disc already written.",
+      },
+    ],
+  },
+  {
     id: "safety",
     title: "What Bonk refuses",
     summary: "The rules no option can bypass, and the ones that need one.",

@@ -75,7 +75,7 @@ export const fr: Dictionary = {
   },
   home: {
     title: "Écrivez un système amorçable sur une clé USB.",
-    lead: "Bonk écrit les images Linux, BSD et Windows qui viennent directement de leurs éditeurs.",
+    lead: "Bonk écrit les images Linux, BSD et Windows qui viennent directement de leurs éditeurs, et les grave sur CD, DVD et BD sous Linux.",
     download: "Télécharger Bonk",
     downloads: "Téléchargements",
     downloadsTitle:

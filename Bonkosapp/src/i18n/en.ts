@@ -74,7 +74,7 @@ export const en = {
   },
   home: {
     title: "Write a bootable system to a USB drive.",
-    lead: "Bonk writes Linux, BSD and Windows images that come straight from their publishers.",
+    lead: "Bonk writes Linux, BSD and Windows images that come straight from their publishers, and burns them to CD, DVD and BD on Linux.",
     download: "Download Bonk",
     downloads: "Downloads",
     downloadsTitle: "Downloads of every file of Bonk's releases, counted each day",
