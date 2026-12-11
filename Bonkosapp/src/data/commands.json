@@ -994,6 +994,87 @@
       ]
     },
     {
+      "command": "bonk burn",
+      "text": {
+        "en": "Burns an image to a blank CD, DVD or BD, then reads it back",
+        "fr": "Grave une image sur un CD, un DVD ou un BD vierge, puis la relit"
+      },
+      "args": [
+        {
+          "flag": "<DRIVE>",
+          "text": {
+            "en": "Stable identifier of the optical drive (see `bonk list`)",
+            "fr": "Identifiant stable du graveur (voir `bonk list`)"
+          }
+        },
+        {
+          "flag": "<SOURCE>",
+          "text": {
+            "en": "Image file to burn",
+            "fr": "Fichier image à graver"
+          }
+        }
+      ],
+      "options": [
+        {
+          "flag": "--yes",
+          "text": {
+            "en": "Confirms the burn: without --yes, Bonk does nothing (it never asks)",
+            "fr": "Confirme la gravure : sans --yes, Bonk ne fait rien (il ne pose jamais de question)"
+          }
+        },
+        {
+          "flag": "--dry-run",
+          "text": {
+            "en": "Describes the burn without writing to the disc",
+            "fr": "Décrit la gravure sans rien écrire sur le disque"
+          }
+        },
+        {
+          "flag": "--sha256 <HEX>",
+          "text": {
+            "en": "Published SHA-256 checksum of this file: checked before burning",
+            "fr": "Empreinte SHA-256 publiée pour ce fichier : contrôlée avant la gravure"
+          }
+        },
+        {
+          "flag": "--no-verify",
+          "text": {
+            "en": "Does not read the disc back after burning",
+            "fr": "Ne relit pas le disque après la gravure"
+          }
+        },
+        {
+          "flag": "--elevate <ELEVATE>",
+          "text": {
+            "en": "Missing rights to unmount the disc: auto (asks the system) or never (the caller's rights only)",
+            "fr": "Droits manquants pour démonter le disque : auto (demande au système) ou never (droits de l'appelant seulement)"
+          }
+        },
+        {
+          "flag": "--progress <PROGRESS>",
+          "text": {
+            "en": "Progress: auto, json (one event per line) or none",
+            "fr": "Progression : auto, json (un événement par ligne) ou none"
+          }
+        },
+        {
+          "flag": "--notify",
+          "text": {
+            "en": "Shows each step and the end in the system's notifications (Linux, Windows)",
+            "fr": "Affiche chaque étape et la fin dans les notifications du système (Linux, Windows)"
+          }
+        },
+        {
+          "flag": "--json",
+          "text": {
+            "en": "Result as JSON",
+            "fr": "Résultat en JSON"
+          }
+        }
+      ]
+    },
+    {
       "command": "bonk verify",
       "text": {
         "en": "Compares a disk with an image, without writing anything (shortcut for `disk verify`)",

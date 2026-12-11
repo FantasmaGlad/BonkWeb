@@ -31,7 +31,7 @@ export const guidesEn: readonly Guide[] = [
           "Plug in the drive and open Bonk. The list shows the drives Bonk can write to; the disk your system runs from is never among them.",
           'Select the drive, then choose a system in the catalog menu. For a file of this computer or an https:// address, open "Other image or options..." instead.',
           "For a file or an address, give the publisher's SHA-256 hash, or the path or address of its SHA256SUMS file: Bonk checks it before touching the drive. An address requires it.",
-          'Read the summary: the image, the drive and the warning. The button "Write and erase this disk" becomes active after three seconds.',
+          'Read the summary: the image, the drive and the warning. The button "Write and erase this disk" becomes active three seconds after the image is chosen, and again after each change of image.',
           "Bonk writes, then reads the drive back. When it is done, the drive is written and verified.",
         ],
       },
