@@ -96,7 +96,7 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
   {
     id: "freebsd",
     os: "freebsd",
-    from: "0.1.13",
+    from: "0.1.14",
     logos: ["freebsd"],
     builds: [
       { arch: "x86_64", format: ".pkg", file: "bonk-{version}-freebsd-x86_64.pkg" },
@@ -164,7 +164,7 @@ export const CLI_PLATFORMS: readonly PlatformDefinition[] = [
   {
     id: "cli-freebsd",
     os: "freebsd",
-    from: "0.1.13",
+    from: "0.1.14",
     logos: ["freebsd"],
     builds: [
       { arch: "x86_64", format: ".tar.gz", file: "bonk-cli-{version}-freebsd-x86_64.tar.gz" },
