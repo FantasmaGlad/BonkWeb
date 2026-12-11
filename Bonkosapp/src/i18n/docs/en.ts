@@ -12,7 +12,7 @@ export const guidesEn: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "Get Bonk from the [download page](/install/). One program carries the window and the `bonk` command on Linux, Windows and macOS; on Android, the Bonk app writes the drive. Images come from the [catalog](/images/): official links and SHA-256 hashes, read every day from each publisher.",
+        text: "Get Bonk from the [download page](/install/). One program carries the window and the `bonk` command on Linux, FreeBSD, Windows and macOS; on Android, the Bonk app writes the drive. Images come from the [catalog](/images/): official links and SHA-256 hashes, read every day from each publisher.",
       },
       {
         kind: "text",
@@ -219,6 +219,10 @@ export const guidesEn: readonly Guide[] = [
       {
         kind: "text",
         text: "macOS: allow Bonk to access removable volumes when the system asks. The .dmg holds the window app; the command line comes from Homebrew or the install script.",
+      },
+      {
+        kind: "text",
+        text: "FreeBSD: Bonk installs as root through pkg, from Bonk's signed repository. Writing a drive needs root: run the command through doas or sudo. ARM64 and RISC-V get the command line only.",
       },
       {
         kind: "text",

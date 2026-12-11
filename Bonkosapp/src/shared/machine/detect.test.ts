@@ -21,6 +21,13 @@ it("reads the system and processor without inventing the distribution", () => {
   expect(detect("Mozilla/5.0 (Linux; Android 15; Pixel 9)", "Linux aarch64").os).toBe("android");
   expect(detect("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)", "iPhone").os).toBe("other");
   expect(detect("Mozilla/5.0 (X11; CrOS x86_64 16000.0.0)", "Linux x86_64").os).toBe("other");
+  const freebsd = "Mozilla/5.0 (X11; FreeBSD amd64; rv:140.0) Gecko/20100101 Firefox/140.0";
+  expect(detect(freebsd, "FreeBSD amd64")).toEqual({
+    os: "freebsd",
+    arch: "x86_64",
+    distro: undefined,
+  });
+  expect(detect(freebsd.replace("amd64", "i386"), "FreeBSD i386").arch).toBe("i686");
 });
 
 it("sees a tablet asking for the desktop site through its touch-only screen", () => {

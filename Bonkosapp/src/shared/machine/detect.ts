@@ -46,9 +46,11 @@ const osOf = (agent: string): Machine["os"] =>
         ? "windows"
         : /mac os x|macintosh/i.test(agent)
           ? "macos"
-          : /linux|x11/i.test(agent)
-            ? "linux"
-            : "other";
+          : /freebsd/i.test(agent)
+            ? "freebsd"
+            : /linux|x11/i.test(agent)
+              ? "linux"
+              : "other";
 
 // Tablets ask for the desktop site by default: user agent and client hints then name Linux
 // (Android) or macOS (iPad) with an x86 processor, and only the touch-only screen tells.

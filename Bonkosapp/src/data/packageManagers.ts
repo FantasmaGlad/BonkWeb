@@ -80,6 +80,20 @@ sudo emerge --autounmask sys-apps/bonk-bin`,
     remove: "sudo emerge --unmerge sys-apps/bonk-bin",
   },
   {
+    id: "pkg",
+    name: "pkg",
+    scope: "FreeBSD 14+, root",
+    os: "freebsd",
+    status: "virtual",
+    install: `mkdir -p /usr/local/etc/pkg/keys /usr/local/etc/pkg/repos
+fetch -o /usr/local/etc/pkg/keys/bonk.pub ${URL}/bonk-pkg.pub
+printf 'bonk: { url: "%s", signature_type: "pubkey", pubkey: "/usr/local/etc/pkg/keys/bonk.pub", enabled: yes }\\n' "${URL}/freebsd/$(uname -p)" > /usr/local/etc/pkg/repos/bonk.conf
+pkg install bonk`,
+    cli: "pkg install bonk-cli",
+    update: "pkg upgrade bonk",
+    remove: "pkg delete bonk",
+  },
+  {
     id: "brew",
     name: "Homebrew",
     scope: "macOS 12+, Linux",

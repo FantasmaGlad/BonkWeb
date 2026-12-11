@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { bonkLink } from "../features/marketplace/hooks/useBonkLink";
 import { writeCommand } from "../features/marketplace/hooks/useCommandBuilder";
 import { compareVersions } from "../shared/catalog/images";
+import type { PlatformDefinition } from "../types/release";
 import { FALLBACK_TAXONOMY, taxonomyOf, termLabel } from "./categories";
 import {
   COMMON_FLAGS,
@@ -18,12 +19,14 @@ import { APP_PLATFORMS, CLI_PLATFORMS, DEEP_LINK, OS_GROUPS } from "./platforms"
 import { APPS, CLIS, RELEASE, resolvePlatforms } from "./releases";
 import { PUBLISHER_DRIVES } from "./systems";
 
+const due = ({ from }: { from?: string }) => !from || compareVersions(RELEASE.version, from) <= 0;
+
 describe("latest release", () => {
   // A declared file missing from the release is hidden until published (the next version's builds).
   it("every declared platform has at least one published file, under its published name", () => {
-    expect(APPS.map((platform) => platform.id)).toEqual(APP_PLATFORMS.map(({ id }) => id));
-    const due = ({ from }: { from?: string }) =>
-      !from || compareVersions(RELEASE.version, from) <= 0;
+    expect(APPS.map((platform) => platform.id)).toEqual(
+      APP_PLATFORMS.filter(due).map(({ id }) => id),
+    );
     expect(CLIS.map((platform) => platform.id)).toEqual(
       CLI_PLATFORMS.filter(due).map(({ id }) => id),
     );
@@ -57,14 +60,49 @@ describe("latest release", () => {
     ]);
   });
 
+  it("FreeBSD gets the window on x86 and the command line on every processor", () => {
+    const names = [
+      "bonk-1.0.0-freebsd-x86_64.pkg",
+      "bonk-1.0.0-freebsd-i686.pkg",
+      ...["x86_64", "aarch64", "i686", "riscv64"].map(
+        (arch) => `bonk-cli-1.0.0-freebsd-${arch}.tar.gz`,
+      ),
+    ];
+    const release = {
+      version: "1.0.0",
+      tag: "v1.0.0",
+      published: "2026-01-01",
+      base: "https://example.org",
+      assets: names.map((name) => ({ name, size: 1, sha256: "0".repeat(64) })),
+    };
+    const builds = (platforms: readonly PlatformDefinition[]) =>
+      resolvePlatforms(
+        platforms.filter(({ os }) => os === "freebsd"),
+        release,
+      ).flatMap((platform) => platform.builds.map(({ arch, status }) => [arch, status]));
+    expect(builds(APP_PLATFORMS)).toEqual([
+      ["x86_64", undefined],
+      ["i686", undefined],
+    ]);
+    expect(builds(CLI_PLATFORMS)).toEqual([
+      ["x86_64", undefined],
+      ["aarch64", "emulated"],
+      ["i686", undefined],
+      ["riscv64", "emulated"],
+    ]);
+  });
+
   it("every operating system has its files and every logo its image", () => {
-    for (const group of OS_GROUPS) {
+    const published = OS_GROUPS.filter((group) =>
+      APP_PLATFORMS.some((platform) => platform.os === group.os && due(platform)),
+    );
+    for (const group of published) {
       expect(
         APPS.some((platform) => platform.os === group.os),
         group.os,
       ).toBe(true);
     }
-    const logos = [...APPS, ...CLIS].flatMap((platform) => platform.logos);
+    const logos = [...APP_PLATFORMS, ...CLI_PLATFORMS].flatMap((platform) => platform.logos);
     for (const logo of [...logos, ...OS_GROUPS.map((group) => group.logo), ...LOCAL_LOGOS]) {
       expect(existsSync(`public/logos/${logo}.png`), logo).toBe(true);
     }
@@ -83,6 +121,13 @@ describe("package managers", () => {
     const zypper = PACKAGE_MANAGERS.find((manager) => manager.id === "zypper");
     expect(zypper?.install).toContain("/rpm/bonk.repo");
     expect(zypper?.install).not.toContain("/rpm/x86_64");
+  });
+
+  it("gives pkg the signed repository of the machine's processor", () => {
+    const pkg = PACKAGE_MANAGERS.find((manager) => manager.id === "pkg");
+    expect(pkg?.install).toContain('/freebsd/$(uname -p)"');
+    expect(pkg?.install).toContain('signature_type: "pubkey"');
+    expect(pkg?.install).toContain("/bonk-pkg.pub");
   });
 
   it("installs with pacman through a full upgrade, never a partial one", () => {

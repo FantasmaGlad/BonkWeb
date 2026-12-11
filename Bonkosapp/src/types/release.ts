@@ -17,8 +17,7 @@ export type Release = ReleaseFiles & {
 
 export type BuildArch = Arch | "universal";
 
-/** real: tested on physical hardware; shared: sees a drive once it is shared with the environment in the system settings; emulated: run under emulation only. */
-type Status = "real" | "shared" | "emulated";
+type Status = "real" | "shared" | "virtual" | "emulated";
 
 type MacHost = "intel" | "appleSilicon";
 

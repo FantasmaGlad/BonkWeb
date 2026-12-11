@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { PACKAGE_MANAGERS } from "../data/packageManagers";
 import { OS_GROUPS } from "../data/platforms";
 import { APPS, CLIS, RELEASE } from "../data/releases";
+import { en } from "../i18n/en";
 import { open, prepareAppTests, violations } from "../test/app";
 import { browseAs, UBUNTU_FIREFOX } from "../test/fixtures";
 
@@ -23,16 +24,18 @@ describe("download and commands", () => {
     expect(await violations(container)).toEqual([]);
   });
 
-  it("shows every system as tested on real hardware", () => {
+  it("shows each system with how it was tested", () => {
     open("/install/");
     const heading = (name: string) =>
       screen.getByRole("heading", { level: 3, name }).parentElement?.textContent ?? "";
-    for (const group of OS_GROUPS) {
-      expect(heading(group.name)).toContain("Tested on real hardware.");
+    for (const group of OS_GROUPS.filter(({ os }) => APPS.some((app) => app.os === os))) {
+      expect(heading(group.name)).toContain(en.common.status[group.status]);
     }
     expect(heading("macOS 12+")).toContain(
       "the command line comes from Homebrew or the install script",
     );
+    fireEvent.click(screen.getByRole("tab", { name: "pkg" }));
+    expect(screen.getByRole("tabpanel").textContent).toContain("Tested in virtual machines only.");
     fireEvent.click(screen.getByRole("tab", { name: "Chromebook" }));
     expect(document.body.textContent).toContain(
       "once it is enabled for Linux in the ChromeOS settings",
