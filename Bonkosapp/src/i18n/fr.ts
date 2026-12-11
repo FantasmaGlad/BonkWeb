@@ -270,7 +270,7 @@ export const fr: Dictionary = {
     },
     osNote: {
       linux: "",
-      freebsd: "ARM64 et RISC-V : la ligne de commande seulement, par le paquet bonk-cli.",
+      freebsd: "",
       windows: "",
       macos:
         "Le .dmg contient l'application avec sa fenêtre ; la ligne de commande vient de Homebrew ou du script d'installation. Mac Intel : macOS 12 à 26, la dernière version qu'Apple leur destine.",

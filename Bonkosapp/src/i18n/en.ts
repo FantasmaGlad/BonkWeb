@@ -253,7 +253,7 @@ export const en = {
     },
     osNote: {
       linux: "",
-      freebsd: "ARM64 and RISC-V: the command line only, from the bonk-cli package.",
+      freebsd: "",
       windows: "",
       macos:
         "The .dmg holds the window app; the command line comes from Homebrew or the install script. Intel Macs: macOS 12 to 26, the last version Apple makes for them.",

@@ -60,14 +60,11 @@ describe("latest release", () => {
     ]);
   });
 
-  it("FreeBSD gets the window on x86 and the command line on every processor", () => {
-    const names = [
-      "bonk-1.0.0-freebsd-x86_64.pkg",
-      "bonk-1.0.0-freebsd-i686.pkg",
-      ...["x86_64", "aarch64", "i686", "riscv64"].map(
-        (arch) => `bonk-cli-1.0.0-freebsd-${arch}.tar.gz`,
-      ),
-    ];
+  it("FreeBSD gets the window and the command line on every processor", () => {
+    const names = ["x86_64", "aarch64", "i686", "riscv64"].flatMap((arch) => [
+      `bonk-1.0.0-freebsd-${arch}.pkg`,
+      `bonk-cli-1.0.0-freebsd-${arch}.tar.gz`,
+    ]);
     const release = {
       version: "1.0.0",
       tag: "v1.0.0",
@@ -80,16 +77,14 @@ describe("latest release", () => {
         platforms.filter(({ os }) => os === "freebsd"),
         release,
       ).flatMap((platform) => platform.builds.map(({ arch, status }) => [arch, status]));
-    expect(builds(APP_PLATFORMS)).toEqual([
-      ["x86_64", undefined],
-      ["i686", undefined],
-    ]);
-    expect(builds(CLI_PLATFORMS)).toEqual([
+    const every = [
       ["x86_64", undefined],
       ["aarch64", "emulated"],
       ["i686", undefined],
       ["riscv64", "emulated"],
-    ]);
+    ];
+    expect(builds(APP_PLATFORMS)).toEqual(every);
+    expect(builds(CLI_PLATFORMS)).toEqual(every);
   });
 
   it("every operating system has its files and every logo its image", () => {

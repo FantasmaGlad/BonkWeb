@@ -100,7 +100,19 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     logos: ["freebsd"],
     builds: [
       { arch: "x86_64", format: ".pkg", file: "bonk-{version}-freebsd-x86_64.pkg" },
+      {
+        arch: "aarch64",
+        format: ".pkg",
+        file: "bonk-{version}-freebsd-aarch64.pkg",
+        status: "emulated",
+      },
       { arch: "i686", format: ".pkg", file: "bonk-{version}-freebsd-i686.pkg" },
+      {
+        arch: "riscv64",
+        format: ".pkg",
+        file: "bonk-{version}-freebsd-riscv64.pkg",
+        status: "emulated",
+      },
     ],
   },
   {
