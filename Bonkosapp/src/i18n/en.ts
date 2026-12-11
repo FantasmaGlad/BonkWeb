@@ -263,13 +263,17 @@ export const en = {
     steps: { install: "Install", update: "Update", remove: "Remove" },
     cliText:
       "For servers and scripts: every command, no window and no graphics libraries. It installs in place of the full program, under the same name.",
-    cliScript: "Script, without administrator rights",
-    cliScriptText: "Run it again to update.",
+    cliScript: "Install script",
+    cliScriptText:
+      "Without administrator rights on Linux, macOS and Windows. Run it again to update.",
     unix: "Linux, macOS",
     windows: "Windows (PowerShell)",
     termux: "Termux (Android)",
     termuxText:
       "Without root, through termux-usb: the Termux:API app comes from the same source as Termux (F-Droid or GitHub). The script adds Bonk's repository to pkg, which then installs and updates it (pkg install bonk, pkg upgrade).",
+    freebsd: "FreeBSD",
+    freebsdText:
+      "As root: the script adds Bonk's signed pkg repository, then installs Bonk; pkg upgrade keeps it current.",
     cliPackages: "bonk-cli package",
     cliSwitch:
       "bonk and bonk-cli install the same command. APT, DNF, Zypper, pacman and pkg replace one with the other; with Portage, Homebrew and Scoop, remove the other first.",

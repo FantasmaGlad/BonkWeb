@@ -131,4 +131,5 @@ export const SCRIPTS = {
   unix: { install: UNIX_INSTALL },
   windows: { install: `irm ${URL}/install.ps1 | iex` },
   termux: { install: UNIX_INSTALL },
+  freebsd: { install: `fetch -o - ${URL}/install.sh | sh` },
 } as const;

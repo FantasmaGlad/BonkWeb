@@ -281,13 +281,17 @@ export const fr: Dictionary = {
     steps: { install: "Installer", update: "Mettre à jour", remove: "Retirer" },
     cliText:
       "Pour les serveurs et les scripts : toutes les commandes, sans fenêtre ni bibliothèque graphique. Elle s'installe à la place du programme complet, sous le même nom.",
-    cliScript: "Script, sans droits d'administrateur",
-    cliScriptText: "Relancez-le pour mettre à jour.",
+    cliScript: "Script d'installation",
+    cliScriptText:
+      "Sans droits d'administrateur sous Linux, macOS et Windows. Relancez-le pour mettre à jour.",
     unix: "Linux, macOS",
     windows: "Windows (PowerShell)",
     termux: "Termux (Android)",
     termuxText:
       "Sans root, par termux-usb : l'application Termux:API vient de la même source que Termux (F-Droid ou GitHub). Le script ajoute le dépôt de Bonk à pkg, qui l'installe puis le met à jour (pkg install bonk, pkg upgrade).",
+    freebsd: "FreeBSD",
+    freebsdText:
+      "En root : le script ajoute le dépôt pkg signé de Bonk, puis installe Bonk ; pkg upgrade le tient à jour.",
     cliPackages: "Paquet bonk-cli",
     cliSwitch:
       "bonk et bonk-cli installent la même commande. APT, DNF, Zypper, pacman et pkg remplacent l'un par l'autre ; avec Portage, Homebrew et Scoop, retirez l'autre d'abord.",

@@ -137,6 +137,7 @@ const install = ({ text, history }: LlmsSources): string[] => [
   `- ${text.install.unix}, ${SCRIPT_NOTE}: \`${SCRIPTS.unix.install}\``,
   `- ${text.install.windows}, ${SCRIPT_NOTE}: \`${SCRIPTS.windows.install}\``,
   `- ${text.install.termux}: \`${SCRIPTS.termux.install}\``,
+  `- ${text.install.freebsd}, as root: \`${SCRIPTS.freebsd.install}\``,
 ];
 
 const catalog = ({ text, catalog: live }: LlmsSources): string[] => {
