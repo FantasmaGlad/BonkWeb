@@ -84,7 +84,7 @@ export const splitByRam = (
 };
 
 /** Filters live in the address: a view can be shared, reloaded and left with the back button. */
-const PARAMS: Record<keyof CatalogFilter, string> = {
+export const PARAMS = {
   query: "q",
   category: "category",
   base: "base",
@@ -93,9 +93,11 @@ const PARAMS: Record<keyof CatalogFilter, string> = {
   driveGb: "drive",
   desktop: "desktop",
   media: "media",
-};
+  system: "system",
+  image: "image",
+} as const satisfies Record<keyof CatalogFilter | "system" | "image", string>;
 
-const FILTER_KEYS = Object.keys(PARAMS) as (keyof CatalogFilter)[];
+const FILTER_KEYS = Object.keys(NO_FILTER) as (keyof CatalogFilter)[];
 
 export const filterFromParams = (params: URLSearchParams): CatalogFilter =>
   Object.fromEntries(

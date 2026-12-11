@@ -6,6 +6,7 @@ import { Link } from "../../../router/Link";
 import { ramLabel } from "../../../shared/catalog/format";
 import { Logo } from "../../../shared/components/Logo";
 import type { SystemSummary } from "../../../types/system";
+import { PARAMS } from "../lib/filter";
 import styles from "./SystemCard.module.css";
 
 export function SystemCard({
@@ -30,7 +31,7 @@ export function SystemCard({
       <Link
         className={styles.card}
         to={PATHS.marketplace}
-        params={{ ...params, system: family.id }}
+        params={{ ...params, [PARAMS.system]: family.id }}
         onClick={(event) => {
           event.preventDefault();
           onOpen();

@@ -21,6 +21,11 @@ describe("home", () => {
     await screen.findByRole("link", { name: "See all 4 systems" });
     const recent = screen.getByRole("heading", { level: 3, name: "Latest releases" }).parentElement;
     expect(recent?.querySelectorAll("li").length).toBe(4);
+    expect(
+      within(recent as HTMLElement)
+        .getByRole("link", { name: /^Ubuntu/ })
+        .getAttribute("href"),
+    ).toBe("/images/?system=ubuntu");
     expect(container.querySelector("pre")).toBeNull();
     expect(await violations(container)).toEqual([]);
   });

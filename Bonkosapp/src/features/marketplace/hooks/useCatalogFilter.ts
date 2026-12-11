@@ -4,7 +4,7 @@ import { useSearchParams } from "../../../router/Router";
 import { summarize } from "../../../shared/catalog/summary";
 import type { Catalog } from "../../../types/catalog";
 import type { CatalogFilter } from "../../../types/system";
-import { filterFromParams, filterSystems, NO_FILTER, paramsOfFilter } from "../lib/filter";
+import { filterFromParams, filterSystems, NO_FILTER, PARAMS, paramsOfFilter } from "../lib/filter";
 
 export function useCatalogFilter(catalog: Catalog | null) {
   const text = useText();
@@ -16,18 +16,18 @@ export function useCatalogFilter(catalog: Catalog | null) {
     () => filterSystems(all, filter, (id) => descriptions[id] ?? ""),
     [all, filter, descriptions],
   );
-  const openId = params.get("system") ?? "";
+  const openId = params.get(PARAMS.system) ?? "";
   return {
     filter,
     all,
     systems,
     openId,
     opened: all.find((system) => system.family.id === openId),
-    imageId: params.get("image") ?? "",
+    imageId: params.get(PARAMS.image) ?? "",
     setFilter: (next: CatalogFilter) => setParams(paramsOfFilter(next), { replace: true }),
     clear: () => setParams(paramsOfFilter(NO_FILTER), { replace: true }),
-    open: (system: string) => setParams({ system, image: undefined }),
-    close: () => setParams({ system: undefined, image: undefined }),
-    selectImage: (image: string) => setParams({ image }, { replace: true }),
+    open: (system: string) => setParams({ [PARAMS.system]: system, [PARAMS.image]: undefined }),
+    close: () => setParams({ [PARAMS.system]: undefined, [PARAMS.image]: undefined }),
+    selectImage: (image: string) => setParams({ [PARAMS.image]: image }, { replace: true }),
   };
 }
