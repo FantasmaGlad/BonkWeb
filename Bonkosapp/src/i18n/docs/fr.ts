@@ -31,7 +31,7 @@ export const guidesFr: readonly Guide[] = [
           "Branchez la clé et ouvrez Bonk. La liste montre les disques que Bonk peut écrire ; le disque sur lequel tourne votre système n'y figure jamais.",
           "Sélectionnez la clé, puis choisissez un système dans le menu du catalogue. Pour un fichier de cet ordinateur ou une adresse https://, ouvrez plutôt « Autre image ou options... ».",
           "Pour un fichier ou une adresse, donnez l'empreinte SHA-256 de l'éditeur, ou le chemin ou l'adresse de son fichier SHA256SUMS : Bonk la contrôle avant de toucher à la clé. Une adresse l'exige.",
-          "Lisez le récapitulatif : l'image, la clé et l'avertissement. Le bouton « Écrire et effacer ce disque » devient actif au bout de trois secondes.",
+          "Lisez le récapitulatif : l'image, la clé et l'avertissement. Le bouton « Écrire et effacer ce disque » devient actif trois secondes après le choix de l'image, et de nouveau après chaque changement d'image.",
           "Bonk écrit, puis relit la clé. À la fin, la clé est écrite et relue.",
         ],
       },
