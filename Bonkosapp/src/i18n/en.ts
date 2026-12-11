@@ -241,7 +241,7 @@ export const en = {
     },
     sectionTexts: {
       apps: "The window and the command line, for Linux, FreeBSD, Windows, macOS and Android.",
-      terminal: "APT, DNF, Zypper, pacman, Portage, Homebrew and Scoop repositories.",
+      terminal: "APT, DNF, Zypper, pacman, pkg, Portage, Homebrew and Scoop repositories.",
       cli: "The same program without a window or graphics libraries.",
       commands: "From a blank drive to a written one, then every command.",
     },
