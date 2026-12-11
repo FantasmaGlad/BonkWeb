@@ -32,6 +32,13 @@ export function CliOnly({ arch }: { arch: Arch | undefined }) {
             </dd>
           </div>
         ) : null}
+        <div>
+          <dt>{text.freebsd}</dt>
+          <dd>
+            <p className={styles.note}>{text.freebsdText}</p>
+            <CommandBlock value={SCRIPTS.freebsd.install} />
+          </dd>
+        </div>
       </dl>
       <h3 className={styles.title}>{text.cliPackages}</h3>
       <p className={styles.note}>{text.cliSwitch}</p>
