@@ -258,7 +258,7 @@ export const fr: Dictionary = {
     },
     sectionTexts: {
       apps: "La fenêtre et la ligne de commande, pour Linux, FreeBSD, Windows, macOS et Android.",
-      terminal: "Dépôts APT, DNF, Zypper, pacman, Portage, Homebrew et Scoop.",
+      terminal: "Dépôts APT, DNF, Zypper, pacman, pkg, Portage, Homebrew et Scoop.",
       cli: "Le même programme, sans fenêtre ni bibliothèque graphique.",
       commands: "D'une clé vierge à une clé écrite, puis toutes les commandes.",
     },

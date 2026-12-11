@@ -124,7 +124,7 @@ const install = ({ text, history }: LlmsSources): string[] => [
   link(
     text.footer.packages,
     PACKAGES,
-    "Signed APT, DNF, Zypper, pacman and Termux repositories, Scoop manifests and install scripts",
+    "Signed APT, DNF, Zypper, pacman, FreeBSD pkg and Termux repositories, Scoop manifests and install scripts",
   ),
   link("Homebrew tap", TAP, scopeOf("brew")),
   link("Gentoo overlay", OVERLAY, scopeOf("portage")),
