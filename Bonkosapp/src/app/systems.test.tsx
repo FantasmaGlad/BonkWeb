@@ -46,6 +46,12 @@ describe("systems", () => {
     expect(location.search).toBe("?base=debian");
   });
 
+  it("links each card to its system page, filters kept in the address", async () => {
+    open("/images/?category=privacy");
+    const card = await screen.findByRole("link", { name: /^Tails/ });
+    expect(card.getAttribute("href")).toBe("/images/?category=privacy&system=tails");
+  });
+
   it("shows the version, memory and drive on the card, as text", async () => {
     open("/images/?lang=fr");
     const card = await screen.findByRole("link", { name: /^Ubuntu/ });
