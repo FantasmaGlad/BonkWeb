@@ -3,6 +3,7 @@ import type { BuildArch, OsGroup, PlatformDefinition } from "../types/release";
 
 export const OS_GROUPS: readonly OsGroup[] = [
   { os: "linux", name: "Linux", logo: "linux", status: "real" },
+  { os: "freebsd", name: "FreeBSD 14+", logo: "freebsd", status: "virtual" },
   { os: "windows", name: "Windows 10+", logo: "windows", status: "real" },
   { os: "macos", name: "macOS 12+", logo: "apple", status: "real" },
   { os: "android", name: "Android 8+", logo: "android", status: "real" },
@@ -93,6 +94,28 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     ],
   },
   {
+    id: "freebsd",
+    os: "freebsd",
+    from: "0.1.14",
+    logos: ["freebsd"],
+    builds: [
+      { arch: "x86_64", format: ".pkg", file: "bonk-{version}-freebsd-x86_64.pkg" },
+      {
+        arch: "aarch64",
+        format: ".pkg",
+        file: "bonk-{version}-freebsd-aarch64.pkg",
+        status: "emulated",
+      },
+      { arch: "i686", format: ".pkg", file: "bonk-{version}-freebsd-i686.pkg" },
+      {
+        arch: "riscv64",
+        format: ".pkg",
+        file: "bonk-{version}-freebsd-riscv64.pkg",
+        status: "emulated",
+      },
+    ],
+  },
+  {
     id: "windows",
     os: "windows",
     logos: ["windows"],
@@ -146,6 +169,28 @@ export const CLI_PLATFORMS: readonly PlatformDefinition[] = [
         arch: "riscv64",
         format: ".tar.gz",
         file: "bonk-cli-{version}-linux-riscv64.tar.gz",
+        status: "emulated",
+      },
+    ],
+  },
+  {
+    id: "cli-freebsd",
+    os: "freebsd",
+    from: "0.1.14",
+    logos: ["freebsd"],
+    builds: [
+      { arch: "x86_64", format: ".tar.gz", file: "bonk-cli-{version}-freebsd-x86_64.tar.gz" },
+      {
+        arch: "aarch64",
+        format: ".tar.gz",
+        file: "bonk-cli-{version}-freebsd-aarch64.tar.gz",
+        status: "emulated",
+      },
+      { arch: "i686", format: ".tar.gz", file: "bonk-cli-{version}-freebsd-i686.tar.gz" },
+      {
+        arch: "riscv64",
+        format: ".tar.gz",
+        file: "bonk-cli-{version}-freebsd-riscv64.tar.gz",
         status: "emulated",
       },
     ],

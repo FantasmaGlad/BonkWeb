@@ -13,13 +13,13 @@ export const fr: Dictionary = {
     release: (version) => `Bonk ${version} : téléchargements`,
   },
   descriptions: {
-    home: "Bonk écrit sur clé USB les images d'installation Linux, BSD et Windows, depuis les fichiers de chaque éditeur contrôlés par SHA-256. Licence MIT ; Linux, Windows, macOS et Android.",
+    home: "Bonk écrit sur clé USB les images d'installation Linux, BSD et Windows, depuis les fichiers de chaque éditeur contrôlés par SHA-256. Licence MIT ; Linux, FreeBSD, Windows, macOS et Android.",
     marketplace: (systems: number, images: number) =>
       `Liens officiels et empreintes SHA-256 de ${images} images de ${systems} systèmes, relus chaque jour chez chaque éditeur.`,
     docs: "Écrire une clé amorçable avec Bonk, dans la fenêtre ou en ligne de commande, la vérifier, et que faire en cas de problème.",
-    download: "Paquets de Bonk pour Linux, Windows, macOS et Android, et ses commandes.",
+    download: "Paquets de Bonk pour Linux, FreeBSD, Windows, macOS et Android, et ses commandes.",
     releases:
-      "Toutes les versions publiées de Bonk, avec leurs fichiers pour Linux, Windows, macOS et Android par processeur.",
+      "Toutes les versions publiées de Bonk, avec leurs fichiers pour Linux, FreeBSD, Windows, macOS et Android par processeur.",
     processor: (name, systems) =>
       `Bonk pour les processeurs ${name} : la fenêtre et la ligne de commande pour ${systems}.`,
     release: (version) =>
@@ -68,6 +68,7 @@ export const fr: Dictionary = {
       real: "Essayé sur du matériel réel.",
       shared:
         "Voit une clé USB une fois celle-ci activée pour Linux dans les paramètres de ChromeOS (environnement de développement Linux, Gérer les périphériques USB).",
+      virtual: "Essayé en machine virtuelle seulement.",
       emulated: "Essayé sous émulation seulement.",
     },
     buildEmulated: "émulé",
@@ -256,7 +257,7 @@ export const fr: Dictionary = {
       commands: "Commandes",
     },
     sectionTexts: {
-      apps: "La fenêtre et la ligne de commande, pour Linux, Windows, macOS et Android.",
+      apps: "La fenêtre et la ligne de commande, pour Linux, FreeBSD, Windows, macOS et Android.",
       terminal: "Dépôts APT, DNF, Zypper, pacman, Portage, Homebrew et Scoop.",
       cli: "Le même programme, sans fenêtre ni bibliothèque graphique.",
       commands: "D'une clé vierge à une clé écrite, puis toutes les commandes.",
@@ -269,6 +270,7 @@ export const fr: Dictionary = {
     },
     osNote: {
       linux: "",
+      freebsd: "",
       windows: "",
       macos:
         "Le .dmg contient l'application avec sa fenêtre ; la ligne de commande vient de Homebrew ou du script d'installation. Mac Intel : macOS 12 à 26, la dernière version qu'Apple leur destine.",
@@ -288,7 +290,7 @@ export const fr: Dictionary = {
       "Sans root, par termux-usb : l'application Termux:API vient de la même source que Termux (F-Droid ou GitHub). Le script ajoute le dépôt de Bonk à pkg, qui l'installe puis le met à jour (pkg install bonk, pkg upgrade).",
     cliPackages: "Paquet bonk-cli",
     cliSwitch:
-      "bonk et bonk-cli installent la même commande. APT, DNF, Zypper et pacman remplacent l'un par l'autre ; avec Portage, Homebrew et Scoop, retirez l'autre d'abord.",
+      "bonk et bonk-cli installent la même commande. APT, DNF, Zypper, pacman et pkg remplacent l'un par l'autre ; avec Portage, Homebrew et Scoop, retirez l'autre d'abord.",
     cliArchives: "Archives",
     commandsText: "bonk seul ouvre la fenêtre. Le même travail se fait depuis un terminal.",
     flowTitle: "D'une clé vierge à une clé écrite",

@@ -12,7 +12,7 @@ export const guidesFr: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "Récupérez Bonk sur la [page de téléchargement](/install/). Un seul programme porte la fenêtre et la commande `bonk` sous Linux, Windows et macOS ; sous Android, l'application Bonk écrit la clé. Les images viennent du [catalogue](/images/) : liens officiels et empreintes SHA-256, relus chaque jour chez chaque éditeur.",
+        text: "Récupérez Bonk sur la [page de téléchargement](/install/). Un seul programme porte la fenêtre et la commande `bonk` sous Linux, FreeBSD, Windows et macOS ; sous Android, l'application Bonk écrit la clé. Les images viennent du [catalogue](/images/) : liens officiels et empreintes SHA-256, relus chaque jour chez chaque éditeur.",
       },
       {
         kind: "text",
@@ -222,6 +222,10 @@ export const guidesFr: readonly Guide[] = [
       {
         kind: "text",
         text: "macOS : autorisez Bonk à accéder aux volumes amovibles quand le système le demande. Le .dmg contient l'application fenêtrée ; la ligne de commande vient de Homebrew ou du script d'installation.",
+      },
+      {
+        kind: "text",
+        text: "FreeBSD : Bonk s'installe en root par pkg, depuis le dépôt signé de Bonk. Écrire une clé demande root : lancez la commande par doas ou sudo.",
       },
       {
         kind: "text",
