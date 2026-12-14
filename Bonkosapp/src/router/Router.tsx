@@ -41,7 +41,6 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     setCurrent(read());
   }, []);
 
-  // A new page starts at its top or at its anchor; a parameter change keeps the scroll position.
   useEffect(() => {
     const target = current.hash ? document.getElementById(current.hash.slice(1)) : null;
     if (target) {
@@ -59,7 +58,6 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 export const useLocation = (): Location => useContext(RouterContext);
 export const useNavigate = () => useContext(RouterContext).navigate;
 
-/** Internal addresses that keep the language named in the current one. */
 export const useHref = () => {
   const { search } = useContext(RouterContext);
   return useCallback((to: string, params?: Params) => buildHref(to, search, params), [search]);

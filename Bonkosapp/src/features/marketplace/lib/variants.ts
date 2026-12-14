@@ -13,7 +13,6 @@ export const GROUPS: readonly VariantGroup[] = [
   "elsewhere",
 ];
 
-/** Most common desktops first; one missing from the list goes last. */
 const DESKTOP_ORDER = [
   "gnome",
   "kde",
@@ -83,7 +82,6 @@ export const variantsOf = (
     .map(({ variant }) => variant);
 };
 
-/** The first variant shown that Bonk can write, at the processor asked for when it exists. */
 export const firstVariant = (
   family: CatalogFamily,
   images: readonly CatalogImage[],
@@ -99,7 +97,6 @@ export const firstVariant = (
   return usable?.image ?? base;
 };
 
-/** What the publisher's edition name adds to the desktop: "live xfce" adds nothing, "nvidia gnome" adds "nvidia". */
 export const editionBeyond = (edition: string, desktop: string): string | undefined =>
   edition
     .toLowerCase()

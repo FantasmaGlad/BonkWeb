@@ -4,7 +4,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  # Hourly: a new Bonk release or a new daily download count reaches the site at the next run that GitHub starts.
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
@@ -28,7 +27,6 @@ jobs:
     outputs:
       build: ${{ steps.compare.outputs.build }}
     steps:
-      # GitHub drops many scheduled runs: compare what the site serves with its sources rather than trust the hour.
       - name: Compare the served site with the latest release and download counts
         id: compare
         env:
@@ -65,12 +63,10 @@ jobs:
           node-version: "24"
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      # Tests always read the committed test release: a new Bonk release cannot fail them and hold the site back.
       - name: Test release
         run: node scripts/releases.mjs --sample
       - run: pnpm lint
       - run: pnpm test
-      # The published site is built on the latest release; a pull request keeps the test release, with no download.
       - name: Latest published release and its commands
         if: github.event_name != 'pull_request'
         env:
@@ -80,7 +76,6 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: Bonkosapp/dist
-          # `.well-known/security.txt`: the action skips dot paths by default.
           include-hidden-files: true
 
   latest-release:
@@ -100,7 +95,6 @@ jobs:
           node-version: "24"
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      # What main builds after the merge: the latest release and its generated files, not the test release.
       - name: Latest published release and its commands
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -131,7 +125,6 @@ jobs:
     permissions:
       deployments: write
     steps:
-      # The API lists deployments newest first.
       - name: Keep the three latest deployments of each environment
         shell: bash
         env:

@@ -11,7 +11,6 @@ export type ReleaseFiles = {
 };
 
 export type Release = ReleaseFiles & {
-  /** Downloads of every release file, deleted releases included, from the daily ledger; null when unread. */
   downloads: number | null;
 };
 
@@ -35,7 +34,6 @@ export type PlatformDefinition = {
   name?: string;
   logos: readonly string[];
   distros?: readonly Distro[];
-  /** First release that carries it: absent from older ones without being an error. */
   from?: string;
   builds: readonly BuildTemplate[];
 };

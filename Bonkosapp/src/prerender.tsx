@@ -12,7 +12,6 @@ import { RELEASE } from "./data/releases";
 import { en } from "./i18n/en";
 import type { Catalog } from "./types/catalog";
 
-/** Pages written as HTML at build time, in English: the language of an address without `lang`. */
 const ROUTES: readonly Route[] = [
   ...(Object.keys(PATHS) as View[]).map((view) => ({ view })),
   ...PROCESSORS.map((processor) => ({ view: "processor" as const, processor })),

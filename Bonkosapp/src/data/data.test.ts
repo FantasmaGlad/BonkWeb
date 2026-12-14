@@ -22,7 +22,6 @@ import { PUBLISHER_DRIVES } from "./systems";
 const due = ({ from }: { from?: string }) => !from || compareVersions(RELEASE.version, from) <= 0;
 
 describe("latest release", () => {
-  // A declared file missing from the release is hidden until published (the next version's builds).
   it("every declared platform has at least one published file, under its published name", () => {
     expect(APPS.map((platform) => platform.id)).toEqual(
       APP_PLATFORMS.filter(due).map(({ id }) => id),

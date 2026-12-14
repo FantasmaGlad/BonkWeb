@@ -92,7 +92,6 @@
   text-align: right;
 }
 
-/* On a narrow screen the panel spans the line it hangs from instead of starting at its button. */
 @media (max-width: 40rem) {
   .menu {
     position: static;

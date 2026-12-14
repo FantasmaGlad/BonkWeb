@@ -5,7 +5,6 @@ import { distinct } from "./facets";
 import { driveFor } from "./format";
 import { compareVersions, memoryOf, supported, writable } from "./images";
 
-/** Within one version, the system itself before its flavours (Ubuntu before Kubuntu). */
 const imagesOf = (catalog: Catalog, family: { id: string; name: string }): CatalogImage[] =>
   catalog.images
     .filter((image) => image.family === family.id)
@@ -61,7 +60,6 @@ export const figuresOf = (systems: readonly SystemSummary[]): CatalogFigures => 
   images: systems.reduce((total, system) => total + system.images.length, 0),
 });
 
-/** Newest releases, one per system, so a single publisher's batch does not fill the list. */
 export const recentReleases = (systems: readonly SystemSummary[], count: number): SystemSummary[] =>
   systems
     .filter((system) => supported(system.latest))

@@ -14,7 +14,6 @@ const isObject = (value) => value !== null && typeof value === "object" && !Arra
 const isCount = (value) => Number.isSafeInteger(value) && value >= 0;
 const isCountMap = (value) => isObject(value) && Object.values(value).every(isCount);
 
-// The counts branch is served as is under /api/downloads.json: only the expected shape is published.
 export function countsErrors(counts) {
   if (!isObject(counts)) return ["not a JSON object"];
   const errors = Object.keys(counts)

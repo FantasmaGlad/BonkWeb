@@ -10,7 +10,6 @@ const nextTab = (tabs: readonly Tab[], selected: string, key: string): Tab | und
   return step ? tabs[(index + step + tabs.length) % tabs.length] : undefined;
 };
 
-/** Tabs of the WAI-ARIA pattern: arrows move between tabs, Tab goes into the panel. */
 export function Tabs({
   label,
   tabs,

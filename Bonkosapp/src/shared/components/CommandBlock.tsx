@@ -13,7 +13,6 @@ const rowsOf = (value: string): Row[] => {
   return rows;
 };
 
-/** Long lines wrap with a hanging indent, so a command is read whole without scrolling sideways. */
 export function CommandBlock({ value }: { value: string }) {
   return (
     <div className={styles.command}>

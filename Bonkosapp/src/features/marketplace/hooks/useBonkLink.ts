@@ -3,7 +3,6 @@ import { RELEASE } from "../../../data/releases";
 import { compareVersions, writable } from "../../../shared/catalog/images";
 import type { CatalogImage } from "../../../types/catalog";
 
-/** Address that opens the image in an installed Bonk, once a published version handles the scheme. */
 export const bonkLink = (
   image: string,
   latest: string,

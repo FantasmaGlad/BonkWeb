@@ -63,7 +63,6 @@ const trail = (text: Dictionary, route: Route): Step[] => {
   }
 };
 
-/** Structured data limited to what the page states: the application on the home page, the trail elsewhere. */
 const structured = (text: Dictionary, route: Route, summary: string, facts: Facts): object =>
   route.view === "home"
     ? {
@@ -92,7 +91,6 @@ const structured = (text: Dictionary, route: Route, summary: string, facts: Fact
         ),
       };
 
-/** The head of a prerendered page: what search engines and link previews read without running scripts. */
 export const headFor = (
   text: Dictionary,
   route: Route,

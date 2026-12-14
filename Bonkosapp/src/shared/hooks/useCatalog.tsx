@@ -6,7 +6,6 @@ type CatalogState = { catalog: Catalog | null; failed: boolean };
 
 const CatalogContext = createContext<CatalogState>({ catalog: null, failed: false });
 
-/** One read per visit: every view shares it across navigation. */
 export function CatalogProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<CatalogState>({ catalog: null, failed: false });
 

@@ -1,6 +1,5 @@
 import styles from "./Logo.module.css";
 
-/** Official logos sit on a white tile so a dark one and a light one read alike. */
 export function Logo({
   src,
   size = 40,

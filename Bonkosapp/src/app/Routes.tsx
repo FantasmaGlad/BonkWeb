@@ -9,7 +9,6 @@ import { useLocation } from "../router/Router";
 import { titleOf } from "./meta";
 import { type Route, routeOf } from "./routes";
 
-// The files of every release load with the pages that list them, not with the first page.
 const Releases = lazy(() =>
   import("../features/releases/Releases").then((module) => ({ default: module.Releases })),
 );

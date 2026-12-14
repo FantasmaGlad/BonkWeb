@@ -1,7 +1,6 @@
 import type { CatalogImage } from "../../types/catalog";
 import type { Stated, SystemSummary } from "../../types/system";
 
-/** Newest version first: 24.04.5 stays below 26.04.1 even when released later, and 9 below 10. */
 export const compareVersions = (a: string, b: string): number => {
   const numbers = (version: string) => (version.match(/\d+/g) ?? []).map(Number);
   const [left, right] = [numbers(a), numbers(b)];
@@ -17,7 +16,6 @@ export const compareVersions = (a: string, b: string): number => {
 export const supported = (image: CatalogImage) =>
   image.channel !== "end_of_life" && image.channel !== "archive";
 
-/** Bonk can download and write it: a link and a file that boots from a drive, never a disc-only image. */
 export const writable = (image: CatalogImage) =>
   Boolean(image.url) && image.usb_boot !== false && image.media !== "optical";
 

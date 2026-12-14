@@ -1,7 +1,6 @@
 import type { CatalogImage } from "../../../types/catalog";
 import { choicesFor, defaultImage, reselect } from "../lib/selection";
 
-/** Cascade edition, architecture, version: each step narrows the next, and one image comes out. */
 export function useImageSelection(
   images: readonly CatalogImage[],
   imageId: string,
