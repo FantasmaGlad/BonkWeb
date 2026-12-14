@@ -1,9 +1,9 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { CATALOG_URL, COMMANDS_PAGE, MIRROR, PACKAGES, SITE, SOURCE } from "../src/data/links.ts";
+import { scratch } from "./scratch.mjs";
 import { parseSha256Sums } from "./sha256sums.mjs";
 
 const { version: VERSION } = JSON.parse(readFileSync("src/data/releases.json", "utf8"));
@@ -23,7 +23,7 @@ async function download() {
   if (!expected || createHash("sha256").update(archive).digest("hex") !== expected) {
     throw new Error(`${name}: hash does not match SHA256SUMS`);
   }
-  const dir = mkdtempSync(join(tmpdir(), "bonk-commands-"));
+  const dir = scratch("bonk-commands-");
   writeFileSync(join(dir, name), archive);
   const untar = spawnSync("tar", ["-xzf", name], { cwd: dir });
   if (untar.status !== 0) throw new Error(untar.stderr.toString());
