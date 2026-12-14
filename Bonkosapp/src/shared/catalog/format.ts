@@ -9,7 +9,6 @@ const UNITS: Record<Language, { mb: string; gb: string }> = {
 const decimal = (value: string, language: Language) =>
   language === "fr" ? value.replace(".", ",") : value;
 
-/** Decimal units, as the publishers print them; below 0.1 GB, megabytes, so a small image never reads "0.0". */
 export const sizeLabel = (bytes: number, language: Language): string =>
   bytes < 1e8
     ? `${Math.round(bytes / 1e6)} ${UNITS[language].mb}`

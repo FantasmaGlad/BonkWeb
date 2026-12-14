@@ -19,7 +19,6 @@ async function readCatalog() {
   }
 }
 
-/** The browser globals the application reads, from one jsdom window. */
 function browser(catalog) {
   const dom = new JSDOM("<!doctype html><html><body></body></html>", {
     url: `${SITE}/`,
@@ -67,7 +66,6 @@ function browser(catalog) {
   return dom;
 }
 
-/** Done when the markup has not changed for a few ticks: the catalog arrives after the first render. */
 async function settled(element) {
   let last = "";
   let still = 0;
@@ -112,7 +110,6 @@ function sitemap(paths) {
 const catalog = await readCatalog();
 const dom = browser(catalog);
 const entry = await import(ENTRY.href);
-// One template for every page: Vite builds only index.html, each path gets a filled copy.
 const template = await readFile(new URL("index.html", DIST), "utf8");
 for (const { route, path } of entry.PAGES) {
   const folder = new URL(path.slice(1), DIST);

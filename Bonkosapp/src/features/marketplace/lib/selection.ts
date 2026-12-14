@@ -2,7 +2,6 @@ import { distinct } from "../../../shared/catalog/facets";
 import { supported, writable } from "../../../shared/catalog/images";
 import type { CatalogImage } from "../../../types/catalog";
 
-/** An edition is a product name and its variant: "Ubuntu desktop", "Kubuntu". */
 export const editionKey = (image: CatalogImage): string => `${image.name}|${image.edition ?? ""}`;
 
 export const editionLabel = (image: CatalogImage, familyName: string, standard: string): string =>
@@ -62,7 +61,6 @@ const best = (
 
 export const defaultImage = best;
 
-/** Changing a step keeps the later ones when they still exist, else falls to the newest image. */
 export const reselect = (
   images: readonly CatalogImage[],
   selected: CatalogImage,

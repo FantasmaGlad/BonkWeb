@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import styles from "./FirstScreen.module.css";
 
-/** Fills the screen under the header, so the next section starts below the fold; the arrow leads to it. */
 export function FirstScreen({
   labelledBy,
   next,

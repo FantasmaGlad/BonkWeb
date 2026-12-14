@@ -11,7 +11,6 @@ const bytes = async (name: string): Promise<Uint8Array<ArrayBuffer>> => {
   return new Uint8Array(await response.arrayBuffer());
 };
 
-/** Checked as Bonk checks it; a browser without Ed25519 shows it unchecked, and says so in the console. */
 export const loadCatalog = async (): Promise<Catalog> => {
   const [manifest, signature] = await Promise.all([
     bytes("catalog.json"),

@@ -6,7 +6,6 @@ const PAGES = new Set(Object.values(PATHS));
 
 const isPage = (href: string): boolean => PAGES.has(href.split("#")[0] ?? "");
 
-/** Pages of this application go through the router; the rest, static pages included, are plain links. */
 export function InlineText({ text }: { text: string }) {
   return (
     <>

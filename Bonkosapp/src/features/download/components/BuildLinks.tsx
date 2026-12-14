@@ -12,7 +12,6 @@ export function BuildList({ children }: { children: ReactNode }) {
   return <ul className={styles.rows}>{children}</ul>;
 }
 
-/** One row per package: its format, then a download per processor with its size, the visitor's own marked. */
 export function BuildLinks({
   platform,
   name,

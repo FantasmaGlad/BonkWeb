@@ -34,12 +34,9 @@ const saved = (): string | null => {
 const save = (id: string) => {
   try {
     localStorage.setItem(SAVED, id);
-  } catch {
-    // Without storage the choice lasts for this visit.
-  }
+  } catch {}
 };
 
-/** The installer or the package manager for this computer; a choice made by hand wins and is kept on the device. */
 export function useSmartDownload() {
   const machine = useOsDetection();
   const [chosen, setChosen] = useState(saved);

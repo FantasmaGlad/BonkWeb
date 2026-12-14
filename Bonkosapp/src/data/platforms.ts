@@ -17,10 +17,8 @@ export const ARCH_LABELS: Record<BuildArch, string> = {
   universal: "Universal",
 };
 
-/** The processors a macOS universal binary holds. */
 export const UNIVERSAL: readonly Arch[] = ["x86_64", "aarch64"];
 
-/** `{version}` is replaced by the version of the release; a file the release lacks is not offered. */
 export const APP_PLATFORMS: readonly PlatformDefinition[] = [
   {
     id: "linux-deb",
@@ -238,7 +236,6 @@ export const CLI_PLATFORMS: readonly PlatformDefinition[] = [
   },
 ];
 
-/** First Bonk version that registers the bonk:// scheme; null while no release does. */
 export const DEEP_LINK: { since: string | null; template: string } = {
   since: "0.0.6",
   template: "bonk://install/{image}",

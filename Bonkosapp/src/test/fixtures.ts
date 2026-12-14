@@ -22,7 +22,6 @@ export const image = (
   ...extra,
 });
 
-/** An image the publisher no longer serves: only its page remains. */
 const withdrawn = ({ url, sha256, size_bytes, ...rest }: CatalogImage): CatalogImage => rest;
 
 export const CATALOG: Catalog = {
@@ -95,7 +94,6 @@ export const CATALOG: Catalog = {
   ],
 };
 
-/** Signed by the test key, valid for an hour, as Bonk's publishing serves it. */
 export const serveCatalog = (catalog: unknown = CATALOG) => {
   const expires = Math.floor(Date.now() / 1000) + 3600;
   const manifest = new TextEncoder().encode(

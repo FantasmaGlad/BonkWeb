@@ -34,7 +34,6 @@ const distroOf = (agent: string): Distro | undefined => {
   return names.find(([name]) => name.test(agent))?.[1];
 };
 
-/** iPhone, iPad and ChromeOS get no suggested download: the visitor is choosing for another machine. */
 export const isOtherDevice = (agent: string): boolean => /iphone|ipad|cros/i.test(agent);
 
 const osOf = (agent: string): Machine["os"] =>
@@ -52,8 +51,6 @@ const osOf = (agent: string): Machine["os"] =>
               ? "linux"
               : "other";
 
-// Tablets ask for the desktop site by default: user agent and client hints then name Linux
-// (Android) or macOS (iPad) with an x86 processor, and only the touch-only screen tells.
 const desktopSiteOs = (os: Machine["os"]): Machine["os"] | undefined =>
   os === "linux" ? "android" : os === "macos" ? "other" : undefined;
 
@@ -75,12 +72,10 @@ export const detect = (
 
 type AgentData = { getHighEntropyValues?: (keys: string[]) => Promise<Hints> };
 
-/** No hover and a coarse pointer as the only input: a phone or tablet screen. */
 export const isTouchOnly = (): boolean =>
   typeof matchMedia === "function" &&
   matchMedia("(any-hover: none) and (any-pointer: coarse)").matches;
 
-/** Chromium alone answers this; the other browsers keep what the user agent string says. */
 export const readHints = async (): Promise<Hints> => {
   const data = (navigator as Navigator & { userAgentData?: AgentData }).userAgentData;
   try {

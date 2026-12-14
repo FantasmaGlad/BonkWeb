@@ -12,7 +12,6 @@ export function useClipboard() {
   }, [copied]);
 
   const copy = (value: string) => {
-    // Without clipboard access (insecure context, refused permission) the text stays selectable.
     navigator.clipboard?.writeText(value).then(
       () => setCopied(true),
       () => undefined,

@@ -29,10 +29,8 @@ type LlmsSources = {
   text: Dictionary;
   catalog: Catalog | null;
   release: Release;
-  /** Published versions, newest first. */
   history: readonly ReleaseFiles[];
   commands: CommandSet;
-  /** Section ids of the command page built with this release: a command it lacks gets no link. */
   anchors: ReadonlySet<string>;
 };
 
@@ -41,11 +39,9 @@ const SCRIPT_NOTE = "command line only, without administrator rights";
 
 const absolute = (markdown: string): string => markdown.replace(/\]\(\//g, `](${SITE}/`);
 
-/** llmstxt.org list entry: every link carries a note, without a final period. */
 const link = (label: string, url: string, note: string): string =>
   `- [${label}](${url}): ${note.replace(/\.$/, "")}`;
 
-/** Same rule as the anchors of the command reference page: the words after `bonk`, joined by dashes. */
 export const commandAnchor = (command: string): string =>
   command.split(" ").slice(1).join("-") || "bonk";
 
@@ -237,7 +233,6 @@ const SECTIONS = [
   optional,
 ];
 
-/** The llms.txt of the site (llmstxt.org): written at build time from the same data as its pages. */
 export const llmsText = (sources: LlmsSources): string => {
   const { text } = sources;
   const intro = INTRO_GUIDES.flatMap((id) => {

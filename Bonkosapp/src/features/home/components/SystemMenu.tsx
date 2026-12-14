@@ -107,7 +107,6 @@ const choiceName = (
   platform.name ??
   (platform.distros ? install.anyDistribution : groupName);
 
-/** The archive for any distribution closes the list, after every native package and manager. */
 const isArchive = ({ platform }: DownloadChoice) =>
   platform.distros !== undefined && platform.name === undefined;
 

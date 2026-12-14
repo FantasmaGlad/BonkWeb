@@ -26,7 +26,6 @@ export const parseInline = (source: string): Inline[] => {
   return parts;
 };
 
-/** Spans of code that are Bonk command lines, for checking them against the published commands. */
 export const commandSpans = (source: string): string[] =>
   parseInline(source).flatMap((part) =>
     part.kind === "code" && part.text.startsWith("bonk ") ? [part.text] : [],

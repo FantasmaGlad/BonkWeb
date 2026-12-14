@@ -62,7 +62,6 @@
     display: none;
   }
 
-  /* The logo alone fits four entries on a phone; the name stays for screen readers. */
   .name {
     position: absolute;
     width: 1px;

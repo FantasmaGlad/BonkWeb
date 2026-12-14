@@ -1,6 +1,5 @@
 import { CATALOG_URL } from "./links";
 
-/** Logos shipped with the site in higher resolution; the other systems keep the catalog's icon. */
 export const LOCAL_LOGOS: ReadonlySet<string> = new Set([
   "almalinux",
   "arch",

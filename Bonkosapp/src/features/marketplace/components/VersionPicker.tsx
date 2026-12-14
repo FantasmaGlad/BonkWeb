@@ -6,7 +6,6 @@ import styles from "./VersionPicker.module.css";
 export function VersionPicker({ selection }: { selection: ImageSelection }) {
   const text = useText().market;
   const { selected, choices } = selection;
-  // Older versions from the publisher's archive come after the maintained ones, set apart.
   const archived = choices.versions.filter((image) => image.channel === "archive");
   const current = choices.versions.filter((image) => image.channel !== "archive");
   const option = (image: CatalogImage) => (

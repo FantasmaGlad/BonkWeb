@@ -3,7 +3,6 @@ import { summaryOf } from "../../../shared/catalog/summary";
 import type { CatalogImage } from "../../../types/catalog";
 import type { CatalogFilter, SystemSummary } from "../../../types/system";
 
-/** Accents and case ignored, so "elementary" finds "Elementary". */
 const fold = (text: string): string =>
   text
     .normalize("NFD")
@@ -21,7 +20,6 @@ export const NO_FILTER: CatalogFilter = {
   media: "",
 };
 
-/** What a file is written to; a catalog without the field says so through `usb_boot`. */
 export const mediaOf = (image: CatalogImage): string =>
   image.media ?? (image.usb_boot === false ? "optical" : "usb");
 
@@ -38,7 +36,6 @@ const familyFits = (family: SystemSummary["family"], filter: CatalogFilter): boo
   (filter.category === "all" || Boolean(family.uses?.includes(filter.category))) &&
   (!filter.base || family.category === filter.base);
 
-/** Every word of the query must appear in the family's id, name or description, or the image's name or edition. */
 const named = (words: readonly string[], text: string): boolean => {
   const haystack = fold(text);
   return words.every((word) => haystack.includes(word));
@@ -71,7 +68,6 @@ export const filterSystems = (
   });
 };
 
-/** With a memory filter, systems whose publisher states no figure are set apart rather than promised to fit. */
 export const splitByRam = (
   systems: readonly SystemSummary[],
   filter: CatalogFilter,
@@ -83,7 +79,6 @@ export const splitByRam = (
   };
 };
 
-/** Filters live in the address: a view can be shared, reloaded and left with the back button. */
 export const PARAMS = {
   query: "q",
   category: "category",
