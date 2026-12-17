@@ -1,6 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { countsErrors } from "./counts.mjs";
-import { parseSha256Sums } from "./sha256sums.mjs";
+import { get } from "./github.mjs";
+import { verifiedSums } from "./signed-sums.mjs";
 
 const LATEST = "src/data/releases.json";
 const HISTORY = "src/data/history.json";
@@ -15,21 +16,9 @@ if (process.argv.includes("--sample")) {
 }
 
 const REPO = "FantasmaGlad/Bonk";
-const headers = {
-  Accept: "application/vnd.github+json",
-  "User-Agent": "bonk-site",
-  ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
-};
-
-const get = async (url) => {
-  const response = await fetch(url, { headers });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return response;
-};
-
 const filesOf = async (release) => {
   const base = `https://github.com/${REPO}/releases/download/${release.tag_name}`;
-  const hashes = parseSha256Sums(await (await get(`${base}/SHA256SUMS`)).text());
+  const hashes = await verifiedSums(base);
   const assets = release.assets
     .filter((asset) => hashes.has(asset.name))
     .map((asset) => ({ name: asset.name, size: asset.size, sha256: hashes.get(asset.name) }))
@@ -70,14 +59,15 @@ const published = (await (await get(`${api}?per_page=100`)).json())
     (release) => !release.draft && !release.prerelease && release.tag_name !== latest.tag_name,
   )
   .sort((a, b) => b.published_at.localeCompare(a.published_at));
+const files = await filesOf(latest);
+const older = await Promise.all(published.map(filesOf));
 const counts = await readCounts();
 
 const data = {
-  ...(await filesOf(latest)),
+  ...files,
   base: `https://packages.bonk-os.app/dl/site/${latest.tag_name}`,
   downloads: counts?.github?.all_files ?? null,
 };
-const older = await Promise.all(published.map(filesOf));
 writeFileSync(LATEST, `${JSON.stringify(data, null, 2)}\n`);
 writeFileSync(HISTORY, `${JSON.stringify(older, null, 2)}\n`);
 writeFileSync("public/version.txt", `${data.version}\n`);
