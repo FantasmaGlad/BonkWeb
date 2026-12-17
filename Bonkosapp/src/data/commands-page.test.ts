@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { COMMANDS } from "./commands";
+import { commandsPageErrors } from "./commandsPage";
 import { RELEASE } from "./releases";
 
 const page = readFileSync("public/commands/index.html", "utf8");
@@ -8,12 +9,10 @@ const page = readFileSync("public/commands/index.html", "utf8");
 const longFlag = (flag: string): string => flag.match(/--[a-z][\w-]*/)?.[0] ?? flag;
 
 it("the commands page comes from the release offered for download, without script", () => {
-  expect(page).toContain(`as printed by Bonk ${RELEASE.version}`);
+  expect(commandsPageErrors(["index.html"], page, RELEASE.version)).toEqual([]);
   expect(page).toContain('id="errors"');
   expect(page).toContain("<h2>bonk write</h2>");
   expect(page).toContain('href="/commands/site.css"');
-  expect(page).not.toContain("<script");
-  expect(page).not.toContain("<style");
 });
 
 it("the former /reference/ address redirects to /commands/, without script", () => {

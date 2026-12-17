@@ -1,17 +1,23 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { download } from "./github.mjs";
 import { parseSha256Sums } from "./sha256sums.mjs";
 
 export const RELEASE_KEY_FINGERPRINT = "9F67B75803CE75260FB0D8952F20472E7865EDF1";
+export const RELEASE_KEY = readFileSync(
+  join(dirname(fileURLToPath(import.meta.url)), "bonk-release-key.asc"),
+);
 
 export function checkSigner(status, exitCode, expected = RELEASE_KEY_FINGERPRINT) {
   const signers = [...status.matchAll(/^\[GNUPG:\] VALIDSIG (?:\S+ ){9}(\S+)$/gm)].map(
     ([, primary]) => primary,
   );
-  if (exitCode !== 0 || signers.length === 0 || signers.some((signer) => signer !== expected)) {
+  const revoked = /^\[GNUPG:\] (?:REVKEYSIG|KEYREVOKED)\b/m.test(status);
+  if (exitCode !== 0 || revoked || signers.length === 0 || signers.some((s) => s !== expected)) {
     throw new Error(`SHA256SUMS.asc: not a valid signature of the release key ${expected}`);
   }
 }
@@ -32,7 +38,7 @@ function keyring(dir) {
   return join(dir, "keyring.gpg");
 }
 
-export function verifySums(sums, signature, key, expected = RELEASE_KEY_FINGERPRINT) {
+export function verifySums(sums, signature, key = RELEASE_KEY, expected = RELEASE_KEY_FINGERPRINT) {
   const dir = mkdtempSync(join(tmpdir(), "bonk-gpgv-"));
   try {
     const files = { "key.asc": key, SHA256SUMS: sums, "SHA256SUMS.asc": signature };
@@ -46,19 +52,11 @@ export function verifySums(sums, signature, key, expected = RELEASE_KEY_FINGERPR
   return parseSha256Sums(sums.toString());
 }
 
-export async function download(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return Buffer.from(await response.arrayBuffer());
-}
-
 export async function verifiedSums(base) {
-  const files = ["SHA256SUMS", "SHA256SUMS.asc", "bonk-release-key.asc"];
-  const [sums, signature, key] = await Promise.all(
-    files.map((file) => download(`${base}/${file}`)),
-  );
+  const files = ["SHA256SUMS", "SHA256SUMS.asc"];
+  const [sums, signature] = await Promise.all(files.map((file) => download(`${base}/${file}`)));
   try {
-    return verifySums(sums, signature, key);
+    return verifySums(sums, signature);
   } catch (error) {
     throw new Error(`${base}: ${error.message}`);
   }

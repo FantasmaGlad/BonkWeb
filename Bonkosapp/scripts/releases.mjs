@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { countsErrors } from "./counts.mjs";
+import { get } from "./github.mjs";
 import { verifiedSums } from "./signed-sums.mjs";
 
 const LATEST = "src/data/releases.json";
@@ -15,18 +16,6 @@ if (process.argv.includes("--sample")) {
 }
 
 const REPO = "FantasmaGlad/Bonk";
-const headers = {
-  Accept: "application/vnd.github+json",
-  "User-Agent": "bonk-site",
-  ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
-};
-
-const get = async (url) => {
-  const response = await fetch(url, { headers });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return response;
-};
-
 const filesOf = async (release) => {
   const base = `https://github.com/${REPO}/releases/download/${release.tag_name}`;
   const hashes = await verifiedSums(base);

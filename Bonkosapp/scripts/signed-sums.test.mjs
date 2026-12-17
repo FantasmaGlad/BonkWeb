@@ -4,6 +4,7 @@ import { assertSha256, checkSigner, verifySums } from "./signed-sums.mjs";
 
 const TEST_KEY = "94D2C53F9B3D9E20D26A1AD73369482265A3EE6B";
 const OTHER_KEY = "E0D048963FBEDAFB9F2222BB136519E9C6F990BA";
+const REVOKED_KEY = "4394C5E02A523E8BF5D620D7D1182BDBA09B82C1";
 const ARCHIVE = "bonk-cli-0.0.0-linux-x86_64.tar.gz";
 
 const fixture = (name) => readFileSync(`scripts/fixtures/signed-sums/${name}`);
@@ -13,11 +14,24 @@ const key = fixture("release-key.asc");
 const otherSignature = fixture("SHA256SUMS.other.asc");
 const otherKey = fixture("other-key.asc");
 const bothKeys = fixture("both-keys.asc");
+const revokedKey = fixture("revoked-key.asc");
+const revokedSignature = fixture("SHA256SUMS.revoked.asc");
 
-const validsig = (primary) =>
-  `[GNUPG:] GOODSIG 0000000000000000 test\n[GNUPG:] VALIDSIG ${primary} 2026-12-17 1797499044 0 4 0 22 10 00 ${primary}\n`;
+const validsig = (primary, signing = primary) =>
+  `[GNUPG:] GOODSIG 0000000000000000 test\n[GNUPG:] VALIDSIG ${signing} 2026-12-17 1797499044 0 4 0 22 10 00 ${primary}\n`;
 
 describe("signed SHA256SUMS", () => {
+  it("verifies a published release with the release key kept in the repository", () => {
+    const published = verifySums(fixture("v0.1.14.SHA256SUMS"), fixture("v0.1.14.SHA256SUMS.asc"));
+    expect(published.has("bonk-cli-0.1.14-linux-x86_64.tar.gz")).toBe(true);
+  });
+
+  it("refuses a signature of a revoked key", () => {
+    expect(() => verifySums(sums, revokedSignature, revokedKey, REVOKED_KEY)).toThrow(
+      /not a valid signature/,
+    );
+  });
+
   it("accepts SHA256SUMS signed by the release key", () => {
     expect(verifySums(sums, signature, key, TEST_KEY).get(ARCHIVE)).toBe(
       "6824c3512364696f2e1c9342c6486d48085f1e9b1be748405074b78d7c14e168",
@@ -56,12 +70,19 @@ describe("signed SHA256SUMS", () => {
     ["no valid signature", "[GNUPG:] GOODSIG 0000000000000000 test\n", 0],
     ["a failed check", validsig(TEST_KEY), 1],
     ["two signers", `${validsig(TEST_KEY)}${validsig(OTHER_KEY)}`, 0],
+    ["a revoked key", `[GNUPG:] REVKEYSIG 0000000000000000 test\n${validsig(TEST_KEY)}`, 0],
+    ["a revoked key notice", `[GNUPG:] KEYREVOKED\n${validsig(TEST_KEY)}`, 0],
+    ["the release key as signing key of another primary key", validsig(OTHER_KEY, TEST_KEY), 0],
   ])("refuses a gpgv status with %s", (_, status, exitCode) => {
     expect(() => checkSigner(status, exitCode, TEST_KEY)).toThrow(/not a valid signature/);
   });
 
-  it("accepts a gpgv status signed by the release key alone", () => {
-    expect(() => checkSigner(validsig(TEST_KEY), 0, TEST_KEY)).not.toThrow();
+  it.each([
+    ["the release key alone", validsig(TEST_KEY)],
+    ["a subkey of the release key", validsig(TEST_KEY, OTHER_KEY)],
+    ["an expired release key", `[GNUPG:] EXPKEYSIG 0000000000000000 test\n${validsig(TEST_KEY)}`],
+  ])("accepts a gpgv status signed by %s", (_, status) => {
+    expect(() => checkSigner(status, 0, TEST_KEY)).not.toThrow();
   });
 });
 
