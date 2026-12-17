@@ -13,4 +13,5 @@ export const OVERLAY = "https://github.com/FantasmaGlad/bonk-overlay";
 export const TAP = "https://github.com/FantasmaGlad/homebrew-bonk";
 export const CATALOG_SITE = "https://catalog.bonk-os.app";
 export const CATALOG_URL = `${CATALOG_SITE}/v2/`;
+export const CATALOG_FILE = `${CATALOG_URL}catalog.json`;
 export const SECURITY_POLICY = "https://security.bonk-os.app";

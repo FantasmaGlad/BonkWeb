@@ -105,7 +105,7 @@ export const en = {
       choice: "Desktop picked during installation",
       headless: "Without a desktop",
       boards: "ARM boards (SD card)",
-      elsewhere: "CD or virtual machine only",
+      elsewhere: "Optical disc or virtual machine only",
     },
     desktops: {
       gnome: "GNOME",
@@ -152,7 +152,7 @@ export const en = {
     base: "Base",
     desktop: "Desktop",
     mediaLabel: "Written to",
-    media: { usb: "USB drive", sd: "SD card", optical: "CD or virtual machine" },
+    media: { usb: "USB drive", sd: "SD card", optical: "Optical disc or virtual machine" },
     archives: "Archives",
     filtersLabel: "Hardware",
     arch: "Processor",
@@ -186,7 +186,7 @@ export const en = {
     command: "From the command line",
     commandHint: (placeholder: string, command: string) =>
       `Replace ${placeholder} with an identifier given by ${command}.`,
-    dvdOnly: "DVD or virtual machine only: this file does not boot from a USB drive.",
+    opticalOnly: "Optical disc or virtual machine only: this file does not boot from a USB drive.",
     notes: {} as Record<string, string>,
     systems: systemsEn,
   },

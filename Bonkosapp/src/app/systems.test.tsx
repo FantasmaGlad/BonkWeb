@@ -121,7 +121,7 @@ describe("systems", () => {
   it("flags an image that does not boot from a drive and gives no command for it", async () => {
     open("/images/?system=fedora&lang=fr");
     const page = await screen.findByRole("article");
-    expect(page.textContent).toContain("DVD ou machine virtuelle seulement");
+    expect(page.textContent).toContain("Disque optique ou machine virtuelle seulement");
     expect(page.textContent).not.toContain("bonk disk write");
     expect(within(page).queryByRole("link", { name: /Bonk pour l'écrire/ })).toBeNull();
   });

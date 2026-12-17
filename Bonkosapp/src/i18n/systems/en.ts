@@ -32,12 +32,20 @@ export const systemsEn: Record<string, string> = {
   rockylinux: "Community enterprise distribution, compatible with RHEL.",
   arch: "Rolling-release distribution, installed from the command line.",
   artix: "Arch-based system without systemd, with OpenRC, runit, s6 or dinit.",
+  blackarch:
+    "Arch-based distribution for penetration testing; its tools also install on an existing Arch system.",
   caine: "Ubuntu-based live system for digital forensics, with drives kept read-only.",
   turnkey: "Debian-based server base, from which TurnKey builds its ready-to-use appliances.",
   freedombox: "Debian-based personal server, to host your own services at home.",
   vyos: "Debian-based router and firewall, configured from its command line.",
   batocera: "Retro gaming system that starts straight into an emulator menu.",
+  recalbox:
+    "All-in-one retro gaming console for games of home consoles, handhelds, computers and arcade machines.",
+  chimeraos:
+    "Gaming system that starts straight into Steam Big Picture, with automatic updates in the background.",
   chimera: "Independent system with musl, a FreeBSD core userland and the dinit service manager.",
+  aerynos:
+    "Independent Linux distribution with its own package tooling and atomic updates that can be rolled back.",
   porteus: "Small modular live system based on Slackware.",
   minios: "Debian-based portable live system that can keep its changes on the drive.",
   slax: "Small portable system based on Debian, with its own desktop, made to run from a USB drive.",
@@ -106,6 +114,8 @@ export const systemsEn: Record<string, string> = {
   openeuler: "Enterprise distribution from the OpenAtom Foundation, started by Huawei.",
   netbsd: "BSD operating system designed for portability across many architectures.",
   ghostbsd: "Desktop operating system based on FreeBSD, with MATE or Xfce.",
+  hellosystem:
+    "FreeBSD-based desktop system focused on simplicity, laid out for people coming from the Mac.",
   dragonfly: "BSD operating system forked from FreeBSD, with the HAMMER2 file system.",
   midnightbsd: "BSD system derived from FreeBSD, aimed at the desktop.",
   systemrescue: "Live repair system: partitions, backup, data recovery.",
@@ -116,11 +126,14 @@ export const systemsEn: Record<string, string> = {
   grml: "Debian-based live system for command-line repair.",
   tribblix: "illumos-based system, a descendant of OpenSolaris.",
   tiny11: "Windows 11 build trimmed by NTDEV for modest PCs.",
+  tiny10: "Windows 10 build trimmed by NTDEV, with Defender and BitLocker kept.",
   genode: "Sculpt OS, a general-purpose system built on the Genode component framework.",
   atlasos: "Windows modification for performance and privacy, applied to an official installation.",
   revios: "Windows modification for performance and privacy, applied to an official installation.",
   "sergei-strelec": "Windows PE rescue toolkit: backup, partitioning, recovery and diagnostics.",
   nhvboot: "Windows PE rescue toolkit for repair, backup and data recovery.",
+  "hirens-bootcd":
+    "Windows PE rescue disk with free tools to repair a PC, recover data and diagnose hardware.",
   "acronis-true-image": "Backup and disk imaging software; its rescue medium restores a backup.",
   "macrium-reflect":
     "Disk imaging and backup software; its rescue medium restores outside Windows.",

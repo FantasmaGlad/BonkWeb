@@ -37,6 +37,8 @@ export const systemsFr: Record<string, string> = {
   rockylinux: "Distribution d'entreprise communautaire, compatible avec RHEL.",
   arch: "Distribution en publication continue, installée en ligne de commande.",
   artix: "Système fondé sur Arch sans systemd, avec OpenRC, runit, s6 ou dinit.",
+  blackarch:
+    "Distribution fondée sur Arch, pour les tests d'intrusion ; ses outils s'installent aussi sur un système Arch existant.",
   caine:
     "Système live fondé sur Ubuntu pour l'analyse forensique, disques gardés en lecture seule.",
   turnkey:
@@ -44,8 +46,14 @@ export const systemsFr: Record<string, string> = {
   freedombox: "Serveur personnel fondé sur Debian, pour héberger ses propres services chez soi.",
   vyos: "Routeur et pare-feu fondé sur Debian, configuré en ligne de commande.",
   batocera: "Système de jeu rétro qui démarre directement sur un menu d'émulateurs.",
+  recalbox:
+    "Console de jeu rétro tout-en-un, pour les jeux des consoles de salon, des consoles portables, des ordinateurs et des bornes d'arcade.",
+  chimeraos:
+    "Système de jeu qui démarre directement sur Steam Big Picture, avec des mises à jour automatiques en arrière-plan.",
   chimera:
     "Système indépendant avec musl, des outils de base issus de FreeBSD et le gestionnaire de services dinit.",
+  aerynos:
+    "Distribution Linux indépendante, avec ses propres outils de paquets et des mises à jour atomiques que l'on peut annuler.",
   porteus: "Petit système live modulaire fondé sur Slackware.",
   minios: "Système live portable fondé sur Debian, qui peut garder ses modifications sur la clé.",
   slax: "Petit système portable fondé sur Debian, avec son propre bureau, fait pour démarrer sur une clé USB.",
@@ -116,6 +124,8 @@ export const systemsFr: Record<string, string> = {
   openeuler: "Distribution d'entreprise de la fondation OpenAtom, lancée par Huawei.",
   netbsd: "Système BSD conçu pour la portabilité, sur de nombreuses architectures.",
   ghostbsd: "Système de bureau fondé sur FreeBSD, avec MATE ou Xfce.",
+  hellosystem:
+    "Système de bureau fondé sur FreeBSD, axé sur la simplicité, disposé pour qui vient du Mac.",
   dragonfly: "Système BSD issu de FreeBSD, avec le système de fichiers HAMMER2.",
   midnightbsd: "Système BSD dérivé de FreeBSD, tourné vers le poste de travail.",
   systemrescue: "Système live de dépannage : partitions, sauvegarde, récupération de données.",
@@ -126,6 +136,7 @@ export const systemsFr: Record<string, string> = {
   grml: "Système live fondé sur Debian, pour le dépannage en ligne de commande.",
   tribblix: "Système fondé sur illumos, descendant d'OpenSolaris.",
   tiny11: "Windows 11 allégé par NTDEV pour les PC modestes.",
+  tiny10: "Windows 10 allégé par NTDEV, avec Defender et BitLocker conservés.",
   genode: "Sculpt OS, système d'usage général bâti sur le cadre à composants Genode.",
   atlasos:
     "Modification de Windows pour la performance et la vie privée, appliquée à une installation officielle.",
@@ -135,6 +146,8 @@ export const systemsFr: Record<string, string> = {
     "Trousse de dépannage sur Windows PE : sauvegarde, partitions, récupération et diagnostic.",
   nhvboot:
     "Trousse de dépannage sur Windows PE pour la réparation, la sauvegarde et la récupération de données.",
+  "hirens-bootcd":
+    "Disque de secours Windows PE avec des outils gratuits pour réparer un PC, récupérer des données et diagnostiquer le matériel.",
   "acronis-true-image":
     "Logiciel de sauvegarde et d'image disque ; son support de secours restaure une sauvegarde.",
   "macrium-reflect":

@@ -1,5 +1,5 @@
 import {
-  CATALOG_URL,
+  CATALOG_FILE,
   COLLABORATION,
   COMMANDS_PAGE,
   MIRROR,
@@ -34,7 +34,7 @@ const COLUMNS: readonly { title: keyof FooterText; links: readonly FooterLink[] 
     links: [
       { href: COMMANDS_PAGE, label: "allCommands" },
       { href: RELEASES, label: "releases" },
-      { href: CATALOG_URL, label: "catalog" },
+      { href: CATALOG_FILE, label: "catalog" },
       { href: PACKAGES, label: "packages" },
     ],
   },

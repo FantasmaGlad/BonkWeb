@@ -88,7 +88,7 @@ export const CATALOG: Catalog = {
       name: "Fedora",
       edition: "workstation",
       usb_boot: false,
-      note: "DVD or virtual machine only: this file has no USB disk boot.",
+      note: "CD, DVD or virtual machine only: the file has no partition table for a USB disk.",
     }),
     image("haiku", "haiku", "R1 beta 6", { name: "Haiku" }),
   ],

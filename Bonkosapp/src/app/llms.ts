@@ -1,4 +1,5 @@
 import {
+  CATALOG_FILE,
   CATALOG_SITE,
   CATALOG_URL,
   COLLABORATION,
@@ -162,7 +163,7 @@ const catalog = ({ text, catalog: live }: LlmsSources): string[] => {
       `${CATALOG_SITE}/`,
       "Signed list of the images Bonk can write, with each publisher's link",
     ),
-    link(text.footer.catalog, `${CATALOG_URL}catalog.json`, text.home.catalogText),
+    link(text.footer.catalog, CATALOG_FILE, text.home.catalogText),
     link(
       "Catalog signature",
       `${CATALOG_URL}catalog.json.sig`,

@@ -25,7 +25,7 @@
       "flag": "--log-format <LOG_FORMAT>",
       "text": {
         "en": "Log format: text, or one JSON event per line [possible values: text, json]",
-        "fr": "Format du journal : texte, ou un événement JSON par ligne [possible values: text, json]"
+        "fr": "Format du journal : texte, ou un événement JSON par ligne [valeurs possibles : text, json]"
       }
     },
     {
@@ -1513,41 +1513,41 @@
           "flag": "--simulate",
           "text": {
             "en": "The target is an image file (created if missing, with --size), not a disk: replays the operation without hardware",
-            "fr": "La cible est un fichier image (créé s'il manque, avec --size), pas un disque : rejoue l'opération sans matériel"
+            "fr": "La cible est un fichier image (créé s'il n'existe pas, avec --size) et non un disque : rejoue l'opération sans matériel"
           }
         },
         {
           "flag": "--size <BYTES>",
           "text": {
-            "en": "Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw",
+            "en": "Size of the target image created by --simulate (decimal or 0x...); by default the source image's size when raw",
             "fr": "Taille de l'image cible créée par --simulate (décimal ou 0x...) ; par défaut celle de l'image source quand elle est brute"
           }
         },
         {
           "flag": "--show-internal",
           "text": {
-            "en": "Allow internal non-system disks (stronger warning)",
-            "fr": "Autorise les disques internes hors système (avertissement renforcé)"
+            "en": "Allows non-system internal disks (stronger warning)",
+            "fr": "Autorise les disques internes non système (avertissement renforcé)"
           }
         },
         {
           "flag": "--allow-virtual",
           "text": {
-            "en": "Test mode: allow virtual disks",
+            "en": "Test mode: allows virtual disks",
             "fr": "Mode test : autorise les disques virtuels"
           }
         },
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Log each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès aux blocs (position, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
           "flag": "--elevate <ELEVATE>",
           "text": {
-            "en": "Missing rights: auto (ask the system) or never (the caller's rights only)",
+            "en": "Missing rights: auto (asks the system) or never (the caller's rights only)",
             "fr": "Droits manquants : auto (demande au système) ou never (droits de l'appelant seulement)"
           }
         },
@@ -1575,21 +1575,21 @@
         {
           "flag": "--yes",
           "text": {
-            "en": "Confirm: without --yes or --force, Bonk does nothing",
+            "en": "Confirms: without --yes or --force, Bonk does nothing",
             "fr": "Confirme : sans --yes ni --force, Bonk ne fait rien"
           }
         },
         {
           "flag": "--dry-run",
           "text": {
-            "en": "Describe what would be done without writing anything",
+            "en": "Describes what would be done, without writing anything",
             "fr": "Décrit ce qui serait fait sans rien écrire"
           }
         },
         {
           "flag": "--force",
           "text": {
-            "en": "Confirm like --yes, and allow an internal disk admitted by --show-internal, without a question. Never a system disk: the safety filter stays in charge",
+            "en": "Confirms like --yes, and allows an internal disk admitted by --show-internal, without asking. Never a system disk: the safety filter always wins",
             "fr": "Confirme comme --yes, et autorise un disque interne admis par --show-internal, sans question. Jamais un disque système : le filtre de sécurité reste souverain"
           }
         },
@@ -1610,7 +1610,7 @@
         {
           "flag": "--cache-dir <DIR>",
           "text": {
-            "en": "Download directory; by default the user's cache directory",
+            "en": "Downloads folder; by default the user's cache folder",
             "fr": "Dossier des téléchargements ; par défaut le dossier de cache de l'utilisateur"
           }
         },
@@ -1650,41 +1650,41 @@
           "flag": "--simulate",
           "text": {
             "en": "The target is an image file (created if missing, with --size), not a disk: replays the operation without hardware",
-            "fr": "La cible est un fichier image (créé s'il manque, avec --size), pas un disque : rejoue l'opération sans matériel"
+            "fr": "La cible est un fichier image (créé s'il n'existe pas, avec --size) et non un disque : rejoue l'opération sans matériel"
           }
         },
         {
           "flag": "--size <BYTES>",
           "text": {
-            "en": "Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw",
+            "en": "Size of the target image created by --simulate (decimal or 0x...); by default the source image's size when raw",
             "fr": "Taille de l'image cible créée par --simulate (décimal ou 0x...) ; par défaut celle de l'image source quand elle est brute"
           }
         },
         {
           "flag": "--show-internal",
           "text": {
-            "en": "Allow internal non-system disks (stronger warning)",
-            "fr": "Autorise les disques internes hors système (avertissement renforcé)"
+            "en": "Allows non-system internal disks (stronger warning)",
+            "fr": "Autorise les disques internes non système (avertissement renforcé)"
           }
         },
         {
           "flag": "--allow-virtual",
           "text": {
-            "en": "Test mode: allow virtual disks",
+            "en": "Test mode: allows virtual disks",
             "fr": "Mode test : autorise les disques virtuels"
           }
         },
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Log each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès aux blocs (position, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
           "flag": "--elevate <ELEVATE>",
           "text": {
-            "en": "Missing rights: auto (ask the system) or never (the caller's rights only)",
+            "en": "Missing rights: auto (asks the system) or never (the caller's rights only)",
             "fr": "Droits manquants : auto (demande au système) ou never (droits de l'appelant seulement)"
           }
         },
@@ -1731,41 +1731,41 @@
           "flag": "--simulate",
           "text": {
             "en": "The target is an image file (created if missing, with --size), not a disk: replays the operation without hardware",
-            "fr": "La cible est un fichier image (créé s'il manque, avec --size), pas un disque : rejoue l'opération sans matériel"
+            "fr": "La cible est un fichier image (créé s'il n'existe pas, avec --size) et non un disque : rejoue l'opération sans matériel"
           }
         },
         {
           "flag": "--size <BYTES>",
           "text": {
-            "en": "Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw",
+            "en": "Size of the target image created by --simulate (decimal or 0x...); by default the source image's size when raw",
             "fr": "Taille de l'image cible créée par --simulate (décimal ou 0x...) ; par défaut celle de l'image source quand elle est brute"
           }
         },
         {
           "flag": "--show-internal",
           "text": {
-            "en": "Allow internal non-system disks (stronger warning)",
-            "fr": "Autorise les disques internes hors système (avertissement renforcé)"
+            "en": "Allows non-system internal disks (stronger warning)",
+            "fr": "Autorise les disques internes non système (avertissement renforcé)"
           }
         },
         {
           "flag": "--allow-virtual",
           "text": {
-            "en": "Test mode: allow virtual disks",
+            "en": "Test mode: allows virtual disks",
             "fr": "Mode test : autorise les disques virtuels"
           }
         },
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Log each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès aux blocs (position, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
           "flag": "--elevate <ELEVATE>",
           "text": {
-            "en": "Missing rights: auto (ask the system) or never (the caller's rights only)",
+            "en": "Missing rights: auto (asks the system) or never (the caller's rights only)",
             "fr": "Droits manquants : auto (demande au système) ou never (droits de l'appelant seulement)"
           }
         },
@@ -1786,7 +1786,7 @@
         {
           "flag": "--yes",
           "text": {
-            "en": "Confirm: without --yes, Bonk does nothing",
+            "en": "Confirms: without --yes, Bonk does nothing",
             "fr": "Confirme : sans --yes, Bonk ne fait rien"
           }
         },
@@ -1807,7 +1807,7 @@
         {
           "flag": "--cache-dir <DIR>",
           "text": {
-            "en": "Download directory, where the saved catalog gives the vault families; by default the user's cache directory",
+            "en": "Downloads folder, where the saved catalog gives the vault families; by default the user's cache folder",
             "fr": "Dossier des téléchargements, où le catalogue enregistré donne les familles du coffre ; par défaut le dossier de cache de l'utilisateur"
           }
         },
@@ -1854,41 +1854,41 @@
           "flag": "--simulate",
           "text": {
             "en": "The target is an image file (created if missing, with --size), not a disk: replays the operation without hardware",
-            "fr": "La cible est un fichier image (créé s'il manque, avec --size), pas un disque : rejoue l'opération sans matériel"
+            "fr": "La cible est un fichier image (créé s'il n'existe pas, avec --size) et non un disque : rejoue l'opération sans matériel"
           }
         },
         {
           "flag": "--size <BYTES>",
           "text": {
-            "en": "Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw",
+            "en": "Size of the target image created by --simulate (decimal or 0x...); by default the source image's size when raw",
             "fr": "Taille de l'image cible créée par --simulate (décimal ou 0x...) ; par défaut celle de l'image source quand elle est brute"
           }
         },
         {
           "flag": "--show-internal",
           "text": {
-            "en": "Allow internal non-system disks (stronger warning)",
-            "fr": "Autorise les disques internes hors système (avertissement renforcé)"
+            "en": "Allows non-system internal disks (stronger warning)",
+            "fr": "Autorise les disques internes non système (avertissement renforcé)"
           }
         },
         {
           "flag": "--allow-virtual",
           "text": {
-            "en": "Test mode: allow virtual disks",
+            "en": "Test mode: allows virtual disks",
             "fr": "Mode test : autorise les disques virtuels"
           }
         },
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Log each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès aux blocs (position, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
           "flag": "--elevate <ELEVATE>",
           "text": {
-            "en": "Missing rights: auto (ask the system) or never (the caller's rights only)",
+            "en": "Missing rights: auto (asks the system) or never (the caller's rights only)",
             "fr": "Droits manquants : auto (demande au système) ou never (droits de l'appelant seulement)"
           }
         },
@@ -1909,7 +1909,7 @@
         {
           "flag": "--yes",
           "text": {
-            "en": "Confirm: without --yes, Bonk does nothing",
+            "en": "Confirms: without --yes, Bonk does nothing",
             "fr": "Confirme : sans --yes, Bonk ne fait rien"
           }
         }
@@ -1935,41 +1935,41 @@
           "flag": "--simulate",
           "text": {
             "en": "The target is an image file (created if missing, with --size), not a disk: replays the operation without hardware",
-            "fr": "La cible est un fichier image (créé s'il manque, avec --size), pas un disque : rejoue l'opération sans matériel"
+            "fr": "La cible est un fichier image (créé s'il n'existe pas, avec --size) et non un disque : rejoue l'opération sans matériel"
           }
         },
         {
           "flag": "--size <BYTES>",
           "text": {
-            "en": "Size of the target image created by --simulate (decimal or 0x...); by default that of the source image when it is raw",
+            "en": "Size of the target image created by --simulate (decimal or 0x...); by default the source image's size when raw",
             "fr": "Taille de l'image cible créée par --simulate (décimal ou 0x...) ; par défaut celle de l'image source quand elle est brute"
           }
         },
         {
           "flag": "--show-internal",
           "text": {
-            "en": "Allow internal non-system disks (stronger warning)",
-            "fr": "Autorise les disques internes hors système (avertissement renforcé)"
+            "en": "Allows non-system internal disks (stronger warning)",
+            "fr": "Autorise les disques internes non système (avertissement renforcé)"
           }
         },
         {
           "flag": "--allow-virtual",
           "text": {
-            "en": "Test mode: allow virtual disks",
+            "en": "Test mode: allows virtual disks",
             "fr": "Mode test : autorise les disques virtuels"
           }
         },
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Log each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès aux blocs (position, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
           "flag": "--elevate <ELEVATE>",
           "text": {
-            "en": "Missing rights: auto (ask the system) or never (the caller's rights only)",
+            "en": "Missing rights: auto (asks the system) or never (the caller's rights only)",
             "fr": "Droits manquants : auto (demande au système) ou never (droits de l'appelant seulement)"
           }
         },
@@ -1990,15 +1990,15 @@
         {
           "flag": "--yes",
           "text": {
-            "en": "Confirm: without --yes, Bonk only says whether an update is needed",
+            "en": "Confirms: without --yes, Bonk only says whether an update is needed",
             "fr": "Confirme : sans --yes, Bonk dit seulement si une mise à jour est nécessaire"
           }
         },
         {
           "flag": "--dry-run",
           "text": {
-            "en": "Say whether an update is needed without writing anything",
-            "fr": "Dit si une mise à jour est nécessaire sans rien écrire"
+            "en": "Says whether an update is needed, without writing anything",
+            "fr": "Dit si une mise à jour est nécessaire, sans rien écrire"
           }
         },
         {
@@ -2018,7 +2018,7 @@
         {
           "flag": "--cache-dir <DIR>",
           "text": {
-            "en": "Download directory; by default the user's cache directory",
+            "en": "Downloads folder; by default the user's cache folder",
             "fr": "Dossier des téléchargements ; par défaut le dossier de cache de l'utilisateur"
           }
         },
@@ -2194,14 +2194,14 @@
           "flag": "--offset <OFFSET>",
           "text": {
             "en": "Start offset in bytes (decimal or 0x...) [default: 0]",
-            "fr": "Décalage de départ en octets (décimal ou 0x...) [default: 0]"
+            "fr": "Décalage de départ en octets (décimal ou 0x...) [par défaut : 0]"
           }
         },
         {
           "flag": "--len <LEN>",
           "text": {
             "en": "Number of bytes (decimal or 0x...), 4096 by default, 1048576 at most [default: 4096]",
-            "fr": "Nombre d'octets (décimal ou 0x...), 4096 par défaut, 1048576 au plus [default: 4096]"
+            "fr": "Nombre d'octets (décimal ou 0x...), 4096 par défaut, 1048576 au plus [par défaut : 4096]"
           }
         },
         {
@@ -2358,7 +2358,7 @@
           "flag": "<SHELL>",
           "text": {
             "en": "Target shell [possible values: bash, elvish, fish, powershell, zsh]",
-            "fr": "Shell visé [possible values: bash, elvish, fish, powershell, zsh]"
+            "fr": "Shell visé [valeurs possibles : bash, elvish, fish, powershell, zsh]"
           }
         }
       ],
@@ -2384,7 +2384,7 @@
         {
           "flag": "--image <ID>",
           "text": {
-            "en": "Open with this image of the signed catalog chosen (`bonk catalog list`); nothing is written",
+            "en": "Opens the window with this image of the signed catalog chosen (`bonk catalog list`); nothing is written",
             "fr": "Ouvre la fenêtre avec cette image du catalogue signé choisie (`bonk catalog list`) ; rien n'est écrit"
           }
         },

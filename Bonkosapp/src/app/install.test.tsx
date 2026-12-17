@@ -47,8 +47,8 @@ describe("download and commands", () => {
       "dnf",
       "zypper",
       "pacman",
-      "portage",
       "freebsd",
+      "portage",
       "homebrew",
       "scoop",
       "winget",
@@ -125,8 +125,8 @@ describe("download and commands", () => {
       "DNF",
       "Zypper",
       "pacman",
-      "Portage",
       "pkg",
+      "Portage",
       "Homebrew",
       "Scoop",
     ]);
@@ -142,9 +142,9 @@ describe("download and commands", () => {
     open("/install/");
     expect(screen.getAllByRole("tab").length).toBe(CHANNELS.length);
     expect(screen.getByRole("tab", { selected: true }).textContent).toBe("APT");
-    fireEvent.click(screen.getByRole("tab", { name: "pacman" }));
-    expect(screen.getByRole("tabpanel").textContent).toContain("sudo pacman -R bonk");
-    fireEvent.keyDown(screen.getByRole("tab", { name: "pacman" }), { key: "ArrowRight" });
+    fireEvent.click(screen.getByRole("tab", { name: "pkg" }));
+    expect(screen.getByRole("tabpanel").textContent).toContain("pkg delete bonk");
+    fireEvent.keyDown(screen.getByRole("tab", { name: "pkg" }), { key: "ArrowRight" });
     expect(screen.getByRole("tab", { selected: true }).textContent).toBe("Portage");
     expect(screen.getByRole("tabpanel").textContent).toContain(
       "sudo emerge --unmerge sys-apps/bonk-bin",
@@ -235,8 +235,8 @@ describe("download and commands", () => {
       ["dnf", "/logos/fedora.png"],
       ["zypper", "/logos/opensuse.png"],
       ["pacman", "/logos/arch.png"],
-      ["portage", "/logos/gentoo.png"],
       ["freebsd", "/logos/freebsd.png"],
+      ["portage", "/logos/gentoo.png"],
       ["homebrew", "/logos/homebrew.png"],
       ["scoop", "/logos/windows.png"],
       ["winget", "/logos/winget.png"],
