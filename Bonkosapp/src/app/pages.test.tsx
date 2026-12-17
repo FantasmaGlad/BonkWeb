@@ -1,4 +1,4 @@
-import { cleanup, screen } from "@testing-library/react";
+import { cleanup, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { COMMANDS } from "../data/commands";
 import { HISTORY } from "../data/history";
@@ -82,5 +82,21 @@ describe("pages of a release with every file", () => {
       "https://example.org/bonk-9.0.0-freebsd-i686.pkg",
       "https://example.org/bonk-cli-9.0.0-freebsd-i686.tar.gz",
     ]);
+  });
+
+  it("links the signed catalog to its JSON file, in the footer as in llms.txt", () => {
+    const file = "https://catalog.bonk-os.app/v2/catalog.json";
+    open("/");
+    const footer = within(screen.getByRole("contentinfo"));
+    expect(footer.getByRole("link", { name: en.footer.catalog }).getAttribute("href")).toBe(file);
+    const out = llmsText({
+      text: en,
+      catalog: CATALOG,
+      release: RELEASE,
+      history: HISTORY,
+      commands: COMMANDS,
+      anchors: new Set(),
+    });
+    expect(out).toContain(`[${en.footer.catalog}](${file})`);
   });
 });

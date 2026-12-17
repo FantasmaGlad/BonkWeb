@@ -1,10 +1,10 @@
 import type { Catalog } from "../types/catalog";
 import { TRUSTED_KEYS } from "./catalogKeys";
 import { ed25519Available, verifiedText } from "./catalogSignature";
-import { CATALOG_URL } from "./links";
+import { CATALOG_FILE, CATALOG_SIGNATURE } from "./links";
 
-const bytes = async (name: string): Promise<Uint8Array<ArrayBuffer>> => {
-  const response = await fetch(`${CATALOG_URL}${name}`);
+const bytes = async (url: string): Promise<Uint8Array<ArrayBuffer>> => {
+  const response = await fetch(url);
   if (!response.ok) {
     throw new Error(String(response.status));
   }
@@ -12,10 +12,7 @@ const bytes = async (name: string): Promise<Uint8Array<ArrayBuffer>> => {
 };
 
 export const loadCatalog = async (): Promise<Catalog> => {
-  const [manifest, signature] = await Promise.all([
-    bytes("catalog.json"),
-    bytes("catalog.json.sig"),
-  ]);
+  const [manifest, signature] = await Promise.all([bytes(CATALOG_FILE), bytes(CATALOG_SIGNATURE)]);
   if (!(await ed25519Available())) {
     console.warn("Bonk catalog: this browser cannot check Ed25519 signatures, shown unchecked");
     return JSON.parse(new TextDecoder().decode(manifest));

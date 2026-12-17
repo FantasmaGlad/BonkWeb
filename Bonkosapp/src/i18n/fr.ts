@@ -1,5 +1,6 @@
 import { guidesFr } from "./docs/fr";
 import type { Dictionary } from "./en";
+import { notesFr } from "./notes/fr";
 import { systemsFr } from "./systems/fr";
 
 export const fr: Dictionary = {
@@ -106,9 +107,9 @@ export const fr: Dictionary = {
     groups: {
       desktop: "Avec bureau",
       choice: "Bureau choisi à l'installation",
-      headless: "Sans interface",
+      headless: "Sans bureau",
       boards: "Cartes ARM (carte SD)",
-      elsewhere: "CD ou machine virtuelle seulement",
+      elsewhere: "Disque optique ou machine virtuelle seulement",
     },
     desktops: {
       gnome: "GNOME",
@@ -128,7 +129,7 @@ export const fr: Dictionary = {
       unity: "Unity",
       ukui: "UKUI",
       pixel: "Bureau Raspberry Pi",
-      none: "Sans interface",
+      none: "Sans bureau",
       choice: "Bureau au choix",
     },
     desktopHints: {
@@ -155,7 +156,7 @@ export const fr: Dictionary = {
     base: "Base",
     desktop: "Bureau",
     mediaLabel: "Support",
-    media: { usb: "Clé USB", sd: "Carte SD", optical: "CD ou machine virtuelle" },
+    media: { usb: "Clé USB", sd: "Carte SD", optical: "Disque optique ou machine virtuelle" },
     archives: "Archives",
     filtersLabel: "Matériel",
     arch: "Processeur",
@@ -189,22 +190,9 @@ export const fr: Dictionary = {
     command: "En ligne de commande",
     commandHint: (placeholder, command) =>
       `Remplacez ${placeholder} par un identifiant donné par ${command}.`,
-    dvdOnly: "DVD ou machine virtuelle seulement : ce fichier ne démarre pas depuis une clé USB.",
-    notes: {
-      "DVD or virtual machine only: this file has no USB disk boot.":
-        "DVD ou machine virtuelle seulement : ce fichier ne démarre pas depuis une clé USB.",
-      "90-day evaluation; hash computed from Microsoft's file, none is published":
-        "Évaluation de 90 jours ; empreinte calculée sur le fichier de Microsoft, qui n'en publie pas",
-      "Last image published in 2023. Hash computed from the publisher's file and checked against its SHA-1.":
-        "Dernière image publiée en 2023. Empreinte calculée sur le fichier de l'éditeur et contrôlée avec son SHA-1.",
-      "Hash computed from the publisher's file and checked against its SHA-512.":
-        "Empreinte calculée sur le fichier de l'éditeur et contrôlée avec son SHA-512.",
-      "Hash computed from the publisher's mirror file.":
-        "Empreinte calculée sur le fichier du miroir de l'éditeur.",
-      "CD or virtual machine only: the file has no USB boot sector. Hash computed from the publisher's file; it matches the MD5 the publisher lists.":
-        "CD ou machine virtuelle seulement : le fichier n'a pas de secteur de démarrage USB. Empreinte calculée sur le fichier de l'éditeur ; elle correspond au MD5 qu'il publie.",
-      "Hash computed from the publisher's file.": "Empreinte calculée sur le fichier de l'éditeur.",
-    },
+    opticalOnly:
+      "Disque optique ou machine virtuelle seulement : ce fichier ne démarre pas depuis une clé USB.",
+    notes: notesFr,
     systems: systemsFr,
   },
   docs: {

@@ -1,14 +1,13 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { JSDOM } from "jsdom";
-import { CATALOG_URL, SITE } from "../src/data/links.ts";
+import { CATALOG_FILE, CATALOG_URL, SITE } from "../src/data/links.ts";
 
-const CATALOG = `${CATALOG_URL}catalog.json`;
 const DIST = new URL("../dist/", import.meta.url);
 const ENTRY = new URL("../dist-ssr/prerender.js", import.meta.url);
 
 async function readCatalog() {
   try {
-    const response = await fetch(CATALOG, { signal: AbortSignal.timeout(20_000) });
+    const response = await fetch(CATALOG_FILE, { signal: AbortSignal.timeout(20_000) });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
