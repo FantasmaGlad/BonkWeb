@@ -1,28 +1,19 @@
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { CATALOG_URL, COMMANDS_PAGE, MIRROR, PACKAGES, SITE, SOURCE } from "../src/data/links.ts";
 import { scratch } from "./scratch.mjs";
-import { parseSha256Sums } from "./sha256sums.mjs";
+import { assertSha256, download, verifiedSums } from "./signed-sums.mjs";
 
 const { version: VERSION } = JSON.parse(readFileSync("src/data/releases.json", "utf8"));
 if (!VERSION) throw new Error("version not found in src/data/releases.json");
 
-async function download() {
+async function downloadBonk() {
   const base = `${SOURCE}/releases/download/v${VERSION}`;
   const name = `bonk-cli-${VERSION}-linux-x86_64.tar.gz`;
-  const get = async (file) => {
-    const response = await fetch(`${base}/${file}`);
-    if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
-    return Buffer.from(await response.arrayBuffer());
-  };
-  const sums = (await get("SHA256SUMS")).toString();
-  const expected = parseSha256Sums(sums).get(name);
-  const archive = await get(name);
-  if (!expected || createHash("sha256").update(archive).digest("hex") !== expected) {
-    throw new Error(`${name}: hash does not match SHA256SUMS`);
-  }
+  const sums = await verifiedSums(base);
+  const archive = await download(`${base}/${name}`);
+  assertSha256(name, archive, sums);
   const dir = scratch("bonk-commands-");
   writeFileSync(join(dir, name), archive);
   const untar = spawnSync("tar", ["-xzf", name], { cwd: dir });
@@ -30,7 +21,7 @@ async function download() {
   return join(dir, `bonk-cli-${VERSION}-linux-x86_64`, "bonk");
 }
 
-const bonk = process.argv[2] ?? (await download());
+const bonk = process.argv[2] ?? (await downloadBonk());
 
 function run(args) {
   const result = spawnSync(bonk, args, { env: { PATH: process.env.PATH, NO_COLOR: "1" } });

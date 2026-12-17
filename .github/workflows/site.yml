@@ -67,20 +67,45 @@ jobs:
         run: node scripts/releases.mjs --sample
       - run: pnpm lint
       - run: pnpm test
-      - name: Latest published release and its commands
-        if: github.event_name != 'pull_request'
+      - name: Build on the test release
+        if: github.event_name == 'pull_request'
+        run: pnpm build
+
+  commands:
+    name: commands
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: Bonkosapp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Latest published release, checked against its signed SHA256SUMS
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/releases.mjs && node scripts/commands.mjs
-      - run: pnpm build
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        run: node scripts/releases.mjs
+      - name: Commands page, printed by the verified bonk binary
+        run: node scripts/commands.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: Bonkosapp/dist
-          include-hidden-files: true
+          name: commands-page
+          path: Bonkosapp/public/commands/index.html
+          if-no-files-found: error
+          retention-days: 1
 
-  latest-release:
-    name: latest release
-    if: github.event_name == 'pull_request'
+  build:
+    name: build
+    needs: [changes, check, commands]
+    if: needs.changes.outputs.build == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     defaults:
@@ -95,16 +120,32 @@ jobs:
           node-version: "24"
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - name: Latest published release and its commands
+      - name: Latest published release, checked against its signed SHA256SUMS
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/releases.mjs && node scripts/commands.mjs
+        run: node scripts/releases.mjs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: commands-page
+          path: Bonkosapp/public/commands
+      - name: Commands page of the same release
+        run: |
+          version=$(jq -r .version src/data/releases.json)
+          if ! grep -qF "as printed by Bonk $version:" public/commands/index.html; then
+            echo "::error::the commands page does not come from Bonk $version"
+            exit 1
+          fi
       - run: pnpm build
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: Bonkosapp/dist
+          include-hidden-files: true
 
   publication:
     name: publication
     if: github.event_name != 'pull_request'
-    needs: check
+    needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

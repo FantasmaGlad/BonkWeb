@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { countsErrors } from "./counts.mjs";
-import { parseSha256Sums } from "./sha256sums.mjs";
+import { verifiedSums } from "./signed-sums.mjs";
 
 const LATEST = "src/data/releases.json";
 const HISTORY = "src/data/history.json";
@@ -29,7 +29,7 @@ const get = async (url) => {
 
 const filesOf = async (release) => {
   const base = `https://github.com/${REPO}/releases/download/${release.tag_name}`;
-  const hashes = parseSha256Sums(await (await get(`${base}/SHA256SUMS`)).text());
+  const hashes = await verifiedSums(base);
   const assets = release.assets
     .filter((asset) => hashes.has(asset.name))
     .map((asset) => ({ name: asset.name, size: asset.size, sha256: hashes.get(asset.name) }))
@@ -70,14 +70,15 @@ const published = (await (await get(`${api}?per_page=100`)).json())
     (release) => !release.draft && !release.prerelease && release.tag_name !== latest.tag_name,
   )
   .sort((a, b) => b.published_at.localeCompare(a.published_at));
+const files = await filesOf(latest);
+const older = await Promise.all(published.map(filesOf));
 const counts = await readCounts();
 
 const data = {
-  ...(await filesOf(latest)),
+  ...files,
   base: `https://packages.bonk-os.app/dl/site/${latest.tag_name}`,
   downloads: counts?.github?.all_files ?? null,
 };
-const older = await Promise.all(published.map(filesOf));
 writeFileSync(LATEST, `${JSON.stringify(data, null, 2)}\n`);
 writeFileSync(HISTORY, `${JSON.stringify(older, null, 2)}\n`);
 writeFileSync("public/version.txt", `${data.version}\n`);
