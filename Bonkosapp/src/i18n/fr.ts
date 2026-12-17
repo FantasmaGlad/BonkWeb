@@ -107,7 +107,7 @@ export const fr: Dictionary = {
     groups: {
       desktop: "Avec bureau",
       choice: "Bureau choisi à l'installation",
-      headless: "Sans interface",
+      headless: "Sans bureau",
       boards: "Cartes ARM (carte SD)",
       elsewhere: "Disque optique ou machine virtuelle seulement",
     },

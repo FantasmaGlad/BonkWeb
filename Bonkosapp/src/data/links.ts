@@ -14,4 +14,6 @@ export const TAP = "https://github.com/FantasmaGlad/homebrew-bonk";
 export const CATALOG_SITE = "https://catalog.bonk-os.app";
 export const CATALOG_URL = `${CATALOG_SITE}/v2/`;
 export const CATALOG_FILE = `${CATALOG_URL}catalog.json`;
+
+export const CATALOG_SIGNATURE = `${CATALOG_FILE}.sig`;
 export const SECURITY_POLICY = "https://security.bonk-os.app";

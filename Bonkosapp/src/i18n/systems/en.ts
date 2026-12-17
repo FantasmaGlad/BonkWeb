@@ -40,7 +40,7 @@ export const systemsEn: Record<string, string> = {
   vyos: "Debian-based router and firewall, configured from its command line.",
   batocera: "Retro gaming system that starts straight into an emulator menu.",
   recalbox:
-    "All-in-one retro gaming console for games of home consoles, handhelds, computers and arcade machines.",
+    "Retro gaming system for the games of home consoles, handhelds, computers and arcade machines.",
   chimeraos:
     "Gaming system that starts straight into Steam Big Picture, with automatic updates in the background.",
   chimera: "Independent system with musl, a FreeBSD core userland and the dinit service manager.",
@@ -115,7 +115,7 @@ export const systemsEn: Record<string, string> = {
   netbsd: "BSD operating system designed for portability across many architectures.",
   ghostbsd: "Desktop operating system based on FreeBSD, with MATE or Xfce.",
   hellosystem:
-    "FreeBSD-based desktop system focused on simplicity, laid out for people coming from the Mac.",
+    "FreeBSD-based desktop system focused on simplicity, made to welcome people coming from the Mac.",
   dragonfly: "BSD operating system forked from FreeBSD, with the HAMMER2 file system.",
   midnightbsd: "BSD system derived from FreeBSD, aimed at the desktop.",
   systemrescue: "Live repair system: partitions, backup, data recovery.",

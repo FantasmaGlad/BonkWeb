@@ -47,7 +47,7 @@ export const systemsFr: Record<string, string> = {
   vyos: "Routeur et pare-feu fondé sur Debian, configuré en ligne de commande.",
   batocera: "Système de jeu rétro qui démarre directement sur un menu d'émulateurs.",
   recalbox:
-    "Console de jeu rétro tout-en-un, pour les jeux des consoles de salon, des consoles portables, des ordinateurs et des bornes d'arcade.",
+    "Système de jeu rétro pour les jeux des consoles de salon, des consoles portables, des ordinateurs et des bornes d'arcade.",
   chimeraos:
     "Système de jeu qui démarre directement sur Steam Big Picture, avec des mises à jour automatiques en arrière-plan.",
   chimera:
@@ -125,7 +125,7 @@ export const systemsFr: Record<string, string> = {
   netbsd: "Système BSD conçu pour la portabilité, sur de nombreuses architectures.",
   ghostbsd: "Système de bureau fondé sur FreeBSD, avec MATE ou Xfce.",
   hellosystem:
-    "Système de bureau fondé sur FreeBSD, axé sur la simplicité, disposé pour qui vient du Mac.",
+    "Système de bureau fondé sur FreeBSD, axé sur la simplicité, pensé pour accueillir qui vient du Mac.",
   dragonfly: "Système BSD issu de FreeBSD, avec le système de fichiers HAMMER2.",
   midnightbsd: "Système BSD dérivé de FreeBSD, tourné vers le poste de travail.",
   systemrescue: "Système live de dépannage : partitions, sauvegarde, récupération de données.",
