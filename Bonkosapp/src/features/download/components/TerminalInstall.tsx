@@ -51,7 +51,10 @@ function Coming({ channel }: { channel: ComingManager }) {
   const text = useText();
   return (
     <p className={styles.scope}>
-      {channel.scope} · <a href={channel.review}>{text.install.coming}</a>
+      {channel.scope} ·{" "}
+      <a href={channel.review} aria-label={`${channel.name}: ${text.install.coming}`}>
+        {text.install.coming}
+      </a>
     </p>
   );
 }

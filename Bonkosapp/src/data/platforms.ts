@@ -1,4 +1,4 @@
-import type { Arch } from "../types/machine";
+import type { Arch, Os } from "../types/machine";
 import type { BuildArch, OsGroup, PlatformDefinition } from "../types/release";
 
 export const FREEBSD: OsGroup = {
@@ -8,11 +8,15 @@ export const FREEBSD: OsGroup = {
   archNames: { i686: "FreeBSD 14" },
 };
 
+export const WINDOWS: OsGroup = { os: "windows", name: "Windows 10+", logo: "windows" };
+
+export const MACOS: OsGroup = { os: "macos", name: "macOS 12+", logo: "apple" };
+
 export const OS_GROUPS: readonly OsGroup[] = [
   { os: "linux", name: "Linux", logo: "linux" },
   FREEBSD,
-  { os: "windows", name: "Windows 10+", logo: "windows" },
-  { os: "macos", name: "macOS 12+", logo: "apple" },
+  WINDOWS,
+  MACOS,
   { os: "android", name: "Android 8+", logo: "android" },
 ];
 
@@ -26,8 +30,11 @@ export const ARCH_LABELS: Record<BuildArch, string> = {
 
 export const UNIVERSAL: readonly Arch[] = ["x86_64", "aarch64"];
 
+export const archFloor = (os: Os, arch: BuildArch): string | undefined =>
+  OS_GROUPS.find((group) => group.os === os)?.archNames?.[arch];
+
 export const osName = (group: OsGroup, arch: BuildArch): string =>
-  group.archNames?.[arch] ?? group.name;
+  archFloor(group.os, arch) ?? group.name;
 
 export const osRange = (group: OsGroup): string => {
   const names = (Object.keys(group.archNames ?? {}) as BuildArch[]).map(

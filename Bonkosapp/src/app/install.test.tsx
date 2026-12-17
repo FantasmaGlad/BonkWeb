@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { CHANNELS, PACKAGE_MANAGERS, REPOSITORIES } from "../data/packageManagers";
 import { APPS, CLIS, RELEASE } from "../data/releases";
@@ -72,7 +72,7 @@ describe("download and commands", () => {
     expect(tab.querySelector("img")?.getAttribute("src")).toBe("/logos/winget.png");
     const panel = screen.getByRole("tabpanel");
     expect(panel.textContent).toBe("Windows 10+ · à venir");
-    expect(within(panel).getByRole("link", { name: "à venir" }).getAttribute("href")).toBe(
+    expect(within(panel).getByRole("link", { name: "winget: à venir" }).getAttribute("href")).toBe(
       "https://github.com/microsoft/winget-pkgs/pull/483307",
     );
     expect(panel.querySelector("pre")).toBeNull();
@@ -87,6 +87,22 @@ describe("download and commands", () => {
     cleanup();
     open("/install/#constructor");
     expect(screen.getByRole("tab", { selected: true }).id).toBe("apt");
+  });
+
+  it("writes the chosen channel in the address and keeps it across links within the page", () => {
+    browseAs(UBUNTU_FIREFOX, "Linux x86_64");
+    open("/install/#pacman");
+    fireEvent.click(screen.getByRole("tab", { name: "DNF" }));
+    expect(location.hash).toBe("#dnf");
+    const follow = (hash: string) =>
+      act(() => {
+        history.pushState(null, "", `/install/${hash}`);
+        dispatchEvent(new PopStateEvent("popstate"));
+      });
+    follow("#cli");
+    expect(screen.getByRole("tab", { selected: true }).id).toBe("dnf");
+    follow("#portage");
+    expect(screen.getByRole("tab", { selected: true }).id).toBe("portage");
   });
 
   it("offers the FreeBSD script beside pkg, which installs the window", () => {

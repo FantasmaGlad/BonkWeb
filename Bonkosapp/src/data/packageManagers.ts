@@ -1,6 +1,6 @@
 import type { Channel, ComingManager, PackageManager } from "../types/release";
 import { OVERLAY, PACKAGES as URL } from "./links";
-import { FREEBSD, osRange } from "./platforms";
+import { FREEBSD, MACOS, osRange, WINDOWS } from "./platforms";
 
 const KEY = "8DE680FFBE475B663E8B019A757866E34D67014B";
 
@@ -27,7 +27,7 @@ const WINGET: ComingManager = {
   id: "winget",
   anchor: "winget",
   name: "winget",
-  scope: "Windows 10+",
+  scope: osRange(WINDOWS),
   os: "windows",
   logo: "winget",
   review: "https://github.com/microsoft/winget-pkgs/pull/483307",
@@ -123,7 +123,7 @@ pkg install bonk`,
     logo: "homebrew",
     swaps: false,
     name: "Homebrew",
-    scope: "macOS 12+, Linux",
+    scope: `${osRange(MACOS)}, Linux`,
     os: "macos",
     install: "brew install fantasmaglad/bonk/bonk",
     cli: "brew install fantasmaglad/bonk/bonk-cli",
@@ -136,7 +136,7 @@ pkg install bonk`,
     logo: "windows",
     swaps: false,
     name: "Scoop",
-    scope: "Windows 10+",
+    scope: osRange(WINDOWS),
     os: "windows",
     install: `scoop install ${URL}/scoop/bonk.json`,
     cli: `scoop install ${URL}/scoop/bonk-cli.json`,
@@ -163,6 +163,16 @@ export const SCRIPTS = {
   windows: { install: `irm ${URL}/install.ps1 | iex` },
   termux: { install: UNIX_INSTALL },
 } as const;
+
+export const PACKAGE_SECTIONS = [
+  ["termux", "Termux", "Android, APT repository added by install.sh, without root"],
+  ["scripts", "Install scripts", "install.sh and install.ps1"],
+  [
+    "keys",
+    "Signing keys",
+    "OpenPGP key of the repositories with its fingerprint, and the FreeBSD pkg key",
+  ],
+] as const;
 
 export const isPublished = (channel: Channel): channel is PackageManager => "install" in channel;
 

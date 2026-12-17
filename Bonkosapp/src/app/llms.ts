@@ -13,7 +13,7 @@ import {
   SOURCE,
   TAP,
 } from "../data/links";
-import { PACKAGE_MANAGERS, REPOSITORIES, SCRIPTS } from "../data/packageManagers";
+import { PACKAGE_MANAGERS, PACKAGE_SECTIONS, REPOSITORIES, SCRIPTS } from "../data/packageManagers";
 import { OS_GROUPS, osRange } from "../data/platforms";
 import { PROCESSORS } from "../data/processors";
 import type { Dictionary } from "../i18n/en";
@@ -36,15 +36,6 @@ type LlmsSources = {
 
 const INTRO_GUIDES = ["start", "safety", "command-line"];
 const SCRIPT_NOTE = "command line only, without administrator rights";
-const PACKAGE_SECTIONS = [
-  ["termux", "Termux", "Android, APT repository added by install.sh, without root"],
-  ["scripts", "Install scripts", "install.sh and install.ps1"],
-  [
-    "keys",
-    "Signing keys",
-    "OpenPGP key of the repositories with its fingerprint, and the FreeBSD pkg key",
-  ],
-] as const;
 
 const absolute = (markdown: string): string => markdown.replace(/\]\(\//g, `](${SITE}/`);
 

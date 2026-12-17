@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { localLogo } from "../../../data/logos";
-import { ARCH_LABELS, OS_GROUPS } from "../../../data/platforms";
+import { ARCH_LABELS, archFloor } from "../../../data/platforms";
 import { useLanguage } from "../../../i18n/I18nProvider";
 import { sizeLabel } from "../../../shared/catalog/format";
 import { Logo } from "../../../shared/components/Logo";
@@ -22,7 +22,6 @@ export function BuildLinks({
   arch: Arch | undefined;
 }) {
   const language = useLanguage();
-  const archNames = OS_GROUPS.find((group) => group.os === platform.os)?.archNames;
   const formats = [...new Set(platform.builds.map((build) => build.format))];
   return (
     <li className={styles.row}>
@@ -40,7 +39,7 @@ export function BuildLinks({
               {ARCH_LABELS[build.arch]}
             </a>{" "}
             <small>
-              {[sizeLabel(build.size, language), archNames?.[build.arch]]
+              {[sizeLabel(build.size, language), archFloor(platform.os, build.arch)]
                 .filter(Boolean)
                 .join(", ")}
             </small>
