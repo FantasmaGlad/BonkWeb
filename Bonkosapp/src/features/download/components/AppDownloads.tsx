@@ -20,11 +20,9 @@ export function AppDownloads({
         return listed.length ? (
           <section key={group.os} className={styles.group} aria-labelledby={`os-${group.os}`}>
             <h3 id={`os-${group.os}`}>{group.name}</h3>
-            <p className={styles.status}>
-              {[text.common.status[group.status], text.install.osNote[group.os]]
-                .filter(Boolean)
-                .join(" ")}
-            </p>
+            {text.install.osNote[group.os] ? (
+              <p className={styles.status}>{text.install.osNote[group.os]}</p>
+            ) : null}
             <BuildList>
               {listed.map((platform) => (
                 <BuildLinks

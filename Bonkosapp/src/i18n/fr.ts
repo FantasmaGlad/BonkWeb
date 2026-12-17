@@ -65,13 +65,9 @@ export const fr: Dictionary = {
     catalogFailed: "Le catalogue ne peut pas être lu pour le moment. Réessayez dans un instant.",
     stats: (systems, images) => `${systems} systèmes, ${images} images`,
     status: {
-      real: "Essayé sur du matériel réel.",
       shared:
         "Voit une clé USB une fois celle-ci activée pour Linux dans les paramètres de ChromeOS (environnement de développement Linux, Gérer les périphériques USB).",
-      virtual: "Essayé en machine virtuelle seulement.",
-      emulated: "Essayé sous émulation seulement.",
     },
-    buildEmulated: "émulé",
   },
   home: {
     title: "Écrivez un système amorçable sur une clé USB.",
@@ -258,7 +254,7 @@ export const fr: Dictionary = {
     },
     sectionTexts: {
       apps: "La fenêtre et la ligne de commande, pour Linux, FreeBSD, Windows, macOS et Android.",
-      terminal: "Dépôts APT, DNF, Zypper, pacman, pkg, Portage, Homebrew et Scoop.",
+      terminal: (managers) => `Dépôts ${managers}.`,
       cli: "Le même programme, sans fenêtre ni bibliothèque graphique.",
       commands: "D'une clé vierge à une clé écrite, puis toutes les commandes.",
     },
@@ -279,6 +275,9 @@ export const fr: Dictionary = {
     },
     terminalText: "Le dépôt de votre gestionnaire de paquets installe Bonk et le tient à jour.",
     steps: { install: "Installer", update: "Mettre à jour", remove: "Retirer" },
+    coming: "à venir",
+    scriptText:
+      "La même installation en une commande : le script vérifie la clé du dépôt, ajoute le dépôt, puis installe Bonk.",
     cliText:
       "Pour les serveurs et les scripts : toutes les commandes, sans fenêtre ni bibliothèque graphique. Elle s'installe à la place du programme complet, sous le même nom.",
     cliScript: "Script d'installation",
@@ -289,12 +288,9 @@ export const fr: Dictionary = {
     termux: "Termux (Android)",
     termuxText:
       "Sans root, par termux-usb : l'application Termux:API vient de la même source que Termux (F-Droid ou GitHub). Le script ajoute le dépôt de Bonk à pkg, qui l'installe puis le met à jour (pkg install bonk, pkg upgrade).",
-    freebsd: "FreeBSD",
-    freebsdText:
-      "En root : le script ajoute le dépôt pkg signé de Bonk, puis installe Bonk ; pkg upgrade le tient à jour.",
     cliPackages: "Paquet bonk-cli",
-    cliSwitch:
-      "bonk et bonk-cli installent la même commande. APT, DNF, Zypper, pacman et pkg remplacent l'un par l'autre ; avec Portage, Homebrew et Scoop, retirez l'autre d'abord.",
+    cliSwitch: (swapping, removing) =>
+      `bonk et bonk-cli installent la même commande. ${swapping} remplacent l'un par l'autre ; avec ${removing}, retirez l'autre d'abord.`,
     cliArchives: "Archives",
     commandsText: "bonk seul ouvre la fenêtre. Le même travail se fait depuis un terminal.",
     flowTitle: "D'une clé vierge à une clé écrite",

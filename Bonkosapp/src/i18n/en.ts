@@ -64,13 +64,9 @@ export const en = {
     catalogFailed: "The catalog cannot be read right now. Try again in a moment.",
     stats: (systems: number, images: number) => `${systems} systems, ${images} images`,
     status: {
-      real: "Tested on real hardware.",
       shared:
         "Sees a USB drive once it is enabled for Linux in the ChromeOS settings (Linux development environment, Manage USB devices).",
-      virtual: "Tested in virtual machines only.",
-      emulated: "Tested under emulation only.",
     },
-    buildEmulated: "emulated",
   },
   home: {
     title: "Write a bootable system to a USB drive.",
@@ -241,7 +237,7 @@ export const en = {
     },
     sectionTexts: {
       apps: "The window and the command line, for Linux, FreeBSD, Windows, macOS and Android.",
-      terminal: "APT, DNF, Zypper, pacman, pkg, Portage, Homebrew and Scoop repositories.",
+      terminal: (managers: string) => `${managers} repositories.`,
       cli: "The same program without a window or graphics libraries.",
       commands: "From a blank drive to a written one, then every command.",
     },
@@ -261,6 +257,9 @@ export const en = {
     },
     terminalText: "The repository of your package manager installs Bonk and keeps it up to date.",
     steps: { install: "Install", update: "Update", remove: "Remove" },
+    coming: "coming",
+    scriptText:
+      "The same installation in one command: the script checks the repository key, adds the repository, then installs Bonk.",
     cliText:
       "For servers and scripts: every command, no window and no graphics libraries. It installs in place of the full program, under the same name.",
     cliScript: "Install script",
@@ -271,12 +270,9 @@ export const en = {
     termux: "Termux (Android)",
     termuxText:
       "Without root, through termux-usb: the Termux:API app comes from the same source as Termux (F-Droid or GitHub). The script adds Bonk's repository to pkg, which then installs and updates it (pkg install bonk, pkg upgrade).",
-    freebsd: "FreeBSD",
-    freebsdText:
-      "As root: the script adds Bonk's signed pkg repository, then installs Bonk; pkg upgrade keeps it current.",
     cliPackages: "bonk-cli package",
-    cliSwitch:
-      "bonk and bonk-cli install the same command. APT, DNF, Zypper, pacman and pkg replace one with the other; with Portage, Homebrew and Scoop, remove the other first.",
+    cliSwitch: (swapping: string, removing: string) =>
+      `bonk and bonk-cli install the same command. ${swapping} replace one with the other; with ${removing}, remove the other first.`,
     cliArchives: "Archives",
     commandsText: "Run bonk alone to open the window. The same work is done from a terminal.",
     flowTitle: "From a blank drive to a written one",

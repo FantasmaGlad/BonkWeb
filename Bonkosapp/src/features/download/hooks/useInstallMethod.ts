@@ -1,11 +1,21 @@
 import { useState } from "react";
-import { PACKAGE_MANAGERS } from "../../../data/packageManagers";
+import { CHANNELS, PACKAGE_MANAGERS } from "../../../data/packageManagers";
+import { useLocation, useNavigate } from "../../../router/Router";
 import { suggestManager } from "../../../shared/machine/suggest";
 import type { Machine } from "../../../types/machine";
 
+const named = (anchor: string) => CHANNELS.find((candidate) => candidate.anchor === anchor);
+
 export function useInstallMethod(machine: Machine) {
-  const [chosen, setChosen] = useState<string | null>(null);
+  const { path, search, hash } = useLocation();
+  const navigate = useNavigate();
+  const fromHash = named(hash.slice(1));
+  const [last, setLast] = useState(fromHash);
+  if (fromHash && fromHash !== last) {
+    setLast(fromHash);
+  }
   const suggested = suggestManager(PACKAGE_MANAGERS, machine) ?? PACKAGE_MANAGERS[0];
-  const manager = PACKAGE_MANAGERS.find((candidate) => candidate.id === chosen) ?? suggested;
-  return { manager, select: setChosen };
+  const select = (anchor: string) =>
+    navigate(`${path}${search}#${anchor}`, { replace: true, scroll: false });
+  return { channel: fromHash ?? last ?? suggested, select };
 }

@@ -13,12 +13,12 @@ import {
   SOURCE,
   TAP,
 } from "../data/links";
-import { PACKAGE_MANAGERS, SCRIPTS } from "../data/packageManagers";
-import { OS_GROUPS } from "../data/platforms";
+import { PACKAGE_MANAGERS, PACKAGE_SECTIONS, REPOSITORIES, SCRIPTS } from "../data/packageManagers";
+import { OS_GROUPS, osRange } from "../data/platforms";
 import { PROCESSORS } from "../data/processors";
 import type { Dictionary } from "../i18n/en";
 import { figuresOf, summarize } from "../shared/catalog/summary";
-import { processorNotes, processorSystems } from "../shared/machine/processor";
+import { processorSystems } from "../shared/machine/processor";
 import type { Catalog } from "../types/catalog";
 import type { CommandSet } from "../types/command";
 import type { Guide, GuideBlock } from "../types/guide";
@@ -63,7 +63,7 @@ const guideBody = (guide: Guide): string =>
   [`${guide.title}:`, ...guide.blocks.map(block)].join("\n\n");
 
 const figures = ({ text, catalog, release }: LlmsSources): string[] => {
-  const hosts = OS_GROUPS.map((group) => group.name).join(", ");
+  const hosts = OS_GROUPS.map(osRange).join(", ");
   const lines = [`${text.install.intro(release.version, release.published)} Runs on ${hosts}.`];
   if (catalog) {
     const { systems, images } = figuresOf(summarize(catalog));
@@ -106,6 +106,17 @@ const commands = ({ commands, anchors }: LlmsSources): string[] => [
 const scopeOf = (id: string): string =>
   PACKAGE_MANAGERS.find((entry) => entry.id === id)?.scope ?? id;
 
+const packages = (text: Dictionary): string[] =>
+  [
+    link(
+      text.footer.packages,
+      PACKAGES,
+      "Signed package repositories, Scoop manifests and install scripts, one section per channel",
+    ),
+    ...REPOSITORIES.map(({ name, anchor, scope }) => link(name, `${PACKAGES}/#${anchor}`, scope)),
+    ...PACKAGE_SECTIONS.map(([anchor, name, note]) => link(name, `${PACKAGES}/#${anchor}`, note)),
+  ].map((line, index) => (index ? `  ${line}` : line));
+
 const install = ({ text, history }: LlmsSources): string[] => [
   "## Install",
   "",
@@ -114,14 +125,12 @@ const install = ({ text, history }: LlmsSources): string[] => [
     link(
       text.processors.heading(text.processors.names[processor.arch]),
       `${SITE}${processorPath(processor)}`,
-      [processorSystems(processor), processorNotes(text, processor)].filter(Boolean).join(". "),
+      [processorSystems(processor), text.processors.notes[processor.arch]]
+        .filter(Boolean)
+        .join(". "),
     ),
   ),
-  link(
-    text.footer.packages,
-    PACKAGES,
-    "Signed APT, DNF, Zypper, pacman, FreeBSD pkg and Termux repositories, Scoop manifests and install scripts",
-  ),
+  ...packages(text),
   link("Homebrew tap", TAP, scopeOf("brew")),
   link("Gentoo overlay", OVERLAY, scopeOf("portage")),
   link(text.footer.releases, RELEASES, "Every file of the latest release, with SHA256SUMS"),
@@ -133,7 +142,9 @@ const install = ({ text, history }: LlmsSources): string[] => [
   `- ${text.install.unix}, ${SCRIPT_NOTE}: \`${SCRIPTS.unix.install}\``,
   `- ${text.install.windows}, ${SCRIPT_NOTE}: \`${SCRIPTS.windows.install}\``,
   `- ${text.install.termux}: \`${SCRIPTS.termux.install}\``,
-  `- ${text.install.freebsd}, as root: \`${SCRIPTS.freebsd.install}\``,
+  ...REPOSITORIES.filter(({ script }) => script).map(
+    ({ scope, script }) => `- ${scope}: \`${script}\``,
+  ),
 ];
 
 const catalog = ({ text, catalog: live }: LlmsSources): string[] => {

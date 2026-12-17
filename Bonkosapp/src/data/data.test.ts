@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { bonkLink } from "../features/marketplace/hooks/useBonkLink";
 import { writeCommand } from "../features/marketplace/hooks/useCommandBuilder";
 import { compareVersions } from "../shared/catalog/images";
+import type { Arch } from "../types/machine";
 import type { PlatformDefinition } from "../types/release";
 import { FALLBACK_TAXONOMY, taxonomyOf, termLabel } from "./categories";
 import {
@@ -14,8 +15,16 @@ import {
   WRITE_COMMAND,
 } from "./commands";
 import { LOCAL_LOGOS } from "./logos";
-import { PACKAGE_MANAGERS } from "./packageManagers";
-import { APP_PLATFORMS, CLI_PLATFORMS, DEEP_LINK, OS_GROUPS } from "./platforms";
+import { CHANNELS, PACKAGE_MANAGERS } from "./packageManagers";
+import {
+  APP_PLATFORMS,
+  CLI_PLATFORMS,
+  DEEP_LINK,
+  FREEBSD,
+  OS_GROUPS,
+  osName,
+  osRange,
+} from "./platforms";
 import { APPS, CLIS, RELEASE, resolvePlatforms } from "./releases";
 import { PUBLISHER_DRIVES } from "./systems";
 
@@ -75,15 +84,17 @@ describe("latest release", () => {
       resolvePlatforms(
         platforms.filter(({ os }) => os === "freebsd"),
         release,
-      ).flatMap((platform) => platform.builds.map(({ arch, status }) => [arch, status]));
-    const every = [
-      ["x86_64", undefined],
-      ["aarch64", "emulated"],
-      ["i686", undefined],
-      ["riscv64", "emulated"],
-    ];
+      ).flatMap((platform) => platform.builds.map(({ arch }) => arch));
+    const every = ["x86_64", "aarch64", "i686", "riscv64"];
     expect(builds(APP_PLATFORMS)).toEqual(every);
     expect(builds(CLI_PLATFORMS)).toEqual(every);
+    expect(every.map((arch) => osName(FREEBSD, arch as Arch))).toEqual([
+      "FreeBSD 14+",
+      "FreeBSD 14+",
+      "FreeBSD 14",
+      "FreeBSD 14+",
+    ]);
+    expect(osRange(FREEBSD)).toBe("FreeBSD 14+ (x86: FreeBSD 14)");
   });
 
   it("every operating system has its files and every logo its image", () => {
@@ -97,7 +108,12 @@ describe("latest release", () => {
       ).toBe(true);
     }
     const logos = [...APP_PLATFORMS, ...CLI_PLATFORMS].flatMap((platform) => platform.logos);
-    for (const logo of [...logos, ...OS_GROUPS.map((group) => group.logo), ...LOCAL_LOGOS]) {
+    for (const logo of [
+      ...logos,
+      ...CHANNELS.map((channel) => channel.logo),
+      ...OS_GROUPS.map((group) => group.logo),
+      ...LOCAL_LOGOS,
+    ]) {
       expect(existsSync(`public/logos/${logo}.png`), logo).toBe(true);
     }
   });

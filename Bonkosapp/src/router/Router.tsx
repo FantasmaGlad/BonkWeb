@@ -11,7 +11,7 @@ import {
 import { buildHref, type Params, patchSearch } from "./address";
 
 type Location = { path: string; search: string; hash: string };
-type NavigateOptions = { replace?: boolean };
+type NavigateOptions = { replace?: boolean; scroll?: boolean };
 type RouterValue = Location & { navigate: (to: string, options?: NavigateOptions) => void };
 
 const read = (): Location => ({
@@ -25,6 +25,7 @@ const RouterContext = createContext<RouterValue>({ ...read(), navigate: () => un
 export function RouterProvider({ children }: { children: ReactNode }) {
   const [current, setCurrent] = useState(read);
   const shown = useRef(current.path);
+  const still = useRef(false);
 
   useEffect(() => {
     const sync = () => setCurrent(read());
@@ -38,12 +39,15 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     } else {
       history.pushState(null, "", to);
     }
+    still.current = options.scroll === false;
     setCurrent(read());
   }, []);
 
   useEffect(() => {
     const target = current.hash ? document.getElementById(current.hash.slice(1)) : null;
-    if (target) {
+    if (still.current) {
+      still.current = false;
+    } else if (target) {
       target.scrollIntoView?.({ behavior: "instant" });
     } else if (shown.current !== current.path) {
       scrollTo({ top: 0, behavior: "instant" });

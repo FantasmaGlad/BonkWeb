@@ -1,6 +1,6 @@
 import { PATHS } from "../../../app/routes";
 import { localLogo } from "../../../data/logos";
-import { ARCH_LABELS, OS_GROUPS } from "../../../data/platforms";
+import { ARCH_LABELS, archFloor, OS_GROUPS } from "../../../data/platforms";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { Link } from "../../../router/Link";
 import { sizeLabel } from "../../../shared/catalog/format";
@@ -64,9 +64,12 @@ function Summary({
     return <span>{`${manager.manager.scope} · ${manager.manager.name}`}</span>;
   }
   if (suggestion && group) {
-    const status = group.status === "real" ? undefined : text.common.status[group.status];
-    const facts = [ARCH_LABELS[suggestion.build.arch], sizeLabel(suggestion.build.size, language)];
-    return <span>{[...facts, status].filter(Boolean).join(" · ")}</span>;
+    const facts = [
+      ARCH_LABELS[suggestion.build.arch],
+      sizeLabel(suggestion.build.size, language),
+      archFloor(group.os, suggestion.build.arch),
+    ];
+    return <span>{facts.filter(Boolean).join(" · ")}</span>;
   }
   if (detected) {
     return <span>{`${text.home.detected} ${detected.name}`}</span>;
