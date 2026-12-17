@@ -1,6 +1,6 @@
 {
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
-  "files": { "includes": ["**", "!dist", "!public/api"] },
+  "files": { "includes": ["**", "!dist", "!public/api", "!commands-data"] },
   "linter": {
     "enabled": true,
     "rules": { "preset": "recommended", "a11y": { "preset": "recommended" } }

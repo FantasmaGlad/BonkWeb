@@ -93,12 +93,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/releases.mjs
-      - name: Commands page, printed by the verified bonk binary
+      - name: Commands and error codes, printed by the verified bonk binary
         run: node scripts/commands.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: commands-page
-          path: Bonkosapp/public/commands/index.html
+          name: commands-data
+          path: Bonkosapp/commands-data/commands.json
           if-no-files-found: error
           retention-days: 1
 
@@ -126,10 +126,10 @@ jobs:
         run: node scripts/releases.mjs
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: commands-page
-          path: ${{ runner.temp }}/commands-page
-      - name: Commands page of the same release, checked before use
-        run: node scripts/commands-artifact.mjs "$RUNNER_TEMP/commands-page"
+          name: commands-data
+          path: ${{ runner.temp }}/commands-data
+      - name: Commands page, rendered from the checked commands data
+        run: node scripts/commands-page.mjs "$RUNNER_TEMP/commands-data"
       - run: pnpm build
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

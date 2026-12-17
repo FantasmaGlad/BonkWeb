@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { SOURCE } from "../src/data/links.ts";
-import { commandsPage } from "./commands-html.mjs";
+import { COMMANDS_DATA, COMMANDS_DIR } from "./commands-data.mjs";
 import { download } from "./github.mjs";
 import { scratch } from "./scratch.mjs";
 import { assertSha256, verifiedSums } from "./signed-sums.mjs";
@@ -41,11 +41,14 @@ function commands(path) {
   return [{ path, help }, ...children.flatMap((child) => commands([...path, child]))];
 }
 
-const all = commands([]);
-const errors = JSON.parse(run(["explain", "--json"])).codes;
+const data = {
+  version: VERSION,
+  commands: commands([]),
+  errors: JSON.parse(run(["explain", "--json"])).codes.map(
+    ({ code, exit_code, title, causes, remedy }) => ({ code, exit_code, title, causes, remedy }),
+  ),
+};
 
-const page = commandsPage(VERSION, all, errors);
-
-mkdirSync("public/commands", { recursive: true });
-writeFileSync("public/commands/index.html", page);
-console.log(`${all.length} commands, ${errors.length} error codes, Bonk ${VERSION}`);
+mkdirSync(COMMANDS_DIR, { recursive: true });
+writeFileSync(join(COMMANDS_DIR, COMMANDS_DATA), `${JSON.stringify(data, null, 2)}\n`);
+console.log(`${data.commands.length} commands, ${data.errors.length} error codes, Bonk ${VERSION}`);

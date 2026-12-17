@@ -31,13 +31,13 @@ const errorRows = (errors) =>
     )
     .join("\n");
 
-export const commandsPage = (version, all, errors) => `<!doctype html>
+export const commandsPage = ({ version, commands, errors }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonk commands</title>
-<meta name="description" content="Every Bonk command, its options and its error codes, as printed by Bonk ${version}.">
+<meta name="description" content="Every Bonk command, its options and its error codes, as printed by Bonk ${html(version)}.">
 <link rel="canonical" href="${SITE}${COMMANDS_PAGE}">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -47,13 +47,13 @@ export const commandsPage = (version, all, errors) => `<!doctype html>
 <main>
 <header>
 <h1>Bonk commands</h1>
-<p class="lead">Every command, its options and its error codes, as printed by Bonk ${version}: <code>bonk &lt;command&gt; --help</code> and <code>bonk explain --json</code>.</p>
+<p class="lead">Every command, its options and its error codes, as printed by Bonk ${html(version)}: <code>bonk &lt;command&gt; --help</code> and <code>bonk explain --json</code>.</p>
 </header>
 <section>
 <h2>Commands</h2>
-<p>${commandIndex(all)}</p>
+<p>${commandIndex(commands)}</p>
 </section>
-${commandSections(all)}
+${commandSections(commands)}
 <section id="errors">
 <h2>Error codes</h2>
 <table>
