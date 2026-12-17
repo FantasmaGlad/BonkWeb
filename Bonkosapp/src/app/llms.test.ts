@@ -96,4 +96,23 @@ describe("llms.txt", () => {
       `#${commandAnchor(first)})`,
     );
   });
+
+  it("links each section of the package site by its anchor", () => {
+    const linked = [...text().matchAll(/\(https:\/\/packages\.bonk-os\.app\/#([\w-]+)\)/g)].map(
+      (match) => match[1],
+    );
+    expect(linked).toEqual([
+      "apt",
+      "dnf",
+      "zypper",
+      "pacman",
+      "portage",
+      "freebsd",
+      "homebrew",
+      "scoop",
+      "termux",
+      "scripts",
+      "keys",
+    ]);
+  });
 });

@@ -1,12 +1,19 @@
 import type { Arch } from "../types/machine";
 import type { BuildArch, OsGroup, PlatformDefinition } from "../types/release";
 
+export const FREEBSD: OsGroup = {
+  os: "freebsd",
+  name: "FreeBSD 14+",
+  logo: "freebsd",
+  archNames: { i686: "FreeBSD 14" },
+};
+
 export const OS_GROUPS: readonly OsGroup[] = [
-  { os: "linux", name: "Linux", logo: "linux", status: "real" },
-  { os: "freebsd", name: "FreeBSD 14+", logo: "freebsd", status: "virtual" },
-  { os: "windows", name: "Windows 10+", logo: "windows", status: "real" },
-  { os: "macos", name: "macOS 12+", logo: "apple", status: "real" },
-  { os: "android", name: "Android 8+", logo: "android", status: "real" },
+  { os: "linux", name: "Linux", logo: "linux" },
+  FREEBSD,
+  { os: "windows", name: "Windows 10+", logo: "windows" },
+  { os: "macos", name: "macOS 12+", logo: "apple" },
+  { os: "android", name: "Android 8+", logo: "android" },
 ];
 
 export const ARCH_LABELS: Record<BuildArch, string> = {
@@ -19,6 +26,16 @@ export const ARCH_LABELS: Record<BuildArch, string> = {
 
 export const UNIVERSAL: readonly Arch[] = ["x86_64", "aarch64"];
 
+export const osName = (group: OsGroup, arch: BuildArch): string =>
+  group.archNames?.[arch] ?? group.name;
+
+export const osRange = (group: OsGroup): string => {
+  const names = (Object.keys(group.archNames ?? {}) as BuildArch[]).map(
+    (arch) => `${ARCH_LABELS[arch]}: ${osName(group, arch)}`,
+  );
+  return names.length ? `${group.name} (${names.join(", ")})` : group.name;
+};
+
 export const APP_PLATFORMS: readonly PlatformDefinition[] = [
   {
     id: "linux-deb",
@@ -30,12 +47,7 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
       { arch: "x86_64", format: ".deb", file: "bonk_{version}-1_amd64.deb" },
       { arch: "aarch64", format: ".deb", file: "bonk_{version}-1_arm64.deb" },
       { arch: "i686", format: ".deb", file: "bonk_{version}-1_i386.deb" },
-      {
-        arch: "riscv64",
-        format: ".deb",
-        file: "bonk_{version}-1_riscv64.deb",
-        status: "emulated",
-      },
+      { arch: "riscv64", format: ".deb", file: "bonk_{version}-1_riscv64.deb" },
     ],
   },
   {
@@ -48,12 +60,7 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
       { arch: "x86_64", format: ".rpm", file: "bonk-{version}-1.x86_64.rpm" },
       { arch: "aarch64", format: ".rpm", file: "bonk-{version}-1.aarch64.rpm" },
       { arch: "i686", format: ".rpm", file: "bonk-{version}-1.i686.rpm" },
-      {
-        arch: "riscv64",
-        format: ".rpm",
-        file: "bonk-{version}-1.riscv64.rpm",
-        status: "emulated",
-      },
+      { arch: "riscv64", format: ".rpm", file: "bonk-{version}-1.riscv64.rpm" },
     ],
   },
   {
@@ -66,12 +73,7 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
       { arch: "x86_64", format: ".pkg.tar.zst", file: "bonk-{version}-1-x86_64.pkg.tar.zst" },
       { arch: "aarch64", format: ".pkg.tar.zst", file: "bonk-{version}-1-aarch64.pkg.tar.zst" },
       { arch: "i686", format: ".pkg.tar.zst", file: "bonk-{version}-1-pentium4.pkg.tar.zst" },
-      {
-        arch: "riscv64",
-        format: ".pkg.tar.zst",
-        file: "bonk-{version}-1-riscv64.pkg.tar.zst",
-        status: "emulated",
-      },
+      { arch: "riscv64", format: ".pkg.tar.zst", file: "bonk-{version}-1-riscv64.pkg.tar.zst" },
     ],
   },
   {
@@ -83,12 +85,7 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
       { arch: "x86_64", format: ".tar.gz", file: "bonk-{version}-linux-x86_64.tar.gz" },
       { arch: "aarch64", format: ".tar.gz", file: "bonk-{version}-linux-aarch64.tar.gz" },
       { arch: "i686", format: ".tar.gz", file: "bonk-{version}-linux-i686.tar.gz" },
-      {
-        arch: "riscv64",
-        format: ".tar.gz",
-        file: "bonk-{version}-linux-riscv64.tar.gz",
-        status: "emulated",
-      },
+      { arch: "riscv64", format: ".tar.gz", file: "bonk-{version}-linux-riscv64.tar.gz" },
     ],
   },
   {
@@ -98,19 +95,9 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     logos: ["freebsd"],
     builds: [
       { arch: "x86_64", format: ".pkg", file: "bonk-{version}-freebsd-x86_64.pkg" },
-      {
-        arch: "aarch64",
-        format: ".pkg",
-        file: "bonk-{version}-freebsd-aarch64.pkg",
-        status: "emulated",
-      },
+      { arch: "aarch64", format: ".pkg", file: "bonk-{version}-freebsd-aarch64.pkg" },
       { arch: "i686", format: ".pkg", file: "bonk-{version}-freebsd-i686.pkg" },
-      {
-        arch: "riscv64",
-        format: ".pkg",
-        file: "bonk-{version}-freebsd-riscv64.pkg",
-        status: "emulated",
-      },
+      { arch: "riscv64", format: ".pkg", file: "bonk-{version}-freebsd-riscv64.pkg" },
     ],
   },
   {
@@ -163,12 +150,7 @@ export const CLI_PLATFORMS: readonly PlatformDefinition[] = [
       { arch: "x86_64", format: ".tar.gz", file: "bonk-cli-{version}-linux-x86_64.tar.gz" },
       { arch: "aarch64", format: ".tar.gz", file: "bonk-cli-{version}-linux-aarch64.tar.gz" },
       { arch: "i686", format: ".tar.gz", file: "bonk-cli-{version}-linux-i686.tar.gz" },
-      {
-        arch: "riscv64",
-        format: ".tar.gz",
-        file: "bonk-cli-{version}-linux-riscv64.tar.gz",
-        status: "emulated",
-      },
+      { arch: "riscv64", format: ".tar.gz", file: "bonk-cli-{version}-linux-riscv64.tar.gz" },
     ],
   },
   {
@@ -178,19 +160,9 @@ export const CLI_PLATFORMS: readonly PlatformDefinition[] = [
     logos: ["freebsd"],
     builds: [
       { arch: "x86_64", format: ".tar.gz", file: "bonk-cli-{version}-freebsd-x86_64.tar.gz" },
-      {
-        arch: "aarch64",
-        format: ".tar.gz",
-        file: "bonk-cli-{version}-freebsd-aarch64.tar.gz",
-        status: "emulated",
-      },
+      { arch: "aarch64", format: ".tar.gz", file: "bonk-cli-{version}-freebsd-aarch64.tar.gz" },
       { arch: "i686", format: ".tar.gz", file: "bonk-cli-{version}-freebsd-i686.tar.gz" },
-      {
-        arch: "riscv64",
-        format: ".tar.gz",
-        file: "bonk-cli-{version}-freebsd-riscv64.tar.gz",
-        status: "emulated",
-      },
+      { arch: "riscv64", format: ".tar.gz", file: "bonk-cli-{version}-freebsd-riscv64.tar.gz" },
     ],
   },
   {
@@ -228,7 +200,7 @@ export const CLI_PLATFORMS: readonly PlatformDefinition[] = [
     os: "android",
     name: "Termux",
     from: "0.0.6",
-    logos: ["android"],
+    logos: ["termux"],
     builds: [
       { arch: "aarch64", format: ".tar.gz", file: "bonk-cli-{version}-android-aarch64.tar.gz" },
       { arch: "x86_64", format: ".tar.gz", file: "bonk-cli-{version}-android-x86_64.tar.gz" },

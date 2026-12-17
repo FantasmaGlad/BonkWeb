@@ -25,6 +25,9 @@ export const ramLabel = (megabytes: number, language: Language): string =>
 export const driveFor = (bytes: number): number | undefined =>
   DRIVE_SIZES_GB.find((size) => size * 1e9 >= bytes);
 
+export const listLabel = (items: readonly string[], language: Language): string =>
+  new Intl.ListFormat(language, { type: "conjunction" }).format(items);
+
 export const dateLabel = (
   iso: string,
   language: Language,

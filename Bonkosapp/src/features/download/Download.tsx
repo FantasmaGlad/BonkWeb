@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { COMMANDS_ANCHOR, PATHS } from "../../app/routes";
 import { MIRROR_RELEASES, RELEASES } from "../../data/links";
+import { REPOSITORIES } from "../../data/packageManagers";
 import { APPS, RELEASE } from "../../data/releases";
 import { useLanguage, useText } from "../../i18n/I18nProvider";
 import { Link } from "../../router/Link";
-import { dateLabel } from "../../shared/catalog/format";
+import { dateLabel, listLabel } from "../../shared/catalog/format";
 import { Breadcrumb } from "../../shared/components/Breadcrumb";
 import { FirstScreen } from "../../shared/components/FirstScreen";
 import { useOsDetection } from "../../shared/hooks/useOsDetection";
@@ -44,18 +45,7 @@ export function Download() {
           <a href={MIRROR_RELEASES}>{all.footer.mirrorReleases}</a>,{" "}
           <Link to={PATHS.releases}>{all.releases.all}</Link>
         </p>
-        <nav aria-label={text.title}>
-          <ul className={styles.contents}>
-            {ORDER.map((section) => (
-              <li key={section}>
-                <a href={`#${ANCHORS[section]}`}>
-                  <strong>{text.sections[section]}</strong>
-                  <span>{text.sectionTexts[section]}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <Contents />
       </FirstScreen>
       <Section section="apps" description={text.appsText}>
         <ProcessorNav detected={machine.arch} />
@@ -71,6 +61,34 @@ export function Download() {
         <CommandReference />
       </Section>
     </>
+  );
+}
+
+function Contents() {
+  const text = useText().install;
+  const language = useLanguage();
+  const summaries = {
+    ...text.sectionTexts,
+    terminal: text.sectionTexts.terminal(
+      listLabel(
+        REPOSITORIES.map(({ name }) => name),
+        language,
+      ),
+    ),
+  };
+  return (
+    <nav aria-label={text.title}>
+      <ul className={styles.contents}>
+        {ORDER.map((section) => (
+          <li key={section}>
+            <a href={`#${ANCHORS[section]}`}>
+              <strong>{text.sections[section]}</strong>
+              <span>{summaries[section]}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 

@@ -64,9 +64,12 @@ function Summary({
     return <span>{`${manager.manager.scope} · ${manager.manager.name}`}</span>;
   }
   if (suggestion && group) {
-    const status = group.status === "real" ? undefined : text.common.status[group.status];
-    const facts = [ARCH_LABELS[suggestion.build.arch], sizeLabel(suggestion.build.size, language)];
-    return <span>{[...facts, status].filter(Boolean).join(" · ")}</span>;
+    const facts = [
+      ARCH_LABELS[suggestion.build.arch],
+      sizeLabel(suggestion.build.size, language),
+      group.archNames?.[suggestion.build.arch],
+    ];
+    return <span>{facts.filter(Boolean).join(" · ")}</span>;
   }
   if (detected) {
     return <span>{`${text.home.detected} ${detected.name}`}</span>;

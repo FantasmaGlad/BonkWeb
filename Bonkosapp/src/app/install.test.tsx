@@ -1,9 +1,10 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PACKAGE_MANAGERS } from "../data/packageManagers";
-import { OS_GROUPS } from "../data/platforms";
+import { CHANNELS, PACKAGE_MANAGERS, REPOSITORIES } from "../data/packageManagers";
 import { APPS, CLIS, RELEASE } from "../data/releases";
 import { en } from "../i18n/en";
+import { fr } from "../i18n/fr";
+import { listLabel } from "../shared/catalog/format";
 import { open, prepareAppTests, violations } from "../test/app";
 import { browseAs, UBUNTU_FIREFOX } from "../test/fixtures";
 
@@ -24,28 +25,106 @@ describe("download and commands", () => {
     expect(await violations(container)).toEqual([]);
   });
 
-  it("shows each system with how it was tested", () => {
+  it("states the requirements of each system and of each manager", () => {
     open("/install/");
     const heading = (name: string) =>
       screen.getByRole("heading", { level: 3, name }).parentElement?.textContent ?? "";
-    for (const group of OS_GROUPS.filter(({ os }) => APPS.some((app) => app.os === os))) {
-      expect(heading(group.name)).toContain(en.common.status[group.status]);
-    }
     expect(heading("macOS 12+")).toContain(
       "the command line comes from Homebrew or the install script",
     );
     fireEvent.click(screen.getByRole("tab", { name: "pkg" }));
-    expect(screen.getByRole("tabpanel").textContent).toContain("Tested in virtual machines only.");
+    expect(screen.getByRole("tabpanel").textContent).toContain("FreeBSD 14+ (x86: FreeBSD 14)");
     fireEvent.click(screen.getByRole("tab", { name: "Chromebook" }));
     expect(document.body.textContent).toContain(
       "once it is enabled for Linux in the ChromeOS settings",
     );
   });
 
+  it("gives each channel tab the anchor of the package site and opens the one the address names", () => {
+    open("/install/");
+    expect(screen.getAllByRole("tab").map((tab) => tab.id)).toEqual([
+      "apt",
+      "dnf",
+      "zypper",
+      "pacman",
+      "portage",
+      "freebsd",
+      "homebrew",
+      "scoop",
+      "winget",
+      "chromebook",
+    ]);
+    expect(CHANNELS.map(({ anchor }) => anchor)).toEqual(
+      screen.getAllByRole("tab").map((tab) => tab.id),
+    );
+    for (const channel of CHANNELS) {
+      cleanup();
+      open(`/install/?lang=fr#${channel.anchor}`);
+      expect(screen.getByRole("tab", { selected: true }).id).toBe(channel.anchor);
+      expect(document.querySelectorAll(`[id="${channel.anchor}"]`).length).toBe(1);
+    }
+  });
+
+  it("shows winget as coming, with its review and its logo, and no command", () => {
+    const { container } = open("/install/?lang=fr#winget");
+    const tab = screen.getByRole("tab", { selected: true });
+    expect(tab.textContent).toBe("winget");
+    expect(tab.querySelector("img")?.getAttribute("src")).toBe("/logos/winget.png");
+    const panel = screen.getByRole("tabpanel");
+    expect(panel.textContent).toBe("Windows 10+ · à venir");
+    expect(within(panel).getByRole("link", { name: "à venir" }).getAttribute("href")).toBe(
+      "https://github.com/microsoft/winget-pkgs/pull/483307",
+    );
+    expect(panel.querySelector("pre")).toBeNull();
+    expect(container.textContent).not.toMatch(/winget (install|upgrade|uninstall)/);
+    expect(PACKAGE_MANAGERS.some(({ name }) => name === "winget")).toBe(false);
+  });
+
+  it("ignores an anchor that names no manager", () => {
+    browseAs(UBUNTU_FIREFOX, "Linux x86_64");
+    open("/install/#terminal");
+    expect(screen.getByRole("tab", { selected: true }).id).toBe("apt");
+    cleanup();
+    open("/install/#constructor");
+    expect(screen.getByRole("tab", { selected: true }).id).toBe("apt");
+  });
+
+  it("offers the FreeBSD script beside pkg, which installs the window", () => {
+    const { container } = open("/install/#freebsd");
+    const script = PACKAGE_MANAGERS.find(({ id }) => id === "pkg")?.script ?? "";
+    expect(script).toBe("fetch -o - https://packages.bonk-os.app/install.sh | sh");
+    expect(screen.getByRole("tabpanel").textContent).toContain(script);
+    expect(container.querySelector("#cli")?.textContent).not.toContain(script);
+  });
+
+  it.each([
+    ["en", en],
+    ["fr", fr],
+  ] as const)("names the package managers from the data (%s)", (language, text) => {
+    const { container } = open(`/install/?lang=${language}`);
+    const terminal = container.querySelector('a[href="#terminal"]')?.textContent ?? "";
+    const names = REPOSITORIES.map(({ name }) => name);
+    expect(names).toEqual([
+      "APT",
+      "DNF",
+      "Zypper",
+      "pacman",
+      "Portage",
+      "pkg",
+      "Homebrew",
+      "Scoop",
+    ]);
+    expect(terminal).toBe(
+      `${text.install.sections.terminal}${text.install.sectionTexts.terminal(listLabel(names, language))}`,
+    );
+    for (const name of names) expect(terminal).toContain(name);
+    expect(terminal).not.toContain("Chromebook");
+  });
+
   it("opens on the machine's manager and moves through the tabs with the keyboard", () => {
     browseAs(UBUNTU_FIREFOX, "Linux x86_64");
     open("/install/");
-    expect(screen.getAllByRole("tab").length).toBe(PACKAGE_MANAGERS.length);
+    expect(screen.getAllByRole("tab").length).toBe(CHANNELS.length);
     expect(screen.getByRole("tab", { selected: true }).textContent).toBe("APT");
     fireEvent.click(screen.getByRole("tab", { name: "pacman" }));
     expect(screen.getByRole("tabpanel").textContent).toContain("sudo pacman -R bonk");
@@ -99,5 +178,53 @@ describe("download and commands", () => {
     expect(advanced?.textContent).toContain("--trace-io");
     expect(advanced?.textContent).not.toContain("--image <ID>");
     expect(within(section).getByText("bonk cache clean")).toBeTruthy();
+  });
+
+  it.each([
+    [
+      "en",
+      "APT, DNF, Zypper, pacman, and pkg replace",
+      "with Portage, Homebrew, and Scoop, remove",
+    ],
+    [
+      "fr",
+      "APT, DNF, Zypper, pacman et pkg remplacent",
+      "avec Portage, Homebrew et Scoop, retirez",
+    ],
+  ])("says from the data which managers swap bonk and bonk-cli (%s)", (language, swap, remove) => {
+    const { container } = open(`/install/?lang=${language}`);
+    const section = container.querySelector("#cli")?.textContent ?? "";
+    expect(section).toContain(swap);
+    expect(section).toContain(remove);
+  });
+
+  it("gives Termux its own logo and keeps the Android logo for Android", () => {
+    const { container } = open("/install/");
+    const logos = (section: string) =>
+      [...container.querySelectorAll(`#${section} img`)].map((img) => img.getAttribute("src"));
+    expect(logos("cli")).toContain("/logos/termux.png");
+    expect(logos("cli")).not.toContain("/logos/android.png");
+    expect(logos("apps")).toContain("/logos/android.png");
+    expect(logos("apps")).not.toContain("/logos/termux.png");
+  });
+
+  it("gives every channel tab its logo from the data", () => {
+    open("/install/");
+    expect(
+      screen
+        .getAllByRole("tab")
+        .map((tab) => [tab.id, tab.querySelector("img")?.getAttribute("src")]),
+    ).toEqual([
+      ["apt", "/logos/debian.png"],
+      ["dnf", "/logos/fedora.png"],
+      ["zypper", "/logos/opensuse.png"],
+      ["pacman", "/logos/arch.png"],
+      ["portage", "/logos/gentoo.png"],
+      ["freebsd", "/logos/freebsd.png"],
+      ["homebrew", "/logos/homebrew.png"],
+      ["scoop", "/logos/windows.png"],
+      ["winget", "/logos/winget.png"],
+      ["chromebook", "/logos/linux.png"],
+    ]);
   });
 });

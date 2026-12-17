@@ -15,20 +15,23 @@ export function Tabs({
   tabs,
   selected,
   onSelect,
+  anchored = false,
   children,
 }: {
   label: string;
   tabs: readonly Tab[];
   selected: string;
   onSelect: (id: string) => void;
+  anchored?: boolean;
   children: ReactNode;
 }) {
   const base = useId();
+  const tabId = (id: string) => (anchored ? id : `${base}-${id}`);
   const move = (event: KeyboardEvent<HTMLButtonElement>) => {
     const next = nextTab(tabs, selected, event.key);
     if (next) {
       onSelect(next.id);
-      document.getElementById(`${base}-${next.id}`)?.focus();
+      document.getElementById(tabId(next.id))?.focus();
     }
   };
   return (
@@ -37,7 +40,7 @@ export function Tabs({
         {tabs.map((tab) => (
           <button
             key={tab.id}
-            id={`${base}-${tab.id}`}
+            id={tabId(tab.id)}
             type="button"
             role="tab"
             aria-selected={tab.id === selected}
@@ -55,7 +58,7 @@ export function Tabs({
         id={`${base}-panel`}
         className={styles.panel}
         role="tabpanel"
-        aria-labelledby={`${base}-${selected}`}
+        aria-labelledby={tabId(selected)}
       >
         {children}
       </div>

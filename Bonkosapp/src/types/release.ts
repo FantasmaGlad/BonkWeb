@@ -16,15 +16,12 @@ export type Release = ReleaseFiles & {
 
 export type BuildArch = Arch | "universal";
 
-type Status = "real" | "shared" | "virtual" | "emulated";
-
 type MacHost = "intel" | "appleSilicon";
 
 type BuildTemplate = {
   arch: BuildArch;
   format: string;
   file: string;
-  status?: Status;
   host?: MacHost;
 };
 
@@ -45,23 +42,38 @@ export type Build = {
   url: string;
   size: number;
   sha256: string;
-  status?: Status | undefined;
   host?: MacHost | undefined;
 };
 
 export type Platform = Omit<PlatformDefinition, "builds"> & { builds: Build[] };
 
-export type OsGroup = { os: Os; name: string; logo: string; status: Status };
+export type OsGroup = {
+  os: Os;
+  name: string;
+  logo: string;
+  archNames?: Partial<Record<BuildArch, string>>;
+};
 
-export type PackageManager = {
+type ChannelBase = {
   id: string;
+  anchor: string;
   name: string;
   scope: string;
   os: Os;
+  logo: string;
+};
+
+export type ComingManager = ChannelBase & { review: string };
+
+export type PackageManager = ChannelBase & {
   distros?: readonly Distro[];
-  status: Status;
+  status?: "shared";
+  swaps: boolean;
   install: string;
+  script?: string;
   cli: string;
   update: string;
   remove: string;
 };
+
+export type Channel = PackageManager | ComingManager;
