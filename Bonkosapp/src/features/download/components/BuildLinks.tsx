@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { localLogo } from "../../../data/logos";
-import { ARCH_LABELS, archFloor } from "../../../data/platforms";
-import { useLanguage } from "../../../i18n/I18nProvider";
+import { buildSystem } from "../../../data/platforms";
+import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { sizeLabel } from "../../../shared/catalog/format";
 import { Logo } from "../../../shared/components/Logo";
+import { archLabel } from "../../../shared/machine/processor";
 import type { Arch } from "../../../types/machine";
 import type { Platform } from "../../../types/release";
 import styles from "./BuildLinks.module.css";
@@ -21,6 +22,7 @@ export function BuildLinks({
   name: string;
   arch: Arch | undefined;
 }) {
+  const text = useText().install;
   const language = useLanguage();
   const formats = [...new Set(platform.builds.map((build) => build.format))];
   return (
@@ -36,10 +38,10 @@ export function BuildLinks({
         {platform.builds.map((build) => (
           <span key={build.name}>
             <a href={build.url} aria-current={build.arch === arch ? "true" : undefined}>
-              {ARCH_LABELS[build.arch]}
+              {archLabel(text, build.arch)}
             </a>{" "}
             <small>
-              {[sizeLabel(build.size, language), archFloor(platform.os, build.arch)]
+              {[sizeLabel(build.size, language), buildSystem(platform.os, build)]
                 .filter(Boolean)
                 .join(", ")}
             </small>

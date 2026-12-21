@@ -47,7 +47,9 @@ export const notesFr: Record<string, string> = {
   "Requires a Red Hat account.": "Demande un compte Red Hat.",
   "Requires a SUSE account.": "Demande un compte SUSE.",
   "Rescue environment built on Windows 10 PE; Bonk writes it as a Windows drive.":
-    "Environnement de secours bâti sur Windows 10 PE ; Bonk l'écrit comme une clé Windows.",
+    "Environnement de secours bâti sur Windows 11 PE ; Bonk l'écrit comme une clé Windows.",
+  "Rescue environment built on Windows 11 PE; Bonk writes it as a Windows drive.":
+    "Environnement de secours bâti sur Windows 11 PE ; Bonk l'écrit comme une clé Windows.",
   "Secure Boot must be disabled. The installation needs an internet connection.":
     "Secure Boot doit être désactivé. L'installation demande une connexion à Internet.",
   "Served as a ZIP archive; download from the publisher's page.":

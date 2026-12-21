@@ -97,6 +97,12 @@ describe("llms.txt", () => {
     );
   });
 
+  it("asks for issues and pull requests in English", () => {
+    const contributing = text().split("## Contributing")[1]?.split("## Optional")[0] ?? "";
+    expect(contributing).toContain("issues and pull requests are in English");
+    expect(contributing).toContain("Bug reports and proposals, in English\n");
+  });
+
   it("links each section of the package site by its anchor", () => {
     const linked = [...text().matchAll(/\(https:\/\/packages\.bonk-os\.app\/#([\w-]+)\)/g)].map(
       (match) => match[1],

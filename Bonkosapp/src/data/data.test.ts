@@ -1,8 +1,9 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bonkLink } from "../features/marketplace/hooks/useBonkLink";
-import { writeCommand } from "../features/marketplace/hooks/useCommandBuilder";
+import { imageCommand } from "../features/marketplace/lib/command";
 import { compareVersions } from "../shared/catalog/images";
+import { image } from "../test/fixtures";
 import type { Arch } from "../types/machine";
 import type { PlatformDefinition } from "../types/release";
 import { FALLBACK_TAXONOMY, taxonomyOf, termLabel } from "./categories";
@@ -12,6 +13,7 @@ import {
   ESSENTIAL_FLOW,
   isCommonFlag,
   REFERENCE_COMMANDS,
+  VAULT_ADD_COMMAND,
   WRITE_COMMAND,
 } from "./commands";
 import { LOCAL_LOGOS } from "./logos";
@@ -127,6 +129,27 @@ describe("package managers", () => {
     }
   });
 
+  it("removes the repository and the key with the package", () => {
+    const removal = (id: string) => PACKAGE_MANAGERS.find((manager) => manager.id === id)?.remove;
+    for (const { id, install, remove } of PACKAGE_MANAGERS) {
+      const files = install.match(/\/(?:etc|usr)\/[\w./-]+\.(?:list|gpg|repo|pub|conf)/g) ?? [];
+      for (const file of files) expect(remove, id).toContain(file);
+    }
+    expect(removal("dnf")).toContain("grep -i 4d67014b");
+    expect(removal("zypper")).toContain("sudo zypper removerepo bonk\nsudo rpm -e ");
+    expect(removal("pacman")).toMatch(/pacman-key --delete [0-9A-F]{40}$/);
+    expect(removal("portage")).toContain("sudo eselect repository remove -f bonk");
+    expect(removal("brew")).toContain("brew untap fantasmaglad/bonk");
+  });
+
+  it("names the only distribution of an x86 package made for one", () => {
+    const x86 = (id: string) =>
+      APPS.find((platform) => platform.id === id)?.builds.find(({ arch }) => arch === "i686");
+    expect(x86("linux-rpm")?.system).toBe("openSUSE");
+    expect(x86("linux-pacman")?.system).toBe("Arch Linux 32");
+    expect(x86("linux-deb")?.system).toBeUndefined();
+  });
+
   it("gives Zypper the repository of the machine's processor, never a hardcoded x86_64 one", () => {
     const zypper = PACKAGE_MANAGERS.find((manager) => manager.id === "zypper");
     expect(zypper?.install).toContain("/rpm/bonk.repo");
@@ -167,11 +190,14 @@ describe("commands", () => {
     expect(isCommonFlag("--sha256-file <PATH_OR_URL>")).toBe(false);
   });
 
-  it("the write command guesses no disk and uses only bonk options", () => {
-    expect(writeCommand("ubuntu-26.04-desktop-x86_64")).toBe(
-      "bonk disk write <DISK> --image ubuntu-26.04-desktop-x86_64 --yes",
+  it.each([
+    ["write", WRITE_COMMAND, {}],
+    ["vault", VAULT_ADD_COMMAND, { usb_boot: false, vault: true }],
+  ])("the %s command guesses no disk and uses only bonk options", (_, name, fields) => {
+    expect(imageCommand(image("ubuntu-26.04-x86_64", "ubuntu", "26.04", fields))).toBe(
+      `${name} <DISK> --image ubuntu-26.04-x86_64 --yes`,
     );
-    const options = commandNamed(WRITE_COMMAND)?.options.map((row) => row.flag) ?? [];
+    const options = commandNamed(name)?.options.map((row) => row.flag) ?? [];
     expect(options).toContain("--image <ID>");
     expect(options).toContain("--yes");
   });

@@ -10,6 +10,7 @@ export const en = {
     releases: "Bonk: versions",
     processor: (name: string) => `Bonk for ${name} processors: download`,
     release: (version: string) => `Bonk ${version}: downloads`,
+    notFound: "Bonk: page not found",
   },
   descriptions: {
     home: "Bonk writes Linux, BSD and Windows installation images to USB drives, from each publisher's own files checked by SHA-256. MIT license; Linux, FreeBSD, Windows, macOS and Android.",
@@ -65,7 +66,7 @@ export const en = {
     stats: (systems: number, images: number) => `${systems} systems, ${images} images`,
     status: {
       shared:
-        "Sees a USB drive once it is enabled for Linux in the ChromeOS settings (Linux development environment, Manage USB devices).",
+        "Crostini sees a USB drive once it is enabled for Linux in the ChromeOS settings (Linux development environment, Manage USB devices).",
     },
   },
   home: {
@@ -104,7 +105,9 @@ export const en = {
       desktop: "With a desktop",
       choice: "Desktop picked during installation",
       headless: "Without a desktop",
+      unstated: "Desktop not stated",
       boards: "ARM boards (SD card)",
+      vault: "From a Bonk vault",
       elsewhere: "Optical disc or virtual machine only",
     },
     desktops: {
@@ -175,7 +178,6 @@ export const en = {
     version: "Version",
     standard: "Standard",
     openInBonk: "Open in Bonk",
-    linkSince: (since: string) => `Needs Bonk ${since} or later.`,
     getBonk: "Get Bonk first",
     needsBonk: "Get Bonk to write it",
     downloadImage: "Download the image",
@@ -186,7 +188,15 @@ export const en = {
     command: "From the command line",
     commandHint: (placeholder: string, command: string) =>
       `Replace ${placeholder} with an identifier given by ${command}.`,
-    opticalOnly: "Optical disc or virtual machine only: this file does not boot from a USB drive.",
+    vaultHint: (command: string) =>
+      `The drive must already be a vault: \`${command}\` makes one and erases the drive. Guide: [Several systems on one drive](/docs/#vault).`,
+    routes: {
+      drive: "",
+      hybrid:
+        "Starts from a USB drive written in hybrid mode, which Bonk applies to this image by itself. A file downloaded apart needs `--mode hybrid`.",
+      vault: "Starts from a Bonk vault, a USB drive that carries several ISO images.",
+      disc: "Optical disc or virtual machine only: this file does not boot from a USB drive.",
+    },
     notes: {} as Record<string, string>,
     systems: systemsEn,
   },
@@ -239,17 +249,18 @@ export const en = {
       apps: "The window and the command line, for Linux, FreeBSD, Windows, macOS and Android.",
       terminal: (managers: string) => `${managers} repositories.`,
       cli: "The same program without a window or graphics libraries.",
-      commands: "From a blank drive to a written one, then every command.",
+      commands: "From a blank drive to a written one, then the main commands.",
     },
     appsText: "One program: the window, and the command line.",
     anyDistribution: "Any distribution",
+    universal: "Universal",
     macHost: {
       intel: "Intel Mac, macOS 12 to 26",
       appleSilicon: "Apple silicon Mac, macOS 12+",
     },
     osNote: {
       linux: "",
-      freebsd: "",
+      freebsd: "Writing a drive is done from the command line, as root through doas or sudo.",
       windows: "",
       macos:
         "The .dmg holds the window app; the command line comes from Homebrew or the install script. Intel Macs: macOS 12 to 26, the last version Apple makes for them.",
@@ -265,6 +276,11 @@ export const en = {
     cliScript: "Install script",
     cliScriptText:
       "Without administrator rights on Linux, macOS and Windows. Run it again to update.",
+    scriptRemove: {
+      unix: "To uninstall, delete the program, then the `PATH` line the script added to `~/.zshrc`, `~/.bashrc`, `~/.bash_profile` or `~/.profile`.",
+      windows: "To uninstall, delete the folder, then remove it from the user `Path`.",
+      termux: "To uninstall, remove the package, then Bonk's repository and its key.",
+    },
     unix: "Linux, macOS",
     windows: "Windows (PowerShell)",
     termux: "Termux (Android)",
@@ -273,15 +289,22 @@ export const en = {
     cliPackages: "bonk-cli package",
     cliSwitch: (swapping: string, removing: string) =>
       `bonk and bonk-cli install the same command. ${swapping} replace one with the other; with ${removing}, remove the other first.`,
+    cliRemove:
+      "To uninstall the package, name `bonk-cli` in the removal commands of [the package managers](/install/#terminal); the lines for the repository and the key stay the same.",
     cliArchives: "Archives",
-    commandsText: "Run bonk alone to open the window. The same work is done from a terminal.",
+    commandsText:
+      "Run `bonk` alone to open the window. The same work is done from a terminal: the main commands are below, and the [command reference](/commands/) has every command and error code.",
     flowTitle: "From a blank drive to a written one",
     commandsTitle: "Commands",
     arguments: "Arguments",
     options: "Options",
     advanced: "Advanced options",
     global: "Options of every command",
-    full: "Every command and error code",
+  },
+  notFound: {
+    title: "Page not found",
+    lead: "No page of this site has this address.",
+    home: "Back to the home page",
   },
 };
 

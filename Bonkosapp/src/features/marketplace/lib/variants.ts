@@ -1,17 +1,20 @@
+import { bootRoute } from "../../../shared/catalog/boot";
 import { memoryOf, supported, writable } from "../../../shared/catalog/images";
 import type { CatalogFamily, CatalogImage } from "../../../types/catalog";
 import type { Stated } from "../../../types/system";
 import { choicesFor, defaultImage, editionKey, reselect } from "./selection";
 
-export type VariantGroup = "desktop" | "choice" | "headless" | "boards" | "elsewhere";
-
-export const GROUPS: readonly VariantGroup[] = [
+export const GROUPS = [
   "desktop",
+  "unstated",
   "choice",
   "headless",
   "boards",
+  "vault",
   "elsewhere",
-];
+] as const;
+
+export type VariantGroup = (typeof GROUPS)[number];
 
 const DESKTOP_ORDER = [
   "gnome",
@@ -46,16 +49,23 @@ export type Variant = {
 };
 
 export const groupOf = (image: CatalogImage): VariantGroup => {
-  if (image.media === "optical" || image.usb_boot === false) {
-    return "elsewhere";
+  const route = bootRoute(image);
+  if (route === "disc" || route === "vault") {
+    return route === "disc" ? "elsewhere" : "vault";
   }
   if (image.media === "sd") {
     return "boards";
   }
-  if (image.desktop === "none") {
-    return "headless";
+  switch (image.desktop) {
+    case undefined:
+      return "unstated";
+    case "none":
+      return "headless";
+    case "choice":
+      return "choice";
+    default:
+      return "desktop";
   }
-  return image.desktop === "choice" ? "choice" : "desktop";
 };
 
 export const variantsOf = (

@@ -1,10 +1,11 @@
 import { type RefObject, useEffect, useId, useRef, useState } from "react";
 import { localLogo } from "../../../data/logos";
-import { ARCH_LABELS, OS_GROUPS } from "../../../data/platforms";
+import { OS_GROUPS } from "../../../data/platforms";
 import type { Dictionary } from "../../../i18n/en";
 import { useText } from "../../../i18n/I18nProvider";
 import { Logo } from "../../../shared/components/Logo";
 import { Tabs } from "../../../shared/components/Tabs";
+import { archLabel } from "../../../shared/machine/processor";
 import type { Os } from "../../../types/machine";
 import type { DownloadChoice, ManagerChoice } from "../hooks/useSmartDownload";
 import styles from "./SystemMenu.module.css";
@@ -73,7 +74,7 @@ function SystemList({ os, choices, managers, selected, onChoose }: ListProps & {
       logos={choice.platform.logos}
       name={choiceName(choice, install, groupName)}
       format={choice.build.format}
-      arch={ARCH_LABELS[choice.build.arch]}
+      arch={archLabel(install, choice.build.arch)}
       pressed={choice.id === selected}
       onChoose={() => onChoose(choice.id)}
     />

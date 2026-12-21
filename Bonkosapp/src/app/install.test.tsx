@@ -166,6 +166,29 @@ describe("download and commands", () => {
     expect(section.textContent).toMatch(/\d MB/);
   });
 
+  it("says how to uninstall what each script installs, and the bonk-cli package", () => {
+    const { container } = open("/install/");
+    const section = container.querySelector("#cli")?.textContent ?? "";
+    expect(section).toContain("rm ~/.local/bin/bonk");
+    expect(section).toContain("~/.zshrc, ~/.bashrc, ~/.bash_profile or ~/.profile");
+    expect(section).toContain('Remove-Item -Recurse "$env:LOCALAPPDATA\\Programs\\Bonk"');
+    expect(section).toContain("pkg uninstall bonk");
+    expect(section).toContain("$PREFIX/etc/apt/sources.list.d/bonk.list");
+    expect(section).toContain("name bonk-cli in the removal commands");
+  });
+
+  it("marks the x86 files made for one distribution", () => {
+    const { container } = open("/install/x86/");
+    const small = (id: string) => {
+      const url = APPS.find((platform) => platform.id === id)?.builds.find(
+        ({ arch }) => arch === "i686",
+      )?.url;
+      return container.querySelector(`a[href="${url}"]`)?.parentElement?.textContent;
+    };
+    expect(small("linux-rpm")).toMatch(/^x86 .*, openSUSE$/);
+    expect(small("linux-pacman")).toMatch(/^x86 .*, Arch Linux 32$/);
+  });
+
   it("opens on a first screen that leads to the four sections", () => {
     const { container } = open("/install/");
     const first = screen.getByRole("heading", { level: 1 }).closest("section") as HTMLElement;
@@ -179,7 +202,7 @@ describe("download and commands", () => {
     }
   });
 
-  it("gives the essential flow then every command, advanced options apart", () => {
+  it("gives the essential flow then the main commands, advanced options apart", () => {
     const { container } = open("/install/?lang=fr");
     const section = container.querySelector("#commands") as HTMLElement;
     const flow = [...section.querySelectorAll("ol pre")].map((pre) => pre.textContent);
@@ -193,7 +216,23 @@ describe("download and commands", () => {
     expect(advanced?.querySelector("summary")?.textContent).toBe("Options avancées");
     expect(advanced?.textContent).toContain("--trace-io");
     expect(advanced?.textContent).not.toContain("--image <ID>");
-    expect(within(section).getByText("bonk cache clean")).toBeTruthy();
+    expect(within(section).getByText("bonk cache clean [SHA256]")).toBeTruthy();
+    expect(section.textContent).not.toContain("`");
+    expect(
+      within(section).getByRole("link", { name: "référence des commandes" }).getAttribute("href"),
+    ).toBe("/commands/");
+  });
+
+  it("names in the visitor's language the file made for every Mac", () => {
+    const universal = (address: string) => {
+      const { container } = open(address);
+      const url = APPS.find(({ id }) => id === "macos")?.builds[0]?.url;
+      const label = container.querySelector(`a[href="${url}"]`)?.textContent;
+      cleanup();
+      return label;
+    };
+    expect(universal("/install/")).toBe("Universal");
+    expect(universal("/install/?lang=fr")).toBe("Universel");
   });
 
   it.each([

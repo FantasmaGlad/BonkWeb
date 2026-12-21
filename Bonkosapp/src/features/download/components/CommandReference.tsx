@@ -5,9 +5,9 @@ import {
   isCommonFlag,
   REFERENCE_COMMANDS,
 } from "../../../data/commands";
-import { COMMANDS_PAGE } from "../../../data/links";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { CommandBlock } from "../../../shared/components/CommandBlock";
+import { InlineText } from "../../../shared/components/InlineText";
 import type { CommandEntry } from "../../../types/command";
 import styles from "./CommandReference.module.css";
 import { OptionRows } from "./OptionRows";
@@ -21,7 +21,9 @@ function Entry({ entry }: { entry: CommandEntry }) {
     <details className={styles.entry}>
       <summary>
         <code>{[entry.command, ...entry.args.map((row) => row.flag)].join(" ")}</code>
-        <span>{entry.text[language]}</span>
+        <span>
+          <InlineText text={entry.text[language]} />
+        </span>
       </summary>
       <div className={styles.body}>
         {entry.args.length ? (
@@ -57,7 +59,9 @@ export function CommandReference() {
       <ol className={styles.flow}>
         {ESSENTIAL_FLOW.map(({ command, line }) => (
           <li key={line}>
-            <p>{commandNamed(command)?.text[language]}</p>
+            <p>
+              <InlineText text={commandNamed(command)?.text[language] ?? ""} />
+            </p>
             <CommandBlock value={line} />
           </li>
         ))}
@@ -76,9 +80,6 @@ export function CommandReference() {
           </div>
         </details>
       </div>
-      <p className={styles.more}>
-        <a href={COMMANDS_PAGE}>{text.full}</a>
-      </p>
     </>
   );
 }

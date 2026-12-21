@@ -162,14 +162,14 @@ const catalog = ({ text, catalog: live }: LlmsSources): string[] => {
     link(
       "Catalog page",
       `${CATALOG_SITE}/`,
-      "Signed list of the images Bonk can write, with each publisher's link",
+      "Every image of the signed catalog by system, with each publisher's link, its state and vault support",
     ),
     link(text.footer.catalog, CATALOG_FILE, text.home.catalogText),
     link("Catalog signature", CATALOG_SIGNATURE, "Ed25519, over the exact bytes of catalog.json"),
     link(
       "Catalog updates",
       `${CATALOG_URL}updates.json`,
-      "Newer releases found at publishers, not yet in the catalog",
+      "Newer releases found at publishers, outside the catalog",
     ),
     link(`${text.home.downloads} (JSON)`, `${SITE}/api/downloads.json`, text.home.downloadsTitle),
   ];
@@ -218,10 +218,10 @@ const contributing = ({ text }: LlmsSources): string[] => [
   link(
     "Contributing guide",
     `${SOURCE}/blob/main/docs/CONTRIBUTING.md`,
-    "How to propose a change, in English or French",
+    "How to propose a change; issues and pull requests are in English",
   ),
   link("Discussions", `${SOURCE}/discussions`, "Questions, in English or French"),
-  link("Issues", `${SOURCE}/issues`, "Bug reports and proposals, in English or French"),
+  link("Issues", `${SOURCE}/issues`, "Bug reports and proposals, in English"),
 ];
 
 const optional = ({ text }: LlmsSources): string[] => [

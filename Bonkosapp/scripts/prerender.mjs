@@ -1,24 +1,27 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { JSDOM } from "jsdom";
-import { CATALOG_FILE, CATALOG_URL, SITE } from "../src/data/links.ts";
+import { CATALOG_FILE, CATALOG_SIGNATURE, SITE } from "../src/data/links.ts";
+import { catalogResponder, readFiles } from "./catalog-files.mjs";
 
 const DIST = new URL("../dist/", import.meta.url);
 const ENTRY = new URL("../dist-ssr/prerender.js", import.meta.url);
 
-async function readCatalog() {
+const online = globalThis.fetch;
+const download = (url) => online(url, { signal: AbortSignal.timeout(20_000) });
+
+async function verifiedCatalog(loadCatalog) {
   try {
-    const response = await fetch(CATALOG_FILE, { signal: AbortSignal.timeout(20_000) });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    return await response.json();
+    const files = await readFiles([CATALOG_FILE, CATALOG_SIGNATURE], download);
+    globalThis.fetch = catalogResponder(files);
+    return await loadCatalog();
   } catch (error) {
+    globalThis.fetch = catalogResponder(null);
     console.warn(`catalog unreadable, systems page written without it: ${error}`);
     return null;
   }
 }
 
-function browser(catalog) {
+function browser() {
   const dom = new JSDOM("<!doctype html><html><body></body></html>", {
     url: `${SITE}/`,
     pretendToBeVisual: true,
@@ -27,10 +30,6 @@ function browser(catalog) {
   window.scrollTo = () => undefined;
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   window.HTMLElement.prototype.scrollIntoView = () => undefined;
-  const page = async (url) =>
-    catalog && String(url).startsWith(CATALOG_URL)
-      ? new Response(JSON.stringify(catalog))
-      : new Response("", { status: 404 });
   const values = [
     "window",
     "document",
@@ -60,7 +59,6 @@ function browser(catalog) {
   for (const name of methods) {
     define(name, window[name].bind(window));
   }
-  globalThis.fetch = page;
   globalThis.IS_REACT_ACT_ENVIRONMENT = false;
   return dom;
 }
@@ -83,6 +81,10 @@ async function render(dom, entry, path) {
   const root = entry.mount(container);
   const html = await settled(container);
   root.unmount();
+  const leaked = entry.visitorTexts(html);
+  if (leaked.length > 0) {
+    throw new Error(`${path}: text that depends on the visitor: ${leaked.join(", ")}`);
+  }
   return html;
 }
 
@@ -106,15 +108,15 @@ function sitemap(paths) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
-const catalog = await readCatalog();
-const dom = browser(catalog);
+const dom = browser();
 const entry = await import(ENTRY.href);
+const catalog = await verifiedCatalog(entry.loadCatalog);
 const template = await readFile(new URL("index.html", DIST), "utf8");
-for (const { route, path } of entry.PAGES) {
-  const folder = new URL(path.slice(1), DIST);
-  await mkdir(folder, { recursive: true });
+for (const { route, path } of [...entry.PAGES, entry.NOT_FOUND]) {
+  const file = new URL(path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1), DIST);
+  await mkdir(new URL(".", file), { recursive: true });
   const html = await render(dom, entry, path);
-  await writeFile(new URL("index.html", folder), fill(template, html, entry.head(route, catalog)));
+  await writeFile(file, fill(template, html, entry.head(route, catalog)));
   console.log(`${path}: ${html.length} characters`);
 }
 await writeFile(

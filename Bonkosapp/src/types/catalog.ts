@@ -21,6 +21,8 @@ export type CatalogImage = {
   arch: string;
   note?: string;
   usb_boot?: boolean;
+  hybrid?: boolean;
+  vault?: boolean;
   homepage: string;
   url?: string;
   sha256?: string;

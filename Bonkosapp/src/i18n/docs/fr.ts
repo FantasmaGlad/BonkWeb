@@ -249,7 +249,7 @@ export const guidesFr: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "FreeBSD : Bonk s'installe en root par pkg, depuis le dépôt signé de Bonk. Écrire une clé demande root : lancez la commande par doas ou sudo.",
+        text: "FreeBSD : Bonk s'installe en root par pkg, depuis le dépôt signé de Bonk. Écrire une clé se fait en ligne de commande, en root : lancez `bonk disk write` par doas ou sudo.",
       },
       {
         kind: "text",

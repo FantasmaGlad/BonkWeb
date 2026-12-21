@@ -246,7 +246,7 @@ export const guidesEn: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "FreeBSD: Bonk installs as root through pkg, from Bonk's signed repository. Writing a drive needs root: run the command through doas or sudo.",
+        text: "FreeBSD: Bonk installs as root through pkg, from Bonk's signed repository. Writing a drive is done from the command line, as root: run `bonk disk write` through doas or sudo.",
       },
       {
         kind: "text",

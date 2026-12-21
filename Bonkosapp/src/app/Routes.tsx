@@ -4,6 +4,7 @@ import { Download } from "../features/download/Download";
 import { ProcessorPage } from "../features/download/ProcessorPage";
 import { Home } from "../features/home/Home";
 import { Marketplace } from "../features/marketplace/Marketplace";
+import { NotFound } from "../features/not-found/NotFound";
 import { useText } from "../i18n/I18nProvider";
 import { useLocation } from "../router/Router";
 import { titleOf } from "./meta";
@@ -32,6 +33,8 @@ const page = (route: Route): ReactNode => {
       return <Releases />;
     case "release":
       return <ReleasePage version={route.version} />;
+    case "notFound":
+      return <NotFound />;
   }
 };
 

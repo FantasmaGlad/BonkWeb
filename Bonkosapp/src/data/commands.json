@@ -189,8 +189,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -252,15 +252,15 @@
         {
           "flag": "--mode <MODE>",
           "text": {
-            "en": "auto: analyzes the image, extracts a Windows ISO and refuses what would not boot; raw: writes the bytes as they are; extract: requires a Windows ISO",
-            "fr": "auto : analyse l'image, extrait une ISO Windows et refuse ce qui ne démarrerait pas ; raw : écrit les octets tels quels ; extract : exige une ISO Windows"
+            "en": "auto: analyzes the image, extracts a Windows ISO and refuses what would not boot; raw: writes the bytes as they are; extract: requires a Windows ISO; hybrid: makes a DVD-only ISO start from the drive",
+            "fr": "auto : analyse l'image, extrait une ISO Windows et refuse ce qui ne démarrerait pas ; raw : écrit les octets tels quels ; extract : exige une ISO Windows ; hybrid : fait démarrer depuis la clé une ISO prévue pour le DVD seulement"
           }
         },
         {
           "flag": "--table <TABLE>",
           "text": {
-            "en": "Partition table of a Windows drive; it still boots in UEFI in both cases",
-            "fr": "Table de partitions d'une clé Windows ; le démarrage reste en UEFI dans les deux cas"
+            "en": "Partition table of a Windows drive: mbr boots in BIOS and UEFI (up to 2 TiB), gpt in UEFI only [default: mbr] [possible values: gpt, mbr]",
+            "fr": "Table de partitions d'une clé Windows : mbr démarre en BIOS et en UEFI (jusqu'à 2 Tio), gpt en UEFI seulement [par défaut : mbr] [valeurs possibles : gpt, mbr]"
           }
         },
         {
@@ -336,7 +336,7 @@
           }
         },
         {
-          "flag": "[SOURCE]",
+          "flag": "<SOURCE>",
           "text": {
             "en": "Reference image",
             "fr": "Image de référence"
@@ -375,8 +375,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -463,8 +463,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -571,8 +571,8 @@
         {
           "flag": "--channel <CHANNEL>",
           "text": {
-            "en": "Keeps one life cycle: lts, stable, end_of_life",
-            "fr": "Garde un cycle de vie : lts, stable, end_of_life"
+            "en": "Keeps one life cycle: lts, stable, end_of_life, archive",
+            "fr": "Garde un cycle de vie : lts, stable, end_of_life, archive"
           }
         },
         {
@@ -636,7 +636,7 @@
           }
         },
         {
-          "flag": "--progress <MODE>",
+          "flag": "--progress <PROGRESS>",
           "text": {
             "en": "Progress: auto, json, none",
             "fr": "Progression : auto, json, none"
@@ -702,10 +702,18 @@
     {
       "command": "bonk cache clean",
       "text": {
-        "en": "Removes kept images; a URL will be downloaded again at the next write",
-        "fr": "Supprime les images gardées ; une adresse sera retéléchargée à la prochaine écriture"
+        "en": "Removes kept images, or only the one with the given hash; a URL will be downloaded again at the next write",
+        "fr": "Supprime les images gardées, ou seulement celle de l'empreinte donnée ; une adresse sera retéléchargée à la prochaine écriture"
       },
-      "args": [],
+      "args": [
+        {
+          "flag": "[SHA256]",
+          "text": {
+            "en": "SHA-256 of the one image to remove; without it, all are removed",
+            "fr": "SHA-256 de la seule image à supprimer ; sans lui, toutes le sont"
+          }
+        }
+      ],
       "options": [
         {
           "flag": "--cache-dir <DIR>",
@@ -861,8 +869,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -931,15 +939,15 @@
         {
           "flag": "--mode <MODE>",
           "text": {
-            "en": "auto: analyzes the image, extracts a Windows ISO and refuses what would not boot; raw: writes the bytes as they are; extract: requires a Windows ISO; hybrid: makes a DVD-only ISO start from the drive",
-            "fr": "auto : analyse l'image, extrait une ISO Windows et refuse ce qui ne démarrerait pas ; raw : écrit les octets tels quels ; extract : exige une ISO Windows ; hybrid : fait démarrer depuis la clé une ISO réservée au DVD"
+            "en": "auto: analyzes the image, extracts a Windows ISO and refuses what would not boot; raw: writes the bytes as they are; extract: requires a Windows ISO; hybrid: makes a DVD-only ISO start from the drive; hybrid: makes a DVD-only ISO start from the drive",
+            "fr": "auto : analyse l'image, extrait une ISO Windows et refuse ce qui ne démarrerait pas ; raw : écrit les octets tels quels ; extract : exige une ISO Windows ; hybrid : fait démarrer depuis la clé une ISO réservée au DVD ; hybrid : fait démarrer depuis la clé une ISO prévue pour le DVD seulement"
           }
         },
         {
           "flag": "--table <TABLE>",
           "text": {
-            "en": "Partition table of a Windows drive; it still boots in UEFI in both cases",
-            "fr": "Table de partitions d'une clé Windows ; le démarrage reste en UEFI dans les deux cas"
+            "en": "Partition table of a Windows drive: mbr boots in BIOS and UEFI (up to 2 TiB), gpt in UEFI only [default: mbr] [possible values: gpt, mbr]",
+            "fr": "Table de partitions d'une clé Windows : mbr démarre en BIOS et en UEFI (jusqu'à 2 Tio), gpt en UEFI seulement [par défaut : mbr] [valeurs possibles : gpt, mbr]"
           }
         },
         {
@@ -1089,7 +1097,7 @@
           }
         },
         {
-          "flag": "[SOURCE]",
+          "flag": "<SOURCE>",
           "text": {
             "en": "Reference image",
             "fr": "Image de référence"
@@ -1128,8 +1136,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -1216,8 +1224,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -1311,8 +1319,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -1339,15 +1347,15 @@
         {
           "flag": "--fs <FS>",
           "text": {
-            "en": "File system; by default fat32 up to 32 GiB, exfat above",
-            "fr": "Système de fichiers ; par défaut fat32 jusqu'à 32 Gio, exfat au-delà"
+            "en": "File system; by default fat32 up to 32 GiB, exfat above [possible values: fat32, exfat, ntfs, ext4]",
+            "fr": "Système de fichiers ; par défaut fat32 jusqu'à 32 Gio, exfat au-delà [valeurs possibles : fat32, exfat, ntfs, ext4]"
           }
         },
         {
           "flag": "--table <TABLE>",
           "text": {
-            "en": "Partition table",
-            "fr": "Table de partitions"
+            "en": "Partition table [default: gpt] [possible values: gpt, mbr]",
+            "fr": "Table de partitions [par défaut : gpt] [valeurs possibles : gpt, mbr]"
           }
         },
         {
@@ -1434,8 +1442,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -1540,8 +1548,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -1677,8 +1685,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -1758,8 +1766,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -1881,8 +1889,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -1962,8 +1970,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         },
         {
@@ -2168,8 +2176,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         }
       ]
@@ -2207,8 +2215,8 @@
         {
           "flag": "--trace-io[=<TRACE_IO>]",
           "text": {
-            "en": "Logs each block access (offset, duration, checksum); `=data` adds the first bytes, for an image file only",
-            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle) ; `=data` ajoute les premiers octets, pour un fichier image seulement"
+            "en": "Logs each block access (offset, duration, checksum), `=metadata` by default; `=data` adds the first bytes, for an image file only",
+            "fr": "Journalise chaque accès bloc (décalage, durée, somme de contrôle), `=metadata` par défaut ; `=data` ajoute les premiers octets, pour un fichier image seulement"
           }
         }
       ]
@@ -2292,8 +2300,8 @@
     {
       "command": "bonk config set",
       "text": {
-        "en": "Sets a value in the configuration file",
-        "fr": "Fixe un réglage dans le fichier de configuration"
+        "en": "Sets a value in the configuration file; without VALUE, one line is read from standard input",
+        "fr": "Fixe un réglage dans le fichier de configuration ; sans VALUE, une ligne est lue sur l'entrée standard"
       },
       "args": [
         {
@@ -2304,7 +2312,7 @@
           }
         },
         {
-          "flag": "<VALUE>",
+          "flag": "[VALUE]",
           "text": {
             "en": "",
             "fr": ""

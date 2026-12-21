@@ -1,6 +1,6 @@
 import { PATHS } from "../../../app/routes";
 import { localLogo } from "../../../data/logos";
-import { ARCH_LABELS, archFloor, OS_GROUPS } from "../../../data/platforms";
+import { buildSystem, OS_GROUPS } from "../../../data/platforms";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { Link } from "../../../router/Link";
 import { sizeLabel } from "../../../shared/catalog/format";
@@ -8,6 +8,7 @@ import { buttonClass } from "../../../shared/components/button";
 import { CommandBlock } from "../../../shared/components/CommandBlock";
 import { Logo } from "../../../shared/components/Logo";
 import { isOtherDevice } from "../../../shared/machine/detect";
+import { archLabel } from "../../../shared/machine/processor";
 import { useSmartDownload } from "../hooks/useSmartDownload";
 import styles from "./SmartDownload.module.css";
 import { SystemMenu } from "./SystemMenu";
@@ -65,11 +66,14 @@ function Summary({
   }
   if (suggestion && group) {
     const facts = [
-      ARCH_LABELS[suggestion.build.arch],
+      archLabel(text.install, suggestion.build.arch),
       sizeLabel(suggestion.build.size, language),
-      archFloor(group.os, suggestion.build.arch),
+      buildSystem(group.os, suggestion.build),
     ];
     return <span>{facts.filter(Boolean).join(" · ")}</span>;
+  }
+  if (machine.os === "pending") {
+    return null;
   }
   if (detected) {
     return <span>{`${text.home.detected} ${detected.name}`}</span>;

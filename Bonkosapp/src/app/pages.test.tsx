@@ -74,7 +74,9 @@ describe("pages of a release with every file", () => {
   it("marks the FreeBSD x86 files with their release floor, and only them", () => {
     const { container } = open("/install/");
     const freebsd = screen.getByRole("heading", { level: 3, name: "FreeBSD 14+" }).parentElement;
-    expect(freebsd?.querySelector("p")).toBeNull();
+    expect(freebsd?.querySelector("p")?.textContent).toBe(
+      "Writing a drive is done from the command line, as root through doas or sudo.",
+    );
     const floors = [...container.querySelectorAll("a[href]")]
       .filter((link) => /, FreeBSD 14$/.test(link.parentElement?.textContent ?? ""))
       .map((link) => link.getAttribute("href"));
