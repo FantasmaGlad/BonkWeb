@@ -5,6 +5,7 @@ export const notesFr: Record<string, string> = {
   "Applied to an official Windows installation with the publisher's tool; no image to write.":
     "S'applique à une installation officielle de Windows avec l'outil de l'éditeur ; aucune image à écrire.",
   "Build for AMD Zen processors (znver1).": "Compilation pour processeurs AMD Zen (znver1).",
+  "CAINE 15.0 is a beta.": "CAINE 15.0 est une bêta.",
   "CD or virtual machine only: the file has no USB boot sector. Hash computed from the publisher's file; it matches the MD5 the publisher lists.":
     "CD ou machine virtuelle seulement : le fichier n'a pas de secteur de démarrage USB. Empreinte calculée sur le fichier de l'éditeur ; elle correspond au MD5 qu'il publie.",
   "CD, DVD or virtual machine only: the file has no partition table for a USB disk.":
