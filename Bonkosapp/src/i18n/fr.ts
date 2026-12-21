@@ -197,8 +197,9 @@ export const fr: Dictionary = {
     routes: {
       drive: "",
       hybrid:
-        "Démarre depuis une clé USB écrite en mode hybride, que Bonk applique de lui-même à cette image. Un fichier téléchargé à part demande `--mode hybrid`.",
-      vault: "Démarre depuis un coffre Bonk, une clé USB qui porte plusieurs images ISO.",
+        "Démarre en UEFI seulement, depuis une clé USB écrite en mode hybride. Bonk applique ce mode de lui-même à cette image ; un fichier téléchargé à part demande `--mode hybrid`.",
+      vault:
+        "Démarre depuis un coffre Bonk, une clé USB qui porte plusieurs images ISO ; écrite seule sur une clé, elle ne démarre pas.",
       disc: "Disque optique ou machine virtuelle seulement : ce fichier ne démarre pas depuis une clé USB.",
     },
     notes: notesFr,

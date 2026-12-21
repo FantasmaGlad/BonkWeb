@@ -2,7 +2,7 @@ import { PATHS } from "../../../app/routes";
 import { DISK_PLACEHOLDER, ESSENTIAL_FLOW, VAULT_INIT_LINE } from "../../../data/commands";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { Link } from "../../../router/Link";
-import { bootRoute } from "../../../shared/catalog/boot";
+import { bootRoute, noteOf } from "../../../shared/catalog/boot";
 import { sizeLabel, wholeNumber } from "../../../shared/catalog/format";
 import { writable } from "../../../shared/catalog/images";
 import { buttonClass } from "../../../shared/components/button";
@@ -34,6 +34,11 @@ export function ImageActions({ image }: { image: CatalogImage }) {
 function Route({ image }: { image: CatalogImage }) {
   const text = useText().market;
   const route = bootRoute(image);
+  const note = noteOf(image);
+  const translated = text.notes[note.text] ?? note.text;
+  if (note.statesRoute) {
+    return <p className="notice">{translated}</p>;
+  }
   return (
     <>
       {text.routes[route] ? (
@@ -41,7 +46,7 @@ function Route({ image }: { image: CatalogImage }) {
           <InlineText text={text.routes[route]} />
         </p>
       ) : null}
-      {image.note ? <p className={styles.note}>{text.notes[image.note] ?? image.note}</p> : null}
+      {translated ? <p className={styles.note}>{translated}</p> : null}
     </>
   );
 }

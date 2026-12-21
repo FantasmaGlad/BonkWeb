@@ -20,8 +20,6 @@ export const notesFr: Record<string, string> = {
   "Hash computed from the publisher's file and checked against its SHA-512.":
     "Empreinte calculée sur le fichier de l'éditeur et contrôlée avec son SHA-512.",
   "Hash computed from the publisher's file.": "Empreinte calculée sur le fichier de l'éditeur.",
-  "Hash computed from the publisher's file. No USB disk boot of its own: Bonk writes it as a hybrid image, which starts in UEFI only.":
-    "Empreinte calculée sur le fichier de l'éditeur. Ne démarre pas seul depuis une clé USB : Bonk l'écrit en image hybride, qui démarre en UEFI seulement.",
   "Hash computed from the publisher's mirror file.":
     "Empreinte calculée sur le fichier du miroir de l'éditeur.",
   "Its rescue media is made by the publisher's application.":
@@ -34,12 +32,7 @@ export const notesFr: Record<string, string> = {
     "Dernière image publiée en 2023. Empreinte calculée sur le fichier de l'éditeur et contrôlée avec son SHA-1.",
   "Live OpenBSD; hash published by the author, without a signature.":
     "OpenBSD live ; empreinte publiée par l'auteur, sans signature.",
-  "No USB disk boot of its own: Bonk writes it as a hybrid image.":
-    "Ne démarre pas seul depuis une clé USB : Bonk l'écrit en image hybride.",
-  "No USB disk boot of its own: starts from a Bonk vault (bonk vault add).":
-    "Ne démarre pas seul depuis une clé USB : démarre depuis un coffre Bonk (bonk vault add).",
-  "Paid software with a free 30-day trial. No USB disk boot of its own: Bonk writes it as a hybrid image, which starts in UEFI only.":
-    "Logiciel payant avec un essai gratuit de 30 jours. Ne démarre pas seul depuis une clé USB : Bonk l'écrit en image hybride, qui démarre en UEFI seulement.",
+  "Paid software with a free 30-day trial.": "Logiciel payant avec un essai gratuit de 30 jours.",
   "Paid software; its rescue media is made by the publisher's application.":
     "Logiciel payant ; son support de secours est créé par l'application de l'éditeur.",
   "Proxmox VE 8 support ended in August 2026.":

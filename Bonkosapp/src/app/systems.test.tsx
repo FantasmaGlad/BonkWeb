@@ -142,20 +142,31 @@ describe("systems", () => {
     return { container, page: await screen.findByRole("article") };
   };
 
-  it("gives the write command of an image Bonk writes in hybrid mode, with its note", async () => {
-    const note = "No USB disk boot of its own: Bonk writes it as a hybrid image.";
+  it("gives the write command of an image Bonk writes in hybrid mode, and states its route once", async () => {
+    const note =
+      "Hash computed from the publisher's file. No USB disk boot of its own: Bonk writes it as a hybrid image, which starts in UEFI only.";
     const { container, page } = await openOptical({ hybrid: true, note });
     expect(page.textContent).toContain("bonk disk write <DISK> --image optical --yes");
-    expect(page.textContent).toContain(note);
+    expect(page.textContent).toContain("Starts in UEFI only, from a USB drive");
+    expect(page.textContent).not.toContain("No USB disk boot of its own");
+    expect(page.textContent).toContain("Hash computed from the publisher's file.");
     expect(page.textContent).not.toContain("Optical disc or virtual machine only");
     expect(await violations(container)).toEqual([]);
   });
 
-  it("sends to a vault an image that starts from one, with its note", async () => {
+  it("states once that an image is for a disc, with the reason the catalog gives", async () => {
+    const note = "CD, DVD or virtual machine only: the file has no partition table for a USB disk.";
+    const { page } = await openOptical({ note });
+    expect(page.querySelector(".notice")?.textContent).toBe(note);
+    expect(page.textContent).not.toContain("this file does not boot from a USB drive");
+  });
+
+  it("sends to a vault an image that starts from one, and states its route once", async () => {
     const note = "No USB disk boot of its own: starts from a Bonk vault (bonk vault add).";
     const { container, page } = await openOptical({ vault: true, note });
     expect(page.textContent).toContain("bonk vault add <DISK> --image optical --yes");
-    expect(page.textContent).toContain(note);
+    expect(page.textContent).toContain("Starts from a Bonk vault, a USB drive that carries");
+    expect(page.textContent).not.toContain("No USB disk boot of its own");
     expect(page.textContent).not.toContain("bonk disk write");
     expect(page.textContent).not.toContain("Optical disc or virtual machine only");
     expect(within(page).queryByRole("link", { name: "Open in Bonk" })).toBeNull();

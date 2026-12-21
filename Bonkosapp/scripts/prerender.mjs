@@ -2,6 +2,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { JSDOM } from "jsdom";
 import { CATALOG_FILE, CATALOG_SIGNATURE, SITE } from "../src/data/links.ts";
 import { catalogResponder, readFiles } from "./catalog-files.mjs";
+import { render } from "./render.mjs";
 
 const DIST = new URL("../dist/", import.meta.url);
 const ENTRY = new URL("../dist-ssr/prerender.js", import.meta.url);
@@ -15,7 +16,6 @@ async function verifiedCatalog(loadCatalog) {
     globalThis.fetch = catalogResponder(files);
     return await loadCatalog();
   } catch (error) {
-    globalThis.fetch = catalogResponder(null);
     console.warn(`catalog unreadable, systems page written without it: ${error}`);
     return null;
   }
@@ -63,31 +63,6 @@ function browser() {
   return dom;
 }
 
-async function settled(element) {
-  let last = "";
-  let still = 0;
-  for (let tick = 0; tick < 100 && still < 4; tick += 1) {
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    still = element.innerHTML === last ? still + 1 : 0;
-    last = element.innerHTML;
-  }
-  return last;
-}
-
-async function render(dom, entry, path) {
-  dom.reconfigure({ url: `${SITE}${path}` });
-  document.body.innerHTML = '<div id="root"></div>';
-  const container = document.getElementById("root");
-  const root = entry.mount(container);
-  const html = await settled(container);
-  root.unmount();
-  const leaked = entry.visitorTexts(html);
-  if (leaked.length > 0) {
-    throw new Error(`${path}: text that depends on the visitor: ${leaked.join(", ")}`);
-  }
-  return html;
-}
-
 function fill(template, html, head) {
   const page = template
     .replace(/<title>.*?<\/title>\s*/s, "")
@@ -115,7 +90,8 @@ const template = await readFile(new URL("index.html", DIST), "utf8");
 for (const { route, path } of [...entry.PAGES, entry.NOT_FOUND]) {
   const file = new URL(path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1), DIST);
   await mkdir(new URL(".", file), { recursive: true });
-  const html = await render(dom, entry, path);
+  dom.reconfigure({ url: `${SITE}${path}` });
+  const html = await render(entry, path, catalog);
   await writeFile(file, fill(template, html, entry.head(route, catalog)));
   console.log(`${path}: ${html.length} characters`);
 }

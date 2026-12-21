@@ -12,9 +12,6 @@ export async function readFiles(urls, get) {
 }
 
 export const catalogResponder = (files) => (url) => {
-  if (!files) {
-    return new Promise(() => undefined);
-  }
   const bytes = files.get(String(url));
   return Promise.resolve(bytes ? new Response(bytes) : new Response("", { status: 404 }));
 };

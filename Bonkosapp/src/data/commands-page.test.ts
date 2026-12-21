@@ -67,6 +67,18 @@ it("writes each option with the value the release prints, and names every value 
   }
 });
 
+it("explains each value of an option once", () => {
+  const texts = COMMANDS.commands.flatMap(({ command, options }) =>
+    options.flatMap(({ flag, text }) =>
+      [text.en, text.fr].map((said) => ({ command, flag, said })),
+    ),
+  );
+  for (const { command, flag, said } of texts) {
+    const values = said.split(/ ?; /).flatMap((part) => /^(\w+) ?: /.exec(part)?.[1] ?? []);
+    expect(values, `${command} ${flag}`).toEqual([...new Set(values)]);
+  }
+});
+
 it("describes every command and option the release prints", () => {
   const globals = new Set(COMMANDS.global.map((option) => longFlag(option.flag)));
   expect(helps.length).toBeGreaterThan(10);

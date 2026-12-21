@@ -24,12 +24,7 @@ it("answers more than once, as the page may ask again", async () => {
   expect(await answered(respond, FILE)).toEqual([...BYTES]);
 });
 
-it("refuses an incomplete catalog and leaves the page waiting without one", async () => {
+it("refuses an incomplete catalog", async () => {
   const missing = async () => new Response("", { status: 503 });
   await expect(readFiles([FILE], missing)).rejects.toThrow("503");
-  const waited = await Promise.race([
-    catalogResponder(null)(FILE),
-    new Promise((resolve) => setTimeout(() => resolve("waiting"), 20)),
-  ]);
-  expect(waited).toBe("waiting");
 });

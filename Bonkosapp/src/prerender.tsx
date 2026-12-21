@@ -36,12 +36,12 @@ const VISITOR_TEXTS: readonly string[] = [
 export const visitorTexts = (html: string): string[] =>
   VISITOR_TEXTS.filter((text) => html.includes(text));
 
-export const mount = (container: HTMLElement) => {
+export const mount = (container: HTMLElement, catalog: Catalog | null) => {
   const root = createRoot(container);
   root.render(
     <StrictMode>
       <DetectionContext value={false}>
-        <App />
+        <App catalog={catalog} />
       </DetectionContext>
     </StrictMode>,
   );

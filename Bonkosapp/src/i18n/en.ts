@@ -193,8 +193,9 @@ export const en = {
     routes: {
       drive: "",
       hybrid:
-        "Starts from a USB drive written in hybrid mode, which Bonk applies to this image by itself. A file downloaded apart needs `--mode hybrid`.",
-      vault: "Starts from a Bonk vault, a USB drive that carries several ISO images.",
+        "Starts in UEFI only, from a USB drive written in hybrid mode. Bonk applies that mode to this image by itself; a file downloaded apart needs `--mode hybrid`.",
+      vault:
+        "Starts from a Bonk vault, a USB drive that carries several ISO images; written alone to a drive, it does not start.",
       disc: "Optical disc or virtual machine only: this file does not boot from a USB drive.",
     },
     notes: {} as Record<string, string>,

@@ -1,8 +1,8 @@
 import { act, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { head, mount, NOT_FOUND, PAGES, visitorTexts } from "../prerender";
 import { open, prepareAppTests, violations } from "../test/app";
-import { browseAs, UBUNTU_FIREFOX } from "../test/fixtures";
+import { browseAs, CATALOG, UBUNTU_FIREFOX } from "../test/fixtures";
 
 prepareAppTests();
 
@@ -10,7 +10,7 @@ const prerendered = async (path: string): Promise<string> => {
   history.replaceState(null, "", path);
   const container = document.createElement("div");
   document.body.append(container);
-  const root = await act(async () => mount(container));
+  const root = await act(async () => mount(container, CATALOG));
   await act(async () => new Promise((resolve) => setTimeout(resolve, 20)));
   const html = container.innerHTML;
   act(() => root.unmount());
@@ -28,16 +28,6 @@ describe("prerendered pages", () => {
     browseAs(UBUNTU_FIREFOX, "Linux x86_64");
     expect(await prerendered("/")).not.toContain("Download for Linux");
     expect(await prerendered("/install/")).not.toContain('aria-current="true"');
-  });
-
-  it("hold the catalog the application verified", async () => {
-    expect(await prerendered("/images/")).toContain("4 systems, 9 images");
-  });
-
-  it("wait for a catalog that does not come instead of calling it unreadable", async () => {
-    vi.stubGlobal("fetch", () => new Promise(() => undefined));
-    const html = await prerendered("/images/");
-    expect(visitorTexts(html)).toEqual([]);
   });
 
   it("finds the system once the page runs in the browser", () => {

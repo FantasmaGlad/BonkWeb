@@ -253,7 +253,7 @@
           "flag": "--mode <MODE>",
           "text": {
             "en": "auto: analyzes the image, extracts a Windows ISO and refuses what would not boot; raw: writes the bytes as they are; extract: requires a Windows ISO; hybrid: makes a DVD-only ISO start from the drive",
-            "fr": "auto : analyse l'image, extrait une ISO Windows et refuse ce qui ne démarrerait pas ; raw : écrit les octets tels quels ; extract : exige une ISO Windows ; hybrid : fait démarrer depuis la clé une ISO prévue pour le DVD seulement"
+            "fr": "auto : analyse l'image, extrait une ISO Windows et refuse ce qui ne démarrerait pas ; raw : écrit les octets tels quels ; extract : exige une ISO Windows ; hybrid : fait démarrer depuis la clé une ISO réservée au DVD"
           }
         },
         {
@@ -939,8 +939,8 @@
         {
           "flag": "--mode <MODE>",
           "text": {
-            "en": "auto: analyzes the image, extracts a Windows ISO and refuses what would not boot; raw: writes the bytes as they are; extract: requires a Windows ISO; hybrid: makes a DVD-only ISO start from the drive; hybrid: makes a DVD-only ISO start from the drive",
-            "fr": "auto : analyse l'image, extrait une ISO Windows et refuse ce qui ne démarrerait pas ; raw : écrit les octets tels quels ; extract : exige une ISO Windows ; hybrid : fait démarrer depuis la clé une ISO réservée au DVD ; hybrid : fait démarrer depuis la clé une ISO prévue pour le DVD seulement"
+            "en": "auto: analyzes the image, extracts a Windows ISO and refuses what would not boot; raw: writes the bytes as they are; extract: requires a Windows ISO; hybrid: makes a DVD-only ISO start from the drive",
+            "fr": "auto : analyse l'image, extrait une ISO Windows et refuse ce qui ne démarrerait pas ; raw : écrit les octets tels quels ; extract : exige une ISO Windows ; hybrid : fait démarrer depuis la clé une ISO réservée au DVD"
           }
         },
         {

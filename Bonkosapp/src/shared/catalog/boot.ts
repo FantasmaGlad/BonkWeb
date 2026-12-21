@@ -11,3 +11,15 @@ export const bootRoute = (image: CatalogImage): BootRoute => {
   }
   return image.vault ? "vault" : "disc";
 };
+
+const DRIVE_SENTENCE = /No USB disk boot of its own: [^.]*\.\s*/;
+const DISC_SENTENCE = /\bvirtual machine only\b/;
+
+export const noteOf = (image: CatalogImage): { text: string; statesRoute: boolean } => {
+  const note = image.note ?? "";
+  const route = bootRoute(image);
+  return {
+    text: route === "hybrid" || route === "vault" ? note.replace(DRIVE_SENTENCE, "").trim() : note,
+    statesRoute: route === "disc" && DISC_SENTENCE.test(note),
+  };
+};
