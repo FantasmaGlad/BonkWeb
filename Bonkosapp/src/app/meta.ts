@@ -6,6 +6,8 @@ import { processorSummary } from "../shared/machine/processor";
 import type { Catalog } from "../types/catalog";
 import { PATHS, pathOf, type Route } from "./routes";
 
+type IndexedRoute = Exclude<Route, { view: "notFound" }>;
+
 const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -23,7 +25,7 @@ export const titleOf = (text: Dictionary, route: Route): string => {
   }
 };
 
-const description = (text: Dictionary, route: Route, catalog: Catalog | null): string => {
+const description = (text: Dictionary, route: IndexedRoute, catalog: Catalog | null): string => {
   switch (route.view) {
     case "processor":
       return processorSummary(text, route.processor);
@@ -41,7 +43,7 @@ const description = (text: Dictionary, route: Route, catalog: Catalog | null): s
   }
 };
 
-const trail = (text: Dictionary, route: Route): Step[] => {
+const trail = (text: Dictionary, route: IndexedRoute): Step[] => {
   const install = { name: `${text.nav.download}${text.nav.downloadMore}`, path: PATHS.download };
   const releases = { name: text.nav.releases, path: PATHS.releases };
   const page = pathOf(route);
@@ -63,7 +65,12 @@ const trail = (text: Dictionary, route: Route): Step[] => {
   }
 };
 
-const structured = (text: Dictionary, route: Route, summary: string, facts: Facts): object =>
+const structured = (
+  text: Dictionary,
+  route: IndexedRoute,
+  summary: string,
+  facts: Facts,
+): object =>
   route.view === "home"
     ? {
         "@context": "https://schema.org",
@@ -97,8 +104,11 @@ export const headFor = (
   catalog: Catalog | null,
   facts: Facts,
 ): string => {
-  const url = `${SITE}${pathOf(route)}`;
   const title = escapeHtml(titleOf(text, route));
+  if (route.view === "notFound") {
+    return `<title>${title}</title>\n    <meta name="robots" content="noindex" />`;
+  }
+  const url = `${SITE}${pathOf(route)}`;
   const summary = description(text, route, catalog);
   const json = JSON.stringify(structured(text, route, summary, facts)).replace(/</g, "\\u003c");
   return [

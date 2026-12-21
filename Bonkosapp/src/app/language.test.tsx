@@ -32,7 +32,7 @@ describe("navigation", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Systèmes");
     expect(document.title).toBe("Bonk : systèmes");
     expect(history.length).toBe(pages + 1);
-    fireEvent.click(header().getByRole("link", { name: /^Télécharger/ }));
+    fireEvent.click(header().getByRole("link", { name: /^Téléchargement/ }));
     expect(`${location.pathname}${location.search}`).toBe("/install/?lang=fr");
     expect(container.firstChild).toBe(root);
   });

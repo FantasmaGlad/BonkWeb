@@ -12,6 +12,7 @@ export const fr: Dictionary = {
     releases: "Bonk : versions",
     processor: (name) => `Bonk pour processeurs ${name} : téléchargement`,
     release: (version) => `Bonk ${version} : téléchargements`,
+    notFound: "Bonk : page introuvable",
   },
   descriptions: {
     home: "Bonk écrit sur clé USB les images d'installation Linux, BSD et Windows, depuis les fichiers de chaque éditeur contrôlés par SHA-256. Licence MIT ; Linux, FreeBSD, Windows, macOS et Android.",
@@ -32,7 +33,7 @@ export const fr: Dictionary = {
     label: "Bonk",
     systems: "Systèmes",
     docs: "Guide",
-    download: "Télécharger",
+    download: "Téléchargement",
     downloadMore: " et commandes",
     releases: "Versions",
     gitlab: "Copie de secours sur GitLab",
@@ -46,7 +47,7 @@ export const fr: Dictionary = {
     project: "Projet",
     systems: "Systèmes",
     docs: "Guide",
-    download: "Télécharger",
+    download: "Téléchargement",
     commands: "Commandes",
     versions: "Versions",
     source: "Code source",
@@ -67,7 +68,7 @@ export const fr: Dictionary = {
     stats: (systems, images) => `${systems} systèmes, ${images} images`,
     status: {
       shared:
-        "Voit une clé USB une fois celle-ci activée pour Linux dans les paramètres de ChromeOS (environnement de développement Linux, Gérer les périphériques USB).",
+        "Crostini voit une clé USB une fois celle-ci activée pour Linux dans les paramètres de ChromeOS (environnement de développement Linux, Gérer les périphériques USB).",
     },
   },
   home: {
@@ -108,7 +109,9 @@ export const fr: Dictionary = {
       desktop: "Avec bureau",
       choice: "Bureau choisi à l'installation",
       headless: "Sans bureau",
+      unstated: "Bureau non précisé",
       boards: "Cartes ARM (carte SD)",
+      vault: "Depuis un coffre Bonk",
       elsewhere: "Disque optique ou machine virtuelle seulement",
     },
     desktops: {
@@ -179,7 +182,6 @@ export const fr: Dictionary = {
     version: "Version",
     standard: "Standard",
     openInBonk: "Ouvrir dans Bonk",
-    linkSince: (since: string) => `Demande Bonk ${since} ou plus récent.`,
     getBonk: "Obtenir d'abord Bonk",
     needsBonk: "Obtenir Bonk pour l'écrire",
     downloadImage: "Télécharger l'image",
@@ -190,8 +192,16 @@ export const fr: Dictionary = {
     command: "En ligne de commande",
     commandHint: (placeholder, command) =>
       `Remplacez ${placeholder} par un identifiant donné par ${command}.`,
-    opticalOnly:
-      "Disque optique ou machine virtuelle seulement : ce fichier ne démarre pas depuis une clé USB.",
+    vaultHint: (command) =>
+      `La clé doit déjà être un coffre : \`${command}\` en prépare un et efface la clé. Guide : [Plusieurs systèmes sur une clé](/docs/#vault).`,
+    routes: {
+      drive: "",
+      hybrid:
+        "Démarre en UEFI seulement, depuis une clé USB écrite en mode hybride. Bonk applique ce mode de lui-même à cette image ; un fichier téléchargé à part demande `--mode hybrid`.",
+      vault:
+        "Démarre depuis un coffre Bonk, une clé USB qui porte plusieurs images ISO ; écrite seule sur une clé, elle ne démarre pas.",
+      disc: "Disque optique ou machine virtuelle seulement : ce fichier ne démarre pas depuis une clé USB.",
+    },
     notes: notesFr,
     systems: systemsFr,
   },
@@ -232,7 +242,7 @@ export const fr: Dictionary = {
     newer: "Plus récente",
   },
   install: {
-    title: "Télécharger et commandes",
+    title: "Téléchargement et commandes",
     intro: (version, date) => `Bonk ${version}, publié le ${date}.`,
     sections: {
       apps: "Applications",
@@ -244,17 +254,18 @@ export const fr: Dictionary = {
       apps: "La fenêtre et la ligne de commande, pour Linux, FreeBSD, Windows, macOS et Android.",
       terminal: (managers) => `Dépôts ${managers}.`,
       cli: "Le même programme, sans fenêtre ni bibliothèque graphique.",
-      commands: "D'une clé vierge à une clé écrite, puis toutes les commandes.",
+      commands: "D'une clé vierge à une clé écrite, puis les principales commandes.",
     },
     appsText: "Un seul programme : la fenêtre et la ligne de commande.",
     anyDistribution: "Toute distribution",
+    universal: "Universel",
     macHost: {
       intel: "Mac Intel, macOS 12 à 26",
       appleSilicon: "Mac Apple silicon, macOS 12+",
     },
     osNote: {
       linux: "",
-      freebsd: "",
+      freebsd: "Écrire une clé se fait en ligne de commande, en root par doas ou sudo.",
       windows: "",
       macos:
         "Le .dmg contient l'application avec sa fenêtre ; la ligne de commande vient de Homebrew ou du script d'installation. Mac Intel : macOS 12 à 26, la dernière version qu'Apple leur destine.",
@@ -271,6 +282,12 @@ export const fr: Dictionary = {
     cliScript: "Script d'installation",
     cliScriptText:
       "Sans droits d'administrateur sous Linux, macOS et Windows. Relancez-le pour mettre à jour.",
+    scriptRemove: {
+      unix: "Pour désinstaller, supprimez le programme, puis la ligne `PATH` que le script a ajoutée à `~/.zshrc`, `~/.bashrc`, `~/.bash_profile` ou `~/.profile`.",
+      windows:
+        "Pour désinstaller, supprimez le dossier, puis retirez-le du `Path` de l'utilisateur.",
+      termux: "Pour désinstaller, retirez le paquet, puis le dépôt de Bonk et sa clé.",
+    },
     unix: "Linux, macOS",
     windows: "Windows (PowerShell)",
     termux: "Termux (Android)",
@@ -279,14 +296,21 @@ export const fr: Dictionary = {
     cliPackages: "Paquet bonk-cli",
     cliSwitch: (swapping, removing) =>
       `bonk et bonk-cli installent la même commande. ${swapping} remplacent l'un par l'autre ; avec ${removing}, retirez l'autre d'abord.`,
+    cliRemove:
+      "Pour désinstaller le paquet, nommez `bonk-cli` dans les commandes de retrait des [gestionnaires de paquets](/install/#terminal) ; les lignes du dépôt et de la clé ne changent pas.",
     cliArchives: "Archives",
-    commandsText: "bonk seul ouvre la fenêtre. Le même travail se fait depuis un terminal.",
+    commandsText:
+      "`bonk` seul ouvre la fenêtre. Le même travail se fait depuis un terminal : les principales commandes sont ci-dessous, et la [référence des commandes](/commands/) les donne toutes, avec les codes d'erreur.",
     flowTitle: "D'une clé vierge à une clé écrite",
     commandsTitle: "Commandes",
     arguments: "Arguments",
     options: "Options",
     advanced: "Options avancées",
     global: "Options de toutes les commandes",
-    full: "Toutes les commandes et les codes d'erreur",
+  },
+  notFound: {
+    title: "Page introuvable",
+    lead: "Aucune page de ce site n'a cette adresse.",
+    home: "Retour à l'accueil",
   },
 };

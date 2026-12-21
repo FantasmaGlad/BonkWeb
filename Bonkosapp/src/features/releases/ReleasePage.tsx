@@ -1,4 +1,5 @@
 import { PATHS, releasePath } from "../../app/routes";
+import { usePageTitle } from "../../app/usePageTitle";
 import { HISTORY, neighbors } from "../../data/history";
 import { checksums, releaseNotes } from "../../data/links";
 import { APP_PLATFORMS, CLI_PLATFORMS } from "../../data/platforms";
@@ -16,6 +17,7 @@ import styles from "./Releases.module.css";
 
 export function ReleasePage({ version }: { version: string }) {
   const release = HISTORY.find((candidate) => candidate.version === version);
+  usePageTitle(release ? { view: "release", version } : { view: "releases" });
   return release ? <Files release={release} /> : <Releases />;
 }
 

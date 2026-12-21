@@ -23,6 +23,7 @@ type BuildTemplate = {
   format: string;
   file: string;
   host?: MacHost;
+  system?: string;
 };
 
 export type PlatformDefinition = {
@@ -43,6 +44,7 @@ export type Build = {
   size: number;
   sha256: string;
   host?: MacHost | undefined;
+  system?: string | undefined;
 };
 
 export type Platform = Omit<PlatformDefinition, "builds"> & { builds: Build[] };

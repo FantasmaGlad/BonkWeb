@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COMMANDS } from "../../data/commands";
-import { commandSpans } from "../../features/docs/lib/inline";
+import { commandSpans } from "../../shared/text/inline";
 import type { Guide, GuideBlock } from "../../types/guide";
 import { guidesEn } from "./en";
 import { guidesFr } from "./fr";

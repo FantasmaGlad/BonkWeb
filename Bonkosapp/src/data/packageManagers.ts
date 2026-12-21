@@ -4,6 +4,8 @@ import { FREEBSD, MACOS, osRange, WINDOWS } from "./platforms";
 
 const KEY = "8DE680FFBE475B663E8B019A757866E34D67014B";
 
+const REMOVE_RPM_KEY = `sudo rpm -e $(rpm -qa 'gpg-pubkey*' | grep -i ${KEY.slice(-8).toLowerCase()})`;
+
 const APT: PackageManager = {
   id: "apt",
   anchor: "apt",
@@ -20,7 +22,8 @@ sudo apt update
 sudo apt install bonk`,
   cli: "sudo apt install bonk-cli",
   update: "sudo apt update && sudo apt upgrade bonk",
-  remove: "sudo apt remove bonk",
+  remove: `sudo apt remove bonk
+sudo rm /etc/apt/sources.list.d/bonk.list /etc/apt/keyrings/bonk.gpg`,
 };
 
 const WINGET: ComingManager = {
@@ -48,7 +51,9 @@ export const CHANNELS: readonly Channel[] = [
 sudo dnf install bonk`,
     cli: "sudo dnf install --allowerasing bonk-cli",
     update: "sudo dnf upgrade bonk",
-    remove: "sudo dnf remove bonk",
+    remove: `sudo dnf remove bonk
+sudo rm /etc/yum.repos.d/bonk.repo
+${REMOVE_RPM_KEY}`,
   },
   {
     id: "zypper",
@@ -65,7 +70,9 @@ sudo zypper refresh
 sudo zypper install bonk`,
     cli: "sudo zypper install bonk-cli",
     update: "sudo zypper update bonk",
-    remove: "sudo zypper remove bonk",
+    remove: `sudo zypper remove bonk
+sudo zypper removerepo bonk
+${REMOVE_RPM_KEY}`,
   },
   {
     id: "pacman",
@@ -82,7 +89,9 @@ printf '\\n[bonk]\\nSigLevel = Required\\nServer = ${URL}/arch/$arch\\n' | sudo 
 sudo pacman -Syu bonk`,
     cli: "sudo pacman -Syu bonk-cli",
     update: "sudo pacman -Syu",
-    remove: "sudo pacman -R bonk",
+    remove: `sudo pacman -R bonk
+sudo sed -i '/^\\[bonk\\]$/,/^Server *=/d' /etc/pacman.conf
+sudo pacman-key --delete ${KEY}`,
   },
   {
     id: "pkg",
@@ -99,7 +108,8 @@ pkg install bonk`,
     script: `fetch -o - ${URL}/install.sh | sh`,
     cli: "pkg install bonk-cli",
     update: "pkg upgrade bonk",
-    remove: "pkg delete bonk",
+    remove: `pkg delete bonk
+rm /usr/local/etc/pkg/repos/bonk.conf /usr/local/etc/pkg/keys/bonk.pub`,
   },
   {
     id: "portage",
@@ -115,7 +125,8 @@ sudo emaint sync --repo bonk
 sudo emerge --autounmask sys-apps/bonk-bin`,
     cli: "sudo emerge --autounmask sys-apps/bonk-cli-bin",
     update: "sudo emaint sync --repo bonk && sudo emerge --update sys-apps/bonk-bin",
-    remove: "sudo emerge --unmerge sys-apps/bonk-bin",
+    remove: `sudo emerge --unmerge sys-apps/bonk-bin
+sudo eselect repository remove -f bonk`,
   },
   {
     id: "brew",
@@ -128,7 +139,8 @@ sudo emerge --autounmask sys-apps/bonk-bin`,
     install: "brew install fantasmaglad/bonk/bonk",
     cli: "brew install fantasmaglad/bonk/bonk-cli",
     update: "brew upgrade bonk",
-    remove: "brew uninstall bonk",
+    remove: `brew uninstall bonk
+brew untap fantasmaglad/bonk`,
   },
   {
     id: "scoop",
@@ -159,9 +171,16 @@ sudo emerge --autounmask sys-apps/bonk-bin`,
 const UNIX_INSTALL = `curl -fsSL ${URL}/install.sh | sh`;
 
 export const SCRIPTS = {
-  unix: { install: UNIX_INSTALL },
-  windows: { install: `irm ${URL}/install.ps1 | iex` },
-  termux: { install: UNIX_INSTALL },
+  unix: { install: UNIX_INSTALL, remove: "rm ~/.local/bin/bonk" },
+  windows: {
+    install: `irm ${URL}/install.ps1 | iex`,
+    remove: 'Remove-Item -Recurse "$env:LOCALAPPDATA\\Programs\\Bonk"',
+  },
+  termux: {
+    install: UNIX_INSTALL,
+    remove: `pkg uninstall bonk
+rm "$PREFIX/etc/apt/sources.list.d/bonk.list" "$PREFIX/etc/apt/trusted.gpg.d/bonk.asc"`,
+  },
 } as const;
 
 export const PACKAGE_SECTIONS = [

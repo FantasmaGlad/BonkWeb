@@ -38,7 +38,7 @@
   list-style-position: outside;
 }
 
-.entry > summary code {
+.entry > summary > code {
   font-weight: 600;
 }
 
@@ -47,7 +47,7 @@
   font-size: 0.9375rem;
 }
 
-.entry > summary:hover code,
+.entry > summary:hover > code,
 .entry > summary:hover span:only-child {
   color: var(--accent);
 }
@@ -74,15 +74,6 @@
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-}
-
-.more {
-  margin-top: 1.25rem;
-}
-
-.more a {
-  display: inline-block;
-  padding-block: 0.25rem;
 }
 
 @media (max-width: 40rem) {

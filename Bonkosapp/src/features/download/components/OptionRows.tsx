@@ -1,4 +1,5 @@
 import { useLanguage } from "../../../i18n/I18nProvider";
+import { InlineText } from "../../../shared/components/InlineText";
 import type { CommandRow } from "../../../types/command";
 import styles from "./OptionRows.module.css";
 
@@ -11,7 +12,9 @@ export function OptionRows({ rows }: { rows: readonly CommandRow[] }) {
           <dt>
             <code>{row.flag}</code>
           </dt>
-          <dd>{row.text[language]}</dd>
+          <dd>
+            <InlineText text={row.text[language]} />
+          </dd>
         </div>
       ))}
     </dl>

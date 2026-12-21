@@ -8,6 +8,7 @@ import { Link } from "../../router/Link";
 import { dateLabel, listLabel } from "../../shared/catalog/format";
 import { Breadcrumb } from "../../shared/components/Breadcrumb";
 import { FirstScreen } from "../../shared/components/FirstScreen";
+import { InlineText } from "../../shared/components/InlineText";
 import { useOsDetection } from "../../shared/hooks/useOsDetection";
 import { AppDownloads } from "./components/AppDownloads";
 import { CliOnly } from "./components/CliOnly";
@@ -106,7 +107,9 @@ function Section({
   return (
     <section id={ANCHORS[section]} className={styles.section} aria-labelledby={title}>
       <h2 id={title}>{text.sections[section]}</h2>
-      <p className="muted">{description}</p>
+      <p className="muted">
+        <InlineText text={description} />
+      </p>
       {children}
     </section>
   );

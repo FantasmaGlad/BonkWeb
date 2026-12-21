@@ -6,10 +6,19 @@ type CatalogState = { catalog: Catalog | null; failed: boolean };
 
 const CatalogContext = createContext<CatalogState>({ catalog: null, failed: false });
 
-export function CatalogProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<CatalogState>({ catalog: null, failed: false });
+export function CatalogProvider({
+  given,
+  children,
+}: {
+  given?: Catalog | null | undefined;
+  children: ReactNode;
+}) {
+  const [state, setState] = useState<CatalogState>({ catalog: given ?? null, failed: false });
 
   useEffect(() => {
+    if (given !== undefined) {
+      return;
+    }
     let current = true;
     loadCatalog()
       .then((catalog) => current && setState({ catalog, failed: false }))
@@ -17,7 +26,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     return () => {
       current = false;
     };
-  }, []);
+  }, [given]);
 
   return <CatalogContext.Provider value={state}>{children}</CatalogContext.Provider>;
 }

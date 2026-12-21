@@ -1,5 +1,5 @@
 import type { Arch, Os } from "../types/machine";
-import type { BuildArch, OsGroup, PlatformDefinition } from "../types/release";
+import type { Build, BuildArch, OsGroup, PlatformDefinition } from "../types/release";
 
 export const FREEBSD: OsGroup = {
   os: "freebsd",
@@ -20,12 +20,11 @@ export const OS_GROUPS: readonly OsGroup[] = [
   { os: "android", name: "Android 8+", logo: "android" },
 ];
 
-export const ARCH_LABELS: Record<BuildArch, string> = {
+export const ARCH_LABELS: Record<Arch, string> = {
   x86_64: "x86_64",
   aarch64: "ARM64",
   i686: "x86",
   riscv64: "RISC-V",
-  universal: "Universal",
 };
 
 export const UNIVERSAL: readonly Arch[] = ["x86_64", "aarch64"];
@@ -33,11 +32,14 @@ export const UNIVERSAL: readonly Arch[] = ["x86_64", "aarch64"];
 export const archFloor = (os: Os, arch: BuildArch): string | undefined =>
   OS_GROUPS.find((group) => group.os === os)?.archNames?.[arch];
 
+export const buildSystem = (os: Os, { arch, system }: Pick<Build, "arch" | "system">) =>
+  system ?? archFloor(os, arch);
+
 export const osName = (group: OsGroup, arch: BuildArch): string =>
   archFloor(group.os, arch) ?? group.name;
 
 export const osRange = (group: OsGroup): string => {
-  const names = (Object.keys(group.archNames ?? {}) as BuildArch[]).map(
+  const names = (Object.keys(group.archNames ?? {}) as Arch[]).map(
     (arch) => `${ARCH_LABELS[arch]}: ${osName(group, arch)}`,
   );
   return names.length ? `${group.name} (${names.join(", ")})` : group.name;
@@ -66,7 +68,7 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     builds: [
       { arch: "x86_64", format: ".rpm", file: "bonk-{version}-1.x86_64.rpm" },
       { arch: "aarch64", format: ".rpm", file: "bonk-{version}-1.aarch64.rpm" },
-      { arch: "i686", format: ".rpm", file: "bonk-{version}-1.i686.rpm" },
+      { arch: "i686", format: ".rpm", file: "bonk-{version}-1.i686.rpm", system: "openSUSE" },
       { arch: "riscv64", format: ".rpm", file: "bonk-{version}-1.riscv64.rpm" },
     ],
   },
@@ -79,7 +81,12 @@ export const APP_PLATFORMS: readonly PlatformDefinition[] = [
     builds: [
       { arch: "x86_64", format: ".pkg.tar.zst", file: "bonk-{version}-1-x86_64.pkg.tar.zst" },
       { arch: "aarch64", format: ".pkg.tar.zst", file: "bonk-{version}-1-aarch64.pkg.tar.zst" },
-      { arch: "i686", format: ".pkg.tar.zst", file: "bonk-{version}-1-pentium4.pkg.tar.zst" },
+      {
+        arch: "i686",
+        format: ".pkg.tar.zst",
+        file: "bonk-{version}-1-pentium4.pkg.tar.zst",
+        system: "Arch Linux 32",
+      },
       { arch: "riscv64", format: ".pkg.tar.zst", file: "bonk-{version}-1-riscv64.pkg.tar.zst" },
     ],
   },

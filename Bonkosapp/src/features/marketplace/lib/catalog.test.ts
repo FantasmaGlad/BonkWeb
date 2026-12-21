@@ -209,8 +209,20 @@ describe("variants", () => {
     expect(memory.xfce).toBe(1024);
   });
 
-  it("classes an image without indication as a desktop variant", () => {
-    expect(groupOf(named("u26"))).toBe("desktop");
+  it("keeps apart an image whose desktop the catalog does not state", () => {
+    expect(groupOf(named("u26"))).toBe("unstated");
+  });
+
+  it("groups an image by what it starts from, before its desktop", () => {
+    const optical = {
+      ...named("u26"),
+      desktop: "none",
+      media: "optical",
+      usb_boot: false,
+    } as const;
+    expect(groupOf({ ...optical, hybrid: true })).toBe("headless");
+    expect(groupOf({ ...optical, vault: true })).toBe("vault");
+    expect(groupOf(optical)).toBe("elsewhere");
   });
 });
 
@@ -275,5 +287,12 @@ describe("desktop, medium and archives", () => {
   it("infers the medium from a catalog that does not give it", () => {
     expect(mediaOf(named("u26"))).toBe("usb");
     expect(mediaOf({ ...named("u26"), usb_boot: false })).toBe("optical");
+  });
+
+  it("files under the USB drive an image Bonk starts from one, hybrid or in a vault", () => {
+    const optical = { ...named("u26"), media: "optical", usb_boot: false } as const;
+    expect(mediaOf(optical)).toBe("optical");
+    expect(mediaOf({ ...optical, hybrid: true })).toBe("usb");
+    expect(mediaOf({ ...optical, vault: true })).toBe("usb");
   });
 });

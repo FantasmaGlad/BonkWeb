@@ -6,6 +6,9 @@ export const COMMANDS: CommandSet = data;
 export const DISK_PLACEHOLDER = "<DISK>";
 export const WRITE_COMMAND = "bonk disk write";
 export const WRITE_TEMPLATE = `${WRITE_COMMAND} {disk} --image {image} --yes`;
+export const VAULT_ADD_COMMAND = "bonk vault add";
+export const VAULT_ADD_TEMPLATE = `${VAULT_ADD_COMMAND} {disk} --image {image} --yes`;
+export const VAULT_INIT_LINE = `bonk vault init ${DISK_PLACEHOLDER} --yes`;
 
 export const ESSENTIAL_FLOW: readonly { command: string; line: string }[] = [
   { command: "bonk disk list", line: "bonk disk list" },

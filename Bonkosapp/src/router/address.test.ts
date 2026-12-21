@@ -37,7 +37,9 @@ it("reads a processor or a version from the address, and writes it back", () => 
   expect(viewOf("/releases/0.1.12")).toBe("releases");
 });
 
-it("sends an unknown address to the home page", () => {
-  expect(routeOf("/install/sparc/")).toEqual({ view: "home" });
-  expect(routeOf("/releases/latest/")).toEqual({ view: "home" });
+it("sends an unknown address to the page that says so, in no section", () => {
+  for (const path of ["/install/sparc/", "/releases/latest/", "/404.html"]) {
+    expect(routeOf(path)).toEqual({ view: "notFound" });
+    expect(viewOf(path)).toBeUndefined();
+  }
 });

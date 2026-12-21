@@ -1,6 +1,6 @@
-import { PATHS } from "../../../app/routes";
-import { Link } from "../../../router/Link";
-import { parseInline } from "../lib/inline";
+import { PATHS } from "../../app/routes";
+import { Link } from "../../router/Link";
+import { parseInline } from "../text/inline";
 
 const PAGES = new Set(Object.values(PATHS));
 

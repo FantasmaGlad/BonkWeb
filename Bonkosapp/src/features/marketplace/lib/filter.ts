@@ -1,4 +1,5 @@
 import { PUBLISHER_DRIVES } from "../../../data/systems";
+import { bootRoute } from "../../../shared/catalog/boot";
 import { summaryOf } from "../../../shared/catalog/summary";
 import type { CatalogImage } from "../../../types/catalog";
 import type { CatalogFilter, SystemSummary } from "../../../types/system";
@@ -20,8 +21,12 @@ export const NO_FILTER: CatalogFilter = {
   media: "",
 };
 
-export const mediaOf = (image: CatalogImage): string =>
-  image.media ?? (image.usb_boot === false ? "optical" : "usb");
+export const mediaOf = (image: CatalogImage): NonNullable<CatalogImage["media"]> => {
+  if (bootRoute(image) === "disc") {
+    return "optical";
+  }
+  return image.media === "sd" ? "sd" : "usb";
+};
 
 const imageFits = (image: CatalogImage, filter: CatalogFilter): boolean =>
   (!filter.arch || image.arch === filter.arch) &&

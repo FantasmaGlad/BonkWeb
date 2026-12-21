@@ -55,7 +55,11 @@
 
 @media (max-width: 30rem) {
   .nav {
-    gap: 1rem;
+    gap: 0.625rem;
+  }
+
+  .nav a {
+    font-size: 0.875rem;
   }
 
   .more {

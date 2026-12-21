@@ -1,0 +1,28 @@
+const STEP_MS = 10;
+
+async function titled(container, path, limitMs) {
+  const end = Date.now() + limitMs;
+  while (!container.querySelector("main h1")?.textContent) {
+    if (Date.now() > end) {
+      throw new Error(`${path}: main without a title`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, STEP_MS));
+  }
+}
+
+export async function render(entry, path, catalog, limitMs = 10_000) {
+  document.body.innerHTML = '<div id="root"></div>';
+  const container = document.getElementById("root");
+  const root = entry.mount(container, catalog);
+  try {
+    await titled(container, path, limitMs);
+    const html = container.innerHTML;
+    const leaked = entry.visitorTexts(html);
+    if (leaked.length > 0) {
+      throw new Error(`${path}: text that depends on the visitor: ${leaked.join(", ")}`);
+    }
+    return html;
+  } finally {
+    root.unmount();
+  }
+}

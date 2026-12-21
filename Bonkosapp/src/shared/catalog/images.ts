@@ -1,5 +1,6 @@
 import type { CatalogImage } from "../../types/catalog";
 import type { Stated, SystemSummary } from "../../types/system";
+import { bootRoute } from "./boot";
 
 export const compareVersions = (a: string, b: string): number => {
   const numbers = (version: string) => (version.match(/\d+/g) ?? []).map(Number);
@@ -17,7 +18,7 @@ export const supported = (image: CatalogImage) =>
   image.channel !== "end_of_life" && image.channel !== "archive";
 
 export const writable = (image: CatalogImage) =>
-  Boolean(image.url) && image.usb_boot !== false && image.media !== "optical";
+  Boolean(image.url) && ["drive", "hybrid"].includes(bootRoute(image));
 
 export const memoryOf = (
   image: CatalogImage,

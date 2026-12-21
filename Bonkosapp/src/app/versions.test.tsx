@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { act, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { HISTORY, neighbors } from "../data/history";
 import { APP_PLATFORMS, CLI_PLATFORMS } from "../data/platforms";
@@ -50,6 +50,17 @@ describe("versions", () => {
   it("shows the list for a version that was never published", async () => {
     open("/releases/99.0.0/");
     expect(await screen.findByRole("heading", { level: 1, name: "Versions" })).toBeTruthy();
+    expect(document.title).toBe("Bonk: versions");
+    act(() => {
+      history.pushState(null, "", `/releases/${RELEASE.version}/`);
+      dispatchEvent(new PopStateEvent("popstate"));
+    });
+    expect(document.title).toBe(`Bonk ${RELEASE.version}: downloads`);
+    act(() => {
+      history.pushState(null, "", "/releases/98.0.0/?lang=fr");
+      dispatchEvent(new PopStateEvent("popstate"));
+    });
+    expect(document.title).toBe("Bonk : versions");
   });
 
   it("finds the releases before and after one", () => {

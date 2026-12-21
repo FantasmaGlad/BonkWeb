@@ -1,7 +1,7 @@
 import { CommandBlock } from "../../../shared/components/CommandBlock";
+import { InlineText } from "../../../shared/components/InlineText";
 import type { Guide, GuideBlock } from "../../../types/guide";
 import styles from "./GuideSection.module.css";
-import { InlineText } from "./InlineText";
 
 const keyOf = (block: GuideBlock): string =>
   `${block.kind}:${block.kind === "command" ? block.value : block.kind === "text" ? block.text : block.items[0]}`;

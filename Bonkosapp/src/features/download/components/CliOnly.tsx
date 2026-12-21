@@ -3,6 +3,7 @@ import { CLIS } from "../../../data/releases";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { listLabel } from "../../../shared/catalog/format";
 import { CommandBlock } from "../../../shared/components/CommandBlock";
+import { InlineText } from "../../../shared/components/InlineText";
 import type { Arch } from "../../../types/machine";
 import { CliArchives } from "./CliArchives";
 import styles from "./CliOnly.module.css";
@@ -11,6 +12,19 @@ const TERMUX = CLIS.some((platform) => platform.id === "cli-termux");
 
 const namesWhere = (swaps: boolean) =>
   REPOSITORIES.filter((manager) => manager.swaps === swaps).map(({ name }) => name);
+
+function Script({ system }: { system: keyof typeof SCRIPTS }) {
+  const text = useText().install;
+  return (
+    <>
+      <CommandBlock value={SCRIPTS[system].install} />
+      <p className={styles.note}>
+        <InlineText text={text.scriptRemove[system]} />
+      </p>
+      <CommandBlock value={SCRIPTS[system].remove} />
+    </>
+  );
+}
 
 export function CliOnly({ arch }: { arch: Arch | undefined }) {
   const text = useText().install;
@@ -24,7 +38,7 @@ export function CliOnly({ arch }: { arch: Arch | undefined }) {
           <div key={system}>
             <dt>{text[system]}</dt>
             <dd>
-              <CommandBlock value={SCRIPTS[system].install} />
+              <Script system={system} />
             </dd>
           </div>
         ))}
@@ -33,7 +47,7 @@ export function CliOnly({ arch }: { arch: Arch | undefined }) {
             <dt>{text.termux}</dt>
             <dd>
               <p className={styles.note}>{text.termuxText}</p>
-              <CommandBlock value={SCRIPTS.termux.install} />
+              <Script system="termux" />
             </dd>
           </div>
         ) : null}
@@ -43,7 +57,8 @@ export function CliOnly({ arch }: { arch: Arch | undefined }) {
         {text.cliSwitch(
           listLabel(namesWhere(true), language),
           listLabel(namesWhere(false), language),
-        )}
+        )}{" "}
+        <InlineText text={text.cliRemove} />
       </p>
       <dl className={styles.commands}>
         {PACKAGE_MANAGERS.map((manager) => (

@@ -1,7 +1,11 @@
-import { OS_GROUPS, osName } from "../../data/platforms";
+import { ARCH_LABELS, OS_GROUPS, osName } from "../../data/platforms";
 import type { Processor } from "../../data/processors";
 import { APPS, forProcessor } from "../../data/releases";
 import type { Dictionary } from "../../i18n/en";
+import type { BuildArch } from "../../types/release";
+
+export const archLabel = (text: Dictionary["install"], arch: BuildArch): string =>
+  arch === "universal" ? text.universal : ARCH_LABELS[arch];
 
 export const processorSystems = ({ arch }: Processor): string => {
   const platforms = forProcessor(APPS, arch);

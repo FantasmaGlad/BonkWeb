@@ -16,31 +16,33 @@ export function VariantList({
   onChoose: (key: string) => void;
 }) {
   const text = useText().market;
+  const groups = GROUPS.map((group) => ({
+    group,
+    members: variants.filter((variant) => variant.group === group),
+  })).filter(({ members }) => members.length);
+  const titled = groups.length > 1 || groups[0]?.group !== "unstated";
   return (
     <div className={styles.groups}>
       {variants.some((variant) => variant.image.kind === "live") ? (
         <p className={styles.note}>{text.liveNote}</p>
       ) : null}
-      {GROUPS.map((group) => {
-        const members = variants.filter((variant) => variant.group === group);
-        return members.length ? (
-          <section key={group} aria-labelledby={`group-${group}`}>
-            <h3 id={`group-${group}`}>{text.groups[group]}</h3>
-            <ul>
-              {members.map((variant) => (
-                <li key={variant.key}>
-                  <VariantRow
-                    variant={variant}
-                    familyName={familyName}
-                    chosen={variant.key === selected}
-                    onChoose={() => onChoose(variant.key)}
-                  />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null;
-      })}
+      {groups.map(({ group, members }) => (
+        <section key={group} aria-labelledby={titled ? `group-${group}` : undefined}>
+          {titled ? <h3 id={`group-${group}`}>{text.groups[group]}</h3> : null}
+          <ul>
+            {members.map((variant) => (
+              <li key={variant.key}>
+                <VariantRow
+                  variant={variant}
+                  familyName={familyName}
+                  chosen={variant.key === selected}
+                  onChoose={() => onChoose(variant.key)}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

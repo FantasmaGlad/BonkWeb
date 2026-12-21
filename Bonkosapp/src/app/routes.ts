@@ -6,7 +6,8 @@ export type View = "home" | "marketplace" | "docs" | "download" | "releases";
 export type Route =
   | { view: View }
   | { view: "processor"; processor: Processor }
-  | { view: "release"; version: string };
+  | { view: "release"; version: string }
+  | { view: "notFound" };
 
 export const PATHS: Record<View, string> = {
   home: "/",
@@ -15,6 +16,8 @@ export const PATHS: Record<View, string> = {
   download: "/install/",
   releases: "/releases/",
 };
+
+export const NOT_FOUND_ROUTE = { view: "notFound" } as const;
 
 export const COMMANDS_ANCHOR = "commands";
 
@@ -29,6 +32,8 @@ export const pathOf = (route: Route): string => {
       return processorPath(route.processor);
     case "release":
       return releasePath(route.version);
+    case "notFound":
+      return "/404.html";
     default:
       return PATHS[route.view];
   }
@@ -47,12 +52,12 @@ export const routeOf = (path: string): Route => {
     return { view: "processor", processor };
   }
   const version = RELEASE_PATH.exec(normal)?.[1];
-  return version ? { view: "release", version } : { view: "home" };
+  return version ? { view: "release", version } : NOT_FOUND_ROUTE;
 };
 
-const SECTIONS = { processor: "download", release: "releases" } as const;
+const SECTIONS = { processor: "download", release: "releases", notFound: undefined } as const;
 
-export const viewOf = (path: string): View => {
+export const viewOf = (path: string): View | undefined => {
   const { view } = routeOf(path);
-  return view === "processor" || view === "release" ? SECTIONS[view] : view;
+  return view in SECTIONS ? SECTIONS[view as keyof typeof SECTIONS] : (view as View);
 };

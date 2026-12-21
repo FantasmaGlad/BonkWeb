@@ -23,13 +23,66 @@ it("the former /reference/ address redirects to /commands/, without script", () 
   expect(redirect).not.toContain("<script");
 });
 
+const described = new Map(COMMANDS.commands.map((entry) => [entry.command, entry]));
+const helps = [
+  ...page.matchAll(/<h2>(bonk[^<]*)<\/h2>\n<pre><code>([\s\S]*?)<\/code><\/pre>/g),
+].flatMap(([, name = "", escaped = ""]) => {
+  const help = new DOMParser().parseFromString(escaped, "text/html").body.textContent ?? "";
+  return help.includes("\nCommands:\n") ? [] : [{ name, help }];
+});
+
+const optionBlocks = (help: string): string[] =>
+  (help.split("\nOptions:\n")[1] ?? "").split(/\n(?=\s+(?:-\w, )?--)/);
+
+const valuesOf = (option: string): string[] => {
+  const inline = /\[possible values: ([^\]]+)\]/.exec(option)?.[1]?.split(", ");
+  return inline ?? [...option.matchAll(/^\s+- (\w+):/gm)].map((match) => match[1] ?? "");
+};
+
+it("gives each command the arguments of its usage line, required or not", () => {
+  for (const { name, help } of helps) {
+    const usage = /^Usage: (.*)$/m.exec(help)?.[1] ?? "";
+    const args = usage.slice(name.length).replace(" [OPTIONS]", "").split(" ").filter(Boolean);
+    expect(
+      described.get(name)?.args.map((row) => row.flag),
+      name,
+    ).toEqual(args);
+  }
+});
+
+it("writes each option with the value the release prints, and names every value it takes", () => {
+  for (const { name, help } of helps) {
+    for (const block of optionBlocks(help)) {
+      const printed = /^\s+(?:-\w, )?(--[\w-]+(?:(?: |\[=)<\w+>\]?)?)/.exec(block)?.[1] ?? "";
+      const row = described
+        .get(name)
+        ?.options.find(({ flag }) => longFlag(flag) === longFlag(printed));
+      if (!row) continue;
+      expect(row.flag, name).toBe(printed);
+      for (const value of valuesOf(block)) {
+        expect(row.text.en, `${name} ${row.flag}`).toMatch(new RegExp(`\\b${value}\\b`));
+        expect(row.text.fr, `${name} ${row.flag}`).toMatch(new RegExp(`\\b${value}\\b`));
+      }
+    }
+  }
+});
+
+it("explains each value of an option once", () => {
+  const texts = COMMANDS.commands.flatMap(({ command, options }) =>
+    options.flatMap(({ flag, text }) =>
+      [text.en, text.fr].map((said) => ({ command, flag, said })),
+    ),
+  );
+  for (const { command, flag, said } of texts) {
+    const values = said.split(/ ?; /).flatMap((part) => /^(\w+) ?: /.exec(part)?.[1] ?? []);
+    expect(values, `${command} ${flag}`).toEqual([...new Set(values)]);
+  }
+});
+
 it("describes every command and option the release prints", () => {
-  const described = new Map(COMMANDS.commands.map((entry) => [entry.command, entry]));
   const globals = new Set(COMMANDS.global.map((option) => longFlag(option.flag)));
-  const helps = [...page.matchAll(/<h2>(bonk[^<]*)<\/h2>\n<pre><code>([\s\S]*?)<\/code><\/pre>/g)];
   expect(helps.length).toBeGreaterThan(10);
-  for (const [, name = "", help = ""] of helps) {
-    if (help.includes("\nCommands:\n")) continue;
+  for (const { name, help } of helps) {
     const entry = described.get(name);
     expect(entry, name).toBeDefined();
     const options = new Set(entry?.options.map((option) => longFlag(option.flag)));

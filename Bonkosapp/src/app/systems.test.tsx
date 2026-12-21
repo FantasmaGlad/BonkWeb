@@ -4,7 +4,8 @@ import { DEEP_LINK } from "../data/platforms";
 import { RELEASE } from "../data/releases";
 import { bonkLink } from "../features/marketplace/hooks/useBonkLink";
 import { open, prepareAppTests, violations } from "../test/app";
-import { CATALOG, serveCatalog } from "../test/fixtures";
+import { CATALOG, image, serveCatalog } from "../test/fixtures";
+import type { CatalogImage } from "../types/catalog";
 
 prepareAppTests();
 
@@ -83,7 +84,7 @@ describe("systems", () => {
     const button = within(page).queryByRole("link", { name: "Open in Bonk" });
     if (bonkLink("u26", RELEASE.version, DEEP_LINK)) {
       expect(button?.getAttribute("href")).toBe("bonk://install/u26");
-      expect(read()).toContain(`Needs Bonk ${DEEP_LINK.since} or later.`);
+      expect(read()).not.toContain("Needs Bonk");
     } else {
       expect(button).toBeNull();
     }
@@ -124,6 +125,63 @@ describe("systems", () => {
     expect(page.textContent).toContain("Disque optique ou machine virtuelle seulement");
     expect(page.textContent).not.toContain("bonk disk write");
     expect(within(page).queryByRole("link", { name: /Bonk pour l'écrire/ })).toBeNull();
+    expect(page.textContent).toContain(
+      "le fichier n'a pas de table de partitions pour une clé USB",
+    );
+  });
+
+  const openOptical = async (fields: Partial<CatalogImage>) => {
+    serveCatalog({
+      ...CATALOG,
+      images: [
+        image("optical", "haiku", "1", { usb_boot: false, media: "optical", ...fields }),
+        ...CATALOG.images.filter(({ family }) => family !== "haiku"),
+      ],
+    });
+    const { container } = open("/images/?system=haiku");
+    return { container, page: await screen.findByRole("article") };
+  };
+
+  it("gives the write command of an image Bonk writes in hybrid mode, and states its route once", async () => {
+    const note =
+      "Hash computed from the publisher's file. No USB disk boot of its own: Bonk writes it as a hybrid image, which starts in UEFI only.";
+    const { container, page } = await openOptical({ hybrid: true, note });
+    expect(page.textContent).toContain("bonk disk write <DISK> --image optical --yes");
+    expect(page.textContent).toContain("Starts in UEFI only, from a USB drive");
+    expect(page.textContent).not.toContain("No USB disk boot of its own");
+    expect(page.textContent).toContain("Hash computed from the publisher's file.");
+    expect(page.textContent).not.toContain("Optical disc or virtual machine only");
+    expect(await violations(container)).toEqual([]);
+  });
+
+  it("states once that an image is for a disc, with the reason the catalog gives", async () => {
+    const note = "CD, DVD or virtual machine only: the file has no partition table for a USB disk.";
+    const { page } = await openOptical({ note });
+    expect(page.querySelector(".notice")?.textContent).toBe(note);
+    expect(page.textContent).not.toContain("this file does not boot from a USB drive");
+  });
+
+  it("sends to a vault an image that starts from one, and states its route once", async () => {
+    const note = "No USB disk boot of its own: starts from a Bonk vault (bonk vault add).";
+    const { container, page } = await openOptical({ vault: true, note });
+    expect(page.textContent).toContain("bonk vault add <DISK> --image optical --yes");
+    expect(page.textContent).toContain("Starts from a Bonk vault, a USB drive that carries");
+    expect(page.textContent).not.toContain("No USB disk boot of its own");
+    expect(page.textContent).not.toContain("bonk disk write");
+    expect(page.textContent).not.toContain("Optical disc or virtual machine only");
+    expect(within(page).queryByRole("link", { name: "Open in Bonk" })).toBeNull();
+    expect(
+      within(page).getByRole("link", { name: "Several systems on one drive" }).getAttribute("href"),
+    ).toBe("/docs/#vault");
+    expect(await violations(container)).toEqual([]);
+  });
+
+  it("puts no desktop heading over a system whose catalog entries state none", async () => {
+    open("/images/?system=tails");
+    const page = await screen.findByRole("article");
+    expect(within(page).queryByRole("heading", { name: "With a desktop" })).toBeNull();
+    expect(within(page).queryByRole("heading", { name: "Desktop not stated" })).toBeNull();
+    expect(within(page).getByRole("button", { name: /^USB image/ })).toBeTruthy();
   });
 
   it("says when the requested system does not exist", async () => {
