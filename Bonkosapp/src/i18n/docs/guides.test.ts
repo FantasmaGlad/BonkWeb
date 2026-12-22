@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { COMMANDS } from "../../data/commands";
+import { COMMANDS, commandNamed } from "../../data/commands";
+import { RELEASE_CHECK } from "../../data/releaseCheck";
+import { RELEASE_KEY_FINGERPRINT } from "../../data/releaseKey";
+import { TERMUX_DEVICES } from "../../data/termux";
 import { commandSpans } from "../../shared/text/inline";
 import type { Guide, GuideBlock } from "../../types/guide";
 import { guidesEn } from "./en";
@@ -25,6 +28,17 @@ const commandLines = (guides: readonly Guide[]): string[] =>
     ),
   );
 
+const FOREIGN: readonly string[] = [
+  RELEASE_CHECK.signature,
+  RELEASE_CHECK.provenance,
+  TERMUX_DEVICES,
+];
+const bonkLine = (line: string): string =>
+  /^termux-usb .* -e '([^']+)' \S+$/.exec(line)?.[1] ?? line;
+const bonkLines = commandLines(guidesEn).flatMap((value) =>
+  FOREIGN.includes(value) ? [] : value.split("\n").map(bonkLine),
+);
+
 const NAMES = COMMANDS.commands.map((entry) => entry.command);
 const flagsOf = (rows: readonly { flag: string }[]): string[] =>
   rows.flatMap((row) => row.flag.match(/--[a-z0-9-]+/g) ?? []);
@@ -42,12 +56,39 @@ describe("guide", () => {
     expect(commandLines(guidesFr)).toEqual(commandLines(guidesEn));
   });
 
-  it.each(commandLines(guidesEn))("%s is a published command", (line) => {
+  it.each(bonkLines)("%s is a published command", (line) => {
     const entry = entryOf(line);
     expect(entry, line).toBeDefined();
     const known = new Set([...flagsOf(entry?.options ?? []), ...flagsOf(COMMANDS.global)]);
     for (const flag of line.match(/--[a-z0-9-]+/g) ?? []) {
       expect(known.has(flag), `${line}: ${flag}`).toBe(true);
+    }
+  });
+
+  it("shows every command of another program, as the data gives it", () => {
+    expect(commandLines(guidesEn)).toEqual(expect.arrayContaining([...FOREIGN]));
+  });
+
+  it("checks a release against the key that signs it", () => {
+    expect(RELEASE_CHECK.fingerprint.replaceAll(" ", "")).toBe(RELEASE_KEY_FINGERPRINT);
+    for (const guides of [guidesEn, guidesFr]) {
+      expect(JSON.stringify(guides)).toContain(RELEASE_CHECK.fingerprint);
+    }
+  });
+
+  it("names the image formats that the write command names", () => {
+    const formats = (text: string) =>
+      new Set(text.match(/\.(?:img|iso|\w*z2?|zip|zst|vhdx?|qcow2|vmdk)\b/g));
+    const source = commandNamed("bonk write")?.args.find(({ flag }) => flag === "[SOURCE]");
+    for (const [guides, language] of [
+      [guidesEn, "en"],
+      [guidesFr, "fr"],
+    ] as const) {
+      const said = guides
+        .flatMap(({ blocks }) => blocks.flatMap(texts))
+        .find((text) => text.includes(".qcow2"));
+      expect(formats(said ?? "")).toEqual(formats(source?.text[language] ?? ""));
+      expect(formats(said ?? "").size).toBe(12);
     }
   });
 

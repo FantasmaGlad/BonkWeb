@@ -4,10 +4,10 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { RELEASE_KEY_FINGERPRINT } from "../src/data/releaseKey.ts";
 import { download } from "./github.mjs";
 import { parseSha256Sums } from "./sha256sums.mjs";
 
-export const RELEASE_KEY_FINGERPRINT = "9F67B75803CE75260FB0D8952F20472E7865EDF1";
 export const RELEASE_KEY = readFileSync(
   join(dirname(fileURLToPath(import.meta.url)), "bonk-release-key.asc"),
 );

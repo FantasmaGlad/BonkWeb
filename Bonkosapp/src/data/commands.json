@@ -61,8 +61,8 @@
     {
       "command": "bonk disk list",
       "text": {
-        "en": "Lists the disks Bonk can write to (read only)",
-        "fr": "Liste les disques que Bonk peut écrire (lecture seule)"
+        "en": "Lists the disks Bonk can write to, then, on Linux and in Termux, the optical drives with the disc each one holds (read only)",
+        "fr": "Liste les disques que Bonk peut écrire, puis, sous Linux et dans Termux, les lecteurs optiques avec le disque que chacun contient (lecture seule)"
       },
       "args": [],
       "options": [
@@ -152,8 +152,8 @@
         {
           "flag": "[SOURCE]",
           "text": {
-            "en": "Image to write: a file (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk; the format is detected from its content) or an https:// URL to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its checksum",
-            "fr": "Image à écrire : un fichier (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk ; le format se reconnaît à son contenu) ou une adresse https:// à télécharger (http:// seulement sur cet ordinateur : localhost, 127.0.0.1, [::1]), avec son empreinte"
+            "en": "Image to write: a file (.img, .iso, .gz, .xz, .zst, .bz2, .zip, .7z, .vhd, .vhdx, .qcow2, .vmdk; the format is detected from its content) or an https:// URL to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its checksum",
+            "fr": "Image à écrire : un fichier (.img, .iso, .gz, .xz, .zst, .bz2, .zip, .7z, .vhd, .vhdx, .qcow2, .vmdk ; le format se reconnaît à son contenu) ou une adresse https:// à télécharger (http:// seulement sur cet ordinateur : localhost, 127.0.0.1, [::1]), avec son empreinte"
           }
         }
       ],
@@ -308,15 +308,22 @@
         {
           "flag": "--catalog-url <URL>",
           "text": {
-            "en": "Catalog address; its signature is checked wherever it comes from",
-            "fr": "Adresse du catalogue ; sa signature est contrôlée d'où qu'il vienne"
+            "en": "Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from; refused with a file",
+            "fr": "Adresse du catalogue (`BONK_CATALOG_URL`) ; sa signature est contrôlée d'où qu'il vienne ; refusée avec un fichier"
+          }
+        },
+        {
+          "flag": "--anyway",
+          "text": {
+            "en": "Writes a catalog image even where it does not start from a drive: its bytes are written as they are, and the drive may not start; refused with a file",
+            "fr": "Écrit une image du catalogue même si elle ne démarre pas depuis une clé : ses octets sont écrits tels quels, et la clé peut ne pas démarrer ; refusée avec un fichier"
           }
         },
         {
           "flag": "--entry <NAME>",
           "text": {
-            "en": "File to take as the image in a zip archive that holds several",
-            "fr": "Fichier à prendre comme image dans une archive zip qui en contient plusieurs"
+            "en": "File to take as the image in a zip or 7z archive that holds several",
+            "fr": "Fichier à prendre comme image dans une archive zip ou 7z qui en contient plusieurs"
           }
         }
       ]
@@ -324,22 +331,22 @@
     {
       "command": "bonk disk verify",
       "text": {
-        "en": "Compares a disk with an image, without writing anything",
-        "fr": "Compare un disque à une image, sans rien écrire"
+        "en": "Compares a disk, or the disc in an optical drive, with an image, without writing anything",
+        "fr": "Compare un disque, ou le disque d'un lecteur optique, à une image, sans rien écrire"
       },
       "args": [
         {
           "flag": "<TARGET>",
           "text": {
-            "en": "Stable disk identifier (see `bonk list`); with --simulate, path of the target image file",
-            "fr": "Identifiant stable du disque (voir `bonk list`) ; avec --simulate, chemin du fichier image cible"
+            "en": "Stable identifier of the disk or of the optical drive (see `bonk list`); with --simulate, path of the target image file",
+            "fr": "Identifiant stable du disque ou du lecteur optique (voir `bonk list`) ; avec --simulate, chemin du fichier image cible"
           }
         },
         {
-          "flag": "<SOURCE>",
+          "flag": "[SOURCE]",
           "text": {
-            "en": "Reference image",
-            "fr": "Image de référence"
+            "en": "Reference image; required for a disk, replaced by --image for a disc of the catalog",
+            "fr": "Image de référence ; exigée pour un disque, remplacée par --image pour un disque optique du catalogue"
           }
         }
       ],
@@ -403,8 +410,29 @@
         {
           "flag": "--entry <NAME>",
           "text": {
-            "en": "File to take as the image in a zip archive that holds several",
-            "fr": "Fichier à prendre comme image dans une archive zip qui en contient plusieurs"
+            "en": "File to take as the image in a zip or 7z archive that holds several",
+            "fr": "Fichier à prendre comme image dans une archive zip ou 7z qui en contient plusieurs"
+          }
+        },
+        {
+          "flag": "--image <ID>",
+          "text": {
+            "en": "Image of the signed catalog (`bonk catalog list`): the disc in an optical drive is compared with its signed size and SHA-256, and nothing is downloaded",
+            "fr": "Image du catalogue signé (`bonk catalog list`) : le disque du lecteur optique est comparé à sa taille et à son SHA-256 signés, et rien n'est téléchargé"
+          }
+        },
+        {
+          "flag": "--catalog-url <URL>",
+          "text": {
+            "en": "Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from; refused with a file",
+            "fr": "Adresse du catalogue (`BONK_CATALOG_URL`) ; sa signature est contrôlée d'où qu'il vienne ; refusée avec un fichier"
+          }
+        },
+        {
+          "flag": "--cache-dir <DIR>",
+          "text": {
+            "en": "Folder of the catalog copy; by default the user's cache folder; refused with a file",
+            "fr": "Dossier de la copie du catalogue ; par défaut le dossier de cache de l'utilisateur ; refusée avec un fichier"
           }
         },
         {
@@ -559,6 +587,13 @@
           "text": {
             "en": "Keeps one medium (usb, sd, optical)",
             "fr": "Garde un support (usb, sd, optical)"
+          }
+        },
+        {
+          "flag": "--for <TARGET>",
+          "text": {
+            "en": "Keeps the images that start from this disk, or that burn to the disc of this optical drive and fit on it (identifiers: `bonk list`)",
+            "fr": "Garde les images qui démarrent depuis ce disque, ou qui se gravent sur le disque de ce graveur et y tiennent (identifiants : `bonk list`)"
           }
         },
         {
@@ -741,8 +776,8 @@
     {
       "command": "bonk list",
       "text": {
-        "en": "Lists the disks Bonk can write to (shortcut for `disk list`)",
-        "fr": "Liste les disques que Bonk peut écrire (raccourci de `disk list`)"
+        "en": "Lists the disks Bonk can write to, then, on Linux and in Termux, the optical drives with the disc each one holds (shortcut for `disk list`)",
+        "fr": "Liste les disques que Bonk peut écrire, puis, sous Linux et dans Termux, les lecteurs optiques avec le disque que chacun contient (raccourci de `disk list`)"
       },
       "args": [],
       "options": [
@@ -832,8 +867,8 @@
         {
           "flag": "[SOURCE]",
           "text": {
-            "en": "Image to write: a file (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk; the format is detected from its content) or an https:// URL to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its checksum",
-            "fr": "Image à écrire : un fichier (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk ; le format se reconnaît à son contenu) ou une adresse https:// à télécharger (http:// seulement sur cet ordinateur : localhost, 127.0.0.1, [::1]), avec son empreinte"
+            "en": "Image to write: a file (.img, .iso, .gz, .xz, .zst, .bz2, .zip, .7z, .vhd, .vhdx, .qcow2, .vmdk; the format is detected from its content) or an https:// URL to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its checksum",
+            "fr": "Image à écrire : un fichier (.img, .iso, .gz, .xz, .zst, .bz2, .zip, .7z, .vhd, .vhdx, .qcow2, .vmdk ; le format se reconnaît à son contenu) ou une adresse https:// à télécharger (http:// seulement sur cet ordinateur : localhost, 127.0.0.1, [::1]), avec son empreinte"
           }
         }
       ],
@@ -988,15 +1023,22 @@
         {
           "flag": "--catalog-url <URL>",
           "text": {
-            "en": "Catalog address; its signature is checked wherever it comes from",
-            "fr": "Adresse du catalogue ; sa signature est contrôlée d'où qu'il vienne"
+            "en": "Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from; refused with a file",
+            "fr": "Adresse du catalogue (`BONK_CATALOG_URL`) ; sa signature est contrôlée d'où qu'il vienne ; refusée avec un fichier"
+          }
+        },
+        {
+          "flag": "--anyway",
+          "text": {
+            "en": "Writes a catalog image even where it does not start from a drive: its bytes are written as they are, and the drive may not start; refused with a file",
+            "fr": "Écrit une image du catalogue même si elle ne démarre pas depuis une clé : ses octets sont écrits tels quels, et la clé peut ne pas démarrer ; refusée avec un fichier"
           }
         },
         {
           "flag": "--entry <NAME>",
           "text": {
-            "en": "File to take as the image in a zip archive that holds several",
-            "fr": "Fichier à prendre comme image dans une archive zip qui en contient plusieurs"
+            "en": "File to take as the image in a zip or 7z archive that holds several",
+            "fr": "Fichier à prendre comme image dans une archive zip ou 7z qui en contient plusieurs"
           }
         }
       ]
@@ -1016,14 +1058,21 @@
           }
         },
         {
-          "flag": "<SOURCE>",
+          "flag": "[SOURCE]",
           "text": {
-            "en": "Image file to burn",
-            "fr": "Fichier image à graver"
+            "en": "Image file to burn; --image takes one from the catalog instead",
+            "fr": "Fichier image à graver ; --image en prend une dans le catalogue à la place"
           }
         }
       ],
       "options": [
+        {
+          "flag": "--image <ID>",
+          "text": {
+            "en": "Image of the signed catalog (`bonk catalog list`): downloaded into the cache, checked, then burned; an image larger than the disc is refused before the download",
+            "fr": "Image du catalogue signé (`bonk catalog list`) : téléchargée dans le cache, contrôlée, puis gravée ; une image plus grande que le disque est refusée avant le téléchargement"
+          }
+        },
         {
           "flag": "--yes",
           "text": {
@@ -1039,6 +1088,34 @@
           }
         },
         {
+          "flag": "--erase",
+          "text": {
+            "en": "Erases a rewritable disc that holds data, then burns it",
+            "fr": "Efface un disque réinscriptible qui contient des données, puis le grave"
+          }
+        },
+        {
+          "flag": "--test",
+          "text": {
+            "en": "Burns with the laser off: the drive runs the whole burn and writes nothing; takes a blank CD-R, CD-RW or DVD-R, without --erase and for a single copy",
+            "fr": "Grave laser éteint : le graveur fait toute la gravure et n'écrit rien ; prend un CD-R, un CD-RW ou un DVD-R vierge, sans --erase et pour une seule copie"
+          }
+        },
+        {
+          "flag": "--speed <X>",
+          "text": {
+            "en": "Burn speed as a multiple of the 1x speed of the disc, 4 for 4x; by default the drive chooses",
+            "fr": "Vitesse de gravure en multiple de la vitesse 1x du disque, 4 pour 4x ; par défaut le graveur choisit"
+          }
+        },
+        {
+          "flag": "--copies <N>",
+          "text": {
+            "en": "Burns N discs: after each one is read back, the tray opens and the burn waits for the next blank disc [default: 1]",
+            "fr": "Grave N disques : après la relecture de chacun, le tiroir s'ouvre et la gravure attend le disque vierge suivant [par défaut : 1]"
+          }
+        },
+        {
           "flag": "--sha256 <HEX>",
           "text": {
             "en": "Published SHA-256 checksum of this file: checked before burning",
@@ -1050,6 +1127,27 @@
           "text": {
             "en": "Does not read the disc back after burning",
             "fr": "Ne relit pas le disque après la gravure"
+          }
+        },
+        {
+          "flag": "--anyway",
+          "text": {
+            "en": "Burns a catalog image even when it is not a disc image: its bytes are burned as a file, and the disc may not start; refused with a file",
+            "fr": "Grave une image du catalogue même si ce n'est pas une image de disque : ses octets sont gravés comme un fichier, et le disque peut ne pas démarrer ; refusée avec un fichier"
+          }
+        },
+        {
+          "flag": "--catalog-url <URL>",
+          "text": {
+            "en": "Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from; refused with a file",
+            "fr": "Adresse du catalogue (`BONK_CATALOG_URL`) ; sa signature est contrôlée d'où qu'il vienne ; refusée avec un fichier"
+          }
+        },
+        {
+          "flag": "--cache-dir <DIR>",
+          "text": {
+            "en": "Downloads folder; by default the user's cache folder; refused with a file",
+            "fr": "Dossier des téléchargements ; par défaut le dossier de cache de l'utilisateur ; refusée avec un fichier"
           }
         },
         {
@@ -1085,22 +1183,22 @@
     {
       "command": "bonk verify",
       "text": {
-        "en": "Compares a disk with an image, without writing anything (shortcut for `disk verify`)",
-        "fr": "Compare un disque à une image, sans rien écrire (raccourci de `disk verify`)"
+        "en": "Compares a disk, or the disc in an optical drive, with an image, without writing anything (shortcut for `disk verify`)",
+        "fr": "Compare un disque, ou le disque d'un lecteur optique, à une image, sans rien écrire (raccourci de `disk verify`)"
       },
       "args": [
         {
           "flag": "<TARGET>",
           "text": {
-            "en": "Stable disk identifier (see `bonk list`); with --simulate, path of the target image file",
-            "fr": "Identifiant stable du disque (voir `bonk list`) ; avec --simulate, chemin du fichier image cible"
+            "en": "Stable identifier of the disk or of the optical drive (see `bonk list`); with --simulate, path of the target image file",
+            "fr": "Identifiant stable du disque ou du lecteur optique (voir `bonk list`) ; avec --simulate, chemin du fichier image cible"
           }
         },
         {
-          "flag": "<SOURCE>",
+          "flag": "[SOURCE]",
           "text": {
-            "en": "Reference image",
-            "fr": "Image de référence"
+            "en": "Reference image; required for a disk, replaced by --image for a disc of the catalog",
+            "fr": "Image de référence ; exigée pour un disque, remplacée par --image pour un disque optique du catalogue"
           }
         }
       ],
@@ -1164,8 +1262,29 @@
         {
           "flag": "--entry <NAME>",
           "text": {
-            "en": "File to take as the image in a zip archive that holds several",
-            "fr": "Fichier à prendre comme image dans une archive zip qui en contient plusieurs"
+            "en": "File to take as the image in a zip or 7z archive that holds several",
+            "fr": "Fichier à prendre comme image dans une archive zip ou 7z qui en contient plusieurs"
+          }
+        },
+        {
+          "flag": "--image <ID>",
+          "text": {
+            "en": "Image of the signed catalog (`bonk catalog list`): the disc in an optical drive is compared with its signed size and SHA-256, and nothing is downloaded",
+            "fr": "Image du catalogue signé (`bonk catalog list`) : le disque du lecteur optique est comparé à sa taille et à son SHA-256 signés, et rien n'est téléchargé"
+          }
+        },
+        {
+          "flag": "--catalog-url <URL>",
+          "text": {
+            "en": "Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from; refused with a file",
+            "fr": "Adresse du catalogue (`BONK_CATALOG_URL`) ; sa signature est contrôlée d'où qu'il vienne ; refusée avec un fichier"
+          }
+        },
+        {
+          "flag": "--cache-dir <DIR>",
+          "text": {
+            "en": "Folder of the catalog copy; by default the user's cache folder; refused with a file",
+            "fr": "Dossier de la copie du catalogue ; par défaut le dossier de cache de l'utilisateur ; refusée avec un fichier"
           }
         },
         {
@@ -1391,15 +1510,15 @@
     {
       "command": "bonk backup",
       "text": {
-        "en": "Copies a whole disk to an image file, writing nothing to the disk",
-        "fr": "Copie un disque entier dans un fichier image, sans rien écrire sur le disque"
+        "en": "Copies a whole disk, or the disc in an optical drive, to an image file, reads the file back, and writes nothing to the disk",
+        "fr": "Copie un disque entier, ou le disque d'un lecteur optique, dans un fichier image, relit ce fichier, et n'écrit rien sur le disque"
       },
       "args": [
         {
           "flag": "<TARGET>",
           "text": {
-            "en": "Stable disk identifier (see `bonk list`); with --simulate, path of the target image file",
-            "fr": "Identifiant stable du disque (voir `bonk list`) ; avec --simulate, chemin du fichier image cible"
+            "en": "Stable identifier of the disk or of the optical drive (see `bonk list`); with --simulate, path of the target image file",
+            "fr": "Identifiant stable du disque ou du lecteur optique (voir `bonk list`) ; avec --simulate, chemin du fichier image cible"
           }
         },
         {
@@ -1729,8 +1848,8 @@
         {
           "flag": "[ISO]",
           "text": {
-            "en": "ISO image to copy, of a family the vault menu starts (`bonk info <iso>` names it); spaces in its name become _",
-            "fr": "Image ISO à copier, d'une famille que le menu du coffre démarre (`bonk info <iso>` la nomme) ; les espaces de son nom deviennent _"
+            "en": "ISO image to copy, of a family the vault menu starts (`bonk info <iso>` names it); spaces in its name become _, and an extension such as .Iso becomes .iso",
+            "fr": "Image ISO à copier, d'une famille que le menu du coffre démarre (`bonk info <iso>` la nomme) ; les espaces de son nom deviennent _, et une extension comme .Iso devient .iso"
           }
         }
       ],
@@ -1808,8 +1927,8 @@
         {
           "flag": "--catalog-url <URL>",
           "text": {
-            "en": "Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from",
-            "fr": "Adresse du catalogue (`BONK_CATALOG_URL`) ; sa signature est contrôlée d'où qu'il vienne"
+            "en": "Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from; refused with a file",
+            "fr": "Adresse du catalogue (`BONK_CATALOG_URL`) ; sa signature est contrôlée d'où qu'il vienne ; refusée avec un fichier"
           }
         },
         {
@@ -2375,8 +2494,8 @@
     {
       "command": "bonk serve",
       "text": {
-        "en": "Runs Bonk as a headless service, driven with JSON over standard input and output",
-        "fr": "Lance Bonk en service sans fenêtre, piloté en JSON sur l'entrée et la sortie standard"
+        "en": "Runs Bonk as a headless service, driven with JSON over standard input and output: disks, optical discs, catalog and vaults",
+        "fr": "Lance Bonk en service sans fenêtre, piloté en JSON sur l'entrée et la sortie standard : disques, disques optiques, catalogue et coffres"
       },
       "args": [],
       "options": []

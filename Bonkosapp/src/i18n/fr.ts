@@ -5,7 +5,7 @@ import { systemsFr } from "./systems/fr";
 
 export const fr: Dictionary = {
   titles: {
-    home: "Bonk : écrire des images amorçables sur clé USB",
+    home: "Bonk : écrire des clés USB et des disques amorçables",
     marketplace: "Bonk : systèmes",
     docs: "Bonk : guide",
     download: "Bonk : téléchargement et commandes",
@@ -15,10 +15,10 @@ export const fr: Dictionary = {
     notFound: "Bonk : page introuvable",
   },
   descriptions: {
-    home: "Bonk écrit sur clé USB les images d'installation Linux, BSD et Windows, depuis les fichiers de chaque éditeur contrôlés par SHA-256. Licence MIT ; Linux, FreeBSD, Windows, macOS et Android.",
+    home: "Bonk écrit les images Linux, BSD et Windows sur clé USB, et les grave sur CD, DVD et BD sous Linux et Android, depuis les fichiers de chaque éditeur contrôlés par SHA-256. Licence MIT ; Linux, FreeBSD, Windows, macOS et Android.",
     marketplace: (systems: number, images: number) =>
       `Liens officiels et empreintes SHA-256 de ${images} images de ${systems} systèmes, relus chaque jour chez chaque éditeur.`,
-    docs: "Écrire une clé amorçable avec Bonk, dans la fenêtre ou en ligne de commande, la vérifier, et que faire en cas de problème.",
+    docs: "Écrire une clé amorçable ou graver un disque avec Bonk, dans la fenêtre ou en ligne de commande, vérifier le résultat, et que faire en cas de problème.",
     download: "Paquets de Bonk pour Linux, FreeBSD, Windows, macOS et Android, et ses commandes.",
     releases:
       "Toutes les versions publiées de Bonk, avec leurs fichiers pour Linux, FreeBSD, Windows, macOS et Android par processeur.",
@@ -40,7 +40,7 @@ export const fr: Dictionary = {
     github: "Code source sur GitHub",
   },
   footer: {
-    tagline: "Des clés USB amorçables.",
+    tagline: "Des clés USB et des disques amorçables.",
     label: "Plan du site",
     product: "Bonk",
     resources: "Ressources",
@@ -73,7 +73,7 @@ export const fr: Dictionary = {
   },
   home: {
     title: "Écrivez un système amorçable sur une clé USB.",
-    lead: "Bonk écrit les images Linux, BSD et Windows qui viennent directement de leurs éditeurs, et les grave sur CD, DVD et BD sous Linux.",
+    lead: "Bonk écrit les images Linux, BSD et Windows qui viennent directement de leurs éditeurs, et les grave sur CD, DVD et BD sous Linux et Android.",
     download: "Télécharger Bonk",
     downloads: "Téléchargements",
     downloadsTitle:
@@ -194,20 +194,23 @@ export const fr: Dictionary = {
       `Remplacez ${placeholder} par un identifiant donné par ${command}.`,
     vaultHint: (command) =>
       `La clé doit déjà être un coffre : \`${command}\` en prépare un et efface la clé. Guide : [Plusieurs systèmes sur une clé](/docs/#vault).`,
+    discHint:
+      "La commande grave sous Linux et dans Termux ; l'application Android grave avec un graveur USB. Guide : [Graver un CD, un DVD ou un BD](/docs/#burn).",
     routes: {
       drive: "",
       hybrid:
         "Démarre en UEFI seulement, depuis une clé USB écrite en mode hybride. Bonk applique ce mode de lui-même à cette image ; un fichier téléchargé à part demande `--mode hybrid`.",
       vault:
         "Démarre depuis un coffre Bonk, une clé USB qui porte plusieurs images ISO ; écrite seule sur une clé, elle ne démarre pas.",
-      disc: "Disque optique ou machine virtuelle seulement : ce fichier ne démarre pas depuis une clé USB.",
+      disc: "Démarre depuis un CD, un DVD ou un BD, ou dans une machine virtuelle : ce fichier ne démarre pas depuis une clé USB.",
     },
     notes: notesFr,
     systems: systemsFr,
   },
   docs: {
     title: "Guide",
-    intro: "De la clé vierge à la clé écrite et relue, dans la fenêtre ou en ligne de commande.",
+    intro:
+      "De la clé ou du disque vierge au support écrit et relu, dans la fenêtre ou en ligne de commande.",
     contents: "Sommaire",
     guides: guidesFr,
   },
@@ -232,10 +235,12 @@ export const fr: Dictionary = {
   },
   releases: {
     title: "Versions",
-    intro: "Toutes les versions publiées, avec leurs fichiers par système et par processeur.",
+    intro:
+      "Toutes les versions publiées, avec les fichiers que leur page propose par système et par processeur.",
     all: "toutes les versions",
     latest: "dernière",
-    files: (count) => `${count} fichiers`,
+    files: (count) => `${count} fichiers à télécharger`,
+    everyFile: (release) => `La [version publiée sur GitHub](${release}) porte tous les fichiers.`,
     notes: "Notes de version",
     neighbors: "Autres versions",
     older: "Plus ancienne",
@@ -256,7 +261,8 @@ export const fr: Dictionary = {
       cli: "Le même programme, sans fenêtre ni bibliothèque graphique.",
       commands: "D'une clé vierge à une clé écrite, puis les principales commandes.",
     },
-    appsText: "Un seul programme : la fenêtre et la ligne de commande.",
+    appsText:
+      "Un seul programme : la fenêtre et la ligne de commande. Les deux gravent des disques sous Linux ; sous Android, l'application les grave avec un graveur USB.",
     anyDistribution: "Toute distribution",
     universal: "Universel",
     macHost: {
@@ -272,7 +278,8 @@ export const fr: Dictionary = {
       android:
         "Pour les téléphones ARM64, et x86_64 pour les Chromebooks, avec un adaptateur USB, sans root.",
     },
-    terminalText: "Le dépôt de votre gestionnaire de paquets installe Bonk et le tient à jour.",
+    terminalText:
+      "Le dépôt de votre gestionnaire de paquets installe Bonk et le tient à jour. Avec APT, DNF et Zypper, la logithèque le propose aussi. Les paquets Linux complètent la commande `bonk` dans bash, zsh et fish.",
     steps: { install: "Installer", update: "Mettre à jour", remove: "Retirer" },
     coming: "à venir",
     scriptText:

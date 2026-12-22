@@ -33,8 +33,19 @@ export const resolvePlatforms = (
     }))
     .filter((platform) => platform.builds.length > 0);
 
-export const APPS = resolvePlatforms(APP_PLATFORMS, RELEASE);
-export const CLIS = resolvePlatforms(CLI_PLATFORMS, RELEASE);
+export const releasePlatforms = (
+  release: ReleaseFiles,
+): { apps: Platform[]; clis: Platform[] } => ({
+  apps: resolvePlatforms(APP_PLATFORMS, release),
+  clis: resolvePlatforms(CLI_PLATFORMS, release),
+});
+
+export const offeredFiles = (release: ReleaseFiles): number =>
+  Object.values(releasePlatforms(release))
+    .flat()
+    .reduce((count, { builds }) => count + builds.length, 0);
+
+export const { apps: APPS, clis: CLIS } = releasePlatforms(RELEASE);
 
 export const forProcessor = (platforms: readonly Platform[], arch: Arch): Platform[] =>
   platforms

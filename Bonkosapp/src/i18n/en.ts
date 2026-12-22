@@ -3,7 +3,7 @@ import { systemsEn } from "./systems/en";
 
 export const en = {
   titles: {
-    home: "Bonk: write bootable images to USB drives",
+    home: "Bonk: write bootable USB drives and discs",
     marketplace: "Bonk: systems",
     docs: "Bonk: guide",
     download: "Bonk: download and commands",
@@ -13,10 +13,10 @@ export const en = {
     notFound: "Bonk: page not found",
   },
   descriptions: {
-    home: "Bonk writes Linux, BSD and Windows installation images to USB drives, from each publisher's own files checked by SHA-256. MIT license; Linux, FreeBSD, Windows, macOS and Android.",
+    home: "Bonk writes Linux, BSD and Windows images to USB drives, and burns them to CD, DVD and BD on Linux and Android, from each publisher's own files checked by SHA-256. MIT license; Linux, FreeBSD, Windows, macOS and Android.",
     marketplace: (systems: number, images: number) =>
       `Official links and SHA-256 hashes of ${images} images of ${systems} systems, read every day from each publisher.`,
-    docs: "How to write a bootable drive with Bonk, in the window or on the command line, check it, and what to do when something goes wrong.",
+    docs: "How to write a bootable drive or burn a disc with Bonk, in the window or on the command line, check it, and what to do when something goes wrong.",
     download: "Bonk packages for Linux, FreeBSD, Windows, macOS and Android, and its commands.",
     releases:
       "Every published version of Bonk, with its files for Linux, FreeBSD, Windows, macOS and Android by processor.",
@@ -38,7 +38,7 @@ export const en = {
     github: "Source code on GitHub",
   },
   footer: {
-    tagline: "Bootable USB drives.",
+    tagline: "Bootable USB drives and discs.",
     label: "Site map",
     product: "Bonk",
     resources: "Resources",
@@ -71,7 +71,7 @@ export const en = {
   },
   home: {
     title: "Write a bootable system to a USB drive.",
-    lead: "Bonk writes Linux, BSD and Windows images that come straight from their publishers, and burns them to CD, DVD and BD on Linux.",
+    lead: "Bonk writes Linux, BSD and Windows images that come straight from their publishers, and burns them to CD, DVD and BD on Linux and Android.",
     download: "Download Bonk",
     downloads: "Downloads",
     downloadsTitle: "Downloads of every file of Bonk's releases, counted each day",
@@ -190,13 +190,15 @@ export const en = {
       `Replace ${placeholder} with an identifier given by ${command}.`,
     vaultHint: (command: string) =>
       `The drive must already be a vault: \`${command}\` makes one and erases the drive. Guide: [Several systems on one drive](/docs/#vault).`,
+    discHint:
+      "The command burns on Linux and in Termux; the Android app burns with a USB burner. Guide: [Burn a CD, DVD or BD](/docs/#burn).",
     routes: {
       drive: "",
       hybrid:
         "Starts in UEFI only, from a USB drive written in hybrid mode. Bonk applies that mode to this image by itself; a file downloaded apart needs `--mode hybrid`.",
       vault:
         "Starts from a Bonk vault, a USB drive that carries several ISO images; written alone to a drive, it does not start.",
-      disc: "Optical disc or virtual machine only: this file does not boot from a USB drive.",
+      disc: "Starts from a CD, DVD or BD, or in a virtual machine: this file does not boot from a USB drive.",
     },
     notes: {} as Record<string, string>,
     systems: systemsEn,
@@ -204,7 +206,7 @@ export const en = {
   docs: {
     title: "Guide",
     intro:
-      "From a blank drive to a written and verified one, in the window or on the command line.",
+      "From a blank drive or disc to a written and verified one, in the window or on the command line.",
     contents: "Contents",
     guides: guidesEn,
   },
@@ -228,10 +230,11 @@ export const en = {
   },
   releases: {
     title: "Versions",
-    intro: "Every published version, with its files by system and processor.",
+    intro: "Every published version, with the files its page offers by system and processor.",
     all: "every version",
     latest: "latest",
-    files: (count: number) => `${count} files`,
+    files: (count: number) => `${count} files to download`,
+    everyFile: (release: string) => `The [release on GitHub](${release}) holds every file.`,
     notes: "Release notes",
     neighbors: "Other versions",
     older: "Older",
@@ -252,7 +255,8 @@ export const en = {
       cli: "The same program without a window or graphics libraries.",
       commands: "From a blank drive to a written one, then the main commands.",
     },
-    appsText: "One program: the window, and the command line.",
+    appsText:
+      "One program: the window, and the command line. Both burn discs on Linux; on Android, the app burns them with a USB burner.",
     anyDistribution: "Any distribution",
     universal: "Universal",
     macHost: {
@@ -267,7 +271,8 @@ export const en = {
         "The .dmg holds the window app; the command line comes from Homebrew or the install script. Intel Macs: macOS 12 to 26, the last version Apple makes for them.",
       android: "For ARM64 phones, and x86_64 for Chromebooks, with a USB adapter, without root.",
     },
-    terminalText: "The repository of your package manager installs Bonk and keeps it up to date.",
+    terminalText:
+      "The repository of your package manager installs Bonk and keeps it up to date. With APT, DNF and Zypper, the software center lists it too. The Linux packages complete the `bonk` command in bash, zsh and fish.",
     steps: { install: "Install", update: "Update", remove: "Remove" },
     coming: "coming",
     scriptText:

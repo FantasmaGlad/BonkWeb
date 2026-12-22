@@ -1,8 +1,8 @@
 import { PATHS } from "../../../app/routes";
-import { DISK_PLACEHOLDER, ESSENTIAL_FLOW, VAULT_INIT_LINE } from "../../../data/commands";
+import { ESSENTIAL_FLOW, VAULT_INIT_LINE } from "../../../data/commands";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { Link } from "../../../router/Link";
-import { bootRoute, noteOf } from "../../../shared/catalog/boot";
+import { type BootRoute, bootRoute, noteOf } from "../../../shared/catalog/boot";
 import { sizeLabel, wholeNumber } from "../../../shared/catalog/format";
 import { writable } from "../../../shared/catalog/images";
 import { buttonClass } from "../../../shared/components/button";
@@ -11,7 +11,7 @@ import { CopyButton } from "../../../shared/components/CopyButton";
 import { InlineText } from "../../../shared/components/InlineText";
 import type { CatalogImage } from "../../../types/catalog";
 import { useBonkLink } from "../hooks/useBonkLink";
-import { imageCommand } from "../lib/command";
+import { imageCommand, targetPlaceholder } from "../lib/command";
 import styles from "./ImageActions.module.css";
 
 const LIST_COMMAND = ESSENTIAL_FLOW[0]?.line ?? "";
@@ -53,14 +53,19 @@ function Route({ image }: { image: CatalogImage }) {
 
 function Terminal({ image, command }: { image: CatalogImage; command: string }) {
   const text = useText().market;
+  const hints: Partial<Record<BootRoute, string>> = {
+    vault: text.vaultHint(VAULT_INIT_LINE),
+    disc: text.discHint,
+  };
+  const hint = hints[bootRoute(image)];
   return (
     <section className={styles.block} aria-labelledby="command-title">
       <h3 id="command-title">{text.command}</h3>
       <CommandBlock value={command} />
-      <p className={styles.note}>{text.commandHint(DISK_PLACEHOLDER, LIST_COMMAND)}</p>
-      {bootRoute(image) === "vault" ? (
+      <p className={styles.note}>{text.commandHint(targetPlaceholder(image), LIST_COMMAND)}</p>
+      {hint ? (
         <p className={styles.note}>
-          <InlineText text={text.vaultHint(VAULT_INIT_LINE)} />
+          <InlineText text={hint} />
         </p>
       ) : null}
     </section>

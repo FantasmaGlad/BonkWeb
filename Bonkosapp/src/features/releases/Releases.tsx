@@ -1,5 +1,6 @@
 import { PATHS, releasePath } from "../../app/routes";
 import { HISTORY } from "../../data/history";
+import { offeredFiles } from "../../data/releases";
 import { useLanguage, useText } from "../../i18n/I18nProvider";
 import { Link } from "../../router/Link";
 import { dateLabel } from "../../shared/catalog/format";
@@ -23,7 +24,7 @@ export function Releases() {
             </Link>
             <span>{dateLabel(release.published, language)}</span>
             <span>
-              {[text.files(release.assets.length), index === 0 ? text.latest : ""]
+              {[text.files(offeredFiles(release)), index === 0 ? text.latest : ""]
                 .filter(Boolean)
                 .join(", ")}
             </span>
