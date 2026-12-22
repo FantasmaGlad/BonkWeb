@@ -1,4 +1,6 @@
 import type { Guide } from "../../types/guide";
+import { burnFr } from "./burn/fr";
+import { releaseFr } from "./release/fr";
 
 export const guidesFr: readonly Guide[] = [
   {
@@ -8,7 +10,7 @@ export const guidesFr: readonly Guide[] = [
     blocks: [
       {
         kind: "text",
-        text: "Bonk écrit une image amorçable sur une clé USB ou une carte SD : installateur Linux, BSD ou Windows, système live, outil de secours. L'écriture efface toute la clé : copiez d'abord ce que vous voulez garder.",
+        text: "Bonk écrit une image amorçable sur une clé USB ou une carte SD : installateur Linux, BSD ou Windows, système live, outil de secours. Sous Linux et Android, il [grave aussi des disques](/docs/#burn). L'écriture efface toute la clé : copiez d'abord ce que vous voulez garder.",
       },
       {
         kind: "text",
@@ -37,6 +39,10 @@ export const guidesFr: readonly Guide[] = [
       },
       {
         kind: "text",
+        text: "Une fois la clé sélectionnée, le catalogue garde les images qui démarrent depuis elle. Le filtre « Toute la liste » montre aussi les autres, chacune avec sa raison et le bouton « Écrire quand même », qui écrit les octets tels quels : la clé peut ne pas démarrer. L'application Android a le même filtre.",
+      },
+      {
+        kind: "text",
         text: "Le bouton « Catalogue » liste tous les systèmes. « Incognito » fait passer le trafic réseau de Bonk par Tor, dès que le navigateur Tor, Orbot ou le service tor est en marche.",
       },
     ],
@@ -58,6 +64,10 @@ export const guidesFr: readonly Guide[] = [
       { kind: "command", value: "bonk catalog list --search ubuntu" },
       {
         kind: "text",
+        text: "`bonk catalog list --for <DISK>` garde les images qui démarrent depuis cette clé ; avec l'identifiant d'un graveur, celles qui se gravent sur son disque et y tiennent. `--anyway` écrit une image du catalogue qui ne démarre pas depuis une clé, ses octets tels quels.",
+      },
+      {
+        kind: "text",
         text: "Écrivez-la. Le lien et l'empreinte viennent du catalogue signé.",
       },
       { kind: "command", value: "bonk disk write <DISK> --image <ID> --yes" },
@@ -67,7 +77,7 @@ export const guidesFr: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "Un fichier ou une adresse https:// convient aussi ; le format est reconnu d'après le contenu : .img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk. Donnez l'empreinte publiée avec `--sha256`, ou le fichier de sommes de l'éditeur avec `--sha256-file`.",
+        text: "Un fichier ou une adresse https:// convient aussi ; le format est reconnu d'après le contenu : .img, .iso, .gz, .xz, .zst, .bz2, .zip, .7z, .vhd, .vhdx, .qcow2, .vmdk. `--entry` nomme l'image dans une archive .zip ou .7z qui en contient plusieurs. Donnez l'empreinte publiée avec `--sha256`, ou le fichier de sommes de l'éditeur avec `--sha256-file`.",
       },
       { kind: "command", value: "bonk disk write <DISK> ubuntu.iso --sha256 <HEX> --yes" },
       {
@@ -78,7 +88,7 @@ export const guidesFr: readonly Guide[] = [
   },
   {
     id: "verify",
-    title: "Vérifier une clé",
+    title: "Vérifier une clé ou un disque",
     summary: "Relire après l'écriture, ou comparer plus tard.",
     blocks: [
       {
@@ -90,6 +100,15 @@ export const guidesFr: readonly Guide[] = [
         text: "Pour comparer plus tard une clé à une image, sans rien écrire :",
       },
       { kind: "command", value: "bonk disk verify <DISK> ubuntu.iso" },
+      {
+        kind: "text",
+        text: "Avec l'identifiant d'un lecteur optique, sous Linux et dans Termux, la même commande compare le disque : à un fichier, ou à la taille et au SHA-256 que le catalogue signé donne pour une image, sans la télécharger. L'image doit être publiée en fichier ISO.",
+      },
+      { kind: "command", value: "bonk disk verify <DRIVE> --image <ID>" },
+      {
+        kind: "text",
+        text: "Un disque ou une clé qui diffère est signalé par E4002.",
+      },
       {
         kind: "text",
         text: "Une image porte sa table de partitions de secours à sa propre fin, pas à celle d'une clé plus grande. Bonk la répare après l'écriture ; `bonk disk repair-gpt <DISK> --dry-run` dit si une clé en a besoin.",
@@ -112,6 +131,22 @@ export const guidesFr: readonly Guide[] = [
       {
         kind: "text",
         text: "Pour écrire les octets d'une image tels quels, sans ce contrôle, cochez « Écrire les octets tels quels » dans la fenêtre, ou donnez `--mode raw`.",
+      },
+    ],
+  },
+  {
+    id: "hybrid",
+    title: "Images réservées au DVD",
+    summary: "Le mode hybride les fait démarrer depuis une clé, en UEFI.",
+    blocks: [
+      {
+        kind: "text",
+        text: "Certaines images ISO démarrent depuis un DVD et non depuis une clé. Bonk les écrit en mode hybride : l'image telle que publiée, puis un MBR qui nomme son image de démarrage EFI. La clé démarre en UEFI seulement. Les images du catalogue qui demandent ce mode le reçoivent sans option ; pour un fichier, demandez-le :",
+      },
+      { kind: "command", value: "bonk disk write <DISK> image.iso --mode hybrid --yes" },
+      {
+        kind: "text",
+        text: "Une ISO sans image de démarrage EFI ne peut pas devenir hybride : elle est refusée, E3006.",
       },
     ],
   },
@@ -154,27 +189,25 @@ export const guidesFr: readonly Guide[] = [
       { kind: "command", value: "bonk format <DISK> --label DATA --yes" },
     ],
   },
+  burnFr,
   {
-    id: "burn",
-    title: "Graver un CD, un DVD ou un BD",
-    summary: "Sous Linux, en ligne de commande.",
+    id: "backup",
+    title: "Copier une clé ou un disque dans un fichier",
+    summary: "Une image brute, relue après la copie.",
     blocks: [
       {
         kind: "text",
-        text: "`bonk burn` grave un fichier image sur un CD, un DVD ou un BD vierge, puis relit le disque et le compare à l'image. La commande fonctionne sous Linux.",
+        text: "`bonk backup` copie une clé entière dans un fichier image brut, aussi grand que la clé, puis relit ce fichier. Il n'écrit rien sur la clé et ne remplace jamais un fichier existant. Démontez d'abord la clé : un fichier modifié pendant la copie rend l'image incohérente.",
       },
+      { kind: "command", value: "bonk backup <DISK> drive.img" },
       {
         kind: "text",
-        text: "`bonk list` affiche les graveurs après les disques, avec le disque que chacun contient. Notez l'identifiant stable du vôtre, écrit `<DRIVE>` ci-dessous.",
+        text: "Avec l'identifiant d'un lecteur optique, sous Linux et dans Termux, il copie le disque :",
       },
-      { kind: "command", value: "bonk burn <DRIVE> debian.iso --sha256 <HEX> --yes" },
+      { kind: "command", value: "bonk backup <DRIVE> disc.iso" },
       {
         kind: "text",
-        text: "Sans `--yes`, Bonk ne grave rien. `--dry-run` contrôle le graveur, le disque et l'image, sans écrire. `--sha256` compare le fichier à l'empreinte publiée avant la gravure ; `--no-verify` saute la relecture.",
-      },
-      {
-        kind: "text",
-        text: "Une gravure interrompue rend inutilisable un disque à écriture unique. Un disque qui ne peut pas être gravé est refusé, E2006 : aucun disque dans le graveur, un disque pressé ou d'un type que Bonk ne grave pas, un disque déjà écrit.",
+        text: "`bonk hash disc.iso` donne les empreintes SHA-256, SHA-512, SHA-1 et MD5 d'un fichier, à comparer à celles que publie son éditeur. Une image compressée est hachée telle qu'elle est stockée.",
       },
     ],
   },
@@ -241,7 +274,7 @@ export const guidesFr: readonly Guide[] = [
     blocks: [
       {
         kind: "text",
-        text: "Linux et Windows : écrire une clé demande une autorisation au système ; installer la ligne de commande seule ne demande pas de droits d'administrateur.",
+        text: "Linux et Windows : écrire une clé demande une autorisation au système ; installer la ligne de commande seule ne demande pas de droits d'administrateur. Sous Linux, l'ordinateur ne se met pas en veille pendant une écriture, une gravure ou un ajout à un coffre.",
       },
       {
         kind: "text",
@@ -253,7 +286,7 @@ export const guidesFr: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "Android : l'application Bonk écrit la clé. Dans Termux, la ligne de commande fonctionne sans root, avec l'application Termux:API de la même source que Termux.",
+        text: "Android : l'application Bonk écrit la clé ou grave le disque. Dans Termux, la ligne de commande fonctionne sans root, avec l'application Termux:API de la même source que Termux.",
       },
       {
         kind: "text",
@@ -261,6 +294,7 @@ export const guidesFr: readonly Guide[] = [
       },
     ],
   },
+  releaseFr,
   {
     id: "problems",
     title: "En cas de problème",

@@ -2,7 +2,7 @@ import { act, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { HISTORY, neighbors } from "../data/history";
 import { APP_PLATFORMS, CLI_PLATFORMS } from "../data/platforms";
-import { RELEASE, resolvePlatforms } from "../data/releases";
+import { offeredFiles, RELEASE, resolvePlatforms } from "../data/releases";
 import { open, prepareAppTests, violations } from "../test/app";
 import type { ReleaseFiles } from "../types/release";
 
@@ -46,6 +46,25 @@ describe("versions", () => {
     );
     expect(await violations(container)).toEqual([]);
   });
+
+  it.each([
+    ["en", `${offeredFiles(RELEASE)} files to download`],
+    ["fr", `${offeredFiles(RELEASE)} fichiers à télécharger`],
+  ])(
+    "counts the files a page offers, the same in the list and on the page (%s)",
+    (language, said) => {
+      const { container, unmount } = open(`/releases/${RELEASE.version}/?lang=${language}`);
+      const offered = [...container.querySelectorAll(`main a[href^="${RELEASE.base}/"]`)].filter(
+        (link) => !link.getAttribute("href")?.endsWith("/SHA256SUMS"),
+      );
+      expect(offered.length).toBe(offeredFiles(RELEASE));
+      expect(container.querySelector("main")?.textContent).toContain(said);
+      unmount();
+      open(`/releases/?lang=${language}`);
+      const row = document.querySelector(`main a[href^="/releases/${RELEASE.version}/"]`);
+      expect(row?.closest("li")?.textContent).toContain(said);
+    },
+  );
 
   it("shows the list for a version that was never published", async () => {
     open("/releases/99.0.0/");

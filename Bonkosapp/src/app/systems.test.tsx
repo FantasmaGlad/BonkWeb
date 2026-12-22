@@ -119,11 +119,16 @@ describe("systems", () => {
     expect(page.textContent).not.toContain("bonk disk write");
   });
 
-  it("flags an image that does not boot from a drive and gives no command for it", async () => {
+  it("flags an image that does not boot from a drive and gives the command that burns it", async () => {
     open("/images/?system=fedora&lang=fr");
     const page = await screen.findByRole("article");
     expect(page.textContent).toContain("Disque optique ou machine virtuelle seulement");
     expect(page.textContent).not.toContain("bonk disk write");
+    expect(page.textContent).toContain("bonk burn <DRIVE> --image f44 --yes");
+    expect(page.textContent).toContain(
+      "Remplacez <DRIVE> par un identifiant donné par bonk disk list.",
+    );
+    expect(within(page).getByRole("link", { name: "Obtenir d'abord Bonk" })).toBeTruthy();
     expect(within(page).queryByRole("link", { name: /Bonk pour l'écrire/ })).toBeNull();
     expect(page.textContent).toContain(
       "le fichier n'a pas de table de partitions pour une clé USB",
@@ -156,9 +161,15 @@ describe("systems", () => {
 
   it("states once that an image is for a disc, with the reason the catalog gives", async () => {
     const note = "CD, DVD or virtual machine only: the file has no partition table for a USB disk.";
-    const { page } = await openOptical({ note });
+    const { container, page } = await openOptical({ note });
     expect(page.querySelector(".notice")?.textContent).toBe(note);
     expect(page.textContent).not.toContain("this file does not boot from a USB drive");
+    expect(page.textContent).toContain("bonk burn <DRIVE> --image optical --yes");
+    expect(
+      within(page).getByRole("link", { name: "Burn a CD, DVD or BD" }).getAttribute("href"),
+    ).toBe("/docs/#burn");
+    expect(within(page).queryByRole("link", { name: "Open in Bonk" })).toBeNull();
+    expect(await violations(container)).toEqual([]);
   });
 
   it("sends to a vault an image that starts from one, and states its route once", async () => {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { en } from "../i18n/en";
+import { fr } from "../i18n/fr";
 import { CATALOG } from "../test/fixtures";
 import { headFor } from "./meta";
 
@@ -21,6 +22,32 @@ describe("head of prerendered pages", () => {
     expect(app).toMatchObject({ "@type": "SoftwareApplication", softwareVersion: "0.1.0" });
     expect(Object.keys(app)).not.toContain("aggregateRating");
     expect(Object.keys(app)).not.toContain("offers");
+  });
+
+  it.each([
+    [en, "Linux and Android"],
+    [fr, "Linux et Android"],
+  ])(
+    "names disc burning, and the systems that do it, wherever the home page is described",
+    (text, systems) => {
+      const head = headFor(text, { view: "home" }, null, FACTS);
+      for (const said of [
+        /<meta name="description" content="([^"]*)"/.exec(head)?.[1],
+        /<meta property="og:description" content="([^"]*)"/.exec(head)?.[1],
+        structured(head).description,
+        text.home.lead,
+      ]) {
+        expect(said).toMatch(new RegExp(`CD, DVD (?:and|et) BD (?:on|sous) ${systems}\\b`));
+      }
+      expect(head).toMatch(/<title>[^<]*(?:discs|disques)/);
+    },
+  );
+
+  it.each([en, fr])("names every system that runs Bonk on the home page", (text) => {
+    for (const system of ["Linux", "Windows", "macOS", "FreeBSD", "Android"]) {
+      expect(text.home.lead.split(". ")[0]).toContain(system);
+      expect(text.descriptions.home).toContain(system);
+    }
   });
 
   it("gives a processor and a version their own title, address and trail", () => {

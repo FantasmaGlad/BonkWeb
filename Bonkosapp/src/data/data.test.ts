@@ -1,13 +1,14 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bonkLink } from "../features/marketplace/hooks/useBonkLink";
-import { imageCommand } from "../features/marketplace/lib/command";
+import { imageCommand, targetPlaceholder } from "../features/marketplace/lib/command";
 import { compareVersions } from "../shared/catalog/images";
 import { image } from "../test/fixtures";
 import type { Arch } from "../types/machine";
 import type { PlatformDefinition } from "../types/release";
 import { FALLBACK_TAXONOMY, taxonomyOf, termLabel } from "./categories";
 import {
+  BURN_COMMAND,
   COMMON_FLAGS,
   commandNamed,
   ESSENTIAL_FLOW,
@@ -191,15 +192,25 @@ describe("commands", () => {
   });
 
   it.each([
-    ["write", WRITE_COMMAND, {}],
-    ["vault", VAULT_ADD_COMMAND, { usb_boot: false, vault: true }],
-  ])("the %s command guesses no disk and uses only bonk options", (_, name, fields) => {
-    expect(imageCommand(image("ubuntu-26.04-x86_64", "ubuntu", "26.04", fields))).toBe(
-      `${name} <DISK> --image ubuntu-26.04-x86_64 --yes`,
-    );
-    const options = commandNamed(name)?.options.map((row) => row.flag) ?? [];
-    expect(options).toContain("--image <ID>");
-    expect(options).toContain("--yes");
+    ["write", WRITE_COMMAND, "<DISK>", {}],
+    ["vault", VAULT_ADD_COMMAND, "<DISK>", { usb_boot: false, vault: true }],
+    ["burn", BURN_COMMAND, "<DRIVE>", { usb_boot: false, media: "optical" }],
+  ] as const)(
+    "the %s command guesses no target and uses only bonk options",
+    (_, name, target, fields) => {
+      const chosen = image("ubuntu-26.04-x86_64", "ubuntu", "26.04", fields);
+      expect(imageCommand(chosen)).toBe(`${name} ${target} --image ubuntu-26.04-x86_64 --yes`);
+      expect(targetPlaceholder(chosen)).toBe(target);
+      const options = commandNamed(name)?.options.map((row) => row.flag) ?? [];
+      expect(options).toContain("--image <ID>");
+      expect(options).toContain("--yes");
+    },
+  );
+
+  it("gives no command for an image that only its publisher's page offers", () => {
+    const { url, ...withdrawn } = image("a", "f", "1", { usb_boot: false, media: "optical" });
+    expect(url).toBeTruthy();
+    expect(imageCommand(withdrawn)).toBeUndefined();
   });
 });
 

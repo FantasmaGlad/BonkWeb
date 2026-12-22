@@ -2,12 +2,12 @@ import { PATHS, releasePath } from "../../app/routes";
 import { usePageTitle } from "../../app/usePageTitle";
 import { HISTORY, neighbors } from "../../data/history";
 import { checksums, releaseNotes } from "../../data/links";
-import { APP_PLATFORMS, CLI_PLATFORMS } from "../../data/platforms";
-import { resolvePlatforms } from "../../data/releases";
+import { offeredFiles, releasePlatforms } from "../../data/releases";
 import { useLanguage, useText } from "../../i18n/I18nProvider";
 import { Link } from "../../router/Link";
 import { dateLabel } from "../../shared/catalog/format";
 import { Breadcrumb } from "../../shared/components/Breadcrumb";
+import { InlineText } from "../../shared/components/InlineText";
 import { useOsDetection } from "../../shared/hooks/useOsDetection";
 import type { ReleaseFiles } from "../../types/release";
 import { AppDownloads } from "../download/components/AppDownloads";
@@ -26,6 +26,7 @@ function Files({ release }: { release: ReleaseFiles }) {
   const text = all.releases;
   const language = useLanguage();
   const { arch } = useOsDetection();
+  const { apps, clis } = releasePlatforms(release);
   return (
     <div className={styles.page}>
       <Breadcrumb
@@ -41,14 +42,18 @@ function Files({ release }: { release: ReleaseFiles }) {
         <a href={releaseNotes(release.tag)}>{text.notes}</a>,{" "}
         <a href={checksums(release.tag)}>SHA256SUMS</a>
       </p>
+      <p>
+        {text.files(offeredFiles(release))}.{" "}
+        <InlineText text={text.everyFile(releaseNotes(release.tag))} />
+      </p>
       <Neighbours version={release.version} />
       <section className={styles.section} aria-labelledby="apps-title">
         <h2 id="apps-title">{all.install.sections.apps}</h2>
-        <AppDownloads platforms={resolvePlatforms(APP_PLATFORMS, release)} arch={arch} />
+        <AppDownloads platforms={apps} arch={arch} />
       </section>
       <section className={styles.section} aria-labelledby="cli-title">
         <h2 id="cli-title">{all.install.sections.cli}</h2>
-        <CliArchives platforms={resolvePlatforms(CLI_PLATFORMS, release)} arch={arch} />
+        <CliArchives platforms={clis} arch={arch} />
       </section>
     </div>
   );

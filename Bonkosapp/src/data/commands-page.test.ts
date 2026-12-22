@@ -43,10 +43,8 @@ it("gives each command the arguments of its usage line, required or not", () => 
   for (const { name, help } of helps) {
     const usage = /^Usage: (.*)$/m.exec(help)?.[1] ?? "";
     const args = usage.slice(name.length).replace(" [OPTIONS]", "").split(" ").filter(Boolean);
-    expect(
-      described.get(name)?.args.map((row) => row.flag),
-      name,
-    ).toEqual(args);
+    expect(described.has(name), name).toBe(true);
+    expect(described.get(name)?.args?.map(({ flag }) => flag) ?? [], name).toEqual(args);
   }
 });
 
