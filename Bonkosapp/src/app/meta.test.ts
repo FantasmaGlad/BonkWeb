@@ -43,6 +43,13 @@ describe("head of prerendered pages", () => {
     },
   );
 
+  it.each([en, fr])("names every system that runs Bonk on the home page", (text) => {
+    for (const system of ["Linux", "Windows", "macOS", "FreeBSD", "Android"]) {
+      expect(text.home.lead.split(". ")[0]).toContain(system);
+      expect(text.descriptions.home).toContain(system);
+    }
+  });
+
   it("gives a processor and a version their own title, address and trail", () => {
     const processor = headFor(
       en,
