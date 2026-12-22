@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonk commands</title>
-<meta name="description" content="Every Bonk command, its options and its error codes, as printed by Bonk 0.1.12.">
+<meta name="description" content="Every Bonk command, its options and its error codes, as printed by Bonk 0.1.16.">
 <link rel="canonical" href="https://bonk-os.app/commands/">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -14,15 +14,15 @@
 <main>
 <header>
 <h1>Bonk commands</h1>
-<p class="lead">Every command, its options and its error codes, as printed by Bonk 0.1.12: <code>bonk &lt;command&gt; --help</code> and <code>bonk explain --json</code>.</p>
+<p class="lead">Every command, its options and its error codes, as printed by Bonk 0.1.16: <code>bonk &lt;command&gt; --help</code> and <code>bonk explain --json</code>.</p>
 </header>
 <section>
 <h2>Commands</h2>
-<p><a href="#bonk">bonk</a> · <a href="#disk">bonk disk</a> · <a href="#disk-list">bonk disk list</a> · <a href="#disk-info">bonk disk info</a> · <a href="#disk-write">bonk disk write</a> · <a href="#disk-verify">bonk disk verify</a> · <a href="#disk-repair-gpt">bonk disk repair-gpt</a> · <a href="#catalog">bonk catalog</a> · <a href="#catalog-list">bonk catalog list</a> · <a href="#catalog-download">bonk catalog download</a> · <a href="#catalog-check">bonk catalog check</a> · <a href="#cache">bonk cache</a> · <a href="#cache-list">bonk cache list</a> · <a href="#cache-clean">bonk cache clean</a> · <a href="#list">bonk list</a> · <a href="#info">bonk info</a> · <a href="#write">bonk write</a> · <a href="#verify">bonk verify</a> · <a href="#repair-gpt">bonk repair-gpt</a> · <a href="#backup">bonk backup</a> · <a href="#hash">bonk hash</a> · <a href="#format">bonk format</a> · <a href="#vault">bonk vault</a> · <a href="#vault-init">bonk vault init</a> · <a href="#vault-list">bonk vault list</a> · <a href="#vault-add">bonk vault add</a> · <a href="#vault-remove">bonk vault remove</a> · <a href="#vault-update">bonk vault update</a> · <a href="#capabilities">bonk capabilities</a> · <a href="#diagnose">bonk diagnose</a> · <a href="#debug">bonk debug</a> · <a href="#debug-sources">bonk debug sources</a> · <a href="#debug-filter">bonk debug filter</a> · <a href="#debug-layout">bonk debug layout</a> · <a href="#debug-hexdump">bonk debug hexdump</a> · <a href="#explain">bonk explain</a> · <a href="#network">bonk network</a> · <a href="#network-check">bonk network check</a> · <a href="#config">bonk config</a> · <a href="#config-list">bonk config list</a> · <a href="#config-get">bonk config get</a> · <a href="#config-set">bonk config set</a> · <a href="#config-reset">bonk config reset</a> · <a href="#schema">bonk schema</a> · <a href="#completions">bonk completions</a> · <a href="#serve">bonk serve</a> · <a href="#gui">bonk gui</a></p>
+<p><a href="#bonk">bonk</a> · <a href="#disk">bonk disk</a> · <a href="#disk-list">bonk disk list</a> · <a href="#disk-info">bonk disk info</a> · <a href="#disk-write">bonk disk write</a> · <a href="#disk-verify">bonk disk verify</a> · <a href="#disk-repair-gpt">bonk disk repair-gpt</a> · <a href="#catalog">bonk catalog</a> · <a href="#catalog-list">bonk catalog list</a> · <a href="#catalog-download">bonk catalog download</a> · <a href="#catalog-check">bonk catalog check</a> · <a href="#cache">bonk cache</a> · <a href="#cache-list">bonk cache list</a> · <a href="#cache-clean">bonk cache clean</a> · <a href="#list">bonk list</a> · <a href="#info">bonk info</a> · <a href="#write">bonk write</a> · <a href="#burn">bonk burn</a> · <a href="#verify">bonk verify</a> · <a href="#repair-gpt">bonk repair-gpt</a> · <a href="#backup">bonk backup</a> · <a href="#hash">bonk hash</a> · <a href="#format">bonk format</a> · <a href="#vault">bonk vault</a> · <a href="#vault-init">bonk vault init</a> · <a href="#vault-list">bonk vault list</a> · <a href="#vault-add">bonk vault add</a> · <a href="#vault-remove">bonk vault remove</a> · <a href="#vault-update">bonk vault update</a> · <a href="#capabilities">bonk capabilities</a> · <a href="#diagnose">bonk diagnose</a> · <a href="#debug">bonk debug</a> · <a href="#debug-sources">bonk debug sources</a> · <a href="#debug-filter">bonk debug filter</a> · <a href="#debug-layout">bonk debug layout</a> · <a href="#debug-hexdump">bonk debug hexdump</a> · <a href="#explain">bonk explain</a> · <a href="#network">bonk network</a> · <a href="#network-check">bonk network check</a> · <a href="#config">bonk config</a> · <a href="#config-list">bonk config list</a> · <a href="#config-get">bonk config get</a> · <a href="#config-set">bonk config set</a> · <a href="#config-reset">bonk config reset</a> · <a href="#schema">bonk schema</a> · <a href="#completions">bonk completions</a> · <a href="#serve">bonk serve</a> · <a href="#gui">bonk gui</a></p>
 </section>
 <section id="bonk">
 <h2>bonk</h2>
-<pre><code>Create bootable media (USB drives and external disks)
+<pre><code>Create bootable media (USB drives, external disks, and CD, DVD or BD on Linux and Android)
 
 Usage: bonk [OPTIONS] [COMMAND]
 
@@ -33,9 +33,10 @@ Commands:
   list          List the disks Bonk can write (shortcut for `disk list`)
   info          Detail of a disk (shortcut for `disk info`)
   write         Write an image to a disk, then verify it (`--simulate`: to an image file)
-  verify        Compare a disk to an image, writing nothing
+  burn          Burn an image to a blank CD, DVD or BD, then read it back
+  verify        Compare a disk, or the disc in an optical drive, to an image, writing nothing
   repair-gpt    Repair the GPT of a disk or an image
-  backup        Copy a whole disk to an image file, writing nothing to the disk
+  backup        Copy a whole disk, or the disc in an optical drive, to an image file, writing nothing to it
   hash          Hashes of an image file, to compare with those its publisher lists
   format        Return a disk to storage use: table, partition, filesystem
   vault         Disk carrying several ISO images: prepare, list, add, remove, update
@@ -73,7 +74,7 @@ Commands:
   list        List the disks Bonk can write (read-only)
   info        Detail of a disk (read-only)
   write       Write an image to a disk, then verify it
-  verify      Compare a disk to an image, writing nothing
+  verify      Compare a disk, or the disc in an optical drive, to an image, writing nothing
   repair-gpt  Repair the GPT of a disk or an image
   help        Print this message or the help of the given subcommand(s)
 
@@ -140,7 +141,7 @@ Arguments:
           Stable identifier of the disk (see `bonk list`); with --simulate, path of the target image file
 
   [SOURCE]
-          Image to write: a file (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk; the format is recognized by its content) or an https:// address to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its hash
+          Image to write: a file (.img, .iso, .gz, .xz, .zst, .bz2, .zip, .7z, .vhd, .vhdx, .qcow2, .vmdk; the format is recognized by its content) or an https:// address to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its hash
 
 Options:
       --simulate
@@ -205,13 +206,16 @@ Options:
           Result as JSON
 
       --entry &lt;NAME&gt;
-          File to take as the image in a zip archive that holds several
+          File to take as the image in a zip or 7z archive that holds several
 
       --image &lt;ID&gt;
           Image of the signed catalog (`bonk catalog list`): its official link and hash are used
 
       --catalog-url &lt;URL&gt;
           Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from
+
+      --anyway
+          Write a catalog image even where it does not start from a drive: its bytes are written as they are
 
       --yes
           Confirm the write: without --yes or --force, Bonk does nothing (it never asks a question)
@@ -268,15 +272,15 @@ Options:
 </section>
 <section id="disk-verify">
 <h2>bonk disk verify</h2>
-<pre><code>Compare a disk to an image, writing nothing
+<pre><code>Compare a disk, or the disc in an optical drive, to an image, writing nothing
 
-Usage: bonk disk verify [OPTIONS] &lt;TARGET&gt; &lt;SOURCE&gt;
+Usage: bonk disk verify [OPTIONS] &lt;TARGET&gt; [SOURCE]
 
 Arguments:
   &lt;TARGET&gt;
           Stable identifier of the disk (see `bonk list`); with --simulate, path of the target image file
 
-  &lt;SOURCE&gt;
+  [SOURCE]
           Reference image
 
 Options:
@@ -342,7 +346,16 @@ Options:
           Result as JSON
 
       --entry &lt;NAME&gt;
-          File to take as the image in a zip archive that holds several
+          File to take as the image in a zip or 7z archive that holds several
+
+      --image &lt;ID&gt;
+          Image of the signed catalog (`bonk catalog list`): the disc in an optical drive is compared with its signed size and SHA-256, nothing is downloaded
+
+      --catalog-url &lt;URL&gt;
+          Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from
+
+      --cache-dir &lt;DIR&gt;
+          Directory of the catalog copy; by default the user's cache directory
 
       --notify
           Show each step and the end in the system's notifications (Linux, Windows)
@@ -506,6 +519,9 @@ Options:
 
       --proxy &lt;URL&gt;
           Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
+
+      --for &lt;TARGET&gt;
+          Keep the images that start from this disk, or that burn to the disc of this optical drive and fit on it (identifiers: `bonk list`)
 
       --arch &lt;ARCH&gt;
           Keep one architecture, as the catalog names it (`x86_64`, `aarch64`, `i686`, `riscv64`)
@@ -733,7 +749,7 @@ Arguments:
           Stable identifier of the disk (see `bonk list`); with --simulate, path of the target image file
 
   [SOURCE]
-          Image to write: a file (.img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2, .vmdk; the format is recognized by its content) or an https:// address to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its hash
+          Image to write: a file (.img, .iso, .gz, .xz, .zst, .bz2, .zip, .7z, .vhd, .vhdx, .qcow2, .vmdk; the format is recognized by its content) or an https:// address to download (http:// only on this computer: localhost, 127.0.0.1, [::1]), with its hash
 
 Options:
       --simulate
@@ -798,13 +814,16 @@ Options:
           Result as JSON
 
       --entry &lt;NAME&gt;
-          File to take as the image in a zip archive that holds several
+          File to take as the image in a zip or 7z archive that holds several
 
       --image &lt;ID&gt;
           Image of the signed catalog (`bonk catalog list`): its official link and hash are used
 
       --catalog-url &lt;URL&gt;
           Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from
+
+      --anyway
+          Write a catalog image even where it does not start from a drive: its bytes are written as they are
 
       --yes
           Confirm the write: without --yes or --force, Bonk does nothing (it never asks a question)
@@ -859,17 +878,120 @@ Options:
   -h, --help
           Print help (see a summary with '-h')</code></pre>
 </section>
+<section id="burn">
+<h2>bonk burn</h2>
+<pre><code>Burn an image to a blank CD, DVD or BD, then read it back
+
+Usage: bonk burn [OPTIONS] &lt;DRIVE&gt; [SOURCE]
+
+Arguments:
+  &lt;DRIVE&gt;
+          Stable identifier of the optical drive
+
+  [SOURCE]
+          Image to burn
+
+Options:
+      --image &lt;ID&gt;
+          Image of the signed catalog (`bonk catalog list`): downloaded into the cache, checked, then burned
+
+  -v, --verbose...
+          Detailed log (-v), then very detailed (-vv) on standard error
+
+      --catalog-url &lt;URL&gt;
+          Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from
+
+  -q, --quiet
+          Keep only the result: no automatic progress line (`--progress json` still applies), and only errors in the log
+
+      --cache-dir &lt;DIR&gt;
+          Download directory; by default the user's cache directory
+
+      --log-file &lt;PATH&gt;
+          Also write the log to this file (appended)
+
+      --log-format &lt;LOG_FORMAT&gt;
+          Log format: text, or one JSON event per line
+          
+          [possible values: text, json]
+
+      --yes
+          Confirm the burn
+
+      --dry-run
+          Describe the burn without writing
+
+      --fixture &lt;FILE&gt;
+          Replay a captured enumeration (`bonk diagnose --capture`) instead of reading this system: reads, `--dry-run` and `--simulate` only, never a write to a disk
+
+      --proxy &lt;URL&gt;
+          Send all network traffic through this proxy instead of the proxy setting: socks5h://, http:// or https://, user:password@ allowed, such as Tor at socks5h://127.0.0.1:9050. If it cannot be reached, Bonk fails instead of connecting directly. Keep a password in the setting: other users can read a command line. Refused when opening the window, whose commands read the setting
+
+      --sha256 &lt;HEX&gt;
+          Published SHA-256 of the file, checked first
+
+      --anyway
+          Burn a catalog image even when it is not a disc image: its bytes are burned as a file and may not start
+
+      --erase
+          Erase a rewritable disc that holds data, then burn
+
+      --test
+          Burn with the laser off: the drive runs the whole burn and writes nothing
+
+      --speed &lt;X&gt;
+          Burn speed as a multiple of the 1x speed of the disc, 4 for 4x; by default the drive chooses
+
+      --copies &lt;N&gt;
+          Burn N discs: after each one is read back, the tray opens and the burn waits for the next blank disc
+          
+          [default: 1]
+
+      --no-verify
+          Do not read the disc back
+
+      --elevate &lt;ELEVATE&gt;
+          Missing rights to unmount the disc: auto (ask the system) or never
+
+          Possible values:
+          - auto:  Ask for system authorization when opening the disk
+          - never: The caller's rights only
+          
+          [default: auto]
+
+      --progress &lt;PROGRESS&gt;
+          Progress: auto, json or none
+
+          Possible values:
+          - auto: A progress line on standard error if it is a terminal, nothing otherwise
+          - json: One JSON event per line on standard output
+          - none: No progress
+          
+          [default: auto]
+
+      --notify
+          Show each step and the end in the system's notifications (Linux, Windows)
+
+      --json
+          Result as JSON
+
+      --no-color
+          No color in the help and usage errors (`NO_COLOR` has the same effect)
+
+  -h, --help
+          Print help (see a summary with '-h')</code></pre>
+</section>
 <section id="verify">
 <h2>bonk verify</h2>
-<pre><code>Compare a disk to an image, writing nothing
+<pre><code>Compare a disk, or the disc in an optical drive, to an image, writing nothing
 
-Usage: bonk verify [OPTIONS] &lt;TARGET&gt; &lt;SOURCE&gt;
+Usage: bonk verify [OPTIONS] &lt;TARGET&gt; [SOURCE]
 
 Arguments:
   &lt;TARGET&gt;
           Stable identifier of the disk (see `bonk list`); with --simulate, path of the target image file
 
-  &lt;SOURCE&gt;
+  [SOURCE]
           Reference image
 
 Options:
@@ -935,7 +1057,16 @@ Options:
           Result as JSON
 
       --entry &lt;NAME&gt;
-          File to take as the image in a zip archive that holds several
+          File to take as the image in a zip or 7z archive that holds several
+
+      --image &lt;ID&gt;
+          Image of the signed catalog (`bonk catalog list`): the disc in an optical drive is compared with its signed size and SHA-256, nothing is downloaded
+
+      --catalog-url &lt;URL&gt;
+          Catalog address (`BONK_CATALOG_URL`); its signature is checked wherever it comes from
+
+      --cache-dir &lt;DIR&gt;
+          Directory of the catalog copy; by default the user's cache directory
 
       --notify
           Show each step and the end in the system's notifications (Linux, Windows)
@@ -1035,7 +1166,7 @@ Options:
 </section>
 <section id="backup">
 <h2>bonk backup</h2>
-<pre><code>Copy a whole disk to an image file, writing nothing to the disk
+<pre><code>Copy a whole disk, or the disc in an optical drive, to an image file, writing nothing to it
 
 Usage: bonk backup [OPTIONS] &lt;TARGET&gt; &lt;FILE&gt;
 
@@ -2161,7 +2292,7 @@ Options:
 <tbody>
 <tr><td><code>E0001</code></td><td>2</td><td>Invalid argument value</td><td>a number, offset or length outside the accepted limits</td><td>Read the command help (`bonk &lt;command&gt; --help`) and correct the value.</td></tr>
 <tr><td><code>E1001</code></td><td>1</td><td>Disk detection failed</td><td>a system source is unreadable (mount points, udev database, disk list)<br>udev database missing (minimal container, system without udev)</td><td>Run `bonk debug sources` to see which read fails, then `bonk diagnose` for a full report. Bonk offers nothing rather than guess.</td></tr>
-<tr><td><code>E1002</code></td><td>1</td><td>Disk detection is not available on this system</td><td>enumeration does not exist on this system in this version</td><td>Use a Linux, Windows or macOS host, or replay a capture with `--fixture`; on Android, run Bonk through termux-usb.</td></tr>
+<tr><td><code>E1002</code></td><td>1</td><td>Disk detection is not available on this system</td><td>enumeration does not exist on this system in this version</td><td>Use a Linux, FreeBSD, Windows or macOS host, or replay a capture with `--fixture`; on Android, run Bonk through termux-usb.</td></tr>
 <tr><td><code>E1003</code></td><td>1</td><td>Disk not found</td><td>the identifier or path matches no detected disk<br>the disk was unplugged, or its identifier changed</td><td>List the identifiers with `bonk list --all` and try again.</td></tr>
 <tr><td><code>E1004</code></td><td>1</td><td>Raw disk read failed</td><td>the path is neither an image nor a disk<br>permission denied, or a system without raw access</td><td>Check the target with `bonk list --all`, accept the system authorization, or copy the start of the disk into an image.</td></tr>
 <tr><td><code>E2001</code></td><td>3</td><td>Target refused by the safety filter</td><td>the disk holds the system, the active ESP, a swap space or a mount outside user paths<br>the disk is a RAID, LVM or ZFS member, or holds a stacked volume<br>the disk is internal or virtual and the matching option is not set</td><td>See the reasons with `bonk debug filter &lt;disk&gt;`. A forbidden disk can never be written; unmount a manual mount or choose another disk.</td></tr>
@@ -2169,8 +2300,9 @@ Options:
 <tr><td><code>E2003</code></td><td>1</td><td>Could not unmount the target partitions</td><td>a program is still using the volume<br>insufficient rights to unmount</td><td>Close the programs using the drive, unmount it by hand, then run again.</td></tr>
 <tr><td><code>E2004</code></td><td>2</td><td>Confirmation required</td><td>a write without `--yes` or `--force`: Bonk never asks a question</td><td>First describe the operation with `--dry-run`, then run again with `--yes` or `--force`.</td></tr>
 <tr><td><code>E2005</code></td><td>2</td><td>Confirmation required for an internal disk</td><td>a write to an internal disk without `--force`: `--yes` is not enough</td><td>Check the target with `bonk info &lt;disk&gt;`: all its data will be lost. Run again with `--force` to confirm.</td></tr>
+<tr><td><code>E2006</code></td><td>3</td><td>The disc cannot be burned</td><td>no disc in the drive<br>a pressed disc, or a kind of disc Bonk does not burn<br>the disc is already written<br>a rewritable disc holds data and `--erase` is not given<br>the drive failed a command while its disc was read, before any write</td><td>Insert a blank disc of a kind the drive records, or add `--erase` for a rewritable disc that holds data, then run again.</td></tr>
 <tr><td><code>E3001</code></td><td>6</td><td>Image unreadable</td><td>file missing, insufficient rights, or not a regular file</td><td>Check the path and the file permissions.</td></tr>
-<tr><td><code>E3002</code></td><td>6</td><td>Image format not supported</td><td>compressed format recognized but not supported (bzip2...)<br>differencing VHD, which holds only the changes to another disk<br>VHDX that was not closed, or that holds only the changes to another disk<br>vmdk disk split over several files or backed by another disk, or the text descriptor of one<br>qcow2 disk that is encrypted, backed by another disk, or keeps its data in another file<br>zip archive that is encrypted, split, packed by another method than deflate, or holds several images<br>Windows install.esd with solid resources over 4 GiB</td><td>Decompress the image with a system tool, or provide it as .img, .iso, .gz, .xz, .zst, .zip, .vhd, .vhdx, .qcow2 or .vmdk; for a zip archive of several files, name the image with --entry. For a Windows install.esd over 4 GiB: Microsoft's ISO of the same Windows.</td></tr>
+<tr><td><code>E3002</code></td><td>6</td><td>Image format not supported</td><td>differencing VHD, which holds only the changes to another disk<br>VHDX that was not closed, or that holds only the changes to another disk<br>vmdk disk split over several files or backed by another disk, or the text descriptor of one<br>qcow2 disk that is encrypted, backed by another disk, or keeps its data in another file<br>zip archive that is encrypted, split, packed by another method than deflate, or holds several images<br>7z archive that is encrypted, or packed by another method than LZMA, LZMA2 or copy<br>Windows install.esd with solid resources over 4 GiB</td><td>Decompress the image with a system tool, or provide it as .img, .iso, .gz, .xz, .zst, .bz2, .zip, .7z, .vhd, .vhdx, .qcow2 or .vmdk; for a zip or 7z archive of several files, name the image with --entry. For a Windows install.esd over 4 GiB: Microsoft's ISO of the same Windows.</td></tr>
 <tr><td><code>E3003</code></td><td>6</td><td>The image is larger than the target</td><td>the decompressed image exceeds the size of the target disk or image</td><td>Choose a larger drive. Nothing is written past the end of the drive.</td></tr>
 <tr><td><code>E3004</code></td><td>6</td><td>Decompression failed</td><td>truncated or corrupt compressed file</td><td>Download the image again and check its hash before retrying.</td></tr>
 <tr><td><code>E3005</code></td><td>6</td><td>The image hash does not match</td><td>corrupt or incomplete download<br>modified image, or a hash from another version</td><td>Download the image again from the publisher's site and take its official hash again. Nothing was written.</td></tr>

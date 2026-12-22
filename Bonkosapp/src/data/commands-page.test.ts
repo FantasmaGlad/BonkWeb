@@ -39,31 +39,13 @@ const valuesOf = (option: string): string[] => {
   return inline ?? [...option.matchAll(/^\s+- (\w+):/gm)].map((match) => match[1] ?? "");
 };
 
-const required = (flag: string): string => flag.replace(/^\[(.*)\]$/, "<$1>");
-
-const describedArgs = (name: string, help: string, printed: readonly string[]): string[] => {
-  const entry = described.get(name);
-  const older = entry?.options.some(({ flag }) => !help.includes(longFlag(flag)));
-  return (entry?.args ?? []).map(({ flag }, index) =>
-    older && required(flag) === printed[index] ? required(flag) : flag,
-  );
-};
-
 it("gives each command the arguments of its usage line, required or not", () => {
   for (const { name, help } of helps) {
     const usage = /^Usage: (.*)$/m.exec(help)?.[1] ?? "";
     const args = usage.slice(name.length).replace(" [OPTIONS]", "").split(" ").filter(Boolean);
     expect(described.has(name), name).toBe(true);
-    expect(describedArgs(name, help, args), name).toEqual(args);
+    expect(described.get(name)?.args?.map(({ flag }) => flag) ?? [], name).toEqual(args);
   }
-});
-
-it("lets an argument be required only by a release older than an option of its command", () => {
-  const { args = [], options = [] } = described.get("bonk verify") ?? {};
-  const help = options.map(({ flag }) => flag).join("\n");
-  const printed = args.map(({ flag }) => required(flag));
-  expect(describedArgs("bonk verify", help, printed)).toEqual(["<TARGET>", "[SOURCE]"]);
-  expect(describedArgs("bonk verify", help.replace("--image", ""), printed)).toEqual(printed);
 });
 
 it("writes each option with the value the release prints, and names every value it takes", () => {
