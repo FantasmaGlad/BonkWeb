@@ -1,7 +1,9 @@
+import { existsSync } from "node:fs";
 import { act, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { LANGUAGES, splitPath } from "../i18n/language";
 import { head, mount, NOT_FOUND, PAGES, visitorTexts } from "../prerender";
-import { open, prepareAppTests, violations } from "../test/app";
+import { DICTIONARIES, open, prepareAppTests, violations } from "../test/app";
 import { browseAs, CATALOG, UBUNTU_FIREFOX } from "../test/fixtures";
 
 prepareAppTests();
@@ -10,7 +12,9 @@ const prerendered = async (path: string): Promise<string> => {
   history.replaceState(null, "", path);
   const container = document.createElement("div");
   document.body.append(container);
-  const root = await act(async () => mount(container, CATALOG));
+  const root = await act(async () =>
+    mount(container, CATALOG, DICTIONARIES[splitPath(path).language]),
+  );
   await act(async () => new Promise((resolve) => setTimeout(resolve, 20)));
   const html = container.innerHTML;
   act(() => root.unmount());
@@ -21,8 +25,8 @@ const prerendered = async (path: string): Promise<string> => {
 describe("prerendered pages", () => {
   it("say nothing of the computer that renders them", async () => {
     browseAs("Mozilla/5.0 (linux) AppleWebKit/537.36 (KHTML, like Gecko) jsdom/31.0.1", "linux");
-    for (const { path } of PAGES) {
-      expect(visitorTexts(await prerendered(path)), path).toEqual([]);
+    for (const { path, language } of PAGES) {
+      expect(visitorTexts(await prerendered(path), DICTIONARIES[language]), path).toEqual([]);
     }
     expect(await prerendered("/")).toContain("Download Bonk");
     browseAs(UBUNTU_FIREFOX, "Linux x86_64");
@@ -40,7 +44,7 @@ describe("prerendered pages", () => {
 describe("unknown address", () => {
   it.each([
     ["/nowhere/", "Page not found", "Back to the home page", "/"],
-    ["/404.html?lang=fr", "Page introuvable", "Retour à l'accueil", "/?lang=fr"],
+    ["/fr/nowhere/", "Page introuvable", "Retour à l'accueil", "/fr/"],
   ])("%s says so in the visitor's language", async (address, title, home, href) => {
     const { container } = open(address);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(title);
@@ -52,9 +56,46 @@ describe("unknown address", () => {
   it("has its own file, kept out of search engines and of the site map", () => {
     expect(NOT_FOUND.path).toBe("/404.html");
     expect(PAGES.map(({ path }) => path)).not.toContain(NOT_FOUND.path);
-    const tags = head(NOT_FOUND.route, null);
+    const tags = head(NOT_FOUND, null, DICTIONARIES.en);
     expect(tags).toContain("<title>Bonk: page not found</title>");
     expect(tags).toContain('<meta name="robots" content="noindex" />');
     expect(tags).not.toContain("canonical");
+  });
+});
+
+describe("languages", () => {
+  const tagsOf = (page: (typeof PAGES)[number]) => head(page, CATALOG, DICTIONARIES[page.language]);
+
+  it("give each page one address, its own canonical, and the same alternates", () => {
+    expect(new Set(PAGES.map(({ path }) => path)).size).toBe(PAGES.length);
+    expect(PAGES.length % LANGUAGES.length).toBe(0);
+    for (const page of PAGES) {
+      const tags = tagsOf(page);
+      const same = splitPath(page.path).path;
+      expect(tags).toContain(`<link rel="canonical" href="https://bonk-os.app${page.path}" />`);
+      const alternates = [...tags.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)];
+      expect(alternates.map(([, tag]) => tag)).toEqual([
+        ...LANGUAGES.map(({ tag }) => tag),
+        "x-default",
+      ]);
+      expect(alternates.map(([, , href]) => href)).toContain(`https://bonk-os.app${page.path}`);
+      expect(alternates.at(-1)?.[2]).toBe(`https://bonk-os.app${same}`);
+    }
+  });
+
+  it("have a preview image and a distinct title and description", () => {
+    for (const { code } of LANGUAGES) {
+      expect(existsSync(`public/share/${code}.png`), code).toBe(true);
+    }
+    for (const name of ["title", "description"]) {
+      const said = PAGES.map(
+        (page) =>
+          (name === "title" ? /<title>([^<]*)/ : /name="description" content="([^"]*)"/).exec(
+            tagsOf(page),
+          )?.[1],
+      );
+      expect(said.every(Boolean)).toBe(true);
+      expect(new Set(said).size, name).toBe(PAGES.length);
+    }
   });
 });

@@ -5,8 +5,20 @@ import { RELEASE_KEY_FINGERPRINT } from "../../data/releaseKey";
 import { TERMUX_DEVICES } from "../../data/termux";
 import { commandSpans } from "../../shared/text/inline";
 import type { Guide, GuideBlock } from "../../types/guide";
+import { guidesAr } from "./ar";
 import { guidesEn } from "./en";
+import { guidesEs } from "./es";
 import { guidesFr } from "./fr";
+import { guidesHi } from "./hi";
+import { guidesZh } from "./zh";
+
+const TRANSLATED = Object.entries({
+  fr: guidesFr,
+  es: guidesEs,
+  zh: guidesZh,
+  hi: guidesHi,
+  ar: guidesAr,
+});
 
 const shape = (guides: readonly Guide[]) =>
   guides.map((guide) => ({
@@ -51,10 +63,13 @@ const entryOf = (line: string) => {
 };
 
 describe("guide", () => {
-  it("has the same sections, blocks and commands in English and French", () => {
-    expect(shape(guidesFr)).toEqual(shape(guidesEn));
-    expect(commandLines(guidesFr)).toEqual(commandLines(guidesEn));
-  });
+  it.each(TRANSLATED)(
+    "has the sections, blocks and commands of the English one (%s)",
+    (_, guides) => {
+      expect(shape(guides)).toEqual(shape(guidesEn));
+      expect(commandLines(guides).toSorted()).toEqual(commandLines(guidesEn).toSorted());
+    },
+  );
 
   it.each(bonkLines)("%s is a published command", (line) => {
     const entry = entryOf(line);
@@ -71,7 +86,7 @@ describe("guide", () => {
 
   it("checks a release against the key that signs it", () => {
     expect(RELEASE_CHECK.fingerprint.replaceAll(" ", "")).toBe(RELEASE_KEY_FINGERPRINT);
-    for (const guides of [guidesEn, guidesFr]) {
+    for (const guides of [guidesEn, ...TRANSLATED.map(([, translated]) => translated)]) {
       expect(JSON.stringify(guides)).toContain(RELEASE_CHECK.fingerprint);
     }
   });
@@ -87,7 +102,7 @@ describe("guide", () => {
       const said = guides
         .flatMap(({ blocks }) => blocks.flatMap(texts))
         .find((text) => text.includes(".qcow2"));
-      expect(formats(said ?? "")).toEqual(formats(source?.text[language] ?? ""));
+      expect(formats(said ?? "")).toEqual(formats(source?.text[language] ?? source?.text.en ?? ""));
       expect(formats(said ?? "").size).toBe(12);
     }
   });

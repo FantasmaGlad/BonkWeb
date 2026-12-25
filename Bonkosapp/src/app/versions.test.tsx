@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { HISTORY, neighbors } from "../data/history";
 import { APP_PLATFORMS, CLI_PLATFORMS } from "../data/platforms";
 import { offeredFiles, RELEASE, resolvePlatforms } from "../data/releases";
+import { localized } from "../i18n/language";
 import { open, prepareAppTests, violations } from "../test/app";
 import type { ReleaseFiles } from "../types/release";
 
@@ -50,18 +51,20 @@ describe("versions", () => {
   it.each([
     ["en", `${offeredFiles(RELEASE)} files to download`],
     ["fr", `${offeredFiles(RELEASE)} fichiers à télécharger`],
-  ])(
+  ] as const)(
     "counts the files a page offers, the same in the list and on the page (%s)",
     (language, said) => {
-      const { container, unmount } = open(`/releases/${RELEASE.version}/?lang=${language}`);
+      const { container, unmount } = open(localized(`/releases/${RELEASE.version}/`, language));
       const offered = [...container.querySelectorAll(`main a[href^="${RELEASE.base}/"]`)].filter(
         (link) => !link.getAttribute("href")?.endsWith("/SHA256SUMS"),
       );
       expect(offered.length).toBe(offeredFiles(RELEASE));
       expect(container.querySelector("main")?.textContent).toContain(said);
       unmount();
-      open(`/releases/?lang=${language}`);
-      const row = document.querySelector(`main a[href^="/releases/${RELEASE.version}/"]`);
+      open(localized("/releases/", language));
+      const row = document.querySelector(
+        `main a[href="${localized(`/releases/${RELEASE.version}/`, language)}"]`,
+      );
       expect(row?.closest("li")?.textContent).toContain(said);
     },
   );
@@ -76,10 +79,10 @@ describe("versions", () => {
     });
     expect(document.title).toBe(`Bonk ${RELEASE.version}: downloads`);
     act(() => {
-      history.pushState(null, "", "/releases/98.0.0/?lang=fr");
+      history.pushState(null, "", "/releases/98.0.0/");
       dispatchEvent(new PopStateEvent("popstate"));
     });
-    expect(document.title).toBe("Bonk : versions");
+    expect(document.title).toBe("Bonk: versions");
   });
 
   it("finds the releases before and after one", () => {

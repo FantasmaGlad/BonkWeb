@@ -1,3 +1,5 @@
+import type { LocalText } from "../i18n/language";
+
 export type CatalogFamily = {
   id: string;
   name: string;
@@ -35,7 +37,7 @@ export type CatalogImage = {
   ram_source?: string;
 };
 
-export type Term = { id: string; en: string; fr: string };
+export type Term = { id: string } & LocalText;
 
 export type Taxonomy = { uses?: Term[]; bases?: Term[] };
 

@@ -1,12 +1,28 @@
-export type Language = "en" | "fr";
+export const LANGUAGES = [
+  { code: "en", tag: "en", locale: "en_US", name: "English", dir: "ltr" },
+  { code: "fr", tag: "fr", locale: "fr_FR", name: "Français", dir: "ltr" },
+  { code: "es", tag: "es", locale: "es_ES", name: "Español", dir: "ltr" },
+  { code: "zh", tag: "zh-Hans", locale: "zh_CN", name: "简体中文", dir: "ltr" },
+  { code: "hi", tag: "hi", locale: "hi_IN", name: "हिन्दी", dir: "ltr" },
+  { code: "ar", tag: "ar", locale: "ar_AR", name: "العربية", dir: "rtl" },
+] as const;
 
-export const isLanguage = (value: string | null): value is Language =>
-  value === "fr" || value === "en";
+export type LanguageEntry = (typeof LANGUAGES)[number];
+export type Language = LanguageEntry["code"];
+export type LocalText = { en: string } & Partial<Record<Language, string>>;
 
-export const languageFrom = (search: string, preferred: readonly string[]): Language => {
-  const asked = new URLSearchParams(search).get("lang");
-  if (isLanguage(asked)) {
-    return asked;
-  }
-  return preferred[0]?.toLowerCase().startsWith("fr") ? "fr" : "en";
+export const entryOf = (code: Language): LanguageEntry =>
+  LANGUAGES.find((entry) => entry.code === code) ?? LANGUAGES[0];
+
+export const localized = (path: string, code: Language): string =>
+  code === "en" ? path : `/${code}${path}`;
+
+export const splitPath = (path: string): { language: Language; path: string } => {
+  const [, first = ""] = path.split("/");
+  const entry = LANGUAGES.find(({ code }) => code !== "en" && code === first);
+  return entry
+    ? { language: entry.code, path: path.slice(first.length + 1) || "/" }
+    : { language: "en", path };
 };
+
+export const said = (text: LocalText, language: Language): string => text[language] ?? text.en;

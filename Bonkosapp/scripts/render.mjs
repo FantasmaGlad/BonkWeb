@@ -10,14 +10,14 @@ async function titled(container, path, limitMs) {
   }
 }
 
-export async function render(entry, path, catalog, limitMs = 10_000) {
+export async function render(entry, path, catalog, text, limitMs = 10_000) {
   document.body.innerHTML = '<div id="root"></div>';
   const container = document.getElementById("root");
-  const root = entry.mount(container, catalog);
+  const root = entry.mount(container, catalog, text);
   try {
     await titled(container, path, limitMs);
     const html = container.innerHTML;
-    const leaked = entry.visitorTexts(html);
+    const leaked = entry.visitorTexts(html, text);
     if (leaked.length > 0) {
       throw new Error(`${path}: text that depends on the visitor: ${leaked.join(", ")}`);
     }

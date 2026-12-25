@@ -1,45 +1,61 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { LANGUAGES, localized } from "../i18n/language";
 import { header, open, prepareAppTests } from "../test/app";
 import { browseAs, UBUNTU_FIREFOX } from "../test/fixtures";
 
 prepareAppTests();
 
 describe("language", () => {
-  it("follows the address, without a language button, and tells the document", () => {
-    open("/?lang=fr");
-    expect(screen.queryByRole("button", { name: /English|Français/ })).toBeNull();
+  it("follows the address and tells the document", () => {
+    open("/fr/");
     expect(header().getByRole("link", { name: "Systèmes" }).getAttribute("href")).toBe(
-      "/images/?lang=fr",
+      "/fr/images/",
     );
     expect(document.documentElement.lang).toBe("fr");
+    expect(document.documentElement.dir).toBe("ltr");
+    cleanup();
+    open("/ar/");
+    expect(document.documentElement.lang).toBe("ar");
+    expect(document.documentElement.dir).toBe("rtl");
   });
 
-  it("follows the browser when the address says nothing, without writing it in links", () => {
+  it("links the same page in each language, by its own name", () => {
+    open("/fr/images/?system=ubuntu");
+    const menu = within(header().getByRole("group"));
+    expect(menu.queryByRole("link", { name: "Français" })).toBeNull();
+    for (const { code, tag, name } of LANGUAGES.filter((entry) => entry.code !== "fr")) {
+      const link = menu.getByRole("link", { name });
+      expect(link.getAttribute("href")).toBe(`${localized("/images/", code)}?system=ubuntu`);
+      expect(link.getAttribute("hreflang")).toBe(tag);
+    }
+  });
+
+  it("stays in English at the root, whatever the browser asks", () => {
     browseAs(UBUNTU_FIREFOX, "Linux x86_64", "fr-FR");
     open("/");
-    expect(header().getByRole("link", { name: "Systèmes" }).getAttribute("href")).toBe("/images/");
+    expect(header().getByRole("link", { name: "Systems" }).getAttribute("href")).toBe("/images/");
   });
 });
 
 describe("navigation", () => {
   it("changes view without reloading the page and keeps the address language", async () => {
-    const { container } = open("/?lang=fr");
+    const { container } = open("/fr/");
     const root = container.firstChild;
     const pages = history.length;
     fireEvent.click(header().getByRole("link", { name: "Systèmes" }));
-    expect(`${location.pathname}${location.search}`).toBe("/images/?lang=fr");
+    expect(`${location.pathname}${location.search}`).toBe("/fr/images/");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Systèmes");
     expect(document.title).toBe("Bonk : systèmes");
     expect(history.length).toBe(pages + 1);
     fireEvent.click(header().getByRole("link", { name: /^Téléchargement/ }));
-    expect(`${location.pathname}${location.search}`).toBe("/install/?lang=fr");
+    expect(`${location.pathname}${location.search}`).toBe("/fr/install/");
     expect(container.firstChild).toBe(root);
   });
 
   it("serves the guide under /docs/, language included, with a table of contents to each section", () => {
-    open("/docs/?lang=fr");
-    expect(`${location.pathname}${location.search}`).toBe("/docs/?lang=fr");
+    open("/fr/docs/");
+    expect(`${location.pathname}${location.search}`).toBe("/fr/docs/");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Guide");
     expect(document.title).toBe("Bonk : guide");
     const contents = within(screen.getByRole("navigation", { name: "Sommaire" }));
@@ -48,7 +64,7 @@ describe("navigation", () => {
       expect(document.getElementById(id)?.tagName).toBe("SECTION");
     }
     expect(screen.getByRole("link", { name: "page de téléchargement" }).getAttribute("href")).toBe(
-      "/install/?lang=fr",
+      "/fr/install/",
     );
     expect(screen.getByRole("link", { name: "référence des commandes" }).getAttribute("href")).toBe(
       "/commands/",

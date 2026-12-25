@@ -5,6 +5,7 @@ import { useLocation } from "../router/Router";
 import { GitHubMark } from "../shared/components/GitHubMark";
 import { GitLabMark } from "../shared/components/GitLabMark";
 import styles from "./Header.module.css";
+import { LanguageMenu } from "./LanguageMenu";
 import { PATHS, type View, viewOf } from "./routes";
 
 export function Header() {
@@ -34,9 +35,14 @@ export function Header() {
           <a className={styles.mark} href={SOURCE} aria-label={text.nav.github}>
             <GitHubMark />
           </a>
-          <a className={styles.mark} href={MIRROR} aria-label={text.nav.gitlab}>
+          <a
+            className={`${styles.mark} ${styles.mirror}`}
+            href={MIRROR}
+            aria-label={text.nav.gitlab}
+          >
             <GitLabMark />
           </a>
+          <LanguageMenu />
         </nav>
       </div>
     </header>

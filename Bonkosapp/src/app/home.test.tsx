@@ -33,7 +33,7 @@ describe("home", () => {
   it("shows the release download count read at build time, in the language of the page", () => {
     for (const [address, label, language] of [
       ["/", "Downloads", "en"],
-      ["/?lang=fr", "Téléchargements", "fr"],
+      ["/fr/", "Téléchargements", "fr"],
     ] as const) {
       open(address);
       const count = new Intl.NumberFormat(language).format(Number(RELEASE.downloads));

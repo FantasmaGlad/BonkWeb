@@ -4,6 +4,7 @@ import { CHANNELS, PACKAGE_MANAGERS, REPOSITORIES } from "../data/packageManager
 import { APPS, CLIS, RELEASE } from "../data/releases";
 import { en } from "../i18n/en";
 import { fr } from "../i18n/fr";
+import { localized } from "../i18n/language";
 import { listLabel } from "../shared/catalog/format";
 import { open, prepareAppTests, violations } from "../test/app";
 import { browseAs, UBUNTU_FIREFOX } from "../test/fixtures";
@@ -59,14 +60,14 @@ describe("download and commands", () => {
     );
     for (const channel of CHANNELS) {
       cleanup();
-      open(`/install/?lang=fr#${channel.anchor}`);
+      open(`/fr/install/#${channel.anchor}`);
       expect(screen.getByRole("tab", { selected: true }).id).toBe(channel.anchor);
       expect(document.querySelectorAll(`[id="${channel.anchor}"]`).length).toBe(1);
     }
   });
 
   it("shows winget as coming, with its review and its logo, and no command", () => {
-    const { container } = open("/install/?lang=fr#winget");
+    const { container } = open("/fr/install/#winget");
     const tab = screen.getByRole("tab", { selected: true });
     expect(tab.textContent).toBe("winget");
     expect(tab.querySelector("img")?.getAttribute("src")).toBe("/logos/winget.png");
@@ -117,7 +118,7 @@ describe("download and commands", () => {
     ["en", en],
     ["fr", fr],
   ] as const)("names the package managers from the data (%s)", (language, text) => {
-    const { container } = open(`/install/?lang=${language}`);
+    const { container } = open(localized("/install/", language));
     const terminal = container.querySelector('a[href="#terminal"]')?.textContent ?? "";
     const names = REPOSITORIES.map(({ name }) => name);
     expect(names).toEqual([
@@ -203,7 +204,7 @@ describe("download and commands", () => {
   });
 
   it("gives the essential flow then the main commands, advanced options apart", () => {
-    const { container } = open("/install/?lang=fr");
+    const { container } = open("/fr/install/");
     const section = container.querySelector("#commands") as HTMLElement;
     const flow = [...section.querySelectorAll("ol pre")].map((pre) => pre.textContent);
     expect(flow).toEqual([
@@ -232,7 +233,7 @@ describe("download and commands", () => {
       return label;
     };
     expect(universal("/install/")).toBe("Universal");
-    expect(universal("/install/?lang=fr")).toBe("Universel");
+    expect(universal("/fr/install/")).toBe("Universel");
   });
 
   it.each([
@@ -246,12 +247,15 @@ describe("download and commands", () => {
       "APT, DNF, Zypper, pacman et pkg remplacent",
       "avec Portage, Homebrew et Scoop, retirez",
     ],
-  ])("says from the data which managers swap bonk and bonk-cli (%s)", (language, swap, remove) => {
-    const { container } = open(`/install/?lang=${language}`);
-    const section = container.querySelector("#cli")?.textContent ?? "";
-    expect(section).toContain(swap);
-    expect(section).toContain(remove);
-  });
+  ] as const)(
+    "says from the data which managers swap bonk and bonk-cli (%s)",
+    (language, swap, remove) => {
+      const { container } = open(localized("/install/", language));
+      const section = container.querySelector("#cli")?.textContent ?? "";
+      expect(section).toContain(swap);
+      expect(section).toContain(remove);
+    },
+  );
 
   it("gives Termux its own logo and keeps the Android logo for Android", () => {
     const { container } = open("/install/");

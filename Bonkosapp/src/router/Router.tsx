@@ -8,14 +8,15 @@ import {
   useRef,
   useState,
 } from "react";
+import { type Language, localized, splitPath } from "../i18n/language";
 import { buildHref, type Params, patchSearch } from "./address";
 
-type Location = { path: string; search: string; hash: string };
+type Location = { language: Language; path: string; search: string; hash: string };
 type NavigateOptions = { replace?: boolean; scroll?: boolean };
 type RouterValue = Location & { navigate: (to: string, options?: NavigateOptions) => void };
 
 const read = (): Location => ({
-  path: location.pathname,
+  ...splitPath(location.pathname),
   search: location.search,
   hash: location.hash,
 });
@@ -63,17 +64,17 @@ export const useLocation = (): Location => useContext(RouterContext);
 export const useNavigate = () => useContext(RouterContext).navigate;
 
 export const useHref = () => {
-  const { search } = useContext(RouterContext);
-  return useCallback((to: string, params?: Params) => buildHref(to, search, params), [search]);
+  const { language } = useContext(RouterContext);
+  return useCallback((to: string, params?: Params) => buildHref(to, language, params), [language]);
 };
 
 export const useSearchParams = () => {
-  const { path, search, navigate } = useContext(RouterContext);
+  const { language, path, search, navigate } = useContext(RouterContext);
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const set = useCallback(
     (patch: Params, options?: NavigateOptions) =>
-      navigate(`${path}${patchSearch(search, patch)}`, options),
-    [path, search, navigate],
+      navigate(`${localized(path, language)}${patchSearch(search, patch)}`, options),
+    [language, path, search, navigate],
   );
   return [params, set] as const;
 };

@@ -1,9 +1,11 @@
 import { expect, it, vi } from "vitest";
+import { splitPath } from "../src/i18n/language.ts";
 import * as entry from "../src/prerender.tsx";
 import { CATALOG } from "../src/test/fixtures.ts";
 import { render } from "./render.mjs";
 
 const PATHS = [...entry.PAGES, entry.NOT_FOUND].map(({ path }) => path);
+const textOf = (path) => entry.loadDictionary(splitPath(path).language);
 
 const visit = (path) => {
   vi.stubGlobal("scrollTo", () => undefined);
@@ -13,7 +15,7 @@ const visit = (path) => {
 
 const rendered = async (path, catalog) => {
   visit(path);
-  const html = await render(entry, path, catalog);
+  const html = await render(entry, path, catalog, await textOf(path));
   return new DOMParser().parseFromString(html, "text/html");
 };
 
@@ -43,7 +45,8 @@ it("refuses a page whose main stays empty", async () => {
     return { unmount: () => undefined };
   };
   visit("/releases/");
-  await expect(render({ ...entry, mount }, "/releases/", null, 30)).rejects.toThrow(
+  const text = await textOf("/releases/");
+  await expect(render({ ...entry, mount }, "/releases/", null, text, 30)).rejects.toThrow(
     "/releases/: main without a title",
   );
 });

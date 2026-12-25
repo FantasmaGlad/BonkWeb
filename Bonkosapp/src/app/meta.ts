@@ -1,9 +1,10 @@
-import { SITE } from "../data/links";
 import { ARCH_LABELS, OS_GROUPS } from "../data/platforms";
 import type { Dictionary } from "../i18n/en";
+import { entryOf, type Language } from "../i18n/language";
 import { figuresOf, summarize } from "../shared/catalog/summary";
 import { processorSummary } from "../shared/machine/processor";
 import type { Catalog } from "../types/catalog";
+import { alternatesFor, previewFor, urlOf } from "./preview";
 import { PATHS, pathOf, type Route } from "./routes";
 
 type IndexedRoute = Exclude<Route, { view: "notFound" }>;
@@ -11,7 +12,7 @@ type IndexedRoute = Exclude<Route, { view: "notFound" }>;
 const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-type Facts = { version: string; source: string };
+type Facts = { version: string; source: string; language: Language };
 type Step = { name: string; path: string };
 
 export const titleOf = (text: Dictionary, route: Route): string => {
@@ -77,12 +78,13 @@ const structured = (
         "@type": "SoftwareApplication",
         name: "Bonk",
         description: summary,
-        url: `${SITE}/`,
+        url: urlOf(PATHS.home, facts.language),
+        inLanguage: entryOf(facts.language).tag,
         applicationCategory: "UtilitiesApplication",
         operatingSystem: OS_GROUPS.map((group) => group.name).join(", "),
         softwareVersion: facts.version,
         license: "https://opensource.org/license/mit",
-        downloadUrl: `${SITE}${PATHS.download}`,
+        downloadUrl: urlOf(PATHS.download, facts.language),
         sameAs: facts.source,
       }
     : {
@@ -93,7 +95,7 @@ const structured = (
             "@type": "ListItem",
             position: index + 1,
             name: step.name,
-            item: `${SITE}${step.path}`,
+            item: urlOf(step.path, facts.language),
           }),
         ),
       };
@@ -108,19 +110,16 @@ export const headFor = (
   if (route.view === "notFound") {
     return `<title>${title}</title>\n    <meta name="robots" content="noindex" />`;
   }
-  const url = `${SITE}${pathOf(route)}`;
-  const summary = description(text, route, catalog);
-  const json = JSON.stringify(structured(text, route, summary, facts)).replace(/</g, "\\u003c");
+  const url = urlOf(pathOf(route), facts.language);
+  const plain = description(text, route, catalog);
+  const summary = escapeHtml(plain);
+  const json = JSON.stringify(structured(text, route, plain, facts)).replace(/</g, "\\u003c");
   return [
     `<title>${title}</title>`,
-    `<meta name="description" content="${escapeHtml(summary)}" />`,
+    `<meta name="description" content="${summary}" />`,
     `<link rel="canonical" href="${url}" />`,
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="Bonk" />`,
-    `<meta property="og:title" content="${title}" />`,
-    `<meta property="og:description" content="${escapeHtml(summary)}" />`,
-    `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${SITE}/logo.png" />`,
+    ...alternatesFor(pathOf(route)),
+    ...previewFor({ title, summary, url, language: facts.language }),
     `<script type="application/ld+json">${json}</script>`,
   ].join("\n    ");
 };

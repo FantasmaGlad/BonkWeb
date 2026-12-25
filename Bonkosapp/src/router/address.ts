@@ -1,8 +1,8 @@
-import { isLanguage } from "../i18n/language";
+import { type Language, localized } from "../i18n/language";
 
 export type Params = Record<string, string | undefined>;
 
-export const buildHref = (to: string, currentSearch: string, params: Params = {}): string => {
+export const buildHref = (to: string, language: Language, params: Params = {}): string => {
   const [base = to, hash] = to.split("#");
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
@@ -10,12 +10,8 @@ export const buildHref = (to: string, currentSearch: string, params: Params = {}
       query.set(key, value);
     }
   }
-  const asked = new URLSearchParams(currentSearch).get("lang");
-  if (isLanguage(asked)) {
-    query.set("lang", asked);
-  }
   const text = query.toString();
-  return `${base}${text ? `?${text}` : ""}${hash ? `#${hash}` : ""}`;
+  return `${localized(base, language)}${text ? `?${text}` : ""}${hash ? `#${hash}` : ""}`;
 };
 
 export const patchSearch = (currentSearch: string, patch: Params): string => {

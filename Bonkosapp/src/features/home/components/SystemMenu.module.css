@@ -32,7 +32,7 @@
 .panel {
   position: absolute;
   top: calc(100% + 0.5rem);
-  left: 0;
+  inset-inline-start: 0;
   z-index: 5;
   width: min(34rem, calc(100vw - 2rem));
   padding: 0.25rem 1rem 0.75rem;
@@ -63,7 +63,7 @@
   background: none;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -89,7 +89,7 @@
 }
 
 .arch {
-  text-align: right;
+  text-align: end;
 }
 
 @media (max-width: 40rem) {

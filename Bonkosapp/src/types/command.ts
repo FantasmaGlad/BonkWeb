@@ -1,10 +1,10 @@
-import type { Language } from "../i18n/language";
+import type { LocalText } from "../i18n/language";
 
-export type CommandRow = { flag: string; text: Record<Language, string> };
+export type CommandRow = { flag: string; text: LocalText };
 
 export type CommandEntry = {
   command: string;
-  text: Record<Language, string>;
+  text: LocalText;
   args: CommandRow[];
   options: CommandRow[];
 };

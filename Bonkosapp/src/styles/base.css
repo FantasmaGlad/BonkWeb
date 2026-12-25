@@ -12,6 +12,7 @@ html {
 }
 
 body {
+  overflow-wrap: break-word;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -116,8 +117,8 @@ optgroup {
 
 .notice {
   margin: 1rem 0;
-  padding-left: 0.875rem;
-  border-left: 2px solid var(--warn);
+  padding-inline-start: 0.875rem;
+  border-inline-start: 2px solid var(--warn);
   color: var(--warn);
   font-size: 0.9375rem;
 }
@@ -135,4 +136,9 @@ optgroup {
   html {
     scroll-behavior: smooth;
   }
+}
+
+[dir="rtl"] :is(pre, code) {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
