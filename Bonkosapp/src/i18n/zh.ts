@@ -8,7 +8,7 @@ export const zh: Dictionary = {
     home: "写入可启动的 U 盘和光盘 | Bonk",
     marketplace: "Linux、BSD 和 Windows 镜像及 SHA-256 哈希值 | Bonk",
     docs: "如何写入并校验可启动的 U 盘 | Bonk",
-    download: "下载 Linux、Windows、macOS、BSD、Android 版 | Bonk",
+    download: "下载 Linux、Windows、macOS、FreeBSD、Android 版 | Bonk",
     releases: "所有版本和发布说明 | Bonk",
     processor: (name) => `面向 ${name} 处理器的下载 | Bonk`,
     release: (version) => `版本 ${version}：文件和哈希值 | Bonk`,

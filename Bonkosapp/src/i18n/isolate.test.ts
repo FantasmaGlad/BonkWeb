@@ -6,6 +6,7 @@ const kept = (term: string) => `\u2066${term}\u2069`;
 it("isolates the terms whose marks move in right-to-left text", () => {
   expect(isolated("ملف .deb أو .dmg")).toBe(`ملف ${kept(".deb")} أو ${kept(".dmg")}`);
   expect(isolated("أرشيف .zip أو .7z يحتوي")).toBe(`أرشيف ${kept(".zip")} أو ${kept(".7z")} يحتوي`);
+  expect(isolated("صورة .qcow2 محوّلة")).toBe(`صورة ${kept(".qcow2")} محوّلة`);
   expect(isolated("عنوان https:// يُرفض")).toBe(`عنوان ${kept("https://")} يُرفض`);
   expect(isolated("على macOS 12+")).toBe(`على ${kept("macOS 12+")}`);
   expect(isolated('افتح "Other image or options..." الآن')).toBe(

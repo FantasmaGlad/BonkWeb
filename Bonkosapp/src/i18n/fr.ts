@@ -8,7 +8,7 @@ export const fr: Dictionary = {
     home: "Écrire des clés USB et des disques amorçables | Bonk",
     marketplace: "Images Linux, BSD et Windows avec leur SHA-256 | Bonk",
     docs: "Écrire et vérifier une clé USB amorçable | Bonk",
-    download: "Télécharger pour Linux, Windows, macOS, BSD, Android | Bonk",
+    download: "Télécharger pour Linux, Windows, macOS, FreeBSD, Android | Bonk",
     releases: "Toutes les versions et leurs notes | Bonk",
     processor: (name) => `Télécharger pour processeurs ${name} | Bonk`,
     release: (version) => `Version ${version} : fichiers et empreintes | Bonk`,

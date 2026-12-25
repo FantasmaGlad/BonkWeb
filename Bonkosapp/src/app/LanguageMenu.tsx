@@ -29,7 +29,12 @@ export function LanguageMenu() {
       <ul>
         {LANGUAGES.filter(({ code }) => code !== current).map(({ code, tag, name }) => (
           <li key={code}>
-            <a href={`${localized(path, code)}${search}${hash}`} lang={tag} hrefLang={tag}>
+            <a
+              href={`${localized(path, code)}${search}${hash}`}
+              lang={tag}
+              hrefLang={tag}
+              onClick={() => setOpen(false)}
+            >
               {name}
             </a>
           </li>

@@ -8,7 +8,7 @@ export const ar: Dictionary = {
     home: "كتابة وحدات USB وأقراص قابلة للإقلاع | Bonk",
     marketplace: "صور Linux وBSD وWindows مع قيم SHA-256 | Bonk",
     docs: "كيفية كتابة وحدة USB قابلة للإقلاع والتحقق منها | Bonk",
-    download: "التنزيل لأنظمة Linux وWindows وmacOS وBSD وAndroid | Bonk",
+    download: "التنزيل لأنظمة Linux وWindows وmacOS وFreeBSD وAndroid | Bonk",
     releases: "كل الإصدارات وملاحظاتها | Bonk",
     processor: (name) => `التنزيل لمعالجات ${name} | Bonk`,
     release: (version) => `الإصدار ${version}: الملفات وقيم التحقق | Bonk`,

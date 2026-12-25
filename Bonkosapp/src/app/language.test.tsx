@@ -79,6 +79,12 @@ describe("language", () => {
     expect(menu.open).toBe(false);
   });
 
+  it("closes when one of its languages is followed", () => {
+    const { menu } = opened("/fr/images/");
+    fireEvent.click(within(menu).getByRole("link", { name: "Español" }));
+    expect(menu.open).toBe(false);
+  });
+
   it("closes on a press outside, not on a press inside", () => {
     const { menu, container } = opened("/fr/");
     fireEvent.pointerDown(within(menu).getByRole("link", { name: "Español" }));

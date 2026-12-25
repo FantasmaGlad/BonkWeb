@@ -8,7 +8,7 @@ export const hi: Dictionary = {
     home: "बूट योग्य USB ड्राइव और डिस्क लिखें | Bonk",
     marketplace: "Linux, BSD और Windows की इमेज, SHA-256 के साथ | Bonk",
     docs: "बूट योग्य USB ड्राइव कैसे लिखें और जाँचें | Bonk",
-    download: "Linux, Windows, macOS, BSD, Android के लिए डाउनलोड | Bonk",
+    download: "Linux, Windows, macOS, FreeBSD, Android के लिए डाउनलोड | Bonk",
     releases: "सभी संस्करण और रिलीज़ नोट | Bonk",
     processor: (name) => `${name} प्रोसेसर के लिए डाउनलोड | Bonk`,
     release: (version) => `संस्करण ${version}: फ़ाइलें और चेकसम | Bonk`,

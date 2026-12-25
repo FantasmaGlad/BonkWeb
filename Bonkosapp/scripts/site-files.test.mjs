@@ -2,20 +2,22 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { LANGUAGES, splitPath } from "../src/i18n/language.ts";
 import * as entry from "../src/prerender.tsx";
+import { CATALOG } from "../src/test/fixtures.ts";
 import { siteFiles } from "./site-files.mjs";
 
-const mount = (container, _catalog, text) => {
-  container.innerHTML = `<main><h1>${text.nav.docs}</h1>${location.pathname}</main>`;
+const mount = (container, catalog, text) => {
+  const images = catalog?.images.length ?? "no";
+  container.innerHTML = `<main><h1>${text.nav.docs}</h1>${location.pathname}</main><aside>${images} images</aside>`;
   return { unmount: () => undefined };
 };
 
-const written = async () => {
+const written = async (catalog = null) => {
   const files = new Map();
   const site = siteFiles(
     { ...entry, mount },
     {
       template: readFileSync("index.html", "utf8"),
-      catalog: null,
+      catalog,
       visit: (path) => history.replaceState(null, "", path),
     },
   );
@@ -52,4 +54,11 @@ it("lists every written page and the commands in the site map, not the page of u
     "/commands/",
   ]);
   expect(listed).toHaveLength(entry.PAGES.length + 1);
+});
+
+it("gives the catalog to the page and to its description", async () => {
+  const files = await written(CATALOG);
+  const page = new DOMParser().parseFromString(files.get("images/index.html"), "text/html");
+  expect(page.querySelector("aside")?.textContent).toBe("9 images");
+  expect(page.querySelector('meta[name="description"]')?.content).toContain("9 images");
 });

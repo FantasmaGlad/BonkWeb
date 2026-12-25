@@ -59,7 +59,9 @@ describe("home", () => {
     fireEvent.click(screen.getByRole("button", { name: "Another system" }));
     expect(screen.getByRole("tab", { selected: true }).textContent).toBe("Linux");
     expect(screen.getAllByRole("button", { pressed: true }).length).toBe(1);
-    fireEvent.click(screen.getByRole("tab", { name: "macOS 12+" }));
+    const mac = screen.getByRole("tab", { name: "macOS 12+" });
+    expect(mac.querySelector("bdi")?.textContent).toBe("macOS 12+");
+    fireEvent.click(mac);
     const [image] = screen.getAllByRole("button", { name: /\.dmg/ });
     if (!image) throw new Error("no macOS disk image offered");
     fireEvent.click(image);
@@ -81,6 +83,17 @@ describe("home", () => {
     expect(screen.getByRole("tab", { name: "Linux" })).toBeTruthy();
     fireEvent.pointerDown(container.querySelector("footer") as HTMLElement);
     expect(screen.queryByRole("tab")).toBeNull();
+  });
+
+  it("gives the focus back to its button when Escape closes the list of systems", () => {
+    browseAs(UBUNTU_FIREFOX, "Linux x86_64");
+    open("/");
+    const button = screen.getByRole("button", { name: "Another system" });
+    fireEvent.click(button);
+    screen.getByRole("tab", { name: "Linux" }).focus();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("tab")).toBeNull();
+    expect(document.activeElement).toBe(button);
   });
 
   it("gives a distribution without a package file the command of its manager", () => {

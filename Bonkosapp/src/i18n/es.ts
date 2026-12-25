@@ -8,7 +8,7 @@ export const es: Dictionary = {
     home: "Escribir unidades USB y discos de arranque | Bonk",
     marketplace: "Imágenes de Linux, BSD y Windows con SHA-256 | Bonk",
     docs: "Cómo escribir y verificar una unidad USB de arranque | Bonk",
-    download: "Descargar para Linux, Windows, macOS, BSD, Android | Bonk",
+    download: "Descargar para Linux, Windows, macOS, FreeBSD, Android | Bonk",
     releases: "Todas las versiones y sus notas | Bonk",
     processor: (name) => `Descargar para procesadores ${name} | Bonk`,
     release: (version) => `Versión ${version}: archivos y hashes | Bonk`,

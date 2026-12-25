@@ -28,6 +28,7 @@ export function SystemMenu({ os: selectedOs, ...list }: ListProps & { os: Os | u
   const text = useText();
   const panel = useId();
   const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [os, setOs] = useState<Os | null>(null);
   const shown = os ?? selectedOs ?? "linux";
@@ -36,11 +37,12 @@ export function SystemMenu({ os: selectedOs, ...list }: ListProps & { os: Os | u
     setOpen(false);
   };
 
-  useDismiss(open, root, setOpen);
+  useDismiss(open, root, setOpen, button);
 
   return (
     <div ref={root} className={styles.menu}>
       <button
+        ref={button}
         type="button"
         className={styles.trigger}
         aria-expanded={open}
