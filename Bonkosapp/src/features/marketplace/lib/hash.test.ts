@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CATALOG } from "../../../test/fixtures";
-import { answerTo, hashOfFragment, imageOfHash, readHash } from "./hash";
+import { answerTo, hashOfFragment, imageOfHash, readHash, withoutLastBreaks } from "./hash";
 
 const HASH = "1f2e3d4c5b6a79880123456789abcdef".repeat(2);
 const OTHER = "0".repeat(63).concat("a");
@@ -25,9 +25,15 @@ describe("reading a pasted hash", () => {
     ["on a SHA256SUMS line, escaped name", `\\${HASH}  back\\\\slash.iso`],
     ["on a BSD line", `SHA256 (${FILE}) = ${HASH}`],
     ["on a BSD line, name with parentheses", `SHA256 (disc (1).iso) = ${HASH}`],
-    ["before a name that holds another hash", `${HASH}  ${OTHER}.iso`],
     ["before a name in hexadecimal", `${HASH}  deadbeef`],
-    ["after a name that holds another hash", `SHA256 (${OTHER}) = ${HASH}`],
+    ["before a name with a date", `${HASH}  CentOS-Stream-10-20261215.0-x86_64.iso`],
+    ["in the output of OpenSSL", `SHA2-256(${FILE})= ${HASH}`],
+    ["between quotes", `"${HASH}"`],
+    ["in JSON", `{"${FILE}": "${HASH}"}`],
+    ["after an equals sign", `sha256=${HASH}`],
+    ["after a prefix with a dash", `SHA-256:${HASH}`],
+    ["at the end of a sentence", `The hash is ${HASH}.`],
+    ["in the output of certutil, in pairs", `SHA256 hash of ${FILE}:\n${pairs}\r\nCertUtil: done.`],
     ["in the output of certutil", `SHA256 hash of ${FILE}:\n${HASH}\nCertUtil: done.`],
     [
       "in the output of Get-FileHash",
@@ -52,6 +58,28 @@ describe("reading a pasted hash", () => {
     ["a character out of range", `${HASH.slice(1)}g`],
     ["two hashes, one per line", `${HASH}  a.iso\n${OTHER}  b.iso`],
     ["two hashes on one line", `${HASH} ${OTHER}`],
+    ["a mismatch on one line", `got ${OTHER}, expected ${HASH}`],
+    ["a mismatch on two lines", `got: ${OTHER},\nexpected: ${HASH}`],
+    ["a hash cut short before another", `${OTHER.slice(1)}  ${HASH}`],
+    ["a hash with a wrong character before another", `${OTHER.slice(1)}g  ${HASH}`],
+    ["a short beginning of a hash before another", `deadbeef  ${HASH}`],
+    ["a hash cut with dots before another", `got 1f2e3d4c5b... expected ${HASH}`],
+    ["a hash cut with an ellipsis before another", `got 1f2e3d4c5b… expected ${HASH}`],
+    ["the end of a hash before another", `got ...89abcdef expected ${HASH}`],
+    ["a hash in pairs before another", `got ${pairs} expected ${HASH}`],
+    ["a hash with colons before another", `got ${pairs.replaceAll(" ", ":")} expected ${HASH}`],
+    [
+      "a hash in groups of eight before another",
+      `got ${(OTHER.match(/.{8}/g) ?? []).join(" ")} expected ${HASH}`,
+    ],
+    ["two hashes in CSV", `${OTHER},a\n${HASH} ,b`],
+    ["two hashes in JSON", `{"a.iso": "${OTHER}", "b": ${HASH} }`],
+    ["two hashes between bars", `${OTHER}| ${HASH}`],
+    ["a name that holds another hash", `${HASH}  ${OTHER}.iso`],
+    ["a BSD line whose name is another hash", `SHA256 (${OTHER}) = ${HASH}`],
+    ["a hash and a SHA-224", `${HASH} ${"ab".repeat(28)}`],
+    ["a hash and a SHA-384", `${HASH} ${"ab".repeat(48)}`],
+    ["a hash and a SHA-512", `${HASH} ${"ab".repeat(64)}`],
     ["two lines joined into one", `${HASH}  a.iso ${OTHER}  b.iso`],
     ["two BSD lines joined into one", `SHA256 (a) = ${OTHER} SHA256 (b) = ${HASH}`],
     ["a SHA-256 and a SHA-1", `${HASH} ${SHA1}`],
@@ -62,11 +90,29 @@ describe("reading a pasted hash", () => {
     ["a file name", `${HASH}.iso`],
     ["a SHA-512 BSD line", `SHA512 (${FILE}) = ${HASH}${HASH}`],
     ["a BSD line of another algorithm", `BLAKE2s256 (${FILE}) = ${HASH}`],
+    ["another algorithm on the second line", `${FILE}\nSHA3-256(${FILE})= ${HASH}`],
+    ["a truncated SHA-512", `SHA512/256 (${FILE}) = ${HASH}`],
+    ["a Windows path", `C:\\iso\\${HASH}`],
     ["another prefix", `sha512:${HASH}`],
     ["a SHA-512 in the output of certutil", `SHA512 hash of ${FILE}:\n${HASH}${HASH}\nDone.`],
     ["a text too long to be a line", `${HASH}  ${"a".repeat(5000)}`],
   ])("refuses %s", (_, typed) => {
     expect(readHash(typed)).toEqual({ kind: "invalid" });
+  });
+
+  it("reads up to 2048 characters", () => {
+    const line = (length: number) => `${HASH}  `.padEnd(length, "a-");
+    expect(readHash(line(2048)).kind).toBe("hash");
+    expect(readHash(line(2049)).kind).toBe("invalid");
+  });
+
+  it("drops the line breaks that end a text, at once on a long one", () => {
+    expect(withoutLastBreaks(`${HASH}\r\n\n`)).toBe(HASH);
+    expect(withoutLastBreaks("a\nb")).toBe("a\nb");
+    const long = `${"\n".repeat(200_000)}x`;
+    const start = performance.now();
+    expect(withoutLastBreaks(long)).toBe(long);
+    expect(performance.now() - start).toBeLessThan(500);
   });
 
   it("reads a fragment only when it is a bare hash", () => {
@@ -82,6 +128,13 @@ describe("looking a hash up", () => {
 
   it.each(listed.map((image) => [image.id, image] as const))("finds %s", (_, image) => {
     expect(imageOfHash(CATALOG.images, image.sha256 ?? "")).toBe(image);
+  });
+
+  it("finds a hash the catalog writes in capitals", () => {
+    const [first] = listed;
+    if (!first?.sha256) throw new Error("no image with a hash");
+    const capitals = { ...first, sha256: first.sha256.toUpperCase() };
+    expect(imageOfHash([capitals], first.sha256)).toBe(capitals);
   });
 
   it("never gives an image without a hash", () => {

@@ -2,7 +2,7 @@ import { act, createEvent, fireEvent, screen, waitFor, within } from "@testing-l
 import { describe, expect, it, vi } from "vitest";
 import { LANGUAGES, type Language, localized } from "../i18n/language";
 import { DICTIONARIES, header, open, prepareAppTests, violations } from "../test/app";
-import { CATALOG, hashOf } from "../test/fixtures";
+import { CATALOG, hashOf, serveCatalog } from "../test/fixtures";
 
 prepareAppTests();
 
@@ -48,6 +48,7 @@ describe("looking up a hash", () => {
     type(`${KNOWN.toUpperCase()} *ubuntu.iso\n`);
     expect(answer().textContent).toContain(en.known);
     expect(answer().querySelector("bdi")?.textContent).toBe("Ubuntu 26.04.1 · desktop · aarch64");
+    expect(answer().querySelector("code")?.textContent).toBe("u26arm");
     expect(within(answer()).getByRole("link", { name: en.official }).getAttribute("href")).toBe(
       "https://ubuntu.example/u26arm.iso",
     );
@@ -76,6 +77,27 @@ describe("looking up a hash", () => {
     type(`${KNOWN}  a.iso\n${UNKNOWN}  b.iso`);
     expect(field().value).toBe(`${KNOWN}  a.iso\n${UNKNOWN}  b.iso`);
     expect(answer().textContent).toBe(en.invalid);
+  });
+
+  it("names no image when the text compares two hashes", async () => {
+    const { answer } = await opened("/images/");
+    const typed = `got: ${UNKNOWN},\nexpected: ${KNOWN}`;
+    type(typed);
+    expect(answer().textContent).toBe(en.invalid);
+    expect(field().value).toBe(typed);
+    expect(address()).toBe("/images/");
+  });
+
+  it("gives the publisher's page when an image has no direct link", async () => {
+    const [first, ...rest] = CATALOG.images;
+    if (!first) throw new Error("no image");
+    const { url: _, ...image } = { ...first, official_page: "https://official.example/" };
+    serveCatalog({ ...CATALOG, images: [image, ...rest] });
+    const { answer } = await opened("/images/");
+    type(image.sha256 ?? "");
+    expect(within(answer()).getByRole("link", { name: en.official }).getAttribute("href")).toBe(
+      "https://official.example/",
+    );
   });
 
   it("leaves out the edition an image does not have", async () => {
@@ -174,6 +196,25 @@ describe("a hash in the address", () => {
     expect(scroll).not.toHaveBeenCalled();
   });
 
+  it("keeps the language of the page", async () => {
+    open("/fr/images/?category=office");
+    await ready();
+    fireEvent.change(field(texts("fr")), { target: { value: KNOWN } });
+    expect(address()).toBe(`/fr/images/?category=office#${KNOWN}`);
+  });
+
+  it("stays in the field when the visitor skips to the content", async () => {
+    const { answer } = await opened(`/images/#${KNOWN}`);
+    act(() => history.pushState(null, "", "/images/#main"));
+    act(() => void dispatchEvent(new PopStateEvent("popstate")));
+    expect(field().value).toBe(KNOWN);
+    expect(answer().textContent).toContain(en.known);
+    type("not a hash");
+    expect(address()).toBe("/images/#main");
+    type(KNOWN);
+    expect(address()).toBe(`/images/#${KNOWN}`);
+  });
+
   it("leaves another fragment alone", async () => {
     await opened("/images/#main");
     expect(field().value).toBe("");
@@ -215,6 +256,20 @@ describe("on a system page", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Tails");
   });
 
+  it("comes with the catalog, so that nothing typed is lost", async () => {
+    const { container } = open(`/images/?system=ubuntu#${KNOWN}`);
+    expect(screen.queryByRole("textbox", { name: en.label })).toBeNull();
+    await screen.findByRole("article");
+    expect(region(container).textContent).toContain(en.known);
+  });
+
+  it("is there when the catalog cannot be read", async () => {
+    vi.stubGlobal("fetch", () => Promise.reject(new Error("offline")));
+    const { container } = open(`/images/?system=ubuntu#${KNOWN}`);
+    await screen.findByRole("alert");
+    expect(region(container).textContent).toBe(en.failed);
+  });
+
   it("empties the field when another image of the system is chosen", async () => {
     open(`/images/?system=ubuntu#${KNOWN}`);
     const page = await screen.findByRole("article");
@@ -226,15 +281,32 @@ describe("on a system page", () => {
 });
 
 const GUARANTEES: Record<Language, RegExp> = {
-  en: /\b(safe|secure|authentic|genuine|trust\w*|legitimate|clean|verified|guarantee\w*)\b/i,
-  fr: /sûre?\b|\bsaine?\b|authenti|fiable|sécuris|garanti|vérifiée?\b|légitime/i,
-  es: /segur|auténtic|fiable|genuin|garanti|verificad|legítim/i,
-  zh: /安全|可信|可靠|正版|保证|真实|无毒|放心|已验证/,
-  hi: /सुरक्षित|प्रामाणिक|विश्वसनीय|असली|भरोसे|गारंटी|सत्यापित/,
-  ar: /آمن|أمان|سليم|أصلي|موثوق|موثق|مضمون|ضمان/,
+  en: /\b(safe|secure|authentic|genuine|trust\w*|legitimate|clean|verified|intact|valid|guarantee\w*)\b/i,
+  fr: /sûre?\b|\bsaine?\b|authenti|fiable|sécuris|garanti|vérifiée?\b|légitime|intacte?\b|valide/i,
+  es: /segur|auténtic|fiable|genuin|garanti|verificad|legítim|intact|válid/i,
+  zh: /安全|可信|可靠|正版|保证|真实|无毒|放心|验证|完好|有效/,
+  hi: /सुरक्षित|प्रामाणिक|विश्वसनीय|असली|भरोसे|गारंटी|सत्यापित|सही|वैध/,
+  ar: /آمن|أمان|سليم|أصلي|موثوق|موثق|مضمون|ضمان|صالح|صحيح/,
+};
+
+const ABSENCE: Record<Language, RegExp> = {
+  en: /unknown|not in/i,
+  fr: /inconnue?\b|n'est pas dans/i,
+  es: /desconocid|no está/i,
+  zh: /未知|不在/,
+  hi: /अज्ञात|में नहीं है/,
+  ar: /غير موجود|غير معروف/,
 };
 
 describe("texts of the lookup", () => {
+  it.each(LANGUAGES)("call a hash absent only when it is looked up ($code)", ({ code }) => {
+    const { unknown, reading, failed, invalid } = texts(code);
+    expect(unknown).toMatch(ABSENCE[code]);
+    for (const said of [reading, failed, invalid]) {
+      expect(said).not.toMatch(ABSENCE[code]);
+    }
+  });
+
   it.each(LANGUAGES)("answer in the language of the page ($code)", async ({ code }) => {
     const text = texts(code);
     const { container } = open(`${localized("/images/", code)}#${KNOWN}`);

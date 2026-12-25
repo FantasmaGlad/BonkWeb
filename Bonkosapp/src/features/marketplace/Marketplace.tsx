@@ -42,7 +42,7 @@ export function Marketplace() {
         <h1>{market.title}</h1>
         <p className="lead">{market.intro}</p>
       </header>
-      <HashLookup />
+      {store.openId && !catalog && !failed ? null : <HashLookup />}
       {failed ? (
         <p role="alert" className="notice">
           {text.common.catalogFailed}

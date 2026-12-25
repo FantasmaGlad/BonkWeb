@@ -79,7 +79,8 @@ function Known({ image }: { image: CatalogImage }) {
         {text.known}{" "}
         <strong>
           <bdi dir="ltr">{name}</bdi>
-        </strong>
+        </strong>{" "}
+        <code dir="ltr">{image.id}</code>
       </p>
       <p className={styles.links}>
         <Link

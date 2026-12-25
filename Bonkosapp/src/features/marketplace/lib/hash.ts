@@ -8,22 +8,39 @@ export type HashAnswer =
 
 const LONGEST = 2048;
 const INVISIBLE = /\p{Cf}/gu;
-const MARK = /^(?:\\|sha256:)/;
-const OTHER_ALGORITHM = /^(?!sha256\b)[\w/-]+\s*\(.*\)\s*=/m;
-const HEXADECIMAL = /^[0-9a-f]+$/;
-const SHA256_LENGTH = 64;
-const DIGEST_LENGTHS = new Set([32, 40, 56, SHA256_LENGTH, 96, 128]);
+const SHA256 = /^[0-9a-f]{64}$/;
+const LONG_WORD = /[0-9a-z]{32,}/g;
+const OTHER_DIGEST_LENGTHS = new Set([32, 40, 56]);
+const OTHER_ALGORITHM =
+  /(?:blake|gost|keccak|md5|ripemd|rmd|sha-?1|sha3|sha-?512|skein|sm3|streebog)[\w/-]*\s*(?:\([^\n]*\)\s*=|[:=])/;
+const CUT_SHORT = /[0-9a-f]{4,}(?:\.{3}|…)|(?:\.{3}|…)[0-9a-f]{4,}/;
+const IN_GROUPS = /(?:[0-9a-f]{2}[ :-]){8}|(?:[0-9a-f]{4,16}[ :]){4}/;
+const FIRST_WORD = /^[0-9a-f]{8,}(?![0-9a-z])/;
+const IN_A_NAME = /(?:[/._%-]|\S\\)[0-9a-f]{64}|[0-9a-f]{64}(?:[/\\_%-]|\.\w)/;
 
-const isSha256 = (word: string) => HEXADECIMAL.test(word) && word.length === SHA256_LENGTH;
+const joined = (text: string): string => {
+  const groups = text.trim().split(/\s+/);
+  const whole = groups.join("");
+  const digest = groups.some(({ length }) => OTHER_DIGEST_LENGTHS.has(length));
+  return !digest && SHA256.test(whole) ? whole : text;
+};
 
-const hashIn = (text: string): string | undefined => {
-  if (OTHER_ALGORITHM.test(text)) {
-    return undefined;
+const hashIn = (typed: string): string | undefined => {
+  const text = joined(typed).split("\n").map(joined).join("\n");
+  const [hash = "", ...others] = new Set(text.match(LONG_WORD));
+  const [first = hash] = FIRST_WORD.exec(text) ?? [];
+  const partial = CUT_SHORT.test(text) || IN_GROUPS.test(text);
+  const single = others.length === 0 && first === hash && !partial;
+  const named = OTHER_ALGORITHM.test(text) || IN_A_NAME.test(text);
+  return single && !named && SHA256.test(hash) ? hash : undefined;
+};
+
+export const withoutLastBreaks = (typed: string): string => {
+  let end = typed.length;
+  while (typed[end - 1] === "\n" || typed[end - 1] === "\r") {
+    end -= 1;
   }
-  const words = text.split(/\s+/).map((word) => word.replace(MARK, ""));
-  const digests = words.filter((word) => HEXADECIMAL.test(word) && DIGEST_LENGTHS.has(word.length));
-  const [hash = words.join(""), ...others] = new Set(digests);
-  return others.length === 0 && isSha256(hash) ? hash : undefined;
+  return typed.slice(0, end);
 };
 
 export const readHash = (typed: string): HashReading => {
