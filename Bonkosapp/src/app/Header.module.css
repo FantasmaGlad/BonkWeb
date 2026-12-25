@@ -62,7 +62,8 @@
     font-size: 0.875rem;
   }
 
-  .more {
+  .more,
+  .nav .mirror {
     display: none;
   }
 
@@ -73,5 +74,25 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 24rem) {
+  .nav .mark {
+    display: none;
+  }
+}
+
+@media (max-width: 21rem) {
+  .bar {
+    gap: 0.5rem;
+  }
+
+  .nav {
+    gap: 0.5rem;
+  }
+
+  .nav a {
+    font-size: 0.75rem;
   }
 }

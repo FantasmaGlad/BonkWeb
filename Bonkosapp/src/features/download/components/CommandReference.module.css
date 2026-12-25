@@ -1,10 +1,10 @@
 .flow {
   margin: 1rem 0 0;
-  padding-left: 1.5rem;
+  padding-inline-start: 1.5rem;
 }
 
 .flow li {
-  padding-left: 0.25rem;
+  padding-inline-start: 0.25rem;
 }
 
 .flow li::marker {

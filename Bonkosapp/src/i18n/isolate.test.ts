@@ -1,0 +1,31 @@
+import { expect, it } from "vitest";
+import { isolated } from "./isolate";
+
+const kept = (term: string) => `\u2066${term}\u2069`;
+
+it("isolates the terms whose marks move in right-to-left text", () => {
+  expect(isolated("ملف .deb أو .dmg")).toBe(`ملف ${kept(".deb")} أو ${kept(".dmg")}`);
+  expect(isolated("عنوان https:// يُرفض")).toBe(`عنوان ${kept("https://")} يُرفض`);
+  expect(isolated("على macOS 12+")).toBe(`على ${kept("macOS 12+")}`);
+  expect(isolated('افتح "Other image or options..." الآن')).toBe(
+    `افتح ${kept('"Other image or options..."')} الآن`,
+  );
+});
+
+it("leaves code, links and paths as they are", () => {
+  for (const text of [
+    "`bonk write x.iso`",
+    "[security](https://security.bonk-os.app)",
+    "[الدليل](/docs/#burn)",
+    "`~/.bashrc`",
+  ]) {
+    expect(isolated(text)).toBe(text);
+  }
+});
+
+it("reaches texts in lists, records and functions", () => {
+  const text = isolated({ a: ["ملف .deb"], b: (count: number) => `${count} ملف .deb`, c: 1 });
+  expect(text.a[0]).toContain(kept(".deb"));
+  expect(text.b(3)).toBe(`3 ملف ${kept(".deb")}`);
+  expect(text.c).toBe(1);
+});

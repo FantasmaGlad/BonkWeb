@@ -27,7 +27,9 @@ export function SmartDownload() {
           <a className={buttonClass("primary", true)} href={suggestion.build.url}>
             <Logo src={localLogo(group.logo)} size={28} />
             {text.home.downloadFor(group.name)}
-            <small>{suggestion.build.format}</small>
+            <small>
+              <bdi>{suggestion.build.format}</bdi>
+            </small>
           </a>
         ) : (
           <Link className={buttonClass("primary", true)} to={`${PATHS.download}#apps`}>

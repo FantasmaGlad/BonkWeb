@@ -68,7 +68,7 @@ it("writes each option with the value the release prints, and names every value 
 it("explains each value of an option once", () => {
   const texts = COMMANDS.commands.flatMap(({ command, options }) =>
     options.flatMap(({ flag, text }) =>
-      [text.en, text.fr].map((said) => ({ command, flag, said })),
+      [text.en, text.fr ?? ""].map((said) => ({ command, flag, said })),
     ),
   );
   for (const { command, flag, said } of texts) {

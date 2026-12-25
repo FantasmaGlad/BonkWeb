@@ -6,6 +6,7 @@ import {
   REFERENCE_COMMANDS,
 } from "../../../data/commands";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
+import { said } from "../../../i18n/language";
 import { CommandBlock } from "../../../shared/components/CommandBlock";
 import { InlineText } from "../../../shared/components/InlineText";
 import type { CommandEntry } from "../../../types/command";
@@ -22,7 +23,7 @@ function Entry({ entry }: { entry: CommandEntry }) {
       <summary>
         <code>{[entry.command, ...entry.args.map((row) => row.flag)].join(" ")}</code>
         <span>
-          <InlineText text={entry.text[language]} />
+          <InlineText text={said(entry.text, language)} />
         </span>
       </summary>
       <div className={styles.body}>
@@ -60,7 +61,7 @@ export function CommandReference() {
         {ESSENTIAL_FLOW.map(({ command, line }) => (
           <li key={line}>
             <p>
-              <InlineText text={commandNamed(command)?.text[language] ?? ""} />
+              <InlineText text={said(commandNamed(command)?.text ?? { en: "" }, language)} />
             </p>
             <CommandBlock value={line} />
           </li>

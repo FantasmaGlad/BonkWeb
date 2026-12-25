@@ -1,22 +1,27 @@
 import { createContext, type ReactNode, useContext, useEffect } from "react";
-import { type Dictionary, en } from "./en";
-import { fr } from "./fr";
-import type { Language } from "./language";
-import { useUrlLang } from "./useUrlLang";
+import { useLocation } from "../router/Router";
+import type { Dictionary } from "./en";
+import { entryOf, type Language } from "./language";
 
-const DICTIONARIES: Record<Language, Dictionary> = { en, fr };
+const TextContext = createContext<Dictionary | null>(null);
 
-const LanguageContext = createContext<Language>("en");
-
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const language = useUrlLang();
+export function I18nProvider({ text, children }: { text: Dictionary; children: ReactNode }) {
+  const { tag, dir } = entryOf(useLanguage());
 
   useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
+    document.documentElement.lang = tag;
+    document.documentElement.dir = dir;
+  }, [tag, dir]);
 
-  return <LanguageContext.Provider value={language}>{children}</LanguageContext.Provider>;
+  return <TextContext.Provider value={text}>{children}</TextContext.Provider>;
 }
 
-export const useLanguage = (): Language => useContext(LanguageContext);
-export const useText = (): Dictionary => DICTIONARIES[useContext(LanguageContext)];
+export const useLanguage = (): Language => useLocation().language;
+
+export const useText = (): Dictionary => {
+  const text = useContext(TextContext);
+  if (!text) {
+    throw new Error("no dictionary around this component");
+  }
+  return text;
+};

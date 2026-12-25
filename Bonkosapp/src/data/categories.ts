@@ -1,4 +1,5 @@
 import type { Language } from "../i18n/language";
+import { TERMS } from "../i18n/terms";
 import type { Catalog, Taxonomy, Term } from "../types/catalog";
 
 const terms = (list: readonly [string, string, string][]): Term[] =>
@@ -42,8 +43,10 @@ export const taxonomyOf = (catalog: Catalog | null): Required<Taxonomy> => ({
   bases: catalog?.taxonomy?.bases?.length ? catalog.taxonomy.bases : FALLBACK_TAXONOMY.bases,
 });
 
-export const termLabel = (list: readonly Term[], id: string, language: Language): string =>
-  list.find((term) => term.id === id)?.[language] ?? id;
+export const termLabel = (list: readonly Term[], id: string, language: Language): string => {
+  const term = list.find((candidate) => candidate.id === id);
+  return term?.[language] ?? TERMS[language]?.[id] ?? term?.en ?? id;
+};
 
 export const RAM_CHOICES_MB: readonly number[] = [512, 1024, 2048, 4096, 8192, 16384];
 export const MEDIA_CHOICES = ["usb", "sd", "optical"] as const;

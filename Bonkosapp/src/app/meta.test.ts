@@ -4,7 +4,11 @@ import { fr } from "../i18n/fr";
 import { CATALOG } from "../test/fixtures";
 import { headFor } from "./meta";
 
-const FACTS = { version: "0.1.0", source: "https://github.com/FantasmaGlad/Bonk" };
+const FACTS = {
+  version: "0.1.0",
+  source: "https://github.com/FantasmaGlad/Bonk",
+  language: "en",
+} as const;
 const structured = (head: string) =>
   JSON.parse(head.match(/<script type="application\/ld\+json">(.*)<\/script>/)?.[1] ?? "{}");
 

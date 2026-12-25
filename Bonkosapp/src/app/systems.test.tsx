@@ -54,7 +54,7 @@ describe("systems", () => {
   });
 
   it("shows the version, memory and drive on the card, as text", async () => {
-    open("/images/?lang=fr");
+    open("/fr/images/");
     const card = await screen.findByRole("link", { name: /^Ubuntu/ });
     expect(card.textContent).toContain("26.04.1 · LTS");
     expect(card.textContent).toContain("aarch64 · x86_64 · 6 Go de RAM · clé de 2 Go");
@@ -120,7 +120,7 @@ describe("systems", () => {
   });
 
   it("flags an image that does not boot from a drive and gives the command that burns it", async () => {
-    open("/images/?system=fedora&lang=fr");
+    open("/fr/images/?system=fedora");
     const page = await screen.findByRole("article");
     expect(page.textContent).toContain("Disque optique ou machine virtuelle seulement");
     expect(page.textContent).not.toContain("bonk disk write");

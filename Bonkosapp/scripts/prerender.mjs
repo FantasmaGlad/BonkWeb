@@ -2,6 +2,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { JSDOM } from "jsdom";
 import { CATALOG_FILE, CATALOG_SIGNATURE, SITE } from "../src/data/links.ts";
 import { catalogResponder, readFiles } from "./catalog-files.mjs";
+import { fill, sitemap } from "./page.mjs";
 import { render } from "./render.mjs";
 
 const DIST = new URL("../dist/", import.meta.url);
@@ -63,43 +64,23 @@ function browser() {
   return dom;
 }
 
-function fill(template, html, head) {
-  const page = template
-    .replace(/<title>.*?<\/title>\s*/s, "")
-    .replace(/<meta\s+name="description"[^>]*>\s*/s, "")
-    .replace("</head>", `  ${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
-  if (!page.includes(html)) {
-    throw new Error("no root element in the template");
-  }
-  return page;
-}
-
-function sitemap(paths) {
-  const day = new Date().toISOString().slice(0, 10);
-  const urls = paths.map(
-    (path) => `  <url>\n    <loc>${SITE}${path}</loc>\n    <lastmod>${day}</lastmod>\n  </url>`,
-  );
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
-}
-
 const dom = browser();
 const entry = await import(ENTRY.href);
 const catalog = await verifiedCatalog(entry.loadCatalog);
 const template = await readFile(new URL("index.html", DIST), "utf8");
-for (const { route, path } of [...entry.PAGES, entry.NOT_FOUND]) {
+for (const page of [...entry.PAGES, entry.NOT_FOUND]) {
+  const { path, language } = page;
+  const text = await entry.loadDictionary(language);
   const file = new URL(path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1), DIST);
   await mkdir(new URL(".", file), { recursive: true });
   dom.reconfigure({ url: `${SITE}${path}` });
-  const html = await render(entry, path, catalog);
-  await writeFile(file, fill(template, html, entry.head(route, catalog)));
+  const html = await render(entry, path, catalog, text);
+  await writeFile(
+    file,
+    fill(template, html, entry.head(page, catalog, text), entry.entryOf(language)),
+  );
   console.log(`${path}: ${html.length} characters`);
 }
-await writeFile(
-  new URL("sitemap.xml", DIST),
-  sitemap([...entry.PAGES.map((page) => page.path), "/commands/"]),
-);
-const commandPage = await readFile(new URL("commands/index.html", DIST), "utf8");
-await writeFile(new URL("llms.txt", DIST), entry.llms(catalog, commandPage));
+await writeFile(new URL("sitemap.xml", DIST), sitemap([...entry.PAGES, { path: "/commands/" }]));
 await rm(new URL("../dist-ssr/", import.meta.url), { recursive: true, force: true });
 dom.window.close();
