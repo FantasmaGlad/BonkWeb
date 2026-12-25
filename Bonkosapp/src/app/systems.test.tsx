@@ -4,7 +4,7 @@ import { DEEP_LINK } from "../data/platforms";
 import { RELEASE } from "../data/releases";
 import { bonkLink } from "../features/marketplace/hooks/useBonkLink";
 import { open, prepareAppTests, violations } from "../test/app";
-import { CATALOG, image, serveCatalog } from "../test/fixtures";
+import { CATALOG, hashOf, image, serveCatalog } from "../test/fixtures";
 import type { CatalogImage } from "../types/catalog";
 
 prepareAppTests();
@@ -95,7 +95,7 @@ describe("systems", () => {
     });
     expect(location.search).toBe("?system=ubuntu&image=u26arm");
     expect(read()).toContain("--image u26arm --yes");
-    expect(read()).toContain("u26arm".padEnd(64, "0"));
+    expect(read()).toContain(hashOf("u26arm"));
 
     fireEvent.click(within(page).getByRole("button", { name: /^Kubuntu/ }));
     expect(read()).toContain("--image k26 --yes");
