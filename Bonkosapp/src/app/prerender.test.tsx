@@ -24,11 +24,14 @@ const prerendered = async (path: string): Promise<string> => {
 };
 
 describe("prerendered pages", () => {
-  it("say nothing of the computer that renders them", async () => {
+  it.each(PAGES)("$path says nothing of the computer that renders it", async (page) => {
     browseAs("Mozilla/5.0 (linux) AppleWebKit/537.36 (KHTML, like Gecko) jsdom/31.0.1", "linux");
-    for (const { path, language } of PAGES) {
-      expect(visitorTexts(await prerendered(path), DICTIONARIES[language]), path).toEqual([]);
-    }
+    const html = await prerendered(page.path);
+    expect(visitorTexts(html, DICTIONARIES[page.language])).toEqual([]);
+  });
+
+  it("are the same on any computer", async () => {
+    browseAs("Mozilla/5.0 (linux) AppleWebKit/537.36 (KHTML, like Gecko) jsdom/31.0.1", "linux");
     expect(await prerendered("/")).toContain("Download Bonk");
     browseAs(UBUNTU_FIREFOX, "Linux x86_64");
     expect(await prerendered("/")).not.toContain("Download for Linux");

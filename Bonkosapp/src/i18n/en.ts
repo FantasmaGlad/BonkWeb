@@ -96,6 +96,19 @@ export const en = {
       "Official links and SHA-256 hashes, read every day from each publisher. Nothing is hosted here.",
     search: "Search",
     searchPlaceholder: "Ubuntu, Fedora, Windows…",
+    hash: {
+      label: "Find an image by its SHA-256",
+      help: "Paste the hash, or its line from SHA256SUMS.",
+      known: "In the Bonk catalog, this hash belongs to:",
+      official: "Publisher's official link",
+      view: "See this image",
+      unknown:
+        "This hash is not in the Bonk catalog. That says nothing about the file: it may be another version, an incomplete download or a modified file. Compare the hash with the one the publisher gives.",
+      invalid:
+        "This is not a SHA-256. Enter a single hash of 64 characters: digits and letters from a to f.",
+      reading: "The catalog is being read.",
+      failed: "The catalog cannot be read, so this hash was not looked up.",
+    },
     categoriesLabel: "Categories",
     allCategories: "All",
     liveNote: "Live: starts from the drive to try the system, then installs it if you wish.",

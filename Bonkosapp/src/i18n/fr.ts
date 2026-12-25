@@ -99,6 +99,19 @@ export const fr: Dictionary = {
       "Liens officiels et empreintes SHA-256, relus chaque jour chez chaque éditeur. Rien n'est hébergé ici.",
     search: "Rechercher",
     searchPlaceholder: "Ubuntu, Fedora, Windows…",
+    hash: {
+      label: "Trouver une image par son SHA-256",
+      help: "Collez l'empreinte, ou sa ligne de SHA256SUMS.",
+      known: "Dans le catalogue de Bonk, cette empreinte est celle de :",
+      official: "Lien officiel de l'éditeur",
+      view: "Voir cette image",
+      unknown:
+        "Cette empreinte n'est pas dans le catalogue de Bonk. Cela ne dit rien du fichier : ce peut être une autre version, un téléchargement incomplet ou un fichier modifié. Comparez l'empreinte à celle que donne l'éditeur.",
+      invalid:
+        "Ce n'est pas un SHA-256. Entrez une seule empreinte de 64 caractères : chiffres et lettres de a à f.",
+      reading: "Le catalogue est en cours de lecture.",
+      failed: "Le catalogue ne peut pas être lu : cette empreinte n'a pas été cherchée.",
+    },
     categoriesLabel: "Catégories",
     allCategories: "Tous",
     liveNote:

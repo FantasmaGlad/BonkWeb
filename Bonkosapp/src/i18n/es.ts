@@ -100,6 +100,19 @@ export const es: Dictionary = {
       "Enlaces oficiales y hashes SHA-256, revisados cada día en cada editor. Aquí no se aloja nada.",
     search: "Buscar",
     searchPlaceholder: "Ubuntu, Fedora, Windows…",
+    hash: {
+      label: "Buscar una imagen por su SHA-256",
+      help: "Pegue el hash, o su línea de SHA256SUMS.",
+      known: "En el catálogo de Bonk, este hash corresponde a:",
+      official: "Enlace oficial del editor",
+      view: "Ver esta imagen",
+      unknown:
+        "Este hash no está en el catálogo de Bonk. Eso no dice nada del archivo: puede ser otra versión, una descarga incompleta o un archivo modificado. Compare el hash con el que indica el editor.",
+      invalid:
+        "Esto no es un SHA-256. Introduzca un solo hash de 64 caracteres: cifras y letras de la a a la f.",
+      reading: "Se está leyendo el catálogo.",
+      failed: "El catálogo no se puede leer: no se ha buscado este hash.",
+    },
     categoriesLabel: "Categorías",
     allCategories: "Todas",
     liveNote:

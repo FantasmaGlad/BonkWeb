@@ -2,6 +2,12 @@ import { vi } from "vitest";
 import type { Catalog, CatalogImage } from "../types/catalog";
 import { signWithTestKey } from "./signing";
 
+export const hashOf = (id: string): string =>
+  [...id]
+    .map((letter) => letter.charCodeAt(0).toString(16))
+    .join("")
+    .padEnd(64, "0");
+
 export const image = (
   id: string,
   family: string,
@@ -17,7 +23,7 @@ export const image = (
   arch: "x86_64",
   homepage: `https://${family}.example/`,
   url: `https://${family}.example/${id}.iso`,
-  sha256: id.padEnd(64, "0"),
+  sha256: hashOf(id),
   size_bytes: 2e9,
   ...extra,
 });

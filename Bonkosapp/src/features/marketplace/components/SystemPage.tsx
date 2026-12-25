@@ -11,6 +11,7 @@ import type { SystemSummary } from "../../../types/system";
 import { type ImageSelection, useImageSelection } from "../hooks/useImageSelection";
 import { editionKey } from "../lib/selection";
 import { firstVariant, variantsOf } from "../lib/variants";
+import { HashLookup } from "./HashLookup";
 import { ImageActions } from "./ImageActions";
 import styles from "./SystemPage.module.css";
 import { VariantList } from "./VariantList";
@@ -53,6 +54,7 @@ export function SystemPage({
         ]}
       />
       <SystemHead system={system} />
+      <HashLookup />
       {selection ? <SystemColumns system={system} selection={selection} /> : null}
     </article>
   );

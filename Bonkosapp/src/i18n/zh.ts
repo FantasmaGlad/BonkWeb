@@ -94,6 +94,18 @@ export const zh: Dictionary = {
     intro: "官方链接和 SHA-256 哈希值，每天从各发布方核对。此处不托管任何内容。",
     search: "搜索",
     searchPlaceholder: "Ubuntu、Fedora、Windows…",
+    hash: {
+      label: "按 SHA-256 查找镜像",
+      help: "粘贴哈希值，或 SHA256SUMS 中对应的一行。",
+      known: "在 Bonk 目录中，此哈希值对应：",
+      official: "发布方的官方链接",
+      view: "查看此镜像",
+      unknown:
+        "此哈希值不在 Bonk 目录中。这并不说明文件本身的情况：可能是其他版本、下载不完整或文件被修改过。请与发布方给出的哈希值比对。",
+      invalid: "这不是 SHA-256。请输入一个 64 个字符的哈希值，只含数字和字母 a 到 f。",
+      reading: "正在读取目录。",
+      failed: "无法读取目录，因此未查找此哈希值。",
+    },
     categoriesLabel: "类别",
     allCategories: "全部",
     liveNote: "Live：从 U 盘启动以试用系统，之后如您愿意可再安装。",

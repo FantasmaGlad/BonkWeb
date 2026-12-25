@@ -8,6 +8,7 @@ import { useCatalog } from "../../shared/hooks/useCatalog";
 import { useOsDetection } from "../../shared/hooks/useOsDetection";
 import type { Catalog } from "../../types/catalog";
 import { CategoryRail } from "./components/CategoryRail";
+import { HashLookup } from "./components/HashLookup";
 import { SpecFilters } from "./components/SpecFilters";
 import { SystemCard } from "./components/SystemCard";
 import { SystemPage } from "./components/SystemPage";
@@ -41,6 +42,7 @@ export function Marketplace() {
         <h1>{market.title}</h1>
         <p className="lead">{market.intro}</p>
       </header>
+      {store.openId && !catalog && !failed ? null : <HashLookup />}
       {failed ? (
         <p role="alert" className="notice">
           {text.common.catalogFailed}
