@@ -31,7 +31,9 @@ export function BuildLinks({
         {platform.logos.map((logo) => (
           <Logo key={logo} src={localLogo(logo)} size={28} />
         ))}
-        <strong>{name}</strong>
+        <strong>
+          <bdi>{name}</bdi>
+        </strong>
       </span>
       <span className={styles.format}>
         <bdi>{formats.join(", ")}</bdi>

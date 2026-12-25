@@ -3,14 +3,14 @@ import { systemsEn } from "./systems/en";
 
 export const en = {
   titles: {
-    home: "Bonk: write bootable USB drives and discs",
-    marketplace: "Bonk: systems",
-    docs: "Bonk: guide",
-    download: "Bonk: download and commands",
-    releases: "Bonk: versions",
-    processor: (name: string) => `Bonk for ${name} processors: download`,
-    release: (version: string) => `Bonk ${version}: downloads`,
-    notFound: "Bonk: page not found",
+    home: "Write bootable USB drives and discs | Bonk",
+    marketplace: "Linux, BSD and Windows images with SHA-256 | Bonk",
+    docs: "How to write and verify a bootable USB drive | Bonk",
+    download: "Download for Linux, Windows, macOS, BSD, Android | Bonk",
+    releases: "All versions and release notes | Bonk",
+    processor: (name: string) => `Download for ${name} processors | Bonk`,
+    release: (version: string) => `Version ${version}: files and checksums | Bonk`,
+    notFound: "Page not found | Bonk",
   },
   descriptions: {
     home: "Bonk writes Linux, BSD and Windows images to USB drives, and burns them to CD, DVD and BD on Linux and Android, from each publisher's own files checked by SHA-256. MIT license; Linux, FreeBSD, Windows, macOS and Android.",

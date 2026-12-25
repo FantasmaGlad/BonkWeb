@@ -5,14 +5,14 @@ import { systemsAr } from "./systems/ar";
 
 export const ar: Dictionary = {
   titles: {
-    home: "Bonk: كتابة وحدات USB وأقراص قابلة للإقلاع",
-    marketplace: "Bonk: الأنظمة",
-    docs: "Bonk: الدليل",
-    download: "Bonk: التنزيل والأوامر",
-    releases: "Bonk: الإصدارات",
-    processor: (name) => `Bonk لمعالجات ${name}: التنزيل`,
-    release: (version) => `Bonk ${version}: التنزيلات`,
-    notFound: "Bonk: الصفحة غير موجودة",
+    home: "كتابة وحدات USB وأقراص قابلة للإقلاع | Bonk",
+    marketplace: "صور Linux وBSD وWindows مع قيم SHA-256 | Bonk",
+    docs: "كيفية كتابة وحدة USB قابلة للإقلاع والتحقق منها | Bonk",
+    download: "التنزيل لأنظمة Linux وWindows وmacOS وBSD وAndroid | Bonk",
+    releases: "كل الإصدارات وملاحظاتها | Bonk",
+    processor: (name) => `التنزيل لمعالجات ${name} | Bonk`,
+    release: (version) => `الإصدار ${version}: الملفات وقيم التحقق | Bonk`,
+    notFound: "الصفحة غير موجودة | Bonk",
   },
   descriptions: {
     home: "يكتب Bonk صور Linux وBSD وWindows على وحدات USB، ويحرقها على أقراص CD وDVD وBD في Linux وAndroid، من ملفات كل ناشر، ويتحقق منها بـ SHA-256. رخصة MIT؛ Linux وFreeBSD وWindows وmacOS وAndroid.",

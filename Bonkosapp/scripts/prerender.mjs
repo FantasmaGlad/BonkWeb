@@ -2,8 +2,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { JSDOM } from "jsdom";
 import { CATALOG_FILE, CATALOG_SIGNATURE, SITE } from "../src/data/links.ts";
 import { catalogResponder, readFiles } from "./catalog-files.mjs";
-import { fill, sitemap } from "./page.mjs";
-import { render } from "./render.mjs";
+import { siteFiles } from "./site-files.mjs";
 
 const DIST = new URL("../dist/", import.meta.url);
 const ENTRY = new URL("../dist-ssr/prerender.js", import.meta.url);
@@ -68,19 +67,12 @@ const dom = browser();
 const entry = await import(ENTRY.href);
 const catalog = await verifiedCatalog(entry.loadCatalog);
 const template = await readFile(new URL("index.html", DIST), "utf8");
-for (const page of [...entry.PAGES, entry.NOT_FOUND]) {
-  const { path, language } = page;
-  const text = await entry.loadDictionary(language);
-  const file = new URL(path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1), DIST);
-  await mkdir(new URL(".", file), { recursive: true });
-  dom.reconfigure({ url: `${SITE}${path}` });
-  const html = await render(entry, path, catalog, text);
-  await writeFile(
-    file,
-    fill(template, html, entry.head(page, catalog, text), entry.entryOf(language)),
-  );
-  console.log(`${path}: ${html.length} characters`);
+const visit = (path) => dom.reconfigure({ url: `${SITE}${path}` });
+for await (const { file, content } of siteFiles(entry, { template, catalog, visit })) {
+  const target = new URL(file, DIST);
+  await mkdir(new URL(".", target), { recursive: true });
+  await writeFile(target, content);
+  console.log(`${file}: ${content.length} characters`);
 }
-await writeFile(new URL("sitemap.xml", DIST), sitemap([...entry.PAGES, { path: "/commands/" }]));
 await rm(new URL("../dist-ssr/", import.meta.url), { recursive: true, force: true });
 dom.window.close();

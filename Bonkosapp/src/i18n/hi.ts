@@ -5,14 +5,14 @@ import { systemsHi } from "./systems/hi";
 
 export const hi: Dictionary = {
   titles: {
-    home: "Bonk: बूट योग्य USB ड्राइव और डिस्क लिखें",
-    marketplace: "Bonk: सिस्टम",
-    docs: "Bonk: गाइड",
-    download: "Bonk: डाउनलोड और कमांड",
-    releases: "Bonk: संस्करण",
-    processor: (name) => `${name} प्रोसेसर के लिए Bonk: डाउनलोड`,
-    release: (version) => `Bonk ${version}: डाउनलोड`,
-    notFound: "Bonk: पेज नहीं मिला",
+    home: "बूट योग्य USB ड्राइव और डिस्क लिखें | Bonk",
+    marketplace: "Linux, BSD और Windows की इमेज, SHA-256 के साथ | Bonk",
+    docs: "बूट योग्य USB ड्राइव कैसे लिखें और जाँचें | Bonk",
+    download: "Linux, Windows, macOS, BSD, Android के लिए डाउनलोड | Bonk",
+    releases: "सभी संस्करण और रिलीज़ नोट | Bonk",
+    processor: (name) => `${name} प्रोसेसर के लिए डाउनलोड | Bonk`,
+    release: (version) => `संस्करण ${version}: फ़ाइलें और चेकसम | Bonk`,
+    notFound: "पेज नहीं मिला | Bonk",
   },
   descriptions: {
     home: "Bonk Linux, BSD और Windows की इमेज USB ड्राइव पर लिखता है, और Linux तथा Android पर उन्हें CD, DVD और BD पर बर्न करता है। ये फ़ाइलें हर प्रकाशक की अपनी होती हैं और SHA-256 से जाँची जाती हैं। MIT लाइसेंस; Linux, FreeBSD, Windows, macOS और Android।",

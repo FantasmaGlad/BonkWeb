@@ -13,10 +13,12 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.5rem;
+  min-width: 0;
   color: var(--muted);
 }
 
 .filters select {
+  min-width: 0;
   padding: 0.125rem 0;
   border: 0;
   border-bottom: 1px solid var(--line);

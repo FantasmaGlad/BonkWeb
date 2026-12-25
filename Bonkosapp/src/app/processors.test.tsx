@@ -20,7 +20,7 @@ describe("processor pages", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
       `Bonk for ${name} processors`,
     );
-    expect(document.title).toBe(`Bonk for ${name} processors: download`);
+    expect(document.title).toBe(`Download for ${name} processors | Bonk`);
     const own = [...forProcessor(APPS, processor.arch), ...forProcessor(CLIS, processor.arch)]
       .flatMap((platform) => platform.builds)
       .map((build) => build.url);

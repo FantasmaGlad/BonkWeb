@@ -1,0 +1,16 @@
+import { fill, sitemap } from "./page.mjs";
+import { render } from "./render.mjs";
+
+const fileOf = (path) => (path.endsWith("/") ? `${path}index.html` : path).slice(1);
+
+export async function* siteFiles(entry, { template, catalog, visit }) {
+  for (const page of [...entry.PAGES, entry.NOT_FOUND]) {
+    const { path, language } = page;
+    const text = await entry.loadDictionary(language);
+    visit(path);
+    const html = await render(entry, path, catalog, text);
+    const head = entry.head(page, catalog, text);
+    yield { file: fileOf(path), content: fill(template, html, head, entry.entryOf(language)) };
+  }
+  yield { file: "sitemap.xml", content: sitemap([...entry.PAGES, { path: "/commands/" }]) };
+}

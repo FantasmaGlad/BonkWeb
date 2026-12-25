@@ -62,7 +62,7 @@ describe("head of prerendered pages", () => {
       FACTS,
     );
     expect(processor).toContain(
-      "<title>Bonk for 32-bit x86 (i686, i386) processors: download</title>",
+      "<title>Download for 32-bit x86 (i686, i386) processors | Bonk</title>",
     );
     expect(processor).toContain('<link rel="canonical" href="https://bonk-os.app/install/x86/" />');
     expect(processor).toContain("Needs a processor with SSE2.");
@@ -70,7 +70,7 @@ describe("head of prerendered pages", () => {
       structured(processor).itemListElement.map((step: { name: string }) => step.name),
     ).toEqual(["Bonk", "Download and commands", "x86"]);
     const release = headFor(en, { view: "release", version: "0.1.8" }, null, FACTS);
-    expect(release).toContain("<title>Bonk 0.1.8: downloads</title>");
+    expect(release).toContain("<title>Version 0.1.8: files and checksums | Bonk</title>");
     expect(structured(release).itemListElement[2].item).toBe("https://bonk-os.app/releases/0.1.8/");
   });
 
@@ -82,6 +82,8 @@ describe("head of prerendered pages", () => {
       FACTS,
     );
     expect(head).toContain("<title>a &quot;b&quot; &lt;c&gt;</title>");
-    expect(headFor(en, { view: "marketplace" }, null, FACTS)).toContain('content="Bonk: systems"');
+    expect(headFor(en, { view: "marketplace" }, null, FACTS)).toContain(
+      `<meta name="description" content="${en.market.intro}" />`,
+    );
   });
 });

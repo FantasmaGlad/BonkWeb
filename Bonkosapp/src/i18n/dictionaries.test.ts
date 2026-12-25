@@ -23,13 +23,8 @@ const fixedParts = (text: string): string[] =>
     .map(([part]) => part)
     .toSorted();
 
-const LABELS = [
-  "Write and erase this disk",
-  "Other image or options...",
-  "Burn this disc",
-  "Write anyway",
-  "Whole list",
-];
+const quoted = (text: string): string[] =>
+  [...text.replaceAll(/`[^`]*`/g, "").matchAll(/"[^"]+"/g)].map(([part]) => part).toSorted();
 
 const translated = LANGUAGES.filter(({ code }) => code !== "en").map(
   ({ code }) => [code, DICTIONARIES[code]] as [Language, Dictionary],
@@ -67,9 +62,7 @@ describe("dictionaries", () => {
     (_, text) => {
       const said = new Map(leaves(text).map((leaf) => [leaf.path, leaf.text]));
       for (const { path, text: source } of english) {
-        for (const label of LABELS.filter((name) => source.includes(`"${name}"`))) {
-          expect(said.get(path), path).toContain(`"${label}"`);
-        }
+        expect(quoted(said.get(path) ?? ""), path).toEqual(quoted(source));
       }
     },
   );

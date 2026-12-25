@@ -73,6 +73,16 @@ describe("home", () => {
     expect(screen.getByRole("link", { name: /Download for macOS/ })).toBeTruthy();
   });
 
+  it("closes the list of systems on a press outside, not on a press inside", () => {
+    browseAs(UBUNTU_FIREFOX, "Linux x86_64");
+    const { container } = open("/");
+    fireEvent.click(screen.getByRole("button", { name: "Another system" }));
+    fireEvent.pointerDown(screen.getByRole("tab", { name: "Linux" }));
+    expect(screen.getByRole("tab", { name: "Linux" })).toBeTruthy();
+    fireEvent.pointerDown(container.querySelector("footer") as HTMLElement);
+    expect(screen.queryByRole("tab")).toBeNull();
+  });
+
   it("gives a distribution without a package file the command of its manager", () => {
     browseAs(UBUNTU_FIREFOX, "Linux x86_64");
     const { container, unmount } = open("/");

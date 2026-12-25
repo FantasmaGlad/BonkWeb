@@ -5,14 +5,14 @@ import { systemsFr } from "./systems/fr";
 
 export const fr: Dictionary = {
   titles: {
-    home: "Bonk : écrire des clés USB et des disques amorçables",
-    marketplace: "Bonk : systèmes",
-    docs: "Bonk : guide",
-    download: "Bonk : téléchargement et commandes",
-    releases: "Bonk : versions",
-    processor: (name) => `Bonk pour processeurs ${name} : téléchargement`,
-    release: (version) => `Bonk ${version} : téléchargements`,
-    notFound: "Bonk : page introuvable",
+    home: "Écrire des clés USB et des disques amorçables | Bonk",
+    marketplace: "Images Linux, BSD et Windows avec leur SHA-256 | Bonk",
+    docs: "Écrire et vérifier une clé USB amorçable | Bonk",
+    download: "Télécharger pour Linux, Windows, macOS, BSD, Android | Bonk",
+    releases: "Toutes les versions et leurs notes | Bonk",
+    processor: (name) => `Télécharger pour processeurs ${name} | Bonk`,
+    release: (version) => `Version ${version} : fichiers et empreintes | Bonk`,
+    notFound: "Page introuvable | Bonk",
   },
   descriptions: {
     home: "Bonk écrit les images Linux, BSD et Windows sur clé USB, et les grave sur CD, DVD et BD sous Linux et Android, depuis les fichiers de chaque éditeur contrôlés par SHA-256. Licence MIT ; Linux, FreeBSD, Windows, macOS et Android.",

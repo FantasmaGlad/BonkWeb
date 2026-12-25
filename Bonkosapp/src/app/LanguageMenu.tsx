@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useLanguage } from "../i18n/I18nProvider";
 import { entryOf, LANGUAGES, localized } from "../i18n/language";
 import { useLocation } from "../router/Router";
@@ -9,8 +9,12 @@ export function LanguageMenu() {
   const { code: current, name: shown, label } = entryOf(useLanguage());
   const { path, search, hash } = useLocation();
   const root = useRef<HTMLDetailsElement>(null);
-  const [open, setOpen] = useState(false);
-  useDismiss(open, root, setOpen);
+  const button = useRef<HTMLElement>(null);
+  const page = `${path}${search}`;
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === page;
+  const setOpen = useCallback((next: boolean) => setOpenOn(next ? page : null), [page]);
+  useDismiss(open, root, setOpen, button);
   return (
     <details
       ref={root}
@@ -18,7 +22,7 @@ export function LanguageMenu() {
       open={open}
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary aria-label={`${label}: ${shown} (${current.toUpperCase()})`}>
+      <summary ref={button} aria-label={`${label}: ${shown} (${current.toUpperCase()})`}>
         <span className={styles.name}>{shown}</span>
         <span className={styles.code}>{current.toUpperCase()}</span>
       </summary>

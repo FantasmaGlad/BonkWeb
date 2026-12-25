@@ -1,5 +1,5 @@
 const LATIN =
-  /(?<![\w/.`])(?:https?:\/\/(?=[\s،؛])|\.[a-z][a-z0-9]{1,5}(?![\w/])|[A-Za-z]+ \d+\+|"[A-Za-z][^"]*")/g;
+  /(?<![\w/.`])(?:https?:\/\/(?=[\s،؛])|\.(?=\d*[a-z])[a-z0-9]{2,6}(?![\w/])|[A-Za-z]+ \d+\+|"[A-Za-z][^"]*")/g;
 
 const isolateText = (text: string): string =>
   text
