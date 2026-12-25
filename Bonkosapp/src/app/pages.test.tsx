@@ -1,4 +1,4 @@
-import { cleanup, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { APPS } from "../data/releases";
 import { en } from "../i18n/en";
@@ -33,14 +33,14 @@ const PROOF =
   /\btested\b|virtual machines only|emulation only|\bemulated\b|\bessayée?s?\b|\bémulée?s?\b/i;
 
 describe("pages of a release with every file", () => {
-  it("state no proof limit", async () => {
+  it("offer FreeBSD", () => {
     expect(APPS.some(({ os }) => os === "freebsd")).toBe(true);
-    for (const { path } of PAGES) {
-      const { container } = open(path);
-      await new Promise((resolve) => setTimeout(resolve));
-      expect(container.innerHTML, path).not.toMatch(PROOF);
-      cleanup();
-    }
+  });
+
+  it.each(PAGES)("$path states no proof limit", async ({ path }) => {
+    const { container } = open(path);
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(container.innerHTML).not.toMatch(PROOF);
   });
 
   it.each([
