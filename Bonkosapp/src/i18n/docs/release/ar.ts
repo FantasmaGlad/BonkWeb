@@ -9,7 +9,7 @@ export const releaseAr: Guide = {
   blocks: [
     {
       kind: "text",
-      text: `تتحقق مديرو الحزم وسكربتات التثبيت مما تنزّله. لملف نُزّل يدويًا، خذ \`SHA256SUMS\` و\`SHA256SUMS.asc\` و\`bonk-release-key.asc\` من [الإصدار](${RELEASES}) نفسه. في Linux، داخل مجلد الملفات:`,
+      text: `يتحقق مديرو الحزم وسكربتات التثبيت مما تنزّله. لملف نُزّل يدويًا، خذ \`SHA256SUMS\` و\`SHA256SUMS.asc\` و\`bonk-release-key.asc\` من [الإصدار](${RELEASES}) نفسه. في Linux، داخل مجلد الملفات:`,
     },
     { kind: "command", value: RELEASE_CHECK.signature },
     {

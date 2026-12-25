@@ -39,7 +39,7 @@ export const systemsZh: Record<string, string> = {
   batocera: "复古游戏系统，启动后直接进入模拟器菜单。",
   recalbox: "复古游戏系统，适用于家用主机、掌机、电脑和街机游戏。",
   chimeraos: "游戏系统，启动后直接进入 Steam Big Picture，并在后台自动更新。",
-  chimera: "独立系统，使用 musl、FreeBSD 内核用户空间和 dinit 服务管理器。",
+  chimera: "独立系统，使用 musl、FreeBSD 核心用户空间和 dinit 服务管理器。",
   aerynos: "独立的 Linux 发行版，拥有自己的软件包工具，并支持可回滚的原子更新。",
   porteus: "基于 Slackware 的小型模块化 live 系统。",
   minios: "基于 Debian 的便携式 live 系统，可将更改保存在 U 盘上。",

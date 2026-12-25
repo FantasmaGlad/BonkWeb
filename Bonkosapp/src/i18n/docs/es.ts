@@ -227,7 +227,7 @@ export const guidesEs: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "Un proxy o Tor que no responde detiene la conexión: Bonk nunca la rodea.",
+        text: "Un proxy o Tor que no responde detiene la conexión: Bonk nunca los esquiva.",
       },
     ],
   },

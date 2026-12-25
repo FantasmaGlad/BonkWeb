@@ -19,7 +19,9 @@ export function AppDownloads({
         const listed = platforms.filter((platform) => platform.os === group.os);
         return listed.length ? (
           <section key={group.os} className={styles.group} aria-labelledby={`os-${group.os}`}>
-            <h3 id={`os-${group.os}`}>{group.name}</h3>
+            <h3 id={`os-${group.os}`}>
+              <bdi>{group.name}</bdi>
+            </h3>
             {text.install.osNote[group.os] ? (
               <p className={styles.status}>{text.install.osNote[group.os]}</p>
             ) : null}

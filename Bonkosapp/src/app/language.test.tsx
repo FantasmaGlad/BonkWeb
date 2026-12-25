@@ -31,6 +31,18 @@ describe("language", () => {
     }
   });
 
+  it("names itself, keeps the anchor and closes with Escape", () => {
+    open("/fr/install/#apt");
+    const menu = header().getByRole("group") as HTMLDetailsElement;
+    const button = menu.querySelector("summary");
+    expect(button?.getAttribute("aria-label")).toBe("Langue: Français (FR)");
+    expect(menu.querySelector('a[hreflang="es"]')?.getAttribute("href")).toBe("/es/install/#apt");
+    menu.open = true;
+    fireEvent(menu, new Event("toggle"));
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(menu.open).toBe(false);
+  });
+
   it("stays in English at the root, whatever the browser asks", () => {
     browseAs(UBUNTU_FIREFOX, "Linux x86_64", "fr-FR");
     open("/");

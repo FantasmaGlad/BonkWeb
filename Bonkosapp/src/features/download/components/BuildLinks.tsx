@@ -33,7 +33,9 @@ export function BuildLinks({
         ))}
         <strong>{name}</strong>
       </span>
-      <span className={styles.format}>{formats.join(", ")}</span>
+      <span className={styles.format}>
+        <bdi>{formats.join(", ")}</bdi>
+      </span>
       <span className={styles.builds}>
         {platform.builds.map((build) => (
           <span key={build.name}>
@@ -41,9 +43,11 @@ export function BuildLinks({
               {archLabel(text, build.arch)}
             </a>{" "}
             <small>
-              {[sizeLabel(build.size, language), buildSystem(platform.os, build)]
-                .filter(Boolean)
-                .join(", ")}
+              <bdi>
+                {[sizeLabel(build.size, language), buildSystem(platform.os, build)]
+                  .filter(Boolean)
+                  .join(", ")}
+              </bdi>
             </small>
           </span>
         ))}

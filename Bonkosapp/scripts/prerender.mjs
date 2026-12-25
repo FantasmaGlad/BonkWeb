@@ -2,6 +2,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { JSDOM } from "jsdom";
 import { CATALOG_FILE, CATALOG_SIGNATURE, SITE } from "../src/data/links.ts";
 import { catalogResponder, readFiles } from "./catalog-files.mjs";
+import { fill, sitemap } from "./page.mjs";
 import { render } from "./render.mjs";
 
 const DIST = new URL("../dist/", import.meta.url);
@@ -61,27 +62,6 @@ function browser() {
   }
   globalThis.IS_REACT_ACT_ENVIRONMENT = false;
   return dom;
-}
-
-function fill(template, html, head, { tag, dir }) {
-  const page = template
-    .replace('<html lang="en">', `<html lang="${tag}" dir="${dir}">`)
-    .replace(/<title>.*?<\/title>\s*/s, "")
-    .replace(/<meta\s+name="description"[^>]*>\s*/s, "")
-    .replace("</head>", `  ${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
-  if (!page.includes(html)) {
-    throw new Error("no root element in the template");
-  }
-  return page;
-}
-
-function sitemap(pages) {
-  const urls = pages.map(({ path, modified }) => {
-    const date = modified ? `<lastmod>${modified}</lastmod>` : "";
-    return `  <url><loc>${SITE}${path}</loc>${date}</url>`;
-  });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
 const dom = browser();

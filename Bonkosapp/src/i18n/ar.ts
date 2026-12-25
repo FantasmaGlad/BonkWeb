@@ -72,7 +72,7 @@ export const ar: Dictionary = {
   },
   home: {
     title: "اكتب نظامًا قابلًا للإقلاع على وحدة USB.",
-    lead: "يعمل Bonk على Linux وWindows وmacOS وFreeBSD وAndroid. يكتب صور Linux وBSD وWindows القادمة مباشرة من ناشريها، ويحرق الأقراص على CD وDVD وBD في Linux وAndroid.",
+    lead: "يعمل Bonk على Linux وWindows وmacOS وFreeBSD وAndroid. يكتب صور Linux وBSD وWindows القادمة مباشرة من ناشريها، ويحرقها على أقراص CD وDVD وBD في Linux وAndroid.",
     download: "نزّل Bonk",
     downloads: "التنزيلات",
     downloadsTitle: "تنزيلات كل ملفات إصدارات Bonk، تُحسب كل يوم",
@@ -229,13 +229,13 @@ export const ar: Dictionary = {
     title: "الإصدارات",
     intro: "كل إصدار منشور، مع الملفات التي تعرضها صفحته بحسب النظام والمعالج.",
     all: "كل الإصدارات",
-    latest: "الأحدث",
+    latest: "الإصدار الأحدث",
     files: (count) => `عدد الملفات للتنزيل: ${count}`,
     everyFile: (release) => `يحتوي [الإصدار على GitHub](${release}) على كل الملفات.`,
     notes: "ملاحظات الإصدار",
     neighbors: "إصدارات أخرى",
     older: "الأقدم",
-    newer: "الأحدث",
+    newer: "إصدار أحدث",
   },
   install: {
     title: "التنزيل والأوامر",
@@ -290,7 +290,7 @@ export const ar: Dictionary = {
       "دون root، عبر termux-usb: يأتي تطبيق Termux:API من المصدر نفسه الذي يأتي منه Termux (F-Droid أو GitHub). يضيف السكربت مستودع Bonk إلى pkg، الذي يثبّته ويحدّثه (pkg install bonk، pkg upgrade).",
     cliPackages: "حزمة bonk-cli",
     cliSwitch: (swapping, removing) =>
-      `يثبّت bonk وbonk-cli الأمر نفسه. ${swapping} يحل كل منهما محل الآخر؛ مع ${removing}، أزل الآخر أولًا.`,
+      `يثبّت bonk وbonk-cli الأمر نفسه. تستبدل ${swapping} إحدى الحزمتين بالأخرى؛ ومع ${removing}، أزل الأخرى أولًا.`,
     cliRemove:
       "لإلغاء تثبيت الحزمة، اذكر `bonk-cli` في أوامر الإزالة الخاصة [بمديري الحزم](/install/#terminal)؛ أسطر المستودع والمفتاح تبقى كما هي.",
     cliArchives: "الأرشيفات",

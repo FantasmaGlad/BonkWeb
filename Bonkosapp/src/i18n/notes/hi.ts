@@ -19,7 +19,7 @@ export const notesHi: Record<string, string> = {
   "Fedora 40 support ended on 13 May 2025.": "Fedora 40 का समर्थन 13 मई 2025 को समाप्त हुआ।",
   "Fedora 41 support ended on 15 December 2025.": "Fedora 41 का समर्थन 15 दिसंबर 2025 को समाप्त हुआ।",
   "Fedora 42 support ended on 27 May 2026.": "Fedora 42 का समर्थन 27 मई 2026 को समाप्त हुआ।",
-  "Fedora 43 support ended on 2 December 2026.": "Fedora 43 का समर्थन 2 दिसंबर 2026 को समाप्त होगा।",
+  "Fedora 43 support ended on 2 December 2026.": "Fedora 43 का समर्थन 2 दिसंबर 2026 को समाप्त हुआ।",
   "FreeBSD 14.3 support ended on 30 June 2026.": "FreeBSD 14.3 का समर्थन 30 जून 2026 को समाप्त हुआ।",
   "Hash computed from the file on a mirror the publisher lists, checked against its SHA-512.":
     "हैश प्रकाशक द्वारा सूचीबद्ध मिरर की फ़ाइल पर निकाला गया है, और उसके SHA-512 से जाँचा गया है।",

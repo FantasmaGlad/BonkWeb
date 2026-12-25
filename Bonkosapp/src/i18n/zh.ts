@@ -286,7 +286,7 @@ export const zh: Dictionary = {
       "无需 root，通过 termux-usb 使用：Termux:API 应用与 Termux 来自同一来源（F-Droid 或 GitHub）。脚本将 Bonk 的仓库添加到 pkg，由 pkg 负责安装和更新（pkg install bonk，pkg upgrade）。",
     cliPackages: "bonk-cli 软件包",
     cliSwitch: (swapping, removing) =>
-      `bonk 与 bonk-cli 安装相同的命令。${swapping} 可互相替换；若使用 ${removing}，请先移除另一个。`,
+      `bonk 与 bonk-cli 安装相同的命令。使用 ${swapping} 时，安装其中一个会替换另一个；使用 ${removing} 时，请先移除另一个。`,
     cliRemove:
       "要卸载该软件包，请在 [软件包管理器](/install/#terminal) 的卸载命令中填写 `bonk-cli`；仓库和密钥的相关行保持不变。",
     cliArchives: "归档",

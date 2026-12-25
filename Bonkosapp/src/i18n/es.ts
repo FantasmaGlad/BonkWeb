@@ -161,7 +161,7 @@ export const es: Dictionary = {
     desktop: "Escritorio",
     mediaLabel: "Soporte",
     media: { usb: "Unidad USB", sd: "Tarjeta SD", optical: "Disco óptico o máquina virtual" },
-    archives: "Archivos",
+    archives: "Versiones archivadas",
     filtersLabel: "Equipo",
     arch: "Procesador",
     ram: "Memoria disponible",
@@ -303,10 +303,10 @@ export const es: Dictionary = {
       "Sin root, mediante termux-usb: la aplicación Termux:API procede de la misma fuente que Termux (F-Droid o GitHub). El script añade el repositorio de Bonk a pkg, que lo instala y lo actualiza (pkg install bonk, pkg upgrade).",
     cliPackages: "Paquete bonk-cli",
     cliSwitch: (swapping, removing) =>
-      `bonk y bonk-cli instalan el mismo comando. ${swapping} se sustituyen uno por otro; con ${removing}, retire primero el otro.`,
+      `bonk y bonk-cli instalan el mismo comando. ${swapping} sustituyen uno por otro; con ${removing}, retire primero el otro.`,
     cliRemove:
       "Para desinstalar el paquete, indique `bonk-cli` en los comandos de eliminación de [los gestores de paquetes](/install/#terminal); las líneas del repositorio y de la clave no cambian.",
-    cliArchives: "Archivos",
+    cliArchives: "Archivos comprimidos",
     commandsText:
       "Ejecute `bonk` solo para abrir la ventana. El mismo trabajo se hace desde una terminal: los comandos principales aparecen abajo, y la [referencia de comandos](/commands/) los recoge todos, con sus códigos de error.",
     flowTitle: "De una unidad vacía a una unidad escrita",

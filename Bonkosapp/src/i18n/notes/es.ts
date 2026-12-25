@@ -23,7 +23,7 @@ export const notesEs: Record<string, string> = {
   "Fedora 42 support ended on 27 May 2026.":
     "El soporte de Fedora 42 terminó el 27 de mayo de 2026.",
   "Fedora 43 support ended on 2 December 2026.":
-    "El soporte de Fedora 43 terminará el 2 de diciembre de 2026.",
+    "El soporte de Fedora 43 terminó el 2 de diciembre de 2026.",
   "FreeBSD 14.3 support ended on 30 June 2026.":
     "El soporte de FreeBSD 14.3 terminó el 30 de junio de 2026.",
   "Hash computed from the file on a mirror the publisher lists, checked against its SHA-512.":

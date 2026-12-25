@@ -25,7 +25,7 @@
 
 ## Build
 
-React, Vite and TypeScript, in `Bonkosapp/`. Pages are prerendered in English; French is chosen from the browser language.
+React, Vite and TypeScript, in `Bonkosapp/`. Pages are prerendered in six languages, one address per language.
 
 ## License
 

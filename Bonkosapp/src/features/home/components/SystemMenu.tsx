@@ -1,10 +1,11 @@
-import { type RefObject, useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { localLogo } from "../../../data/logos";
 import { OS_GROUPS } from "../../../data/platforms";
 import type { Dictionary } from "../../../i18n/en";
 import { useText } from "../../../i18n/I18nProvider";
 import { Logo } from "../../../shared/components/Logo";
 import { Tabs } from "../../../shared/components/Tabs";
+import { useDismiss } from "../../../shared/hooks/useDismiss";
 import { archLabel } from "../../../shared/machine/processor";
 import type { Os } from "../../../types/machine";
 import type { DownloadChoice, ManagerChoice } from "../hooks/useSmartDownload";
@@ -111,34 +112,6 @@ const choiceName = (
 const isArchive = ({ platform }: DownloadChoice) =>
   platform.distros !== undefined && platform.name === undefined;
 
-function useDismiss(
-  open: boolean,
-  root: RefObject<HTMLDivElement | null>,
-  setOpen: (open: boolean) => void,
-) {
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const outside = (event: PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-    addEventListener("pointerdown", outside);
-    addEventListener("keydown", onKey);
-    return () => {
-      removeEventListener("pointerdown", outside);
-      removeEventListener("keydown", onKey);
-    };
-  }, [open, root, setOpen]);
-}
-
 function ChoiceRow({
   logos,
   name,
@@ -163,7 +136,9 @@ function ChoiceRow({
           ))}
         </span>
         <span className={styles.name}>{name}</span>
-        <span className={styles.format}>{format}</span>
+        <span className={styles.format}>
+          <bdi>{format}</bdi>
+        </span>
         <span className={styles.arch}>{arch}</span>
       </button>
     </li>

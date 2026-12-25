@@ -19,7 +19,7 @@ export const notesAr: Record<string, string> = {
   "Fedora 40 support ended on 13 May 2025.": "انتهى دعم Fedora 40 في 13 مايو 2025.",
   "Fedora 41 support ended on 15 December 2025.": "انتهى دعم Fedora 41 في 15 ديسمبر 2025.",
   "Fedora 42 support ended on 27 May 2026.": "انتهى دعم Fedora 42 في 27 مايو 2026.",
-  "Fedora 43 support ended on 2 December 2026.": "سينتهي دعم Fedora 43 في 2 ديسمبر 2026.",
+  "Fedora 43 support ended on 2 December 2026.": "انتهى دعم Fedora 43 في 2 ديسمبر 2026.",
   "FreeBSD 14.3 support ended on 30 June 2026.": "انتهى دعم FreeBSD 14.3 في 30 يونيو 2026.",
   "Hash computed from the file on a mirror the publisher lists, checked against its SHA-512.":
     "قيمة hash محسوبة من الملف على مرآة يذكرها الناشر، وتم التحقق منها بقيمة SHA-512 الخاصة بها.",

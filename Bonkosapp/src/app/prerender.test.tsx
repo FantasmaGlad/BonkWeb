@@ -87,6 +87,11 @@ describe("languages", () => {
     for (const { code } of LANGUAGES) {
       expect(existsSync(`public/share/${code}.png`), code).toBe(true);
     }
+    for (const page of PAGES) {
+      expect(tagsOf(page)).toContain(
+        `property="og:image" content="https://bonk-os.app/share/${page.language}.png"`,
+      );
+    }
     for (const name of ["title", "description"]) {
       const said = PAGES.map(
         (page) =>

@@ -64,7 +64,7 @@ export const guidesAr: readonly Guide[] = [
       { kind: "command", value: "bonk catalog list --search ubuntu" },
       {
         kind: "text",
-        text: "يحتفظ `bonk catalog list --for <DISK>` بالصور التي تبدأ من هذه الوحدة؛ ومع معرّف محرك ضوئي، الصور التي تُحرق على قرصه وتتسع له. يكتب `--anyway` صورة من الكتالوج لا تبدأ من وحدة، بالبايتات كما هي.",
+        text: "يحتفظ `bonk catalog list --for <DISK>` بالصور التي تبدأ من هذه الوحدة؛ ومع معرّف محرك ضوئي، الصور التي تُحرق على قرصه ويتسع لها. يكتب `--anyway` صورة من الكتالوج لا تبدأ من وحدة، بالبايتات كما هي.",
       },
       { kind: "text", text: "اكتبها. الرابط والقيمة تأتيان من الكتالوج الموقّع." },
       { kind: "command", value: "bonk disk write <DISK> --image <ID> --yes" },
@@ -194,7 +194,7 @@ export const guidesAr: readonly Guide[] = [
     blocks: [
       {
         kind: "text",
-        text: "ينسخ `bonk backup` وحدة كاملة إلى ملف صورة خام بحجم الوحدة نفسه، ثم يعيد قراءة الملف. لا يكتب على الوحدة شيئًا، ولا يستبدل ملفًا موجودًا أبدًا. افصل الوحدة أولًا: الملف الذي يتغير أثناء النسخ يجعل الصورة غير متسقة.",
+        text: "ينسخ `bonk backup` وحدة كاملة إلى ملف صورة خام بحجم الوحدة نفسه، ثم يعيد قراءة الملف. لا يكتب على الوحدة شيئًا، ولا يستبدل ملفًا موجودًا أبدًا. ألغِ تحميل الوحدة (umount) أولًا: الملف الذي يتغير أثناء النسخ يجعل الصورة غير متسقة.",
       },
       { kind: "command", value: "bonk backup <DISK> drive.img" },
       {
@@ -315,7 +315,7 @@ export const guidesAr: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "يُبلَّغ عن ثغرة أمنية بشكل خاص، لا في مشكلة عامة أبدًا: انظر [security.bonk-os.app](https://security.bonk-os.app).",
+        text: "يُبلَّغ عن الثغرة الأمنية بسرّية، لا في مشكلة عامة أبدًا: انظر [security.bonk-os.app](https://security.bonk-os.app).",
       },
     ],
   },

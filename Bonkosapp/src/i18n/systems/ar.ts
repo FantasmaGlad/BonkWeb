@@ -39,7 +39,7 @@ export const systemsAr: Record<string, string> = {
   batocera: "نظام ألعاب retro يبدأ مباشرة في قائمة المحاكيات.",
   recalbox: "نظام ألعاب retro لألعاب أجهزة المنزل المحمولة والحواسيب وآلات الأركيد.",
   chimeraos: "نظام ألعاب يبدأ مباشرة في Steam Big Picture، مع تحديثات تلقائية في الخلفية.",
-  chimera: "نظام مستقل يستخدم musl وبيئة مستخدم بنواة FreeBSD ومدير الخدمات dinit.",
+  chimera: "نظام مستقل يستخدم musl وأدوات المستخدم الأساسية من FreeBSD ومدير الخدمات dinit.",
   aerynos: "توزيعة Linux مستقلة، لها أدوات حزم خاصة بها وتحديثات ذرية يمكن التراجع عنها.",
   porteus: "نظام live معياري صغير مبني على Slackware.",
   minios: "نظام live محمول مبني على Debian، يمكنه حفظ تغييراته على الوحدة.",

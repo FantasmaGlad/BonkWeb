@@ -50,7 +50,7 @@ export const systemsEs: Record<string, string> = {
   chimeraos:
     "Sistema de juegos que arranca directamente en Steam Big Picture, con actualizaciones automáticas en segundo plano.",
   chimera:
-    "Sistema independiente con musl, un espacio de usuario de núcleo FreeBSD y el gestor de servicios dinit.",
+    "Sistema independiente con musl, un espacio de usuario básico de FreeBSD y el gestor de servicios dinit.",
   aerynos:
     "Distribución Linux independiente con sus propias herramientas de paquetes y actualizaciones atómicas que se pueden revertir.",
   porteus: "Sistema live pequeño y modular basado en Slackware.",

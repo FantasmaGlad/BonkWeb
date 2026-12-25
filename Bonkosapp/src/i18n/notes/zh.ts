@@ -19,7 +19,7 @@ export const notesZh: Record<string, string> = {
   "Fedora 40 support ended on 13 May 2025.": "Fedora 40 的支持已于 2025 年 5 月 13 日结束。",
   "Fedora 41 support ended on 15 December 2025.": "Fedora 41 的支持已于 2025 年 12 月 15 日结束。",
   "Fedora 42 support ended on 27 May 2026.": "Fedora 42 的支持已于 2026 年 5 月 27 日结束。",
-  "Fedora 43 support ended on 2 December 2026.": "Fedora 43 的支持将于 2026 年 12 月 2 日结束。",
+  "Fedora 43 support ended on 2 December 2026.": "Fedora 43 的支持已于 2026 年 12 月 2 日结束。",
   "FreeBSD 14.3 support ended on 30 June 2026.": "FreeBSD 14.3 的支持已于 2026 年 6 月 30 日结束。",
   "Hash computed from the file on a mirror the publisher lists, checked against its SHA-512.":
     "哈希值根据发布方列出的镜像站上的文件计算，并与其 SHA-512 比对。",
