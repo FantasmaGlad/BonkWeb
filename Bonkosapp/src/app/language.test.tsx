@@ -43,6 +43,56 @@ describe("language", () => {
     expect(menu.open).toBe(false);
   });
 
+  const opened = (address: string) => {
+    const view = open(address);
+    const menu = header().getByRole("group") as HTMLDetailsElement;
+    menu.open = true;
+    fireEvent(menu, new Event("toggle"));
+    return { ...view, menu };
+  };
+
+  it("gives the focus back to its button when Escape closes it from a link", () => {
+    const { menu } = opened("/fr/");
+    within(menu).getByRole("link", { name: "Español" }).focus();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(menu.open).toBe(false);
+    expect(document.activeElement).toBe(menu.querySelector("summary"));
+  });
+
+  it("leaves the focus where it is when Escape closes it from elsewhere", () => {
+    const { menu } = opened("/fr/");
+    const link = header().getByRole("link", { name: "Systèmes" });
+    link.focus();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(menu.open).toBe(false);
+    expect(document.activeElement).toBe(link);
+  });
+
+  it.each([
+    ["/fr/", "/fr/images/"],
+    ["/fr/images/?system=ubuntu", "/fr/images/"],
+  ])("closes when a link followed from the keyboard changes the page (%s)", (from, to) => {
+    const { menu } = opened(from);
+    expect(menu.open).toBe(true);
+    fireEvent.click(header().getByRole("link", { name: "Systèmes" }));
+    expect(`${location.pathname}${location.search}`).toBe(to);
+    expect(menu.open).toBe(false);
+  });
+
+  it("closes when one of its languages is followed", () => {
+    const { menu } = opened("/fr/images/");
+    fireEvent.click(within(menu).getByRole("link", { name: "Español" }));
+    expect(menu.open).toBe(false);
+  });
+
+  it("closes on a press outside, not on a press inside", () => {
+    const { menu, container } = opened("/fr/");
+    fireEvent.pointerDown(within(menu).getByRole("link", { name: "Español" }));
+    expect(menu.open).toBe(true);
+    fireEvent.pointerDown(container.querySelector("main") as HTMLElement);
+    expect(menu.open).toBe(false);
+  });
+
   it("stays in English at the root, whatever the browser asks", () => {
     browseAs(UBUNTU_FIREFOX, "Linux x86_64", "fr-FR");
     open("/");
@@ -58,7 +108,7 @@ describe("navigation", () => {
     fireEvent.click(header().getByRole("link", { name: "Systèmes" }));
     expect(`${location.pathname}${location.search}`).toBe("/fr/images/");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Systèmes");
-    expect(document.title).toBe("Bonk : systèmes");
+    expect(document.title).toBe("Images Linux, BSD et Windows avec leur SHA-256 | Bonk");
     expect(history.length).toBe(pages + 1);
     fireEvent.click(header().getByRole("link", { name: /^Téléchargement/ }));
     expect(`${location.pathname}${location.search}`).toBe("/fr/install/");
@@ -69,7 +119,7 @@ describe("navigation", () => {
     open("/fr/docs/");
     expect(`${location.pathname}${location.search}`).toBe("/fr/docs/");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Guide");
-    expect(document.title).toBe("Bonk : guide");
+    expect(document.title).toBe("Écrire et vérifier une clé USB amorçable | Bonk");
     const contents = within(screen.getByRole("navigation", { name: "Sommaire" }));
     for (const link of contents.getAllByRole("link")) {
       const id = link.getAttribute("href")?.slice(1) ?? "";

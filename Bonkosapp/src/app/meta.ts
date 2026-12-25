@@ -34,7 +34,7 @@ const description = (text: Dictionary, route: IndexedRoute, catalog: Catalog | n
       return text.descriptions.release(route.version);
     case "marketplace": {
       if (!catalog) {
-        return text.titles.marketplace;
+        return text.market.intro;
       }
       const { systems, images } = figuresOf(summarize(catalog));
       return text.descriptions.marketplace(systems, images);
@@ -119,7 +119,7 @@ export const headFor = (
     `<meta name="description" content="${summary}" />`,
     `<link rel="canonical" href="${url}" />`,
     ...alternatesFor(pathOf(route)),
-    ...previewFor({ title, summary, url, language: facts.language }),
+    ...previewFor({ view: route.view, title, summary, url, language: facts.language }),
     `<script type="application/ld+json">${json}</script>`,
   ].join("\n    ");
 };

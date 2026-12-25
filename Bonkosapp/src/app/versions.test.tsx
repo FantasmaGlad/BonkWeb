@@ -35,7 +35,7 @@ describe("versions", () => {
   it("offers the files of a release by system and processor", async () => {
     const { container } = open(`/releases/${RELEASE.version}/`);
     await screen.findByRole("heading", { level: 1, name: `Bonk ${RELEASE.version}` });
-    expect(document.title).toBe(`Bonk ${RELEASE.version}: downloads`);
+    expect(document.title).toBe(`Version ${RELEASE.version}: files and checksums | Bonk`);
     const builds = [APP_PLATFORMS, CLI_PLATFORMS]
       .flatMap((definitions) => resolvePlatforms(definitions, RELEASE))
       .flatMap((platform) => platform.builds);
@@ -72,17 +72,17 @@ describe("versions", () => {
   it("shows the list for a version that was never published", async () => {
     open("/releases/99.0.0/");
     expect(await screen.findByRole("heading", { level: 1, name: "Versions" })).toBeTruthy();
-    expect(document.title).toBe("Bonk: versions");
+    expect(document.title).toBe("All versions and release notes | Bonk");
     act(() => {
       history.pushState(null, "", `/releases/${RELEASE.version}/`);
       dispatchEvent(new PopStateEvent("popstate"));
     });
-    expect(document.title).toBe(`Bonk ${RELEASE.version}: downloads`);
+    expect(document.title).toBe(`Version ${RELEASE.version}: files and checksums | Bonk`);
     act(() => {
       history.pushState(null, "", "/releases/98.0.0/");
       dispatchEvent(new PopStateEvent("popstate"));
     });
-    expect(document.title).toBe("Bonk: versions");
+    expect(document.title).toBe("All versions and release notes | Bonk");
   });
 
   it("finds the releases before and after one", () => {

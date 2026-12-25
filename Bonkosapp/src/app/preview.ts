@@ -1,5 +1,6 @@
 import { SITE } from "../data/links";
 import { entryOf, LANGUAGES, type Language, localized } from "../i18n/language";
+import type { Route } from "./routes";
 
 export const urlOf = (path: string, language: Language): string =>
   `${SITE}${localized(path, language)}`;
@@ -11,9 +12,20 @@ export const alternatesFor = (path: string): string[] => [
   `<link rel="alternate" hreflang="x-default" href="${urlOf(path, "en")}" />`,
 ];
 
-type Page = { title: string; summary: string; url: string; language: Language };
+type Page = {
+  view: Route["view"];
+  title: string;
+  summary: string;
+  url: string;
+  language: Language;
+};
 
-export const previewFor = ({ title, summary, url, language }: Page): string[] => [
+const WITH_WINDOW: readonly Route["view"][] = ["home", "download"];
+
+const imageOf = (view: Route["view"], language: Language): string =>
+  `${SITE}/share/${WITH_WINDOW.includes(view) ? "app-" : ""}${language}.png`;
+
+export const previewFor = ({ view, title, summary, url, language }: Page): string[] => [
   `<meta property="og:type" content="website" />`,
   `<meta property="og:site_name" content="Bonk" />`,
   `<meta property="og:title" content="${title}" />`,
@@ -23,7 +35,7 @@ export const previewFor = ({ title, summary, url, language }: Page): string[] =>
   ...LANGUAGES.filter(({ code }) => code !== language).map(
     ({ locale }) => `<meta property="og:locale:alternate" content="${locale}" />`,
   ),
-  `<meta property="og:image" content="${SITE}/share/${language}.png" />`,
+  `<meta property="og:image" content="${imageOf(view, language)}" />`,
   `<meta property="og:image:type" content="image/png" />`,
   `<meta property="og:image:width" content="1280" />`,
   `<meta property="og:image:height" content="640" />`,

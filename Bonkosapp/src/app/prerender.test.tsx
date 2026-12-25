@@ -5,6 +5,7 @@ import { LANGUAGES, splitPath } from "../i18n/language";
 import { head, mount, NOT_FOUND, PAGES, visitorTexts } from "../prerender";
 import { DICTIONARIES, open, prepareAppTests, violations } from "../test/app";
 import { browseAs, CATALOG, UBUNTU_FIREFOX } from "../test/fixtures";
+import { titleOf } from "./meta";
 
 prepareAppTests();
 
@@ -57,7 +58,7 @@ describe("unknown address", () => {
     expect(NOT_FOUND.path).toBe("/404.html");
     expect(PAGES.map(({ path }) => path)).not.toContain(NOT_FOUND.path);
     const tags = head(NOT_FOUND, null, DICTIONARIES.en);
-    expect(tags).toContain("<title>Bonk: page not found</title>");
+    expect(tags).toContain("<title>Page not found | Bonk</title>");
     expect(tags).toContain('<meta name="robots" content="noindex" />');
     expect(tags).not.toContain("canonical");
   });
@@ -83,15 +84,31 @@ describe("languages", () => {
     }
   });
 
-  it("have a preview image and a distinct title and description", () => {
-    for (const { code } of LANGUAGES) {
-      expect(existsSync(`public/share/${code}.png`), code).toBe(true);
-    }
+  it("show the window in the preview of the home and download pages, the logo elsewhere", () => {
+    const used = new Set<string>();
     for (const page of PAGES) {
-      expect(tagsOf(page)).toContain(
-        `property="og:image" content="https://bonk-os.app/share/${page.language}.png"`,
+      const tags = [...tagsOf(page).matchAll(/property="og:image" content="([^"]*)"/g)];
+      const shown = ["home", "download"].includes(page.route.view) ? "app-" : "";
+      const file = `/share/${shown}${page.language}.png`;
+      expect(
+        tags.map(([, url]) => url),
+        page.path,
+      ).toEqual([`https://bonk-os.app${file}`]);
+      expect(existsSync(`public${file}`), file).toBe(true);
+      used.add(file);
+    }
+    expect(used.size).toBe(2 * LANGUAGES.length);
+  });
+
+  it("have a title that says the need, then the name", () => {
+    for (const page of [...PAGES, NOT_FOUND]) {
+      expect(titleOf(DICTIONARIES[page.language], page.route), page.path).toMatch(
+        /^(?!.*Bonk.*Bonk).+ \| Bonk$/,
       );
     }
+  });
+
+  it("have a distinct title and description", () => {
     for (const name of ["title", "description"]) {
       const said = PAGES.map(
         (page) =>

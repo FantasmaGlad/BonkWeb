@@ -5,14 +5,14 @@ import { systemsZh } from "./systems/zh";
 
 export const zh: Dictionary = {
   titles: {
-    home: "Bonk：写入可启动的 U 盘和光盘",
-    marketplace: "Bonk：系统",
-    docs: "Bonk：指南",
-    download: "Bonk：下载与命令",
-    releases: "Bonk：版本",
-    processor: (name) => `面向 ${name} 处理器的 Bonk：下载`,
-    release: (version) => `Bonk ${version}：下载`,
-    notFound: "Bonk：页面未找到",
+    home: "写入可启动的 U 盘和光盘 | Bonk",
+    marketplace: "Linux、BSD 和 Windows 镜像及 SHA-256 哈希值 | Bonk",
+    docs: "如何写入并校验可启动的 U 盘 | Bonk",
+    download: "下载 Linux、Windows、macOS、FreeBSD、Android 版 | Bonk",
+    releases: "所有版本和发布说明 | Bonk",
+    processor: (name) => `面向 ${name} 处理器的下载 | Bonk`,
+    release: (version) => `版本 ${version}：文件和哈希值 | Bonk`,
+    notFound: "页面未找到 | Bonk",
   },
   descriptions: {
     home: "Bonk 将 Linux、BSD 和 Windows 镜像写入 U 盘，并在 Linux 和 Android 上将其刻录到 CD、DVD 和 BD。镜像取自各发布方的原始文件，并通过 SHA-256 校验。MIT 许可证；支持 Linux、FreeBSD、Windows、macOS 和 Android。",

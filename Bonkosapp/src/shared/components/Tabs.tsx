@@ -50,7 +50,7 @@ export function Tabs({
             onKeyDown={move}
           >
             {tab.icon ? <Logo src={tab.icon} size={28} /> : null}
-            {tab.label}
+            <bdi>{tab.label}</bdi>
           </button>
         ))}
       </div>

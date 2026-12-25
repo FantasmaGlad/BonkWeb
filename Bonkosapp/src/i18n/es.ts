@@ -5,14 +5,14 @@ import { systemsEs } from "./systems/es";
 
 export const es: Dictionary = {
   titles: {
-    home: "Bonk: escribir unidades USB y discos de arranque",
-    marketplace: "Bonk: sistemas",
-    docs: "Bonk: guía",
-    download: "Bonk: descarga y comandos",
-    releases: "Bonk: versiones",
-    processor: (name) => `Bonk para procesadores ${name}: descarga`,
-    release: (version) => `Bonk ${version}: descargas`,
-    notFound: "Bonk: página no encontrada",
+    home: "Escribir unidades USB y discos de arranque | Bonk",
+    marketplace: "Imágenes de Linux, BSD y Windows con SHA-256 | Bonk",
+    docs: "Cómo escribir y verificar una unidad USB de arranque | Bonk",
+    download: "Descargar para Linux, Windows, macOS, FreeBSD, Android | Bonk",
+    releases: "Todas las versiones y sus notas | Bonk",
+    processor: (name) => `Descargar para procesadores ${name} | Bonk`,
+    release: (version) => `Versión ${version}: archivos y hashes | Bonk`,
+    notFound: "Página no encontrada | Bonk",
   },
   descriptions: {
     home: "Bonk escribe imágenes de Linux, BSD y Windows en unidades USB, y las graba en CD, DVD y BD en Linux y Android, a partir de los archivos de cada editor verificados con SHA-256. Licencia MIT; Linux, FreeBSD, Windows, macOS y Android.",
