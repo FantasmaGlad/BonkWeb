@@ -226,6 +226,27 @@ export const hi: Dictionary = {
     title: "गाइड",
     intro: "खाली ड्राइव या डिस्क से लिखी और जाँची गई ड्राइव या डिस्क तक, विंडो में या कमांड लाइन पर।",
     contents: "विषय-सूची",
+    pages: {
+      title: "ज़रूरत के अनुसार गाइड",
+      items: {
+        "verify-iso": {
+          title: "लिखने से पहले ISO की जाँच करें",
+          need: "पक्का करें कि डाउनलोड की गई इमेज प्रकाशक की ही है: SHA-256, हस्ताक्षर, और वह जाँच जो Bonk करता है।",
+        },
+        "bootable-usb-android": {
+          title: "Android से बूट योग्य USB ड्राइव बनाएँ",
+          need: "फ़ोन या टैबलेट से ड्राइव लिखें, बिना कंप्यूटर और बिना root के।",
+        },
+        "windows-usb-linux-mac": {
+          title: "Linux या Mac से Windows ड्राइव बनाएँ",
+          need: "PC पर Windows इंस्टॉल करें, जब उपलब्ध कंप्यूटर पर Windows न चलता हो।",
+        },
+        "multiboot-usb": {
+          title: "एक USB ड्राइव पर कई सिस्टम रखें",
+          need: "कई ISO इमेज साथ रखें और शुरू होते समय मेनू से एक चुनें।",
+        },
+      },
+    },
     guides: guidesHi,
   },
   processors: {

@@ -1,10 +1,23 @@
 import { CommandBlock } from "../../../shared/components/CommandBlock";
 import { InlineText } from "../../../shared/components/InlineText";
-import type { Guide, GuideBlock } from "../../../types/guide";
+import { Rows } from "../../../shared/components/Rows";
+import type { GuideBlock, GuidePart } from "../../../types/guide";
 import styles from "./GuideSection.module.css";
 
-const keyOf = (block: GuideBlock): string =>
-  `${block.kind}:${block.kind === "command" ? block.value : block.kind === "text" ? block.text : block.items[0]}`;
+const contentOf = (block: GuideBlock): string | undefined => {
+  switch (block.kind) {
+    case "text":
+      return block.text;
+    case "steps":
+      return block.items[0];
+    case "command":
+      return block.value;
+    case "rows":
+      return block.rows[0]?.term;
+  }
+};
+
+const keyOf = (block: GuideBlock): string => `${block.kind}:${contentOf(block)}`;
 
 function Block({ block }: { block: GuideBlock }) {
   switch (block.kind) {
@@ -26,15 +39,17 @@ function Block({ block }: { block: GuideBlock }) {
       );
     case "command":
       return <CommandBlock value={block.value} />;
+    case "rows":
+      return <Rows rows={block.rows} />;
   }
 }
 
-export function GuideSection({ guide }: { guide: Guide }) {
+export function GuideSection({ guide }: { guide: GuidePart }) {
   const title = `${guide.id}-title`;
   return (
     <section id={guide.id} className={styles.guide} aria-labelledby={title}>
       <h2 id={title}>{guide.title}</h2>
-      <p className={styles.summary}>{guide.summary}</p>
+      {guide.summary ? <p className={styles.summary}>{guide.summary}</p> : null}
       {guide.blocks.map((block) => (
         <Block key={keyOf(block)} block={block} />
       ))}

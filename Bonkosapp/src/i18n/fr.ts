@@ -232,6 +232,27 @@ export const fr: Dictionary = {
     intro:
       "De la clé ou du disque vierge au support écrit et relu, dans la fenêtre ou en ligne de commande.",
     contents: "Sommaire",
+    pages: {
+      title: "Guides par besoin",
+      items: {
+        "verify-iso": {
+          title: "Vérifier une ISO avant de l'écrire",
+          need: "Savoir qu'une image téléchargée est celle de l'éditeur : SHA-256, signature, et le contrôle que fait Bonk.",
+        },
+        "bootable-usb-android": {
+          title: "Créer une clé USB bootable depuis Android",
+          need: "Écrire une clé depuis un téléphone ou une tablette, sans ordinateur et sans root.",
+        },
+        "windows-usb-linux-mac": {
+          title: "Créer une clé Windows depuis Linux ou un Mac",
+          need: "Installer Windows sur un PC quand l'ordinateur disponible ne le fait pas tourner.",
+        },
+        "multiboot-usb": {
+          title: "Mettre plusieurs systèmes sur une clé USB",
+          need: "Emporter plusieurs images ISO et en choisir une dans un menu au démarrage.",
+        },
+      },
+    },
     guides: guidesFr,
   },
   processors: {

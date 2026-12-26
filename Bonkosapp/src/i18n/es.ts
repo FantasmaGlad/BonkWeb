@@ -233,6 +233,27 @@ export const es: Dictionary = {
     intro:
       "Desde la unidad o el disco vacíos hasta el soporte escrito y verificado, en la ventana o en la línea de comandos.",
     contents: "Contenido",
+    pages: {
+      title: "Guías por necesidad",
+      items: {
+        "verify-iso": {
+          title: "Verificar una ISO antes de escribirla",
+          need: "Saber que una imagen descargada es la del editor: SHA-256, firma y la comprobación que hace Bonk.",
+        },
+        "bootable-usb-android": {
+          title: "Crear un USB de arranque desde Android",
+          need: "Escribir una unidad desde un teléfono o una tableta, sin ordenador y sin root.",
+        },
+        "windows-usb-linux-mac": {
+          title: "Crear una unidad de Windows desde Linux o un Mac",
+          need: "Instalar Windows en un PC cuando el equipo disponible no funciona con Windows.",
+        },
+        "multiboot-usb": {
+          title: "Poner varios sistemas en una unidad USB",
+          need: "Llevar varias imágenes ISO y elegir una en un menú al arrancar.",
+        },
+      },
+    },
     guides: guidesEs,
   },
   processors: {

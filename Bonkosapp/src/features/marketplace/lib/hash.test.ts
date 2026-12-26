@@ -116,6 +116,11 @@ describe("reading a pasted hash", () => {
     ["a hash cut with dots before another", `got 1f2e3d4c5b... expected ${HASH}`],
     ["a hash cut with an ellipsis before another", `got 1f2e3d4c5b… expected ${HASH}`],
     ["the end of a hash before another", `got ...89abcdef expected ${HASH}`],
+    ["digits cut with dots before another", `got 12345678... expected ${HASH}`],
+    ["digits cut with an ellipsis before another", `got 12345678… expected ${HASH}`],
+    ["digits after dots before another", `got ...12345678 expected ${HASH}`],
+    ["digits after an ellipsis, last", `expected ${HASH} got …1234`],
+    ["digits around dots before another", `got 1234...5678 expected ${HASH}`],
     ["a hash in pairs before another", `got ${pairs} expected ${HASH}`],
     ["a hash with colons before another", `got ${pairs.replaceAll(" ", ":")} expected ${HASH}`],
     [

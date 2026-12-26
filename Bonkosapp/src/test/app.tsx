@@ -3,10 +3,18 @@ import axe from "axe-core";
 import { afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { App } from "../app/App";
 import { ar } from "../i18n/ar";
+import { loadCommandTexts } from "../i18n/commandTexts";
 import type { Dictionary } from "../i18n/en";
 import { en } from "../i18n/en";
 import { es } from "../i18n/es";
 import { fr } from "../i18n/fr";
+import { loadGuidePages } from "../i18n/guidePages";
+import { guidePagesAr } from "../i18n/guides/ar";
+import { guidePagesEn } from "../i18n/guides/en";
+import { guidePagesEs } from "../i18n/guides/es";
+import { guidePagesFr } from "../i18n/guides/fr";
+import { guidePagesHi } from "../i18n/guides/hi";
+import { guidePagesZh } from "../i18n/guides/zh";
 import { hi } from "../i18n/hi";
 import { LANGUAGES, type Language, splitPath } from "../i18n/language";
 import { loadSystemPages } from "../i18n/systemPages";
@@ -17,6 +25,7 @@ import { systemPagesFr } from "../i18n/systems/pages/fr";
 import { systemPagesHi } from "../i18n/systems/pages/hi";
 import { systemPagesZh } from "../i18n/systems/pages/zh";
 import { zh } from "../i18n/zh";
+import type { GuidePagesText } from "../types/guide";
 import type { SystemPagesText } from "../types/systemPage";
 import { serveCatalog } from "./fixtures";
 
@@ -31,7 +40,23 @@ export const SYSTEM_TEXTS: Record<Language, SystemPagesText> = {
   ar: systemPagesAr,
 };
 
-const loadTexts = () => Promise.all(LANGUAGES.map(({ code }) => loadSystemPages(code)));
+export const GUIDE_TEXTS: Record<Language, GuidePagesText> = {
+  en: guidePagesEn,
+  fr: guidePagesFr,
+  es: guidePagesEs,
+  zh: guidePagesZh,
+  hi: guidePagesHi,
+  ar: guidePagesAr,
+};
+
+const loadTexts = () =>
+  Promise.all(
+    LANGUAGES.flatMap(({ code }) => [
+      loadSystemPages(code),
+      loadGuidePages(code),
+      loadCommandTexts(code),
+    ]),
+  );
 
 export const prepareAppTests = () => {
   beforeAll(loadTexts);

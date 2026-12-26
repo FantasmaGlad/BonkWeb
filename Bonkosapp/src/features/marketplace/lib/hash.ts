@@ -24,6 +24,7 @@ const FILE_NAMES =
 const BETWEEN_WORDS = /(?:[^\w\\/.-]|[\\/.-](?!\w))+/;
 const HEX_WORD = /^[0-9a-f_./\\-]{4,}$/;
 const HEX_LETTER = /[a-f]/;
+const CUT = /\.{3}|…/;
 const SHORTEST_CUT = 8;
 const IN_A_NAME = /(?:[/._%-]|\S\\)[0-9a-f]{64}|[0-9a-f]{64}(?:[/\\_%-]|\.\w)/;
 
@@ -49,7 +50,7 @@ const holdsPart = (text: string, hash: string): boolean => {
   const unnamed = text.replace(FILE_NAMES, " ");
   const parts = text.replace(CUT_PATH, "").match(PARTS) ?? [];
   return (
-    parts.some((part) => HEX_LETTER.test(part)) ||
+    parts.some((part) => CUT.test(part) || HEX_LETTER.test(part)) ||
     IN_BASE64.test(unnamed) ||
     holdsShortHash(unnamed, hash)
   );

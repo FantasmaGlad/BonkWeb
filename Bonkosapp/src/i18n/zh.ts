@@ -222,6 +222,27 @@ export const zh: Dictionary = {
     title: "指南",
     intro: "从空白 U 盘或光盘到写入并校验完成，可在窗口或命令行中操作。",
     contents: "目录",
+    pages: {
+      title: "按需求查找指南",
+      items: {
+        "verify-iso": {
+          title: "写入前校验 ISO",
+          need: "确认下载的镜像确实来自发布方：SHA-256、签名，以及 Bonk 所做的检查。",
+        },
+        "bootable-usb-android": {
+          title: "用 Android 制作可启动 U 盘",
+          need: "用手机或平板电脑写入 U 盘，无需计算机，也无需 root。",
+        },
+        "windows-usb-linux-mac": {
+          title: "在 Linux 或 Mac 上制作 Windows U 盘",
+          need: "手边的计算机不运行 Windows 时，为 PC 安装 Windows。",
+        },
+        "multiboot-usb": {
+          title: "在一个 U 盘上放置多个系统",
+          need: "随身携带多个 ISO 镜像，启动时从菜单中选择。",
+        },
+      },
+    },
     guides: guidesZh,
   },
   processors: {

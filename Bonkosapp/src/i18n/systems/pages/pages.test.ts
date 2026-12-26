@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { COMMANDS } from "../../../data/commands";
 import { SYSTEM_PAGES } from "../../../data/systemPages";
 import { commandSpans, parseInline } from "../../../shared/text/inline";
 import { DICTIONARIES, SYSTEM_TEXTS } from "../../../test/app";
+import { unknownFlags } from "../../../test/commands";
 import type { SystemPageText } from "../../../types/systemPage";
 import { LANGUAGES, type Language } from "../../language";
 import { loadSystemPages } from "../../systemPages";
@@ -143,11 +143,6 @@ describe("a text", () => {
   );
 
   it.each(lines)("gives a published command: %s", (line) => {
-    const entry = COMMANDS.commands.find(({ command }) => line.startsWith(`${command} `));
-    const known = [...(entry?.options ?? []), ...COMMANDS.global].flatMap(
-      ({ flag }) => flag.match(/--[a-z0-9-]+/g) ?? [],
-    );
-    expect(entry, line).toBeDefined();
-    expect(known).toEqual(expect.arrayContaining(line.match(/--[a-z0-9-]+/g) ?? []));
+    expect(unknownFlags(line)).toEqual([]);
   });
 });

@@ -3,12 +3,14 @@ import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
 import { headFor, isIndexed } from "./app/meta";
 import { NOT_FOUND_ROUTE, PATHS, pathOf, type Route, type View } from "./app/routes";
+import { GUIDE_PAGES } from "./data/guidePages";
 import { HISTORY } from "./data/history";
 import { SOURCE } from "./data/links";
 import { PROCESSORS } from "./data/processors";
 import { RELEASE } from "./data/releases";
 import { SYSTEM_PAGES } from "./data/systemPages";
 import type { Dictionary } from "./i18n/en";
+import { loadGuidePages } from "./i18n/guidePages";
 import { LANGUAGES, type Language, localized } from "./i18n/language";
 import { loadSystemPages } from "./i18n/systemPages";
 import { DetectionContext } from "./shared/hooks/useOsDetection";
@@ -28,6 +30,7 @@ export type Page = {
 const ROUTES: readonly { route: Route; modified?: string | undefined }[] = [
   ...(Object.keys(PATHS) as View[]).map((view) => ({ route: { view } })),
   ...SYSTEM_PAGES.map(({ id }) => ({ route: { view: "system" as const, system: id } })),
+  ...GUIDE_PAGES.map((guide) => ({ route: { view: "guide" as const, guide } })),
   ...PROCESSORS.map((processor) => ({ route: { view: "processor" as const, processor } })),
   ...HISTORY.map(({ version, published }) => ({
     route: { view: "release" as const, version },
@@ -82,11 +85,15 @@ export const head = async (
   catalog: Catalog | null,
   text: Dictionary,
 ): Promise<string> => {
-  const { systems } = await loadSystemPages(language);
+  const [{ systems }, guides] = await Promise.all([
+    loadSystemPages(language),
+    loadGuidePages(language),
+  ]);
   return headFor(text, route, catalog, {
     version: RELEASE.version,
     source: SOURCE,
     language,
     systems,
+    guides,
   });
 };

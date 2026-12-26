@@ -67,7 +67,7 @@ export const systemPagesZh: SystemPagesText = {
       description:
         "Kali Linux installer、netinst、Purple 和 Raspberry Pi 镜像的 SHA-256，适用于 x86_64 和 ARM64，附 cdimage.kali.org 链接。",
       choose:
-        "Kali 推荐 installer 镜像：它包含软件包，无需网络即可安装。netinst 镜像在安装期间下载全部软件包。两者都不启动live 系统。Raspberry Pi 和 Pinebook 镜像可直接启动，需写入 SD 卡。Kali 为渗透测试而设计，不适合作为第一个 Linux 系统。",
+        "Kali 推荐 installer 镜像：它包含软件包，无需网络即可安装。netinst 镜像在安装期间下载全部软件包。两者都不启动 live 系统。Raspberry Pi 和 Pinebook 镜像可直接启动，需写入 SD 卡。Kali 为渗透测试而设计，不适合作为第一个 Linux 系统。",
       verify:
         "与 ISO 文件并列的 `SHA256SUMS` 有签名 `SHA256SUMS.gpg`，签名密钥的指纹为 827C 8569 F251 8CC6 77FE CA1A ED65 462E C8D5 E4C5。[Download Kali Linux images securely](https://www.kali.org/docs/introduction/download-images-securely/) 页面说明如何导入密钥并核对文件。",
       limits:

@@ -44,6 +44,11 @@
   font-weight: 700;
 }
 
+.guide > dl {
+  max-width: 46rem;
+  margin-bottom: 1.25rem;
+}
+
 .guide > div {
   max-width: 46rem;
   margin: 0 0 1.25rem;
