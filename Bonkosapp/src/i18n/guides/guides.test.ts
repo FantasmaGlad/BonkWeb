@@ -3,9 +3,9 @@ import { routeOf } from "../../app/routes";
 import { UBUNTU_FINGERPRINT } from "../../data/guideCommands";
 import { GUIDE_PAGES, type GuidePageId } from "../../data/guidePages";
 import { SYSTEM_PAGES } from "../../data/systemPages";
-import { parseInline } from "../../shared/text/inline";
 import { DICTIONARIES, GUIDE_TEXTS } from "../../test/app";
 import { bonkCalls, commandLines, shapeOf, textsOf, unknownFlags } from "../../test/commands";
+import { fixedParts, linksOf, numbers, plain } from "../../test/translation";
 import type { GuidePart } from "../../types/guide";
 import { loadGuidePages } from "../guidePages";
 import { LANGUAGES, type Language } from "../language";
@@ -20,19 +20,6 @@ const bodyOf = (code: Language, guide: GuidePageId): string[] => {
   const { intro, parts } = GUIDE_TEXTS[code][guide];
   return [intro, ...said(parts)];
 };
-const linksOf = (text: string): string[] =>
-  parseInline(text).flatMap((part) => (part.kind === "link" ? [part.href] : []));
-const fixedParts = (text: string): string[] =>
-  parseInline(text)
-    .flatMap((part) =>
-      part.kind === "code" ? [part.text] : part.kind === "link" ? [part.href] : [],
-    )
-    .toSorted();
-const plain = (text: string): string => text.replace(/`[^`]*`|\]\([^)]*\)/g, " ");
-const numbers = (text: string): string[] =>
-  (plain(text).match(/(?<![\w.-])\d+(?:[.,]\d+)*/g) ?? [])
-    .map((number) => number.replace(",", "."))
-    .toSorted();
 const quoted = (text: string): string[] =>
   [...plain(text).matchAll(/"[^"]+"/g)].map(([label]) => label).toSorted();
 

@@ -3,7 +3,7 @@ import { PROCESSORS, type Processor } from "../data/processors";
 import { hasPage, type SystemPageId } from "../data/systemPages";
 import { normalizePath } from "../router/address";
 
-export type View = "home" | "marketplace" | "docs" | "download" | "releases";
+export type View = "home" | "marketplace" | "docs" | "download" | "releases" | "privacy";
 
 export type Route =
   | { view: View }
@@ -22,6 +22,7 @@ export const PATHS: Record<View, string> = {
   docs: "/docs/",
   download: "/install/",
   releases: "/releases/",
+  privacy: "/privacy/",
 };
 
 export const NOT_FOUND_ROUTE = { view: "notFound" } as const;

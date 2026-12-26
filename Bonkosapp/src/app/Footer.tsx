@@ -44,6 +44,7 @@ const COLUMNS: readonly { title: keyof FooterText; links: readonly FooterLink[] 
       { href: SOURCE, label: "source" },
       { href: MIRROR, label: "mirror" },
       { href: COLLABORATION, label: "collaboration" },
+      { href: PATHS.privacy, label: "privacy", internal: true },
       { href: SECURITY_POLICY, label: "policy" },
       { href: `mailto:${SECURITY_MAIL}`, label: "security" },
     ],

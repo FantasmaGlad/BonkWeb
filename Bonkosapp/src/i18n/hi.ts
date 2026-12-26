@@ -10,6 +10,7 @@ export const hi: Dictionary = {
     docs: "बूट योग्य USB ड्राइव कैसे लिखें और जाँचें | Bonk",
     download: "Linux, Windows, macOS, FreeBSD, Android के लिए डाउनलोड | Bonk",
     releases: "सभी संस्करण और रिलीज़ नोट | Bonk",
+    privacy: "गोपनीयता नीति | Bonk",
     processor: (name) => `${name} प्रोसेसर के लिए डाउनलोड | Bonk`,
     release: (version) => `संस्करण ${version}: फ़ाइलें और चेकसम | Bonk`,
     notFound: "पेज नहीं मिला | Bonk",
@@ -22,6 +23,8 @@ export const hi: Dictionary = {
     download: "Linux, FreeBSD, Windows, macOS और Android के लिए Bonk के पैकेज, और इसकी कमांड।",
     releases:
       "Bonk का हर प्रकाशित संस्करण, जिसमें Linux, FreeBSD, Windows, macOS और Android के लिए प्रोसेसर के अनुसार फ़ाइलें हैं।",
+    privacy:
+      "न खाता, न टेलीमेट्री, न विज्ञापन: डिवाइस पर क्या रहता है, किन होस्ट से संपर्क होता है, साइटें क्या दर्ज करती हैं, और कानूनी सूचना।",
     processor: (name, systems) => `${name} प्रोसेसर के लिए Bonk: ${systems} के लिए विंडो और कमांड लाइन।`,
     release: (version) =>
       `Bonk ${version} की फ़ाइलें सिस्टम और प्रोसेसर के अनुसार, उसके रिलीज़ नोट और चेकसम के साथ।`,
@@ -58,6 +61,7 @@ export const hi: Dictionary = {
     catalog: "हस्ताक्षरित कैटलॉग",
     packages: "पैकेज रिपॉज़िटरी",
     security: "कमज़ोरी की रिपोर्ट करें",
+    privacy: "गोपनीयता नीति",
     policy: "सुरक्षा नीति",
   },
   common: {

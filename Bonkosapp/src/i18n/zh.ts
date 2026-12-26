@@ -10,6 +10,7 @@ export const zh: Dictionary = {
     docs: "如何写入并校验可启动的 U 盘 | Bonk",
     download: "下载 Linux、Windows、macOS、FreeBSD、Android 版 | Bonk",
     releases: "所有版本和发布说明 | Bonk",
+    privacy: "隐私政策 | Bonk",
     processor: (name) => `面向 ${name} 处理器的下载 | Bonk`,
     release: (version) => `版本 ${version}：文件和哈希值 | Bonk`,
     notFound: "页面未找到 | Bonk",
@@ -22,6 +23,8 @@ export const zh: Dictionary = {
     download: "适用于 Linux、FreeBSD、Windows、macOS 和 Android 的 Bonk 软件包及其命令。",
     releases:
       "Bonk 的所有已发布版本，按处理器列出其 Linux、FreeBSD、Windows、macOS 和 Android 文件。",
+    privacy:
+      "无账户、无遥测、无广告。本页说明哪些内容保留在设备上、会连接哪些主机、网站记录什么，以及法律声明。",
     processor: (name, systems) => `面向 ${name} 处理器的 Bonk：${systems} 的窗口和命令行。`,
     release: (version) => `Bonk ${version} 按系统和处理器划分的文件，附发布说明和哈希值。`,
   },
@@ -57,6 +60,7 @@ export const zh: Dictionary = {
     catalog: "已签名目录",
     packages: "软件包仓库",
     security: "报告安全漏洞",
+    privacy: "隐私政策",
     policy: "安全政策",
   },
   common: {

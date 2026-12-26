@@ -10,6 +10,7 @@ export const ar: Dictionary = {
     docs: "كيفية كتابة وحدة USB قابلة للإقلاع والتحقق منها | Bonk",
     download: "التنزيل لأنظمة Linux وWindows وmacOS وFreeBSD وAndroid | Bonk",
     releases: "كل الإصدارات وملاحظاتها | Bonk",
+    privacy: "سياسة الخصوصية | Bonk",
     processor: (name) => `التنزيل لمعالجات ${name} | Bonk`,
     release: (version) => `الإصدار ${version}: الملفات وقيم التحقق | Bonk`,
     notFound: "الصفحة غير موجودة | Bonk",
@@ -22,6 +23,8 @@ export const ar: Dictionary = {
     download: "حزم Bonk لـ Linux وFreeBSD وWindows وmacOS وAndroid، وأوامره.",
     releases:
       "كل إصدار منشور من Bonk، مع ملفاته لـ Linux وFreeBSD وWindows وmacOS وAndroid بحسب المعالج.",
+    privacy:
+      "لا حساب ولا قياس عن بُعد ولا إعلانات: ما يبقى على الجهاز، والخوادم التي يُتصل بها، وما تسجله المواقع، والإشعار القانوني.",
     processor: (name, systems) => `Bonk لمعالجات ${name}: النافذة وسطر الأوامر لـ${systems}.`,
     release: (version) =>
       `ملفات Bonk ${version} بحسب النظام والمعالج، مع ملاحظات الإصدار وقيم التحقق.`,
@@ -58,6 +61,7 @@ export const ar: Dictionary = {
     catalog: "الكتالوج الموقّع",
     packages: "مستودعات الحزم",
     security: "الإبلاغ عن ثغرة",
+    privacy: "سياسة الخصوصية",
     policy: "سياسة الأمان",
   },
   common: {

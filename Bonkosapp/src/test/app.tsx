@@ -17,6 +17,7 @@ import { guidePagesHi } from "../i18n/guides/hi";
 import { guidePagesZh } from "../i18n/guides/zh";
 import { hi } from "../i18n/hi";
 import { LANGUAGES, type Language, splitPath } from "../i18n/language";
+import { loadPrivacy } from "../i18n/privacyPage";
 import { loadSystemPages } from "../i18n/systemPages";
 import { systemPagesAr } from "../i18n/systems/pages/ar";
 import { systemPagesEn } from "../i18n/systems/pages/en";
@@ -55,6 +56,7 @@ const loadTexts = () =>
       loadSystemPages(code),
       loadGuidePages(code),
       loadCommandTexts(code),
+      loadPrivacy(code),
     ]),
   );
 

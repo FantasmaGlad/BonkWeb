@@ -10,6 +10,7 @@ export const fr: Dictionary = {
     docs: "Écrire et vérifier une clé USB amorçable | Bonk",
     download: "Télécharger pour Linux, Windows, macOS, FreeBSD, Android | Bonk",
     releases: "Toutes les versions et leurs notes | Bonk",
+    privacy: "Politique de confidentialité | Bonk",
     processor: (name) => `Télécharger pour processeurs ${name} | Bonk`,
     release: (version) => `Version ${version} : fichiers et empreintes | Bonk`,
     notFound: "Page introuvable | Bonk",
@@ -22,6 +23,8 @@ export const fr: Dictionary = {
     download: "Paquets de Bonk pour Linux, FreeBSD, Windows, macOS et Android, et ses commandes.",
     releases:
       "Toutes les versions publiées de Bonk, avec leurs fichiers pour Linux, FreeBSD, Windows, macOS et Android par processeur.",
+    privacy:
+      "Ni compte, ni télémétrie, ni publicité : ce qui reste sur l'appareil, les hôtes contactés, ce que les sites enregistrent et les mentions légales.",
     processor: (name, systems) =>
       `Bonk pour les processeurs ${name} : la fenêtre et la ligne de commande pour ${systems}.`,
     release: (version) =>
@@ -59,6 +62,7 @@ export const fr: Dictionary = {
     catalog: "Catalogue signé",
     packages: "Dépôts de paquets",
     security: "Signaler une faille",
+    privacy: "Politique de confidentialité",
     policy: "Politique de sécurité",
   },
   common: {
