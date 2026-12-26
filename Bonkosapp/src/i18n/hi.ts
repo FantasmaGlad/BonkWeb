@@ -1,4 +1,3 @@
-import { commandTextsHi } from "./commands/hi";
 import { guidesHi } from "./docs/hi";
 import type { Dictionary } from "./en";
 import { notesHi } from "./notes/hi";
@@ -346,7 +345,6 @@ export const hi: Dictionary = {
     options: "विकल्प",
     advanced: "उन्नत विकल्प",
     global: "सभी कमांड के विकल्प",
-    commandTexts: commandTextsHi,
   },
   notFound: {
     title: "पेज नहीं मिला",

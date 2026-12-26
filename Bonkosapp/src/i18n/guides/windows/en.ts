@@ -1,4 +1,4 @@
-import { RETAIL_PAGE, WINDOWS } from "../../../data/guideCommands";
+import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
 import { rows, steps, text } from "../blocks";
 
@@ -107,7 +107,10 @@ export const windowsEn: GuidePageText = {
           "Secure Boot can stay on: the boot loader of the ISO is copied unchanged, with Microsoft's signature. Bonk names its certificate at the end of the write, and in the `secure_boot` field of the JSON result.",
         ),
         text(
-          "Two cases lead to a refusal by the computer. A loader signed by Microsoft Windows Production PCA 2011 does not start on a PC that has revoked this certificate. A loader signed by Windows UEFI CA 2023 does not start on a PC whose firmware does not know this certificate. Take an ISO whose loader has the other certificate, or turn Secure Boot off for the installation.",
+          `Three cases lead to a refusal by the computer. A loader signed by Microsoft Windows Production PCA 2011 does not start on a PC that has revoked this certificate. A loader signed by Windows UEFI CA 2023 does not start on a PC whose firmware does not know this certificate. A loader older than the minimum version recorded in the firmware (SVN) does not start either, even signed by Windows UEFI CA 2023: see [Microsoft's page](${REVOCATION_PAGE}). In the first two cases, take an ISO whose loader has the other certificate, or turn Secure Boot off for the installation; in the third, take a more recent ISO.`,
+        ),
+        text(
+          "On a PC where BitLocker encrypts Windows, suspend BitLocker before turning Secure Boot off, and keep the recovery key at hand: Windows can ask for it after a change of Secure Boot.",
         ),
       ],
     },

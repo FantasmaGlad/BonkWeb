@@ -1,7 +1,8 @@
 import { cleanup } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { COMMANDS, commandNamed, ESSENTIAL_FLOW, REFERENCE_COMMANDS } from "../../data/commands";
-import { DICTIONARIES, open, prepareAppTests } from "../../test/app";
+import { open, prepareAppTests } from "../../test/app";
+import { loadCommandTexts } from "../commandTexts";
 import { LANGUAGES, localized } from "../language";
 
 prepareAppTests();
@@ -26,9 +27,8 @@ const valuesOf = (english: string, french: string): string[] => {
 const translated = LANGUAGES.filter(({ code }) => code !== "en" && code !== "fr");
 
 describe.each(translated)("commands of the download page ($code)", ({ code }) => {
-  const { commandTexts } = DICTIONARIES[code].install;
-
-  it("have a translation for each text shown, and only for them", () => {
+  it("have a translation for each text shown, and only for them", async () => {
+    const commandTexts = await loadCommandTexts(code);
     expect(SHOWN.size).toBeGreaterThan(80);
     expect(Object.keys(commandTexts).toSorted()).toEqual([...SHOWN.keys()].toSorted());
     for (const [english, text] of Object.entries(commandTexts)) {
@@ -37,7 +37,8 @@ describe.each(translated)("commands of the download page ($code)", ({ code }) =>
     }
   });
 
-  it("keep options, values, addresses and formats", () => {
+  it("keep options, values, addresses and formats", async () => {
+    const commandTexts = await loadCommandTexts(code);
     for (const [english, french] of SHOWN) {
       const text = commandTexts[english] ?? "";
       const lost = valuesOf(english, french).filter((value) => !text.includes(value));

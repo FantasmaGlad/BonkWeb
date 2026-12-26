@@ -126,7 +126,7 @@ export const vaultFr: GuidePageText = {
       title: "Dans un script",
       blocks: [
         text(
-          "`vault.sh` prend la clé, puis les identifiants des images du catalogue. Il efface la clé, ajoute chaque image, et s'arrête à la première erreur avec le code de Bonk ; les résultats JSON restent dans le dossier. Le code 0 veut dire que chaque image a été copiée et relue.",
+          "`vault.sh` prend la clé, puis les identifiants des images du catalogue. Il télécharge d'abord chaque image et contrôle son empreinte, puis efface la clé et ajoute les images. Il s'arrête à la première erreur avec le code de Bonk ; les résultats JSON restent dans le dossier. Le code 0 veut dire que chaque image a été copiée et relue.",
         ),
         VAULT.script,
         VAULT.run,

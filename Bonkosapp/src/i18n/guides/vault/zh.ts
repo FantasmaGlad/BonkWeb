@@ -100,7 +100,7 @@ export const vaultZh: GuidePageText = {
       title: "在脚本中",
       blocks: [
         text(
-          "`vault.sh` 接受 U 盘，然后是目录镜像的标识符。它清空 U 盘，添加每个镜像，并在遇到第一个错误时以 Bonk 的代码停止；JSON 结果保留在文件夹中。代码 0 表示每个镜像都已复制并回读。",
+          "`vault.sh` 接受 U 盘，然后是目录镜像的标识符。它先下载每个镜像并检查其哈希值，然后清空 U 盘并添加这些镜像。遇到第一个错误时，它以 Bonk 的代码停止；JSON 结果保留在文件夹中。代码 0 表示每个镜像都已复制并回读。",
         ),
         VAULT.script,
         VAULT.run,

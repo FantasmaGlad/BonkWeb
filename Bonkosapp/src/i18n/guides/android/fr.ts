@@ -37,7 +37,7 @@ export const androidFr: GuidePageText = {
           "Laissez la clé branchée jusqu'au résultat. Une autre application peut servir pendant ce temps.",
         ),
         text(
-          "Une ISO Windows s'extrait depuis le téléphone comme depuis un ordinateur : la page sur la [clé Windows](/docs/windows-usb-linux-mac/) dit quelle ISO prendre. Sur un Chromebook, partagez d'abord la clé avec les applications Android : paramètres de ChromeOS, Applications, Google Play Store, Préférences USB.",
+          "Une ISO Windows s'extrait depuis le téléphone comme depuis un ordinateur : la page sur la [clé Windows](/docs/windows-usb-linux-mac/) dit quelle ISO prendre. Sur un Chromebook, partagez d'abord la clé avec Google Play Store.",
         ),
       ],
     },
@@ -99,12 +99,12 @@ export const androidFr: GuidePageText = {
       title: "Dans un script",
       blocks: [
         text(
-          "`termux-usb` ne transmet pas le code de sortie de la commande qu'il lance, et ne confie qu'une clé. `write.sh` prend cette clé, l'écrit, et garde le résultat dans `result.json` et le code dans `status`. Il lit le JSON avec `jq` :",
+          "`write.sh` écrit sur la clé que `termux-usb` lui confie, et n'écrit rien si la liste ne contient pas exactement une clé. Il garde le résultat dans `result.json`, et lit la liste avec `jq` :",
         ),
         ANDROID.jq,
         ANDROID.script,
         text(
-          "`phone.sh`, dans le même dossier, prend le chemin de la clé et l'identifiant d'une image. Il garde le téléphone éveillé et finit avec le code de Bonk : 0 quand la clé est écrite et relue, sinon la classe que donne `bonk explain`.",
+          "`phone.sh`, dans le même dossier, prend le chemin de la clé et l'identifiant d'une image. Il garde le téléphone éveillé et finit avec le code de Bonk : 0 quand la clé est écrite et relue, sinon la classe que donne `bonk explain`. Si Android refuse l'accès, le code est 1.",
         ),
         ANDROID.launcher,
         ANDROID.run,

@@ -1,4 +1,6 @@
 param([string]$Iso, [string]$Sha256)
+$ErrorActionPreference = "Stop"
+trap { [Console]::Error.WriteLine($_); exit 1 }
 if ($Sha256.Length -ne 64) {
   [Console]::Error.WriteLine("usage: verify.ps1 <FILE> <SHA-256>")
   exit 2

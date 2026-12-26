@@ -1,4 +1,4 @@
-import { RETAIL_PAGE, WINDOWS } from "../../../data/guideCommands";
+import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
 import { rows, steps, text } from "../blocks";
 
@@ -107,7 +107,10 @@ export const windowsFr: GuidePageText = {
           "Secure Boot peut rester activé : le chargeur de démarrage de l'ISO est copié tel quel, avec la signature de Microsoft. Bonk nomme son certificat à la fin de l'écriture, et dans le champ `secure_boot` du résultat JSON.",
         ),
         text(
-          "Deux cas mènent à un refus de l'ordinateur. Un chargeur signé par Microsoft Windows Production PCA 2011 ne démarre pas sur un PC qui a révoqué ce certificat. Un chargeur signé par Windows UEFI CA 2023 ne démarre pas sur un PC dont le micrologiciel ne connaît pas ce certificat. Prenez une ISO dont le chargeur porte l'autre certificat, ou désactivez Secure Boot le temps de l'installation.",
+          `Trois cas mènent à un refus par l'ordinateur. Un chargeur signé par Microsoft Windows Production PCA 2011 ne démarre pas sur un PC qui a révoqué ce certificat. Un chargeur signé par Windows UEFI CA 2023 ne démarre pas sur un PC dont le micrologiciel ne connaît pas ce certificat. Un chargeur plus ancien que la version minimale inscrite dans le micrologiciel (SVN) ne démarre pas non plus, même signé par Windows UEFI CA 2023 : voir la [page de Microsoft](${REVOCATION_PAGE}). Dans les deux premiers cas, prenez une ISO dont le chargeur porte l'autre certificat, ou désactivez Secure Boot le temps de l'installation ; dans le troisième, prenez une ISO plus récente.`,
+        ),
+        text(
+          "Sur un PC où BitLocker chiffre Windows, suspendez BitLocker avant de désactiver Secure Boot, et gardez la clé de récupération à portée de main : Windows peut la demander après un changement de Secure Boot.",
         ),
       ],
     },

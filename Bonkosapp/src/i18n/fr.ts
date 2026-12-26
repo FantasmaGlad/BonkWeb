@@ -355,7 +355,6 @@ export const fr: Dictionary = {
     options: "Options",
     advanced: "Options avancées",
     global: "Options de toutes les commandes",
-    commandTexts: {},
   },
   notFound: {
     title: "Page introuvable",

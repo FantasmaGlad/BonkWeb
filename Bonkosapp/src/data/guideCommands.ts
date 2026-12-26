@@ -59,6 +59,8 @@ export const WINDOWS = {
 };
 
 export const RETAIL_PAGE = "https://www.microsoft.com/software-download/windows11";
+export const REVOCATION_PAGE =
+  "https://support.microsoft.com/en-us/topic/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023-24932-41a975df-beb2-40c1-99a3-b3ff139f832d";
 
 export const VAULT = {
   family: command("bonk disk info debian.iso"),

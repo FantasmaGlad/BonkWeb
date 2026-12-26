@@ -348,7 +348,6 @@ export const en = {
     options: "Options",
     advanced: "Advanced options",
     global: "Options of every command",
-    commandTexts: {} as Record<string, string>,
   },
   notFound: {
     title: "Page not found",

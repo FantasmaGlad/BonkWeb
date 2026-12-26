@@ -124,7 +124,7 @@ export const vaultEs: GuidePageText = {
       title: "En un script",
       blocks: [
         text(
-          "`vault.sh` recibe la unidad y después los identificadores de las imágenes del catálogo. Borra la unidad, añade cada imagen y se detiene en el primer error con el código de Bonk; los resultados JSON quedan en la carpeta. El código 0 significa que cada imagen se ha copiado y releído.",
+          "`vault.sh` recibe la unidad y después los identificadores de las imágenes del catálogo. Primero descarga cada imagen y comprueba su hash; después borra la unidad y añade las imágenes. Se detiene en el primer error con el código de Bonk; los resultados JSON quedan en la carpeta. El código 0 significa que cada imagen se ha copiado y releído.",
         ),
         VAULT.script,
         VAULT.run,

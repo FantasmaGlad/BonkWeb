@@ -55,6 +55,18 @@ describe("a part of the site that cannot be loaded", () => {
     expect(await violations(container)).toEqual([]);
   });
 
+  it("leaves the downloads when the texts of the commands are missing", async () => {
+    vi.doMock("../i18n/commands/es.ts", offline);
+    const text = DICTIONARIES.es;
+    const { container } = await start("/es/install/", text);
+    expect((await screen.findByRole("alert")).textContent).toBe(text.common.loadFailed);
+    vi.doUnmock("../i18n/commands/es.ts");
+    expect(screen.getByRole("heading", { level: 1, name: text.install.title })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: text.install.sections.commands })).toBeTruthy();
+    expect(document.title).toBe(text.titles.download);
+    expect(await violations(container)).toEqual([]);
+  });
+
   it.each([
     ["Releases", "/releases/", DICTIONARIES.en.titles.releases],
     [
@@ -111,6 +123,18 @@ describe("direct arrival on a page whose texts load apart", () => {
     const { first } = await firstRender("/docs/multiboot-usb/");
     expect(first).toContain(GUIDE_TEXTS.en["multiboot-usb"].intro);
     expect(document.title).toBe(GUIDE_TEXTS.en["multiboot-usb"].title);
+  });
+
+  it("shows the commands of the download page from the first render", async () => {
+    const { first } = await firstRender("/es/install/");
+    expect(first).toContain("Resultado en JSON");
+  });
+
+  it("asks for the texts of the commands on the download page only", async () => {
+    vi.doMock("../i18n/commands/es.ts", offline);
+    const { first } = await firstRender("/es/docs/");
+    expect(first).toContain(DICTIONARIES.es.docs.title);
+    vi.doUnmock("../i18n/commands/es.ts");
   });
 
   it("still starts when its texts cannot be loaded", async () => {

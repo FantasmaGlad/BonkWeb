@@ -1,4 +1,4 @@
-import { RETAIL_PAGE, WINDOWS } from "../../../data/guideCommands";
+import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
 import { rows, steps, text } from "../blocks";
 
@@ -100,7 +100,10 @@ export const windowsAr: GuidePageText = {
           "يمكن أن يبقى Secure Boot مفعّلًا: يُنسخ محمّل الإقلاع من ملف ISO دون تغيير، بتوقيع Microsoft. ويسمّي Bonk شهادته في نهاية الكتابة، وفي الحقل `secure_boot` من نتيجة JSON.",
         ),
         text(
-          "هناك حالتان يرفض فيهما الحاسوب الإقلاع. المحمّل الموقّع بشهادة Microsoft Windows Production PCA 2011 لا يبدأ على حاسوب أبطل هذه الشهادة. والمحمّل الموقّع بشهادة Windows UEFI CA 2023 لا يبدأ على حاسوب لا تعرف برمجيته الثابتة هذه الشهادة. خذ ملف ISO يحمل محمّله الشهادة الأخرى، أو أوقف Secure Boot أثناء التثبيت.",
+          `هناك ثلاث حالات يرفض فيها الحاسوب الإقلاع. المحمّل الموقّع بشهادة Microsoft Windows Production PCA 2011 لا يبدأ على حاسوب أبطل هذه الشهادة. والمحمّل الموقّع بشهادة Windows UEFI CA 2023 لا يبدأ على حاسوب لا تعرف برمجيته الثابتة هذه الشهادة. والمحمّل الأقدم من الإصدار الأدنى المسجّل في البرمجية الثابتة (SVN) لا يبدأ أيضًا، حتى لو كان موقّعًا بشهادة Windows UEFI CA 2023: انظر [صفحة Microsoft](${REVOCATION_PAGE}). في الحالتين الأوليين، خذ ملف ISO يحمل محمّله الشهادة الأخرى، أو أوقف Secure Boot أثناء التثبيت؛ وفي الثالثة، خذ ملف ISO أحدث.`,
+        ),
+        text(
+          "على حاسوب يشفّر فيه BitLocker نظام Windows، أوقف BitLocker مؤقتًا قبل إيقاف Secure Boot، واجعل مفتاح الاسترداد في متناول يدك: فقد يطلبه Windows بعد تغيير Secure Boot.",
         ),
       ],
     },

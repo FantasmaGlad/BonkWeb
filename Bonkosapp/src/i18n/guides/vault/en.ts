@@ -122,7 +122,7 @@ export const vaultEn: GuidePageText = {
       title: "In a script",
       blocks: [
         text(
-          "`vault.sh` takes the drive, then the identifiers of the catalog images. It erases the drive, adds each image, and stops at the first error with the code of Bonk; the JSON results stay in the folder. Code 0 means that every image was copied and read back.",
+          "`vault.sh` takes the drive, then the identifiers of the catalog images. It first downloads each image and checks its hash, then erases the drive and adds the images. It stops at the first error with the code of Bonk; the JSON results stay in the folder. Code 0 means that every image was copied and read back.",
         ),
         VAULT.script,
         VAULT.run,

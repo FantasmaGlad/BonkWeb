@@ -7,6 +7,6 @@ if [ "${#expected}" -ne 64 ]; then
 fi
 report=$(bonk hash "$iso" --json) || exit
 case $report in
-  *"\"$expected\""*) echo "OK: $iso" ;;
+  *"\"sha256\": \"$expected\""*) echo "OK: $iso" ;;
   *) echo "FAILED: $iso" >&2; exit 6 ;;
 esac

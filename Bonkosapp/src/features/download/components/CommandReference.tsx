@@ -5,17 +5,18 @@ import {
   isCommonFlag,
   REFERENCE_COMMANDS,
 } from "../../../data/commands";
-import { useText } from "../../../i18n/I18nProvider";
+import type { CommandTexts } from "../../../i18n/commandTexts";
+import { useLanguage, useText } from "../../../i18n/I18nProvider";
+import { said } from "../../../i18n/language";
 import { CommandBlock } from "../../../shared/components/CommandBlock";
 import { InlineText } from "../../../shared/components/InlineText";
+import { useLoaded } from "../../../shared/hooks/useLoaded";
 import type { CommandEntry } from "../../../types/command";
-import { useCommandText } from "../hooks/useCommandText";
 import styles from "./CommandReference.module.css";
-import { OptionRows } from "./OptionRows";
+import { OptionRows, type SaidText } from "./OptionRows";
 
-function Entry({ entry }: { entry: CommandEntry }) {
+function Entry({ entry, textOf }: { entry: CommandEntry; textOf: SaidText }) {
   const text = useText().install;
-  const said = useCommandText();
   const common = entry.options.filter((row) => isCommonFlag(row.flag));
   const advanced = entry.options.filter((row) => !isCommonFlag(row.flag));
   return (
@@ -23,26 +24,26 @@ function Entry({ entry }: { entry: CommandEntry }) {
       <summary>
         <code>{[entry.command, ...entry.args.map((row) => row.flag)].join(" ")}</code>
         <span>
-          <InlineText text={said(entry.text)} />
+          <InlineText text={textOf(entry.text)} />
         </span>
       </summary>
       <div className={styles.body}>
         {entry.args.length ? (
           <>
             <h4>{text.arguments}</h4>
-            <OptionRows rows={entry.args} />
+            <OptionRows rows={entry.args} textOf={textOf} />
           </>
         ) : null}
         {common.length ? (
           <>
             <h4>{text.options}</h4>
-            <OptionRows rows={common} />
+            <OptionRows rows={common} textOf={textOf} />
           </>
         ) : null}
         {advanced.length ? (
           <details className={styles.advanced}>
             <summary>{text.advanced}</summary>
-            <OptionRows rows={advanced} />
+            <OptionRows rows={advanced} textOf={textOf} />
           </details>
         ) : null}
       </div>
@@ -50,9 +51,11 @@ function Entry({ entry }: { entry: CommandEntry }) {
   );
 }
 
-export function CommandReference() {
+export function CommandReference({ texts }: { texts: CommandTexts | Promise<CommandTexts> }) {
   const text = useText().install;
-  const said = useCommandText();
+  const language = useLanguage();
+  const translated = useLoaded(texts);
+  const textOf: SaidText = (local) => translated[local.en] ?? said(local, language);
   const entries = REFERENCE_COMMANDS.flatMap((name) => commandNamed(name) ?? []);
   return (
     <>
@@ -61,7 +64,7 @@ export function CommandReference() {
         {ESSENTIAL_FLOW.map(({ command, line }) => (
           <li key={line}>
             <p>
-              <InlineText text={said(commandNamed(command)?.text ?? { en: "" })} />
+              <InlineText text={textOf(commandNamed(command)?.text ?? { en: "" })} />
             </p>
             <CommandBlock value={line} />
           </li>
@@ -70,14 +73,14 @@ export function CommandReference() {
       <h3 className={styles.title}>{text.commandsTitle}</h3>
       <div className={styles.list}>
         {entries.map((entry) => (
-          <Entry key={entry.command} entry={entry} />
+          <Entry key={entry.command} entry={entry} textOf={textOf} />
         ))}
         <details className={styles.entry}>
           <summary>
             <span>{text.global}</span>
           </summary>
           <div className={styles.body}>
-            <OptionRows rows={COMMANDS.global} />
+            <OptionRows rows={COMMANDS.global} textOf={textOf} />
           </div>
         </details>
       </div>

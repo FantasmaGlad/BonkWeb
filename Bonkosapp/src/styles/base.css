@@ -132,12 +132,6 @@ optgroup {
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
 [dir="rtl"] :is(pre, code) {
   direction: ltr;
   unicode-bidi: isolate;

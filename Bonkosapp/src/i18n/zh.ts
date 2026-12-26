@@ -1,4 +1,3 @@
-import { commandTextsZh } from "./commands/zh";
 import { guidesZh } from "./docs/zh";
 import type { Dictionary } from "./en";
 import { notesZh } from "./notes/zh";
@@ -339,7 +338,6 @@ export const zh: Dictionary = {
     options: "选项",
     advanced: "高级选项",
     global: "所有命令的选项",
-    commandTexts: commandTextsZh,
   },
   notFound: {
     title: "页面未找到",

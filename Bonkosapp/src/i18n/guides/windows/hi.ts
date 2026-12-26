@@ -1,4 +1,4 @@
-import { RETAIL_PAGE, WINDOWS } from "../../../data/guideCommands";
+import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
 import { rows, steps, text } from "../blocks";
 
@@ -100,7 +100,10 @@ export const windowsHi: GuidePageText = {
           "Secure Boot चालू रह सकता है: ISO का बूट लोडर बिना बदलाव के, Microsoft के हस्ताक्षर के साथ कॉपी होता है। Bonk लिखने के अंत में और JSON परिणाम के `secure_boot` फ़ील्ड में उसके प्रमाणपत्र का नाम बताता है।",
         ),
         text(
-          "दो स्थितियों में कंप्यूटर उसे अस्वीकार करता है। Microsoft Windows Production PCA 2011 से हस्ताक्षरित लोडर ऐसे PC पर शुरू नहीं होता जिसने यह प्रमाणपत्र रद्द कर दिया हो। Windows UEFI CA 2023 से हस्ताक्षरित लोडर ऐसे PC पर शुरू नहीं होता जिसका फ़र्मवेयर यह प्रमाणपत्र न जानता हो। ऐसी ISO लें जिसके लोडर में दूसरा प्रमाणपत्र हो, या इंस्टॉलेशन के दौरान Secure Boot बंद कर दें।",
+          `तीन स्थितियों में कंप्यूटर उसे अस्वीकार करता है। Microsoft Windows Production PCA 2011 से हस्ताक्षरित लोडर ऐसे PC पर शुरू नहीं होता जिसने यह प्रमाणपत्र रद्द कर दिया हो। Windows UEFI CA 2023 से हस्ताक्षरित लोडर ऐसे PC पर शुरू नहीं होता जिसका फ़र्मवेयर यह प्रमाणपत्र न जानता हो। फ़र्मवेयर में दर्ज न्यूनतम संस्करण (SVN) से पुराना लोडर भी शुरू नहीं होता, चाहे वह Windows UEFI CA 2023 से हस्ताक्षरित हो: [Microsoft का पेज](${REVOCATION_PAGE}) देखें। पहली दो स्थितियों में ऐसी ISO लें जिसके लोडर में दूसरा प्रमाणपत्र हो, या इंस्टॉलेशन के दौरान Secure Boot बंद कर दें; तीसरी में अधिक नई ISO लें।`,
+        ),
+        text(
+          "जिस PC पर BitLocker Windows को एन्क्रिप्ट करता है, वहाँ Secure Boot बंद करने से पहले BitLocker को निलंबित करें और रिकवरी की पास रखें: Secure Boot बदलने के बाद Windows उसे माँग सकता है।",
         ),
       ],
     },

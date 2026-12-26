@@ -35,7 +35,7 @@ export const androidZh: GuidePageText = {
           "在显示结果之前，请勿拔出 U 盘。在此期间可以使用其他应用。",
         ),
         text(
-          "手机与计算机一样，会将 Windows ISO 解压到 U 盘：关于 [Windows U 盘](/docs/windows-usb-linux-mac/)的页面说明应选择哪个 ISO。在 Chromebook 上，请先将 U 盘共享给 Android 应用：ChromeOS 设置、应用、Google Play 商店、USB 偏好设置。",
+          "手机与计算机一样，会将 Windows ISO 解压到 U 盘：关于 [Windows U 盘](/docs/windows-usb-linux-mac/)的页面说明应选择哪个 ISO。在 Chromebook 上，请先将 U 盘与 Google Play Store 共享。",
         ),
       ],
     },
@@ -94,12 +94,12 @@ export const androidZh: GuidePageText = {
       title: "在脚本中",
       blocks: [
         text(
-          "`termux-usb` 不会传递它所运行命令的退出代码，并且只交出一个 U 盘。`write.sh` 使用这个 U 盘进行写入，并将结果保存在 `result.json` 中，将代码保存在 `status` 中。它使用 `jq` 读取 JSON：",
+          "`write.sh` 写入 `termux-usb` 交给它的 U 盘；如果列表中不是恰好一个 U 盘，则不写入任何内容。它将结果保存在 `result.json` 中，并使用 `jq` 读取列表：",
         ),
         ANDROID.jq,
         ANDROID.script,
         text(
-          "`phone.sh` 与它位于同一文件夹，接受 U 盘的路径和镜像的标识符。它让手机保持唤醒，并以 Bonk 的代码结束：U 盘已写入并回读时为 0，否则为 `bonk explain` 所给出的类别。",
+          "`phone.sh` 与它位于同一文件夹，接受 U 盘的路径和镜像的标识符。它让手机保持唤醒，并以 Bonk 的代码结束：U 盘已写入并回读时为 0，否则为 `bonk explain` 所给出的类别。如果 Android 拒绝访问，代码为 1。",
         ),
         ANDROID.launcher,
         ANDROID.run,

@@ -1,4 +1,4 @@
-import { RETAIL_PAGE, WINDOWS } from "../../../data/guideCommands";
+import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
 import { rows, steps, text } from "../blocks";
 
@@ -100,7 +100,10 @@ export const windowsZh: GuidePageText = {
           "Secure Boot 可以保持开启：ISO 的引导加载程序原样复制，并保留 Microsoft 的签名。Bonk 在写入结束时，以及在 JSON 结果的 `secure_boot` 字段中，给出其证书的名称。",
         ),
         text(
-          "有两种情况计算机会拒绝启动。由 Microsoft Windows Production PCA 2011 签名的加载程序，无法在已吊销该证书的 PC 上启动。由 Windows UEFI CA 2023 签名的加载程序，无法在固件不认识该证书的 PC 上启动。请选用加载程序带有另一证书的 ISO，或在安装期间关闭 Secure Boot。",
+          `有三种情况计算机会拒绝启动。由 Microsoft Windows Production PCA 2011 签名的加载程序，无法在已吊销该证书的 PC 上启动。由 Windows UEFI CA 2023 签名的加载程序，无法在固件不认识该证书的 PC 上启动。低于固件中所记录最低版本（SVN）的加载程序同样无法启动，即使由 Windows UEFI CA 2023 签名：请参阅 [Microsoft 的页面](${REVOCATION_PAGE})。前两种情况下，请选用加载程序带有另一证书的 ISO，或在安装期间关闭 Secure Boot；第三种情况下，请选用更新的 ISO。`,
+        ),
+        text(
+          "在使用 BitLocker 加密 Windows 的 PC 上，关闭 Secure Boot 之前请先暂停 BitLocker，并备好恢复密钥：更改 Secure Boot 之后，Windows 可能会要求输入该密钥。",
         ),
       ],
     },

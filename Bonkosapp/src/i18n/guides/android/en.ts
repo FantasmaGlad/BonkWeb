@@ -37,7 +37,7 @@ export const androidEn: GuidePageText = {
           "Leave the drive plugged in until the result. Another app can be used meanwhile.",
         ),
         text(
-          "A Windows ISO is extracted from the phone as it is from a computer: the page on the [Windows drive](/docs/windows-usb-linux-mac/) says which ISO to take. On a Chromebook, share the drive with the Android apps first: ChromeOS settings, Apps, Google Play Store, USB preferences.",
+          "A Windows ISO is extracted from the phone as it is from a computer: the page on the [Windows drive](/docs/windows-usb-linux-mac/) says which ISO to take. On a Chromebook, share the drive with Google Play Store first.",
         ),
       ],
     },
@@ -99,12 +99,12 @@ export const androidEn: GuidePageText = {
       title: "In a script",
       blocks: [
         text(
-          "`termux-usb` does not pass on the exit code of the command it runs, and hands over a single drive. `write.sh` takes that drive, writes to it, and keeps the result in `result.json` and the code in `status`. It reads the JSON with `jq`:",
+          "`write.sh` writes to the drive that `termux-usb` hands over, and writes nothing when the list does not hold exactly one drive. It keeps the result in `result.json`, and reads the list with `jq`:",
         ),
         ANDROID.jq,
         ANDROID.script,
         text(
-          "`phone.sh`, in the same folder, takes the path of the drive and the identifier of an image. It keeps the phone awake and ends with the code of Bonk: 0 when the drive is written and read back, otherwise the class that `bonk explain` gives.",
+          "`phone.sh`, in the same folder, takes the path of the drive and the identifier of an image. It keeps the phone awake and ends with the code of Bonk: 0 when the drive is written and read back, otherwise the class that `bonk explain` gives. If Android refuses the access, the code is 1.",
         ),
         ANDROID.launcher,
         ANDROID.run,

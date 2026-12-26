@@ -37,7 +37,7 @@ export const androidEs: GuidePageText = {
           "Deje la unidad conectada hasta el resultado. Mientras tanto se puede usar otra aplicación.",
         ),
         text(
-          "Una ISO de Windows se extrae desde el teléfono igual que desde un ordenador: la página sobre la [unidad de Windows](/docs/windows-usb-linux-mac/) dice qué ISO elegir. En un Chromebook, comparta primero la unidad con las aplicaciones de Android: ajustes de ChromeOS, Aplicaciones, Google Play Store, preferencias de USB.",
+          "Una ISO de Windows se extrae desde el teléfono igual que desde un ordenador: la página sobre la [unidad de Windows](/docs/windows-usb-linux-mac/) dice qué ISO elegir. En un Chromebook, comparta primero la unidad con Google Play Store.",
         ),
       ],
     },
@@ -99,12 +99,12 @@ export const androidEs: GuidePageText = {
       title: "En un script",
       blocks: [
         text(
-          "`termux-usb` no transmite el código de salida del comando que ejecuta, y entrega una sola unidad. `write.sh` toma esa unidad, escribe en ella, y guarda el resultado en `result.json` y el código en `status`. Lee el JSON con `jq`:",
+          "`write.sh` escribe en la unidad que le entrega `termux-usb`, y no escribe nada si la lista no contiene exactamente una unidad. Guarda el resultado en `result.json` y lee la lista con `jq`:",
         ),
         ANDROID.jq,
         ANDROID.script,
         text(
-          "`phone.sh`, en la misma carpeta, recibe la ruta de la unidad y el identificador de una imagen. Mantiene despierto el teléfono y termina con el código de Bonk: 0 cuando la unidad se ha escrito y releído; si no, la clase que indica `bonk explain`.",
+          "`phone.sh`, en la misma carpeta, recibe la ruta de la unidad y el identificador de una imagen. Mantiene despierto el teléfono y termina con el código de Bonk: 0 cuando la unidad se ha escrito y releído; si no, la clase que indica `bonk explain`. Si Android deniega el acceso, el código es 1.",
         ),
         ANDROID.launcher,
         ANDROID.run,

@@ -1,4 +1,3 @@
-import { commandTextsAr } from "./commands/ar";
 import { guidesAr } from "./docs/ar";
 import type { Dictionary } from "./en";
 import { notesAr } from "./notes/ar";
@@ -343,7 +342,6 @@ export const ar: Dictionary = {
     options: "الخيارات",
     advanced: "خيارات متقدمة",
     global: "خيارات كل الأوامر",
-    commandTexts: commandTextsAr,
   },
   notFound: {
     title: "الصفحة غير موجودة",

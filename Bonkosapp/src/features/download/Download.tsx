@@ -1,14 +1,16 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { COMMANDS_ANCHOR, PATHS } from "../../app/routes";
 import { MIRROR_RELEASES, RELEASES } from "../../data/links";
 import { REPOSITORIES } from "../../data/packageManagers";
 import { APPS, RELEASE } from "../../data/releases";
+import { loadCommandTexts } from "../../i18n/commandTexts";
 import { useLanguage, useText } from "../../i18n/I18nProvider";
 import { Link } from "../../router/Link";
 import { dateLabel, listLabel } from "../../shared/catalog/format";
 import { Breadcrumb } from "../../shared/components/Breadcrumb";
 import { FirstScreen } from "../../shared/components/FirstScreen";
 import { InlineText } from "../../shared/components/InlineText";
+import { LoadBoundary } from "../../shared/components/LoadBoundary";
 import { useOsDetection } from "../../shared/hooks/useOsDetection";
 import { AppDownloads } from "./components/AppDownloads";
 import { CliOnly } from "./components/CliOnly";
@@ -30,6 +32,7 @@ export function Download() {
   const text = all.install;
   const language = useLanguage();
   const machine = useOsDetection();
+  const [commandTexts] = useState(() => loadCommandTexts(language));
   return (
     <>
       <FirstScreen labelledBy="download-title" next={ANCHORS.apps} nextLabel={text.sections.apps}>
@@ -59,7 +62,9 @@ export function Download() {
         <CliOnly arch={machine.arch} />
       </Section>
       <Section section="commands" description={text.commandsText}>
-        <CommandReference />
+        <LoadBoundary title={all.titles.download}>
+          <CommandReference texts={commandTexts} />
+        </LoadBoundary>
       </Section>
     </>
   );

@@ -35,7 +35,7 @@ export const androidAr: GuidePageText = {
           "اترك الوحدة موصولة حتى ظهور النتيجة. ويمكن استعمال تطبيق آخر في هذه الأثناء.",
         ),
         text(
-          "يُستخرج ملف ISO الخاص بـ Windows من الهاتف كما يُستخرج من الحاسوب: تبيّن الصفحة الخاصة بـ[وحدة Windows](/docs/windows-usb-linux-mac/) أي ملف ISO تأخذ. وعلى Chromebook، شارك الوحدة أولًا مع تطبيقات Android: إعدادات ChromeOS، التطبيقات، Google Play Store، تفضيلات USB.",
+          "يُستخرج ملف ISO الخاص بـ Windows من الهاتف كما يُستخرج من الحاسوب: تبيّن الصفحة الخاصة بـ[وحدة Windows](/docs/windows-usb-linux-mac/) أي ملف ISO تأخذ. وعلى Chromebook، شارك الوحدة أولًا مع Google Play Store.",
         ),
       ],
     },
@@ -94,12 +94,12 @@ export const androidAr: GuidePageText = {
       title: "في سكربت",
       blocks: [
         text(
-          "لا ينقل `termux-usb` رمز خروج الأمر الذي يشغّله، ولا يسلّم إلا وحدة واحدة. يأخذ `write.sh` هذه الوحدة ويكتب عليها، ويحفظ النتيجة في `result.json` والرمز في `status`. ويقرأ JSON بواسطة `jq`:",
+          "يكتب `write.sh` على الوحدة التي يسلّمها إليه `termux-usb`، ولا يكتب شيئًا إذا لم تحتوِ القائمة على وحدة واحدة بالضبط. ويحفظ النتيجة في `result.json`، ويقرأ القائمة بواسطة `jq`:",
         ),
         ANDROID.jq,
         ANDROID.script,
         text(
-          "يأخذ `phone.sh`، في المجلد نفسه، مسار الوحدة ومعرّف صورة. يُبقي الهاتف مستيقظًا وينتهي برمز Bonk: 0 عندما تُكتب الوحدة وتُعاد قراءتها، وإلا فالفئة التي يعطيها `bonk explain`.",
+          "يأخذ `phone.sh`، في المجلد نفسه، مسار الوحدة ومعرّف صورة. يُبقي الهاتف مستيقظًا وينتهي برمز Bonk: 0 عندما تُكتب الوحدة وتُعاد قراءتها، وإلا فالفئة التي يعطيها `bonk explain`. وإذا رفض Android الوصول، فالرمز هو 1.",
         ),
         ANDROID.launcher,
         ANDROID.run,

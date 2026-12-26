@@ -1,4 +1,3 @@
-import { commandTextsEs } from "./commands/es";
 import { guidesEs } from "./docs/es";
 import type { Dictionary } from "./en";
 import { notesEs } from "./notes/es";
@@ -357,7 +356,6 @@ export const es: Dictionary = {
     options: "Opciones",
     advanced: "Opciones avanzadas",
     global: "Opciones de todos los comandos",
-    commandTexts: commandTextsEs,
   },
   notFound: {
     title: "Página no encontrada",

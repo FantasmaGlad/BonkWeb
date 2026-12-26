@@ -3,6 +3,7 @@ import axe from "axe-core";
 import { afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { App } from "../app/App";
 import { ar } from "../i18n/ar";
+import { loadCommandTexts } from "../i18n/commandTexts";
 import type { Dictionary } from "../i18n/en";
 import { en } from "../i18n/en";
 import { es } from "../i18n/es";
@@ -49,7 +50,13 @@ export const GUIDE_TEXTS: Record<Language, GuidePagesText> = {
 };
 
 const loadTexts = () =>
-  Promise.all(LANGUAGES.flatMap(({ code }) => [loadSystemPages(code), loadGuidePages(code)]));
+  Promise.all(
+    LANGUAGES.flatMap(({ code }) => [
+      loadSystemPages(code),
+      loadGuidePages(code),
+      loadCommandTexts(code),
+    ]),
+  );
 
 export const prepareAppTests = () => {
   beforeAll(loadTexts);

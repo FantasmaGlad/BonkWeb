@@ -1,4 +1,4 @@
-import { RETAIL_PAGE, WINDOWS } from "../../../data/guideCommands";
+import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
 import { rows, steps, text } from "../blocks";
 
@@ -107,7 +107,10 @@ export const windowsEs: GuidePageText = {
           "Secure Boot puede seguir activado: el cargador de arranque de la ISO se copia sin cambios, con la firma de Microsoft. Bonk nombra su certificado al final de la escritura, y en el campo `secure_boot` del resultado JSON.",
         ),
         text(
-          "En dos casos el equipo lo rechaza. Un cargador firmado con Microsoft Windows Production PCA 2011 no arranca en un PC que haya revocado este certificado. Un cargador firmado con Windows UEFI CA 2023 no arranca en un PC cuyo firmware no conozca este certificado. Elija una ISO cuyo cargador lleve el otro certificado, o desactive Secure Boot durante la instalación.",
+          `En tres casos el equipo lo rechaza. Un cargador firmado con Microsoft Windows Production PCA 2011 no arranca en un PC que haya revocado este certificado. Un cargador firmado con Windows UEFI CA 2023 no arranca en un PC cuyo firmware no conozca este certificado. Un cargador más antiguo que la versión mínima registrada en el firmware (SVN) tampoco arranca, aunque esté firmado con Windows UEFI CA 2023: consulte la [página de Microsoft](${REVOCATION_PAGE}). En los dos primeros casos, elija una ISO cuyo cargador lleve el otro certificado, o desactive Secure Boot durante la instalación; en el tercero, elija una ISO más reciente.`,
+        ),
+        text(
+          "En un PC donde BitLocker cifra Windows, suspenda BitLocker antes de desactivar Secure Boot y tenga a mano la clave de recuperación: Windows puede pedirla tras un cambio de Secure Boot.",
         ),
       ],
     },
