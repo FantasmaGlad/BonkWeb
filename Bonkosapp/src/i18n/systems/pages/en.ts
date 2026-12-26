@@ -147,7 +147,7 @@ export const systemPagesEn: SystemPagesText = {
       description:
         "SHA-256 of the Rocky Linux minimal, DVD, boot and live ISO files, versions 8, 9 and 10, x86_64 and ARM64, with the Raspberry Pi images.",
       choose:
-        "The minimal image installs a small server without a network. The DVD installs a server or a desktop without a network, and exceeds 10 GB. The boot image downloads what it installs. The live images start a desktop: Workstation is GNOME, KDE is Plasma. The Raspberry Pi and SBC images go to an SD card.",
+        "The minimal image installs a small server and needs no network. The DVD installs a server or a desktop, also offline, and exceeds 10 GB. The boot image downloads what it installs. The live images start a desktop: Workstation is GNOME, KDE is Plasma. The Raspberry Pi and SBC images go to an SD card.",
       verify:
         "Each ISO folder holds a `CHECKSUM` file and its signature `CHECKSUM.asc`. Each major version has its own signing key: the fingerprints are on [GPG key info](https://rockylinux.org/resources/gpg-key-info).",
       limits:
