@@ -6,8 +6,13 @@ export function CopyButton({ value, label }: { value: string; label?: string }) 
   const text = useText();
   const { copied, copy } = useClipboard();
   return (
-    <button type="button" className={styles.copy} onClick={() => copy(value)}>
-      <span aria-live="polite">{copied ? text.common.copied : (label ?? text.common.copy)}</span>
+    <button
+      type="button"
+      className={styles.copy}
+      aria-label={copied ? undefined : label}
+      onClick={() => copy(value)}
+    >
+      <span aria-live="polite">{copied ? text.common.copied : text.common.copy}</span>
     </button>
   );
 }

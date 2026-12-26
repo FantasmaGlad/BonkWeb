@@ -13,7 +13,7 @@ if (root) {
   const { language, path } = splitPath(location.pathname);
   const [text] = await Promise.all([
     loadDictionary(language),
-    routeOf(path).view === "system" ? loadSystemPages(language) : undefined,
+    Promise.allSettled(routeOf(path).view === "system" ? [loadSystemPages(language)] : []),
   ]);
   createRoot(root).render(
     <StrictMode>

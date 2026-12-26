@@ -1,6 +1,5 @@
-import { act, cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import axe from "axe-core";
-import { Suspense, use } from "react";
 import { afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { App } from "../app/App";
 import { ar } from "../i18n/ar";
@@ -32,25 +31,10 @@ export const SYSTEM_TEXTS: Record<Language, SystemPagesText> = {
   ar: systemPagesAr,
 };
 
-function LoadedTexts({ language }: { language: Language }) {
-  use(loadSystemPages(language));
-  return null;
-}
-
-const loadTexts = () =>
-  act(async () => {
-    render(
-      <Suspense>
-        {LANGUAGES.map(({ code }) => (
-          <LoadedTexts key={code} language={code} />
-        ))}
-      </Suspense>,
-    );
-  });
+const loadTexts = () => Promise.all(LANGUAGES.map(({ code }) => loadSystemPages(code)));
 
 export const prepareAppTests = () => {
   beforeAll(loadTexts);
-  beforeAll(cleanup);
   afterEach(cleanup);
   afterEach(() => vi.unstubAllGlobals());
   beforeEach(() => {

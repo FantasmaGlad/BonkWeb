@@ -1,15 +1,16 @@
 import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LANGUAGES, localized } from "../i18n/language";
-import { header, open, prepareAppTests, SYSTEM_TEXTS, violations } from "../test/app";
-import { CATALOG, hashOf, image, serveCatalog } from "../test/fixtures";
+import { DICTIONARIES, header, open, prepareAppTests, SYSTEM_TEXTS, violations } from "../test/app";
+import { browseAs, CATALOG, hashOf, image, serveCatalog, UBUNTU_FIREFOX } from "../test/fixtures";
 import type { CatalogImage } from "../types/catalog";
 
 prepareAppTests();
 
 const { labels, systems } = SYSTEM_TEXTS.en;
+const { images } = DICTIONARIES.en.market;
 const address = () => `${location.pathname}${location.search}${location.hash}`;
-const hashes = async (title = labels.hashes) =>
+const hashes = async (title = images.title) =>
   within((await screen.findByRole("heading", { name: title })).closest("section") as HTMLElement);
 const serveUbuntu = (...images: CatalogImage[]) =>
   serveCatalog({
@@ -24,7 +25,7 @@ describe("page of a system", () => {
     const order = [
       screen.getByRole("navigation", { name: "Breadcrumb" }),
       screen.getByRole("heading", { level: 1, name: "Ubuntu" }),
-      screen.getByRole("heading", { name: labels.hashes }),
+      screen.getByRole("heading", { name: images.title }),
       screen.getByRole("textbox"),
       screen.getByRole("heading", { name: "Chosen variant" }),
       screen.getByRole("heading", { name: labels.choose }),
@@ -62,7 +63,10 @@ describe("page of a system", () => {
       expect(row.textContent, id).toContain(id);
       const link = within(row).getByRole("link", { name: `${id}.iso` });
       expect(link.getAttribute("href")).toBe(url);
-      expect(within(row).getByRole("button", { name: "Copy" })).toBeTruthy();
+      expect(link.querySelector("bdi")?.dir).toBe("ltr");
+      expect(link.querySelector("bdi")?.textContent).toBe(`${id}.iso`);
+      const copy = within(row).getByRole("button", { name: `Copy the SHA-256 of ${id}` });
+      expect(copy.textContent).toBe("Copy");
     }
     expect(rows.find((row) => row.textContent?.includes("u26arm"))?.textContent).toContain(
       "2.0 GB",
@@ -72,11 +76,11 @@ describe("page of a system", () => {
   it("folds the versions past their support, and says so for an image without a hash", async () => {
     open("/images/ubuntu/");
     const list = await hashes();
-    const folded = list.getByText(labels.older).closest("details") as HTMLDetailsElement;
+    const folded = list.getByText(images.older).closest("details") as HTMLDetailsElement;
     expect(folded.open).toBe(false);
     expect(within(folded).getAllByRole("listitem")).toHaveLength(1);
     const row = within(within(folded).getByRole("listitem"));
-    expect(row.getByText(labels.noHash)).toBeTruthy();
+    expect(row.getByText(images.noHash)).toBeTruthy();
     expect(row.getByRole("link", { name: "Publisher's page" }).getAttribute("href")).toBe(
       "https://ubuntu.example/old",
     );
@@ -86,7 +90,7 @@ describe("page of a system", () => {
   it("has no fold when every version is supported", async () => {
     open("/images/tails/");
     const list = await hashes();
-    expect(list.queryByText(labels.older)).toBeNull();
+    expect(list.queryByText(images.older)).toBeNull();
   });
 
   it("names an image whose address ends with no file name", async () => {
@@ -99,9 +103,10 @@ describe("page of a system", () => {
     const writeText = vi.fn(async () => undefined);
     vi.stubGlobal("navigator", { ...navigator, language: "en", clipboard: { writeText } });
     open("/images/tails/");
-    const button = (await hashes()).getByRole("button", { name: "Copy" });
+    const button = (await hashes()).getByRole("button", { name: "Copy the SHA-256 of tails" });
     await act(async () => fireEvent.click(button));
     expect(writeText).toHaveBeenCalledWith(hashOf("tails"));
+    expect((await hashes()).getByRole("button", { name: "Copied" })).toBe(button);
   });
 
   it("keeps the chosen image and the hash in its own address", async () => {
@@ -122,6 +127,22 @@ describe("page of a system", () => {
     expect(document.title).toBe(systems.tails.title);
   });
 
+  it("chooses the image for the processor asked, then for that of the machine", async () => {
+    const chosen = async (address: string) => {
+      open(address);
+      await hashes();
+      const [, name] = /--image (\S+)/.exec(screen.getByRole("article").textContent ?? "") ?? [];
+      cleanup();
+      return name;
+    };
+    browseAs(UBUNTU_FIREFOX, "Linux x86_64");
+    expect(await chosen("/images/ubuntu/")).toBe("u26");
+    expect(await chosen("/images/ubuntu/?arch=aarch64")).toBe("u26arm");
+    browseAs(UBUNTU_FIREFOX.replace("x86_64", "aarch64"), "Linux aarch64");
+    expect(await chosen("/images/ubuntu/")).toBe("u26arm");
+    expect(await chosen("/images/ubuntu/?arch=x86_64")).toBe("u26");
+  });
+
   it("goes back to the list by an ordinary link, filters kept", async () => {
     open("/images/ubuntu/?image=u26&arch=aarch64");
     await hashes();
@@ -135,7 +156,7 @@ describe("page of a system", () => {
 
   it("keeps the page, its parameters and its fragment from one language to another", async () => {
     open(`/fr/images/ubuntu/?image=u26arm#${hashOf("u26arm")}`);
-    await hashes(SYSTEM_TEXTS.fr.labels.hashes);
+    await hashes(DICTIONARIES.fr.market.images.title);
     for (const { code } of LANGUAGES.filter((entry) => entry.code !== "fr")) {
       expect(header().getByRole("group").innerHTML).toContain(
         `href="${localized("/images/ubuntu/", code)}?image=u26arm#${hashOf("u26arm")}"`,
@@ -146,7 +167,10 @@ describe("page of a system", () => {
   it.each(LANGUAGES)("says its texts in the language of the page ($code)", async ({ code }) => {
     const text = SYSTEM_TEXTS[code];
     const { container } = open(localized("/images/ubuntu/", code));
-    await hashes(text.labels.hashes);
+    const list = await hashes(DICTIONARIES[code].market.images.title);
+    const names = list.getAllByRole("button").map((button) => button.getAttribute("aria-label"));
+    expect(names.every((name) => name?.includes("SHA-256"))).toBe(true);
+    expect(new Set(names).size).toBe(names.length);
     expect(document.title).toBe(text.systems.ubuntu.title);
     expect(container.querySelector("article section code")?.closest("[style]")).toBeNull();
     expect(await violations(container)).toEqual([]);
@@ -158,7 +182,7 @@ describe("page of a system", () => {
     expect((await screen.findByRole("alert")).textContent).toContain("cannot be read");
     expect(screen.getByRole("heading", { level: 1, name: "Ubuntu" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: labels.limits })).toBeTruthy();
-    expect(screen.queryByRole("heading", { name: labels.hashes })).toBeNull();
+    expect(screen.queryByRole("heading", { name: images.title })).toBeNull();
   });
 
   it("says when the catalog has lost the system, and keeps its texts", async () => {
@@ -177,7 +201,7 @@ describe("former address of a system", () => {
     const at = localized("/images/", code);
     open(`${at}?system=ubuntu`);
     expect(address()).toBe(`${at}ubuntu/`);
-    await hashes(SYSTEM_TEXTS[code].labels.hashes);
+    await hashes(DICTIONARIES[code].market.images.title);
     expect(history.length).toBe(pages);
   });
 
@@ -185,7 +209,7 @@ describe("former address of a system", () => {
     const hash = hashOf("k26");
     open(`/fr/images/?system=ubuntu&image=u26arm&arch=aarch64#${hash}`);
     expect(address()).toBe(`/fr/images/ubuntu/?image=u26arm&arch=aarch64#${hash}`);
-    await hashes(SYSTEM_TEXTS.fr.labels.hashes);
+    await hashes(DICTIONARIES.fr.market.images.title);
     expect(screen.getByRole("article").textContent).toContain("--image u26arm --yes");
     expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe(hash);
   });
@@ -201,7 +225,7 @@ describe("former address of a system", () => {
     open("/images/?system=ubuntu");
     await hashes();
     watch.disconnect();
-    expect(seen.join("\n")).toContain(labels.hashes);
+    expect(seen.join("\n")).toContain(images.title);
     expect(seen.join("\n")).not.toContain("Official links and SHA-256 hashes");
   });
 
@@ -217,7 +241,7 @@ describe("former address of a system", () => {
     open("/images/?system=haiku&image=haiku");
     await screen.findByRole("article");
     expect(address()).toBe("/images/?system=haiku&image=haiku");
-    expect(screen.queryByRole("heading", { name: labels.hashes })).toBeNull();
+    expect(screen.queryByRole("heading", { name: images.title })).toBeNull();
     const trail = within(screen.getByRole("navigation", { name: "Breadcrumb" }));
     fireEvent.click(trail.getByRole("link", { name: "Systems" }));
     expect(address()).toBe("/images/");

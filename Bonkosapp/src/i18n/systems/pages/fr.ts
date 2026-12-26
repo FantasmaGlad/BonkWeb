@@ -2,9 +2,6 @@ import type { SystemPagesText } from "../../../types/systemPage";
 
 export const systemPagesFr: SystemPagesText = {
   labels: {
-    hashes: "SHA-256 de chaque image",
-    older: "Versions en fin de vie et archives",
-    noHash: "Le catalogue n'a pas de SHA-256 pour cette image.",
     choose: "Quelle image prendre",
     verify: "Vérifier avec les fichiers de l'éditeur",
     limits: "Limites",
@@ -19,7 +16,7 @@ export const systemPagesFr: SystemPagesText = {
       verify:
         "Canonical place `SHA256SUMS` à côté des images, et `SHA256SUMS.gpg`, sa signature par la clé Ubuntu CD Image Automatic Signing Key. La page de Canonical [Verify an Ubuntu image](https://documentation.ubuntu.com/security/software-integrity/image-verification/) donne l'adresse de la clé et l'ordre des contrôles.",
       limits:
-        "Canonical demande 6 Go de mémoire et 25 Go de disque pour le bureau, 1,5 Go et 5 Go pour le serveur. Son chargeur de démarrage est signé pour Secure Boot sur x86_64 et ARM64. Une version dont le support standard est terminé reste dans la liste avec sa date de fin : elle ne reçoit plus de mises à jour sans Ubuntu Pro.",
+        "Canonical demande 6 Go de mémoire et 25 Go de disque pour le bureau, 1,5 Go et 5 Go pour le serveur. Son chargeur de démarrage est signé pour Secure Boot sur x86_64 et ARM64. Une version dont le support standard est terminé reste dans la liste, marquée « fin de vie » : elle ne reçoit plus de mises à jour sans Ubuntu Pro.",
     },
     debian: {
       title: "ISO Debian : SHA-256 netinst, live et DVD | Bonk",
@@ -57,7 +54,7 @@ export const systemPagesFr: SystemPagesText = {
     linuxmint: {
       title: "ISO Linux Mint : SHA-256 Cinnamon, MATE, Xfce | Bonk",
       description:
-        "SHA-256 des ISO de Linux Mint : Cinnamon, MATE, Xfce, HWE et Debian Edition, pour chaque version prise en charge, avec le lien et la commande.",
+        "SHA-256 des ISO de Linux Mint : Cinnamon, MATE, Xfce, HWE et Debian Edition, pour chaque version du catalogue, avec le lien et la commande.",
       choose:
         "Cinnamon est l'édition principale, MATE un bureau classique et Xfce le plus léger des trois. Une image HWE ou Edge porte un noyau plus récent, pour un ordinateur trop neuf pour l'image standard. LMDE est construite sur Debian au lieu d'Ubuntu. Chaque image démarre en live, puis s'installe.",
       verify:
@@ -101,7 +98,7 @@ export const systemPagesFr: SystemPagesText = {
     freebsd: {
       title: "ISO FreeBSD : SHA-256 disc1 et dvd1 | Bonk",
       description:
-        "SHA-256 des images FreeBSD disc1 et dvd1 pour amd64, ARM64 et RISC-V, versions prises en charge et archives, avec le lien et la commande exacte.",
+        "SHA-256 des images FreeBSD disc1 et dvd1 pour amd64, ARM64 et RISC-V, chaque version du catalogue, avec le lien et la commande exacte.",
       choose:
         "L'image disc1 contient de quoi installer FreeBSD sans réseau : le système, ses sources et les ports. L'image dvd1 ajoute des paquets prêts à l'emploi pour un gestionnaire de fenêtres et quelques applications. L'installateur est en mode texte. Deux branches sont prises en charge en parallèle, chacune avec ses images.",
       verify:
@@ -178,7 +175,7 @@ export const systemPagesFr: SystemPagesText = {
     nixos: {
       title: "ISO NixOS : SHA-256 graphique et minimale | Bonk",
       description:
-        "SHA-256 des ISO NixOS graphique et minimale, x86_64 et ARM64, pour chaque version prise en charge, avec le lien de releases.nixos.org.",
+        "SHA-256 des ISO NixOS graphique et minimale, x86_64 et ARM64, pour chaque version du catalogue, avec le lien de releases.nixos.org.",
       choose:
         "L'image graphical démarre un bureau live avec un installateur graphique, qui propose plusieurs bureaux. L'image minimal est plus petite, avec une ligne de commande et des outils de dépannage : l'installation s'écrit à la main dans un fichier de configuration. Les deux existent pour x86_64 et ARM64.",
       verify:

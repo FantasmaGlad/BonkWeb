@@ -49,8 +49,8 @@ it("writes every hash of a system in its page, the versions past their support i
     expect(main, id).toContain(id);
     expect(main, id).toContain(sha256 ?? "20.04.6");
   }
-  const { labels } = await loadSystemPages("fr");
-  expect(page.querySelector("section details")?.textContent).toContain(labels.older);
+  const { market } = await textOf("/fr/images/ubuntu/");
+  expect(page.querySelector("section details")?.textContent).toContain(market.images.older);
 });
 
 it("writes the texts of a system without a catalog", async () => {
@@ -69,6 +69,6 @@ it("refuses a page whose main stays empty", async () => {
   visit("/releases/");
   const text = await textOf("/releases/");
   await expect(render({ ...entry, mount }, "/releases/", null, text, 30)).rejects.toThrow(
-    "/releases/: main without a title",
+    "/releases/: main without a title, or not whole",
   );
 });

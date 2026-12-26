@@ -2,9 +2,6 @@ import type { SystemPagesText } from "../../../types/systemPage";
 
 export const systemPagesAr: SystemPagesText = {
   labels: {
-    hashes: "قيمة SHA-256 لكل صورة",
-    older: "إصدارات انتهى دعمها وإصدارات مؤرشفة",
-    noHash: "لا يحتوي الكتالوج على قيمة SHA-256 لهذه الصورة.",
     choose: "أي صورة تختار",
     verify: "التحقق بملفات الناشر",
     limits: "الحدود",
@@ -19,7 +16,7 @@ export const systemPagesAr: SystemPagesText = {
       verify:
         "تضع Canonical الملف `SHA256SUMS` بجانب الصور، والملف `SHA256SUMS.gpg`، وهو توقيعه بمفتاح Ubuntu CD Image Automatic Signing Key. تعطي صفحة Canonical [Verify an Ubuntu image](https://documentation.ubuntu.com/security/software-integrity/image-verification/) عنوان المفتاح وترتيب الفحوص.",
       limits:
-        "تطلب Canonical 6 GB من الذاكرة و25 GB من القرص لسطح المكتب، و1.5 GB و5 GB للخادم. محمّل الإقلاع الخاص بها موقّع لـ Secure Boot على x86_64 وARM64. يبقى الإصدار الذي انتهى دعمه القياسي في القائمة مع تاريخ انتهائه: لا يتلقى بعد ذلك تحديثات دون Ubuntu Pro.",
+        "تطلب Canonical 6 GB من الذاكرة و25 GB من القرص لسطح المكتب، و1.5 GB و5 GB للخادم. محمّل الإقلاع الخاص بها موقّع لـ Secure Boot على x86_64 وARM64. يبقى الإصدار الذي انتهى دعمه القياسي في القائمة مع علامة «انتهى الدعم»: لا يتلقى بعد ذلك تحديثات دون Ubuntu Pro.",
     },
     debian: {
       title: "Debian ISO: SHA-256 لصور netinst وlive وDVD | Bonk",
@@ -57,7 +54,7 @@ export const systemPagesAr: SystemPagesText = {
     linuxmint: {
       title: "Linux Mint ISO: قيمة SHA-256 لـ Cinnamon وMATE وXfce | Bonk",
       description:
-        "قيمة SHA-256 لملفات Linux Mint ISO: Cinnamon وMATE وXfce وHWE وDebian Edition، لكل إصدار مدعوم، مع الرابط والأمر.",
+        "قيمة SHA-256 لملفات Linux Mint ISO: Cinnamon وMATE وXfce وHWE وDebian Edition، لكل إصدار في الكتالوج، مع الرابط والأمر.",
       choose:
         "Cinnamon هي النسخة الرئيسية، وMATE سطح مكتب كلاسيكي، وXfce الأخف بين الثلاث. تحمل صورة HWE أو Edge نواة أحدث، لحاسوب أحدث من أن تناسبه الصورة القياسية. وLMDE مبنية على Debian بدل Ubuntu. تبدأ كل صورة بوضع live ثم تُثبَّت.",
       verify:
@@ -101,7 +98,7 @@ export const systemPagesAr: SystemPagesText = {
     freebsd: {
       title: "FreeBSD ISO: قيمة SHA-256 لـ disc1 وdvd1 | Bonk",
       description:
-        "قيمة SHA-256 لصور FreeBSD disc1 وdvd1 لـ amd64 وARM64 وRISC-V، للإصدارات المدعومة والمؤرشفة، مع الرابط والأمر الدقيق.",
+        "قيمة SHA-256 لصور FreeBSD disc1 وdvd1 لـ amd64 وARM64 وRISC-V، لكل إصدار في الكتالوج، مع الرابط والأمر الدقيق.",
       choose:
         "تحتوي صورة disc1 على ما يلزم لتثبيت FreeBSD دون شبكة: النظام، وشيفرته المصدرية، وports. تضيف صورة dvd1 حزمًا جاهزة لمدير نوافذ وبعض التطبيقات. يعمل المثبّت في الوضع النصي. يُدعم فرعان للإصدار بالتوازي، ولكل منهما صوره.",
       verify:
@@ -178,7 +175,7 @@ export const systemPagesAr: SystemPagesText = {
     nixos: {
       title: "NixOS ISO: قيمة SHA-256 لـ graphical وminimal | Bonk",
       description:
-        "قيمة SHA-256 لملفات NixOS ISO: graphical وminimal، لـ x86_64 وARM64، لكل إصدار مدعوم، مع رابط releases.nixos.org.",
+        "قيمة SHA-256 لملفات NixOS ISO: graphical وminimal، لـ x86_64 وARM64، لكل إصدار في الكتالوج، مع رابط releases.nixos.org.",
       choose:
         "تشغّل صورة graphical سطح مكتب live فيه مثبّت رسومي، يعرض عدة أسطح مكتب. صورة minimal أصغر، وفيها سطر أوامر وأدوات إنقاذ: يُكتب التثبيت يدويًا في ملف إعدادات. تتوفر الصورتان لـ x86_64 وARM64.",
       verify:

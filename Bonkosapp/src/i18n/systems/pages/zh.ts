@@ -2,9 +2,6 @@ import type { SystemPagesText } from "../../../types/systemPage";
 
 export const systemPagesZh: SystemPagesText = {
   labels: {
-    hashes: "每个镜像的 SHA-256",
-    older: "已停止支持的版本与存档版本",
-    noHash: "目录中没有此镜像的 SHA-256。",
     choose: "选择哪个镜像",
     verify: "用发布方的文件核对",
     limits: "限制",
@@ -19,7 +16,7 @@ export const systemPagesZh: SystemPagesText = {
       verify:
         "Canonical 将 `SHA256SUMS` 放在镜像旁边，并附上其签名文件 `SHA256SUMS.gpg`，由 Ubuntu CD Image Automatic Signing Key 签名。Canonical 的页面 [Verify an Ubuntu image](https://documentation.ubuntu.com/security/software-integrity/image-verification/) 给出密钥地址和校验顺序。",
       limits:
-        "Canonical 要求桌面版 6 GB 内存和 25 GB 磁盘空间，服务器版 1.5 GB 和 5 GB。其引导加载程序已为 x86_64 和 ARM64 上的 Secure Boot 签名。超过标准支持期的版本仍保留在列表中并标注结束日期：没有 Ubuntu Pro，就不再获得更新。",
+        "Canonical 要求桌面版 6 GB 内存和 25 GB 磁盘空间，服务器版 1.5 GB 和 5 GB。其引导加载程序已为 x86_64 和 ARM64 上的 Secure Boot 签名。超过标准支持期的版本仍保留在列表中，并标注“已停止支持”：没有 Ubuntu Pro，就不再获得更新。",
     },
     debian: {
       title: "Debian ISO：netinst、live 与 DVD 的 SHA-256 | Bonk",
@@ -57,7 +54,7 @@ export const systemPagesZh: SystemPagesText = {
     linuxmint: {
       title: "Linux Mint ISO：Cinnamon、MATE、Xfce 的 SHA-256 | Bonk",
       description:
-        "Linux Mint ISO 文件的 SHA-256：Cinnamon、MATE、Xfce、HWE 和 Debian Edition，涵盖每个受支持的版本，附链接和命令。",
+        "Linux Mint ISO 文件的 SHA-256：Cinnamon、MATE、Xfce、HWE 和 Debian Edition，涵盖目录中的每个版本，附链接和命令。",
       choose:
         "Cinnamon 是主要版本，MATE 是经典桌面，Xfce 是三者中最轻量的。HWE 或 Edge 镜像带有更新的内核，适用于对标准镜像而言太新的电脑。LMDE 基于 Debian 而非 Ubuntu。每个镜像都先以 live 方式启动，然后安装。",
       verify:
@@ -101,7 +98,7 @@ export const systemPagesZh: SystemPagesText = {
     freebsd: {
       title: "FreeBSD ISO：disc1 与 dvd1 的 SHA-256 | Bonk",
       description:
-        "FreeBSD disc1 和 dvd1 镜像的 SHA-256，适用于 amd64、ARM64 和 RISC-V，涵盖受支持的版本与存档版本，附链接和准确命令。",
+        "FreeBSD disc1 和 dvd1 镜像的 SHA-256，适用于 amd64、ARM64 和 RISC-V，涵盖目录中的每个版本，附链接和准确命令。",
       choose:
         "disc1 镜像包含在没有网络时安装 FreeBSD 所需的内容：系统、源代码和 ports。dvd1 镜像另外包含窗口管理器和部分应用程序的预编译软件包。安装程序以文本模式运行。两个发布分支同时受支持，各有自己的镜像。",
       verify:
@@ -178,7 +175,7 @@ export const systemPagesZh: SystemPagesText = {
     nixos: {
       title: "NixOS ISO：graphical 与 minimal 的 SHA-256 | Bonk",
       description:
-        "NixOS graphical 和 minimal ISO 文件的 SHA-256，适用于 x86_64 和 ARM64，涵盖每个受支持的版本，附 releases.nixos.org 链接。",
+        "NixOS graphical 和 minimal ISO 文件的 SHA-256，适用于 x86_64 和 ARM64，涵盖目录中的每个版本，附 releases.nixos.org 链接。",
       choose:
         "graphical 镜像启动一个 live 桌面，其图形安装程序提供多种桌面供选择。minimal 镜像更小，带有命令行和救援工具：安装内容需手动写入配置文件。两者均有 x86_64 和 ARM64 版本。",
       verify:

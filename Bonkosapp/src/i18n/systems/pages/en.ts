@@ -2,9 +2,6 @@ import type { SystemPagesText } from "../../../types/systemPage";
 
 export const systemPagesEn: SystemPagesText = {
   labels: {
-    hashes: "SHA-256 of every image",
-    older: "Versions past their support, and archives",
-    noHash: "The catalog has no SHA-256 for this image.",
     choose: "Which image to take",
     verify: "Checking with the publisher's files",
     limits: "Limits",
@@ -19,7 +16,7 @@ export const systemPagesEn: SystemPagesText = {
       verify:
         "Canonical places `SHA256SUMS` next to the images, and `SHA256SUMS.gpg`, its signature by the Ubuntu CD Image Automatic Signing Key. Canonical's page [Verify an Ubuntu image](https://documentation.ubuntu.com/security/software-integrity/image-verification/) gives the address of the key and the order of the checks.",
       limits:
-        "Canonical asks for 6 GB of memory and 25 GB of disk for the desktop, 1.5 GB and 5 GB for the server. Its boot loader is signed for Secure Boot on x86_64 and ARM64. A version past its standard support stays in the list with its end date: it receives no more updates without Ubuntu Pro.",
+        "Canonical asks for 6 GB of memory and 25 GB of disk for the desktop, 1.5 GB and 5 GB for the server. Its boot loader is signed for Secure Boot on x86_64 and ARM64. A version past its standard support stays in the list, marked as end of life: it receives no more updates without Ubuntu Pro.",
     },
     debian: {
       title: "Debian ISO: netinst, live and DVD SHA-256 | Bonk",
@@ -57,7 +54,7 @@ export const systemPagesEn: SystemPagesText = {
     linuxmint: {
       title: "Linux Mint ISO: Cinnamon, MATE, Xfce SHA-256 | Bonk",
       description:
-        "SHA-256 of the Linux Mint ISO files: Cinnamon, MATE, Xfce, HWE and Debian Edition, for each supported version, with the link and the command.",
+        "SHA-256 of the Linux Mint ISO files: Cinnamon, MATE, Xfce, HWE and Debian Edition, for each version of the catalog, with the link and the command.",
       choose:
         "Cinnamon is the main edition, MATE is a classic desktop and Xfce the lightest of the three. An HWE or Edge image carries a newer kernel, for a computer too recent for the standard image. LMDE is built on Debian instead of Ubuntu. Each image starts live, then installs.",
       verify:
@@ -101,7 +98,7 @@ export const systemPagesEn: SystemPagesText = {
     freebsd: {
       title: "FreeBSD ISO: disc1 and dvd1 SHA-256 | Bonk",
       description:
-        "SHA-256 of the FreeBSD disc1 and dvd1 images for amd64, ARM64 and RISC-V, supported releases and archives, with the link and the exact command.",
+        "SHA-256 of the FreeBSD disc1 and dvd1 images for amd64, ARM64 and RISC-V, each release of the catalog, with the link and the exact command.",
       choose:
         "The disc1 image holds what installs FreeBSD without a network: the system, its source and the ports. The dvd1 image adds ready-made packages for a window manager and some applications. The installer runs in text mode. Two release branches are supported in parallel, each with its own images.",
       verify:
@@ -178,7 +175,7 @@ export const systemPagesEn: SystemPagesText = {
     nixos: {
       title: "NixOS ISO: graphical and minimal SHA-256 | Bonk",
       description:
-        "SHA-256 of the NixOS graphical and minimal ISO files, x86_64 and ARM64, for each supported release, with the link of releases.nixos.org.",
+        "SHA-256 of the NixOS graphical and minimal ISO files, x86_64 and ARM64, for each release of the catalog, with the link of releases.nixos.org.",
       choose:
         "The graphical image starts a live desktop with a graphical installer, which offers several desktops. The minimal image is smaller and has a command line and rescue tools: the installation is written by hand in a configuration file. Both exist for x86_64 and ARM64.",
       verify:

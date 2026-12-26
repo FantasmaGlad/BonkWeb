@@ -15,7 +15,15 @@ export const byVersion = (images: readonly CatalogImage[]): VersionGroup[] => {
   return [...groups.values()];
 };
 
+const decoded = (name: string): string => {
+  try {
+    return decodeURIComponent(name);
+  } catch {
+    return name;
+  }
+};
+
 export const fileOf = (url: string): string | undefined => {
   const last = new URL(url).pathname.split("/").at(-1) ?? "";
-  return last.includes(".") ? decodeURIComponent(last) : undefined;
+  return last.includes(".") ? decoded(last) : undefined;
 };

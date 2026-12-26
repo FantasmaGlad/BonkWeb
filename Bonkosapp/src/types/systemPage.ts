@@ -9,9 +9,6 @@ export type SystemPageText = {
 };
 
 export type SystemPageLabels = {
-  hashes: string;
-  older: string;
-  noHash: string;
   choose: string;
   verify: string;
   limits: string;

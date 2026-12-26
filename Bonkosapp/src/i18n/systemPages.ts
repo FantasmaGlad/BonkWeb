@@ -11,14 +11,23 @@ const LOADERS: Record<Language, () => Promise<SystemPagesText>> = {
   ar: () => import("./systems/pages/ar").then((module) => isolated(module.systemPagesAr)),
 };
 
-const loaded = new Map<Language, Promise<SystemPagesText>>();
+const loaded = new Map<Language, SystemPagesText | Promise<SystemPagesText>>();
 
-export const loadSystemPages = (language: Language): Promise<SystemPagesText> => {
+export const loadSystemPages = (language: Language): SystemPagesText | Promise<SystemPagesText> => {
   const known = loaded.get(language);
   if (known) {
     return known;
   }
-  const loading = LOADERS[language]();
+  const loading = LOADERS[language]().then(
+    (texts) => {
+      loaded.set(language, texts);
+      return texts;
+    },
+    (error) => {
+      loaded.delete(language);
+      throw error;
+    },
+  );
   loaded.set(language, loading);
   return loading;
 };

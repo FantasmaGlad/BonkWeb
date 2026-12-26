@@ -2,9 +2,6 @@ import type { SystemPagesText } from "../../../types/systemPage";
 
 export const systemPagesHi: SystemPagesText = {
   labels: {
-    hashes: "हर इमेज का SHA-256",
-    older: "वे संस्करण जिनका समर्थन समाप्त हो चुका है, और संग्रहीत संस्करण",
-    noHash: "कैटलॉग में इस इमेज का SHA-256 नहीं है।",
     choose: "कौन सी इमेज लें",
     verify: "प्रकाशक की फ़ाइलों से जाँचें",
     limits: "सीमाएँ",
@@ -19,7 +16,7 @@ export const systemPagesHi: SystemPagesText = {
       verify:
         "Canonical `SHA256SUMS` को इमेज के साथ रखता है, और `SHA256SUMS.gpg` को भी, जो Ubuntu CD Image Automatic Signing Key से किया गया उसका हस्ताक्षर है। Canonical का पेज [Verify an Ubuntu image](https://documentation.ubuntu.com/security/software-integrity/image-verification/) कुंजी का पता और जाँच का क्रम देता है।",
       limits:
-        "Canonical डेस्कटॉप के लिए 6 GB मेमोरी और 25 GB डिस्क, सर्वर के लिए 1.5 GB और 5 GB माँगता है। इसका बूट लोडर x86_64 और ARM64 पर Secure Boot के लिए हस्ताक्षरित है। जिस संस्करण का मानक समर्थन समाप्त हो चुका है, वह अपनी समाप्ति तिथि के साथ सूची में रहता है: Ubuntu Pro के बिना उसे अब अपडेट नहीं मिलते।",
+        "Canonical डेस्कटॉप के लिए 6 GB मेमोरी और 25 GB डिस्क, सर्वर के लिए 1.5 GB और 5 GB माँगता है। इसका बूट लोडर x86_64 और ARM64 पर Secure Boot के लिए हस्ताक्षरित है। जिस संस्करण का मानक समर्थन समाप्त हो चुका है, वह सूची में “समर्थन समाप्त” के निशान के साथ रहता है: Ubuntu Pro के बिना उसे अब अपडेट नहीं मिलते।",
     },
     debian: {
       title: "Debian ISO: netinst, live और DVD का SHA-256 | Bonk",
@@ -57,7 +54,7 @@ export const systemPagesHi: SystemPagesText = {
     linuxmint: {
       title: "Linux Mint ISO: Cinnamon, MATE, Xfce का SHA-256 | Bonk",
       description:
-        "Linux Mint ISO फ़ाइलों का SHA-256: Cinnamon, MATE, Xfce, HWE और Debian Edition, हर समर्थित संस्करण के लिए, लिंक और कमांड के साथ।",
+        "Linux Mint ISO फ़ाइलों का SHA-256: Cinnamon, MATE, Xfce, HWE और Debian Edition, कैटलॉग के हर संस्करण के लिए, लिंक और कमांड के साथ।",
       choose:
         "Cinnamon मुख्य संस्करण है, MATE एक क्लासिक डेस्कटॉप है और Xfce तीनों में सबसे हल्का। HWE या Edge इमेज में नया कर्नल होता है, उस कंप्यूटर के लिए जो मानक इमेज के लिए बहुत नया है। LMDE, Ubuntu के बजाय Debian पर बना है। हर इमेज पहले live शुरू होती है, फिर इंस्टॉल होती है।",
       verify:
@@ -101,7 +98,7 @@ export const systemPagesHi: SystemPagesText = {
     freebsd: {
       title: "FreeBSD ISO: disc1 और dvd1 का SHA-256 | Bonk",
       description:
-        "amd64, ARM64 और RISC-V के लिए FreeBSD disc1 और dvd1 इमेज का SHA-256, समर्थित और संग्रहीत रिलीज़, लिंक और सटीक कमांड के साथ।",
+        "amd64, ARM64 और RISC-V के लिए FreeBSD disc1 और dvd1 इमेज का SHA-256, कैटलॉग की हर रिलीज़, लिंक और सटीक कमांड के साथ।",
       choose:
         "disc1 इमेज में वह सब है जिससे बिना नेटवर्क के FreeBSD इंस्टॉल होता है: सिस्टम, उसका सोर्स और ports। dvd1 इमेज में विंडो मैनेजर और कुछ एप्लिकेशन के तैयार पैकेज जुड़ते हैं। इंस्टॉलर टेक्स्ट मोड में चलता है। दो रिलीज़ ब्रांच एक साथ समर्थित हैं, हर एक की अपनी इमेज के साथ।",
       verify:
@@ -178,7 +175,7 @@ export const systemPagesHi: SystemPagesText = {
     nixos: {
       title: "NixOS ISO: graphical और minimal का SHA-256 | Bonk",
       description:
-        "हर समर्थित रिलीज़ की NixOS graphical और minimal ISO फ़ाइलों का SHA-256, x86_64 और ARM64 के लिए, releases.nixos.org के लिंक के साथ।",
+        "कैटलॉग की हर रिलीज़ की NixOS graphical और minimal ISO फ़ाइलों का SHA-256, x86_64 और ARM64 के लिए, releases.nixos.org के लिंक के साथ।",
       choose:
         "graphical इमेज एक live डेस्कटॉप शुरू करती है, जिसका ग्राफ़िकल इंस्टॉलर कई डेस्कटॉप का विकल्प देता है। minimal इमेज छोटी है और उसमें कमांड लाइन और रेस्क्यू टूल हैं: इंस्टॉलेशन एक कॉन्फ़िगरेशन फ़ाइल में हाथ से लिखा जाता है। दोनों x86_64 और ARM64 के लिए मौजूद हैं।",
       verify:

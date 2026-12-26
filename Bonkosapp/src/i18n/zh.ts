@@ -63,6 +63,7 @@ export const zh: Dictionary = {
     copy: "复制",
     copied: "已复制",
     catalogFailed: "目前无法读取目录。请稍后重试。",
+    loadFailed: "页面的这一部分无法加载。请重新加载页面。",
     stats: (systems, images) => `${systems} 个系统，${images} 个镜像`,
     status: {
       shared:
@@ -105,6 +106,12 @@ export const zh: Dictionary = {
       invalid: "这不是 SHA-256。请输入一个 64 个字符的哈希值，只含数字和字母 a 到 f。",
       reading: "正在读取目录。",
       failed: "无法读取目录，因此未查找此哈希值。",
+    },
+    images: {
+      title: "每个镜像的 SHA-256",
+      older: "已停止支持的版本与存档版本",
+      noHash: "目录中没有此镜像的 SHA-256。",
+      copy: (image) => `复制 ${image} 的 SHA-256`,
     },
     categoriesLabel: "类别",
     allCategories: "全部",

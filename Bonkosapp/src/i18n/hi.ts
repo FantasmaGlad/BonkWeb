@@ -64,6 +64,7 @@ export const hi: Dictionary = {
     copy: "कॉपी करें",
     copied: "कॉपी हो गया",
     catalogFailed: "कैटलॉग अभी नहीं पढ़ा जा सकता। थोड़ी देर बाद फिर से कोशिश करें।",
+    loadFailed: "पेज का यह हिस्सा लोड नहीं हो सका। पेज को फिर से लोड करें।",
     stats: (systems, images) => `${systems} सिस्टम, ${images} इमेज`,
     status: {
       shared:
@@ -107,6 +108,12 @@ export const hi: Dictionary = {
       invalid: "यह SHA-256 नहीं है। 64 वर्णों का एक ही हैश डालें: अंक और a से f तक के अक्षर।",
       reading: "कैटलॉग पढ़ा जा रहा है।",
       failed: "कैटलॉग नहीं पढ़ा जा सकता, इसलिए यह हैश खोजा नहीं गया।",
+    },
+    images: {
+      title: "हर इमेज का SHA-256",
+      older: "वे संस्करण जिनका समर्थन समाप्त हो चुका है, और संग्रहीत संस्करण",
+      noHash: "कैटलॉग में इस इमेज का SHA-256 नहीं है।",
+      copy: (image) => `${image} का SHA-256 कॉपी करें`,
     },
     categoriesLabel: "श्रेणियाँ",
     allCategories: "सभी",

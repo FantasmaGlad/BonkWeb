@@ -63,6 +63,7 @@ export const en = {
     copy: "Copy",
     copied: "Copied",
     catalogFailed: "The catalog cannot be read right now. Try again in a moment.",
+    loadFailed: "This part of the page could not be loaded. Reload the page.",
     stats: (systems: number, images: number) => `${systems} systems, ${images} images`,
     status: {
       shared:
@@ -108,6 +109,12 @@ export const en = {
         "This is not a SHA-256. Enter a single hash of 64 characters: digits and letters from a to f.",
       reading: "The catalog is being read.",
       failed: "The catalog cannot be read, so this hash was not looked up.",
+    },
+    images: {
+      title: "SHA-256 of every image",
+      older: "Versions past their support, and archives",
+      noHash: "The catalog has no SHA-256 for this image.",
+      copy: (image: string) => `Copy the SHA-256 of ${image}`,
     },
     categoriesLabel: "Categories",
     allCategories: "All",

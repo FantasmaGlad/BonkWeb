@@ -61,6 +61,36 @@ describe("reading a pasted hash", () => {
     ],
     ["among other text", `The hash is ${HASH}`],
     ["twice the same", `${HASH}  a.iso\n${HASH}  b.iso`],
+    [
+      "in the CHECKSUM file of AlmaLinux",
+      `# AlmaLinux-10.3-x86_64-dvd.iso: 10824908800 bytes\nSHA256 (AlmaLinux-10.3-x86_64-dvd.iso) = ${HASH}`,
+    ],
+    [
+      "in the CHECKSUM file of Rocky Linux",
+      `# Rocky-10.3-x86_64-minimal.iso: 1512439808 bytes\nSHA256 (Rocky-10.3-x86_64-minimal.iso) = ${HASH}`,
+    ],
+    [
+      "in the SHA256SUM file of CentOS Stream",
+      `# CentOS-Stream-10-20261215.0-x86_64-dvd1.iso: 8123121664 bytes\nSHA256 (CentOS-Stream-10-20261215.0-x86_64-dvd1.iso) = ${HASH}`,
+    ],
+    [
+      "in the CHECKSUM file of Fedora",
+      `# Fedora-Workstation-Live-44-1.7.x86_64.iso: 2684354560 bytes\nSHA256 (Fedora-Workstation-Live-44-1.7.x86_64.iso) = ${HASH}`,
+    ],
+    ["after a size in bytes", `Size: 6482123456 bytes\nSHA256: ${HASH}`],
+    ["after the date of a snapshot", `Snapshot 20261224\n${HASH}`],
+    ["after a date alone", `20261224 ${HASH}`],
+    ["before a name with spaces and a date", `${HASH}  my images 20261224.iso`],
+    [
+      "in the output of certutil, name in hexadecimal",
+      `SHA256 hash of deadbeefcafe:\r\n${HASH}\r\nCertUtil: done.`,
+    ],
+    [
+      "in the list of Get-FileHash, path with spaces and a date",
+      `Algorithm : SHA256\nHash      : ${HASH.toUpperCase()}\nPath      : C:\\Users\\Ann Lee\\Snapshot 20261224 dvd.iso`,
+    ],
+    ["between French quotes", `Empreinte « ${HASH} »`],
+    ["between Chinese marks", `SHA-256：“${HASH}”，`],
     ["between invisible marks", `\u2066${HASH}\u2069\ufeff`],
   ])("accepts it %s", (_, typed) => {
     expect(readHash(typed)).toEqual({ kind: "hash", hash: HASH });
@@ -117,6 +147,26 @@ describe("reading a pasted hash", () => {
     ["a hash in base64 without its padding", `${HASH} ${base64(OTHER).replace("=", "")}`],
     ["a hash in base64 for addresses", `${HASH} ${"-_3e".repeat(10)}abc`],
     ["a hash in base64 alone", base64(HASH)],
+    ...["[]", "{}", "<>", "||", "«»", "“”", "，；", "：，"].flatMap(([before, after]) => [
+      [
+        `a hash in base64 between ${before} and ${after}`,
+        `${HASH} got${before}${"-_3e".repeat(10)}abc${after}`,
+      ],
+      [`a short hash between ${before} and ${after}`, `${HASH} got${before}1f2e3d4c5b6a${after}`],
+    ]),
+    ["a short hash with a single letter", `got 1234567a expected ${HASH}`],
+    ["a short hash cut after its digits", `got 12345678 9abc expected ${HASH}`],
+    ["the two ends of a hash around dots", `got 12345678...89ab expected ${HASH}`],
+    ["a hash in pairs whose last has the letter", `got ${"12 ".repeat(8)}ab expected ${HASH}`],
+    ...["-", "_", "/", "\\", "."].map((sign) => [
+      `a hash in groups joined by ${sign}`,
+      `1f2e3d4c${sign}5b6a7988 ${HASH}`,
+    ]),
+    ["the two ends of a hash, letters in the first", `got 1a…5598 expected ${HASH}`],
+    [
+      "a short hash after the output of certutil",
+      `SHA256 hash of deadbeefcafe:\n${HASH}\n1f2e3d4c5b6a`,
+    ],
     ["another hash in pairs with dashes", `got ${inPairs(OTHER, "-")} expected ${HASH}`],
     ["a SHA-1 in pairs with colons", inPairs(SHA1, ":")],
     ["a SHA-1 in pairs with colons, beside", `${HASH}\n${inPairs(SHA1, ":")}`],

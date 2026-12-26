@@ -52,6 +52,7 @@ export const NOT_FOUND: Page = {
 
 const visitorTextsOf = (text: Dictionary): readonly string[] => [
   text.common.catalogFailed,
+  text.common.loadFailed,
   text.home.detected,
   text.home.unknown,
   text.home.otherDevice,

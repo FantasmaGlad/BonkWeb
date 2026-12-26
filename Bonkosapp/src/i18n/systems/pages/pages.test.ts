@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { COMMANDS } from "../../../data/commands";
 import { SYSTEM_PAGES } from "../../../data/systemPages";
 import { commandSpans, parseInline } from "../../../shared/text/inline";
-import { SYSTEM_TEXTS } from "../../../test/app";
+import { DICTIONARIES, SYSTEM_TEXTS } from "../../../test/app";
 import type { SystemPageText } from "../../../types/systemPage";
-import { LANGUAGES } from "../../language";
+import { LANGUAGES, type Language } from "../../language";
 import { loadSystemPages } from "../../systemPages";
 
 const FIELDS = ["title", "description", "choose", "verify", "limits"] as const;
@@ -20,6 +20,36 @@ const fixedParts = (text: string) =>
     )
     .toSorted();
 const fingerprints = (text: string) => text.match(/\b[0-9A-F]{16}\b|(?:\b[0-9A-F]{4}\b ?){10}/g);
+const monthsIn = (code: Language) =>
+  Array.from({ length: 12 }, (_, month) =>
+    code === "zh"
+      ? `${month + 1} 月`
+      : new Date(2026, month).toLocaleString(code, { month: "long" }),
+  );
+const numbersAndDates = (text: string, code: Language) => {
+  const months = monthsIn(code);
+  const month = new RegExp(
+    `(?<![\\p{L}\\p{M}\\p{N}])(?:${months.join("|")})(?![\\p{L}\\p{M}])`,
+    "gu",
+  );
+  const plain = text.replace(/`[^`]*`|\]\([^)]*\)/g, " ");
+  const numbers = plain
+    .replace(month, " ")
+    .replace(/(\d [KMGT]i?)o\b/g, "$1B")
+    .match(/(?<![\w.-])\d+(?:[.,-]\d+)*(?: [KMGT]i?B)?/g);
+  return {
+    months: (plain.match(month) ?? []).map((name) => months.indexOf(name)).toSorted(),
+    numbers: (numbers ?? []).map((number) => number.replace(",", ".")).toSorted(),
+  };
+};
+const SUPPORTED: Record<Language, RegExp> = {
+  en: /support/i,
+  fr: /prises? en charge|support/i,
+  es: /soporte/i,
+  zh: /支持/,
+  hi: /समर्थ/,
+  ar: /دعم|دعوم/,
+};
 const withoutName = (text: string, name: string) => text.replaceAll(name, "").toLowerCase();
 
 describe.each(LANGUAGES)("texts of the systems ($code)", ({ code }) => {
@@ -43,6 +73,21 @@ describe.each(LANGUAGES)("texts of the systems ($code)", ({ code }) => {
       expect(fixedParts(systems[id][field]), field).toEqual(fixedParts(english[id][field]));
       expect(fingerprints(systems[id][field]), field).toEqual(fingerprints(english[id][field]));
     }
+  });
+
+  it.each(entries)("give the numbers and the dates of the English text ($id)", ({ id }) => {
+    for (const field of FIELDS) {
+      expect(numbersAndDates(systems[id][field], code), field).toEqual(
+        numbersAndDates(english[id][field], "en"),
+      );
+    }
+  });
+
+  it("call no listed version supported, and quote the mark of one that is not", () => {
+    for (const { id } of entries) {
+      expect(systems[id].description, id).not.toMatch(SUPPORTED[code]);
+    }
+    expect(systems.ubuntu.limits).toContain(DICTIONARIES[code].market.endOfLife);
   });
 
   it.each(entries)("name the system, the file and the hash in the title ($id)", ({ id, name }) => {
