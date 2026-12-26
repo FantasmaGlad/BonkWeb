@@ -1,0 +1,38 @@
+.links {
+  margin-top: 2.5rem;
+}
+
+.links h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.links ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.links a {
+  font-weight: 600;
+}
+
+.links p {
+  margin: 0.125rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 40rem) {
+  .links ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

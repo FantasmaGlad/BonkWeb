@@ -1,3 +1,4 @@
+import { commandTextsAr } from "./commands/ar";
 import { guidesAr } from "./docs/ar";
 import type { Dictionary } from "./en";
 import { notesAr } from "./notes/ar";
@@ -224,6 +225,27 @@ export const ar: Dictionary = {
     title: "الدليل",
     intro: "من وحدة أو قرص فارغ إلى وسيط مكتوب ومتحقق منه، في النافذة أو في سطر الأوامر.",
     contents: "المحتويات",
+    pages: {
+      title: "أدلة حسب الحاجة",
+      items: {
+        "verify-iso": {
+          title: "التحقق من ملف ISO قبل كتابته",
+          need: "للتأكد من أن الصورة المنزّلة هي صورة الناشر: SHA-256، والتوقيع، والتحقق الذي يجريه Bonk.",
+        },
+        "bootable-usb-android": {
+          title: "إنشاء وحدة USB قابلة للإقلاع من Android",
+          need: "كتابة وحدة من هاتف أو جهاز لوحي، دون حاسوب ودون root.",
+        },
+        "windows-usb-linux-mac": {
+          title: "إنشاء وحدة Windows من Linux أو Mac",
+          need: "تثبيت Windows على حاسوب عندما لا يعمل الجهاز المتاح بنظام Windows.",
+        },
+        "multiboot-usb": {
+          title: "وضع عدة أنظمة على وحدة USB واحدة",
+          need: "حمل عدة صور ISO واختيار إحداها من قائمة عند الإقلاع.",
+        },
+      },
+    },
     guides: guidesAr,
   },
   processors: {
@@ -321,6 +343,7 @@ export const ar: Dictionary = {
     options: "الخيارات",
     advanced: "خيارات متقدمة",
     global: "خيارات كل الأوامر",
+    commandTexts: commandTextsAr,
   },
   notFound: {
     title: "الصفحة غير موجودة",

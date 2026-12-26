@@ -1,3 +1,4 @@
+import { type GuidePageId, isGuidePage } from "../data/guidePages";
 import { PROCESSORS, type Processor } from "../data/processors";
 import { hasPage, type SystemPageId } from "../data/systemPages";
 import { normalizePath } from "../router/address";
@@ -7,11 +8,13 @@ export type View = "home" | "marketplace" | "docs" | "download" | "releases";
 export type Route =
   | { view: View }
   | { view: "system"; system: SystemPageId }
+  | { view: "guide"; guide: GuidePageId }
   | { view: "processor"; processor: Processor }
   | { view: "release"; version: string }
   | { view: "notFound" };
 
-export type TitledRoute = Exclude<Route, { view: "system" }>;
+export type LoadedRoute = Extract<Route, { view: "system" | "guide" }>;
+export type TitledRoute = Exclude<Route, LoadedRoute>;
 
 export const PATHS: Record<View, string> = {
   home: "/",
@@ -27,6 +30,8 @@ export const COMMANDS_ANCHOR = "commands";
 
 export const systemPath = (system: SystemPageId): string => `${PATHS.marketplace}${system}/`;
 
+export const guidePath = (guide: GuidePageId): string => `${PATHS.docs}${guide}/`;
+
 export const processorPath = (processor: Processor): string =>
   `${PATHS.download}${processor.slug}/`;
 
@@ -36,6 +41,8 @@ export const pathOf = (route: Route): string => {
   switch (route.view) {
     case "system":
       return systemPath(route.system);
+    case "guide":
+      return guidePath(route.guide);
     case "processor":
       return processorPath(route.processor);
     case "release":
@@ -48,6 +55,7 @@ export const pathOf = (route: Route): string => {
 };
 
 const SYSTEM_PATH = /^\/images\/([^/]+)\/$/;
+const GUIDE_PATH = /^\/docs\/([^/]+)\/$/;
 const RELEASE_PATH = /^\/releases\/(\d+\.\d+\.\d+)\/$/;
 
 export const routeOf = (path: string): Route => {
@@ -60,6 +68,10 @@ export const routeOf = (path: string): Route => {
   if (system && hasPage(system)) {
     return { view: "system", system };
   }
+  const guide = GUIDE_PATH.exec(normal)?.[1];
+  if (guide && isGuidePage(guide)) {
+    return { view: "guide", guide };
+  }
   const processor = PROCESSORS.find((candidate) => processorPath(candidate) === normal);
   if (processor) {
     return { view: "processor", processor };
@@ -70,6 +82,7 @@ export const routeOf = (path: string): Route => {
 
 const SECTIONS = {
   system: "marketplace",
+  guide: "docs",
   processor: "download",
   release: "releases",
   notFound: undefined,

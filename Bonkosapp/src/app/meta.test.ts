@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { en } from "../i18n/en";
 import { fr } from "../i18n/fr";
+import { guidePagesEn } from "../i18n/guides/en";
 import { systemPagesEn } from "../i18n/systems/pages/en";
 import { CATALOG } from "../test/fixtures";
 import { headFor, isIndexed } from "./meta";
@@ -10,6 +11,7 @@ const FACTS = {
   source: "https://github.com/FantasmaGlad/Bonk",
   language: "en",
   systems: systemPagesEn.systems,
+  guides: guidePagesEn,
 } as const;
 const structured = (head: string) =>
   JSON.parse(head.match(/<script type="application\/ld\+json">(.*)<\/script>/)?.[1] ?? "{}");
@@ -92,6 +94,26 @@ describe("head of prerendered pages", () => {
       ["Bonk", "https://bonk-os.app/"],
       ["Systems", "https://bonk-os.app/images/"],
       ["Ubuntu", "https://bonk-os.app/images/ubuntu/"],
+    ]);
+  });
+
+  it("gives a guide its own title, description, address and trail of three steps", () => {
+    const { title, description } = guidePagesEn["verify-iso"];
+    const head = headFor(en, { view: "guide", guide: "verify-iso" }, null, FACTS);
+    expect(head).toContain(`<title>${title}</title>`);
+    expect(head).toContain(`<meta name="description" content="${description}" />`);
+    expect(head).toContain('<link rel="canonical" href="https://bonk-os.app/docs/verify-iso/" />');
+    expect(head).toContain('hreflang="ar" href="https://bonk-os.app/ar/docs/verify-iso/"');
+    expect(head).not.toContain("noindex");
+    expect(
+      structured(head).itemListElement.map(({ name, item }: { name: string; item: string }) => [
+        name,
+        item,
+      ]),
+    ).toEqual([
+      ["Bonk", "https://bonk-os.app/"],
+      ["Guide", "https://bonk-os.app/docs/"],
+      [en.docs.pages.items["verify-iso"].title, "https://bonk-os.app/docs/verify-iso/"],
     ]);
   });
 

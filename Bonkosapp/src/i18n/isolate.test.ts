@@ -37,3 +37,10 @@ it("reaches texts in lists, records and functions", () => {
   expect(text.b(3)).toBe(`3 ملف ${kept(".deb")}`);
   expect(text.c).toBe(1);
 });
+
+it("never puts a mark in a command to copy", () => {
+  const command = { kind: "command", value: 'echo "OK: $1" .iso x' };
+  const [kept, text] = isolated([command, { kind: "text", text: "ملف .deb" }]);
+  expect(kept).toEqual(command);
+  expect(text).not.toEqual({ kind: "text", text: "ملف .deb" });
+});

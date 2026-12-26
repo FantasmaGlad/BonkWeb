@@ -1,3 +1,4 @@
+import type { GuidePageId } from "../data/guidePages";
 import { guidesEn } from "./docs/en";
 import { systemsEn } from "./systems/en";
 
@@ -228,6 +229,27 @@ export const en = {
     intro:
       "From a blank drive or disc to a written and verified one, in the window or on the command line.",
     contents: "Contents",
+    pages: {
+      title: "Guides by need",
+      items: {
+        "verify-iso": {
+          title: "Verify an ISO before writing it",
+          need: "Know that a downloaded image is the publisher's: SHA-256, signature, and the check Bonk makes.",
+        },
+        "bootable-usb-android": {
+          title: "Make a bootable USB drive from Android",
+          need: "Write a drive from a phone or a tablet, without a computer and without root.",
+        },
+        "windows-usb-linux-mac": {
+          title: "Make a Windows drive from Linux or a Mac",
+          need: "Install Windows on a PC when the computer at hand does not run it.",
+        },
+        "multiboot-usb": {
+          title: "Put several systems on one USB drive",
+          need: "Carry several ISO images and choose one from a menu at startup.",
+        },
+      } satisfies Record<GuidePageId, { title: string; need: string }>,
+    },
     guides: guidesEn,
   },
   processors: {
@@ -326,6 +348,7 @@ export const en = {
     options: "Options",
     advanced: "Advanced options",
     global: "Options of every command",
+    commandTexts: {} as Record<string, string>,
   },
   notFound: {
     title: "Page not found",

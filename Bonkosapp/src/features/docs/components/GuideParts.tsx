@@ -1,0 +1,25 @@
+import { useText } from "../../../i18n/I18nProvider";
+import type { GuidePart } from "../../../types/guide";
+import styles from "./GuideParts.module.css";
+import { GuideSection } from "./GuideSection";
+
+export function GuideParts({ parts }: { parts: readonly GuidePart[] }) {
+  return (
+    <div className={styles.layout}>
+      <nav className={styles.contents} aria-label={useText().docs.contents}>
+        <ol>
+          {parts.map(({ id, title }) => (
+            <li key={id}>
+              <a href={`#${id}`}>{title}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <div>
+        {parts.map((part) => (
+          <GuideSection key={part.id} guide={part} />
+        ))}
+      </div>
+    </div>
+  );
+}

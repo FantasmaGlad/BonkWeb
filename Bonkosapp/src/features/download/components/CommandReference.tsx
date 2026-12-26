@@ -5,17 +5,17 @@ import {
   isCommonFlag,
   REFERENCE_COMMANDS,
 } from "../../../data/commands";
-import { useLanguage, useText } from "../../../i18n/I18nProvider";
-import { said } from "../../../i18n/language";
+import { useText } from "../../../i18n/I18nProvider";
 import { CommandBlock } from "../../../shared/components/CommandBlock";
 import { InlineText } from "../../../shared/components/InlineText";
 import type { CommandEntry } from "../../../types/command";
+import { useCommandText } from "../hooks/useCommandText";
 import styles from "./CommandReference.module.css";
 import { OptionRows } from "./OptionRows";
 
 function Entry({ entry }: { entry: CommandEntry }) {
   const text = useText().install;
-  const language = useLanguage();
+  const said = useCommandText();
   const common = entry.options.filter((row) => isCommonFlag(row.flag));
   const advanced = entry.options.filter((row) => !isCommonFlag(row.flag));
   return (
@@ -23,7 +23,7 @@ function Entry({ entry }: { entry: CommandEntry }) {
       <summary>
         <code>{[entry.command, ...entry.args.map((row) => row.flag)].join(" ")}</code>
         <span>
-          <InlineText text={said(entry.text, language)} />
+          <InlineText text={said(entry.text)} />
         </span>
       </summary>
       <div className={styles.body}>
@@ -52,7 +52,7 @@ function Entry({ entry }: { entry: CommandEntry }) {
 
 export function CommandReference() {
   const text = useText().install;
-  const language = useLanguage();
+  const said = useCommandText();
   const entries = REFERENCE_COMMANDS.flatMap((name) => commandNamed(name) ?? []);
   return (
     <>
@@ -61,7 +61,7 @@ export function CommandReference() {
         {ESSENTIAL_FLOW.map(({ command, line }) => (
           <li key={line}>
             <p>
-              <InlineText text={said(commandNamed(command)?.text ?? { en: "" }, language)} />
+              <InlineText text={said(commandNamed(command)?.text ?? { en: "" })} />
             </p>
             <CommandBlock value={line} />
           </li>

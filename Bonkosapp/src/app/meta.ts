@@ -5,9 +5,10 @@ import { entryOf, type Language } from "../i18n/language";
 import { figuresOf, summarize, systemOf } from "../shared/catalog/summary";
 import { processorSummary } from "../shared/machine/processor";
 import type { Catalog } from "../types/catalog";
+import type { GuidePagesText } from "../types/guide";
 import type { SystemPagesText } from "../types/systemPage";
 import { alternatesFor, previewFor, urlOf } from "./preview";
-import { PATHS, pathOf, type Route, type TitledRoute } from "./routes";
+import { type LoadedRoute, PATHS, pathOf, type Route, type TitledRoute } from "./routes";
 
 type IndexedRoute = Exclude<Route, { view: "notFound" }>;
 
@@ -19,6 +20,7 @@ type Facts = {
   source: string;
   language: Language;
   systems: SystemPagesText["systems"];
+  guides: GuidePagesText;
 };
 type Step = { name: string; path: string };
 
@@ -33,15 +35,19 @@ export const titleOf = (text: Dictionary, route: TitledRoute): string => {
   }
 };
 
+const loadedTextOf = (route: LoadedRoute, { systems, guides }: Facts) =>
+  route.view === "system" ? systems[route.system] : guides[route.guide];
+
 const description = (
   text: Dictionary,
   route: IndexedRoute,
   catalog: Catalog | null,
-  { systems }: Facts,
+  facts: Facts,
 ): string => {
   switch (route.view) {
     case "system":
-      return systems[route.system].description;
+    case "guide":
+      return loadedTextOf(route, facts).description;
     case "processor":
       return processorSummary(text, route.processor);
     case "release":
@@ -74,6 +80,11 @@ const trail = (text: Dictionary, route: IndexedRoute): Step[] => {
       ];
     case "docs":
       return [{ name: text.nav.docs, path: page }];
+    case "guide":
+      return [
+        { name: text.nav.docs, path: PATHS.docs },
+        { name: text.docs.pages.items[route.guide].title, path: page },
+      ];
     case "download":
       return [install];
     case "processor":
@@ -136,7 +147,9 @@ export const headFor = (
   facts: Facts,
 ): string => {
   const title = escapeHtml(
-    route.view === "system" ? facts.systems[route.system].title : titleOf(text, route),
+    route.view === "system" || route.view === "guide"
+      ? loadedTextOf(route, facts).title
+      : titleOf(text, route),
   );
   if (route.view === "notFound") {
     return `<title>${title}</title>\n    ${NOT_INDEXED}`;

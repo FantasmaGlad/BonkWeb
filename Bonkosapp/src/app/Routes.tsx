@@ -1,5 +1,6 @@
 import { lazy, type ReactNode, useMemo } from "react";
 import { Docs } from "../features/docs/Docs";
+import { GuidePage } from "../features/docs/GuidePage";
 import { Download } from "../features/download/Download";
 import { ProcessorPage } from "../features/download/ProcessorPage";
 import { Home } from "../features/home/Home";
@@ -30,6 +31,8 @@ const page = (route: Route): ReactNode => {
       return <SystemView key={route.system} system={route.system} />;
     case "docs":
       return <Docs />;
+    case "guide":
+      return <GuidePage key={route.guide} guide={route.guide} />;
     case "download":
       return <Download />;
     case "processor":
@@ -48,7 +51,11 @@ export function Routes() {
   const { path } = useLocation();
   const route = useMemo(() => routeOf(path), [path]);
 
-  usePageTitle(route.view === "release" || route.view === "system" ? undefined : route);
+  usePageTitle(
+    route.view === "release" || route.view === "system" || route.view === "guide"
+      ? undefined
+      : route,
+  );
 
   return route.view === "releases" || route.view === "release" ? (
     <LoadBoundary key={route.view} title={titleOf(text, route)}>

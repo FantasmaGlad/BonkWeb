@@ -1,10 +1,9 @@
-import { PATHS } from "../../app/routes";
+import { NOT_FOUND_ROUTE, routeOf } from "../../app/routes";
 import { Link } from "../../router/Link";
 import { parseInline } from "../text/inline";
 
-const PAGES = new Set(Object.values(PATHS));
-
-const isPage = (href: string): boolean => PAGES.has(href.split("#")[0] ?? "");
+const isPage = (href: string): boolean =>
+  href.startsWith("/") && routeOf(href.split("#")[0] ?? "").view !== NOT_FOUND_ROUTE.view;
 
 export function InlineText({ text }: { text: string }) {
   return (
