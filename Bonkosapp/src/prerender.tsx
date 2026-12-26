@@ -1,14 +1,16 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
-import { headFor } from "./app/meta";
+import { headFor, isIndexed } from "./app/meta";
 import { NOT_FOUND_ROUTE, PATHS, pathOf, type Route, type View } from "./app/routes";
 import { HISTORY } from "./data/history";
 import { SOURCE } from "./data/links";
 import { PROCESSORS } from "./data/processors";
 import { RELEASE } from "./data/releases";
+import { SYSTEM_PAGES } from "./data/systemPages";
 import type { Dictionary } from "./i18n/en";
 import { LANGUAGES, type Language, localized } from "./i18n/language";
+import { loadSystemPages } from "./i18n/systemPages";
 import { DetectionContext } from "./shared/hooks/useOsDetection";
 import type { Catalog } from "./types/catalog";
 
@@ -25,6 +27,7 @@ export type Page = {
 
 const ROUTES: readonly { route: Route; modified?: string | undefined }[] = [
   ...(Object.keys(PATHS) as View[]).map((view) => ({ route: { view } })),
+  ...SYSTEM_PAGES.map(({ id }) => ({ route: { view: "system" as const, system: id } })),
   ...PROCESSORS.map((processor) => ({ route: { view: "processor" as const, processor } })),
   ...HISTORY.map(({ version, published }) => ({
     route: { view: "release" as const, version },
@@ -49,6 +52,7 @@ export const NOT_FOUND: Page = {
 
 const visitorTextsOf = (text: Dictionary): readonly string[] => [
   text.common.catalogFailed,
+  text.common.loadFailed,
   text.home.detected,
   text.home.unknown,
   text.home.otherDevice,
@@ -70,5 +74,19 @@ export const mount = (container: HTMLElement, catalog: Catalog | null, text: Dic
   return root;
 };
 
-export const head = ({ route, language }: Page, catalog: Catalog | null, text: Dictionary) =>
-  headFor(text, route, catalog, { version: RELEASE.version, source: SOURCE, language });
+export const indexed = ({ route }: Page, catalog: Catalog | null): boolean =>
+  isIndexed(route, catalog);
+
+export const head = async (
+  { route, language }: Page,
+  catalog: Catalog | null,
+  text: Dictionary,
+): Promise<string> => {
+  const { systems } = await loadSystemPages(language);
+  return headFor(text, route, catalog, {
+    version: RELEASE.version,
+    source: SOURCE,
+    language,
+    systems,
+  });
+};

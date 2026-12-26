@@ -25,7 +25,7 @@ describe("home", () => {
       within(recent as HTMLElement)
         .getByRole("link", { name: /^Ubuntu/ })
         .getAttribute("href"),
-    ).toBe("/images/?system=ubuntu");
+    ).toBe("/images/ubuntu/");
     expect(container.querySelector("pre")).toBeNull();
     expect(await violations(container)).toEqual([]);
   });

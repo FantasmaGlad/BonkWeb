@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { en } from "../i18n/en";
 import { fr } from "../i18n/fr";
+import { systemPagesEn } from "../i18n/systems/pages/en";
 import { CATALOG } from "../test/fixtures";
-import { headFor } from "./meta";
+import { headFor, isIndexed } from "./meta";
 
 const FACTS = {
   version: "0.1.0",
   source: "https://github.com/FantasmaGlad/Bonk",
   language: "en",
+  systems: systemPagesEn.systems,
 } as const;
 const structured = (head: string) =>
   JSON.parse(head.match(/<script type="application\/ld\+json">(.*)<\/script>/)?.[1] ?? "{}");
@@ -72,6 +74,46 @@ describe("head of prerendered pages", () => {
     const release = headFor(en, { view: "release", version: "0.1.8" }, null, FACTS);
     expect(release).toContain("<title>Version 0.1.8: files and checksums | Bonk</title>");
     expect(structured(release).itemListElement[2].item).toBe("https://bonk-os.app/releases/0.1.8/");
+  });
+
+  it("gives a system its own title, description, address and trail of three steps", () => {
+    const { title, description } = systemPagesEn.systems.ubuntu;
+    const head = headFor(en, { view: "system", system: "ubuntu" }, CATALOG, FACTS);
+    expect(head).toContain(`<title>${title}</title>`);
+    expect(head).toContain(`<meta name="description" content="${description}" />`);
+    expect(head).toContain('<link rel="canonical" href="https://bonk-os.app/images/ubuntu/" />');
+    expect(head).not.toContain("noindex");
+    expect(
+      structured(head).itemListElement.map(({ name, item }: { name: string; item: string }) => [
+        name,
+        item,
+      ]),
+    ).toEqual([
+      ["Bonk", "https://bonk-os.app/"],
+      ["Systems", "https://bonk-os.app/images/"],
+      ["Ubuntu", "https://bonk-os.app/images/ubuntu/"],
+    ]);
+  });
+
+  it("keeps a system out of search engines while the catalog gives it no version or no hash", () => {
+    const route = { view: "system", system: "ubuntu" } as const;
+    const others = CATALOG.images.filter(({ family }) => family !== "ubuntu");
+    const bare = CATALOG.images.map(({ sha256: _, ...image }) => image);
+    const unnamed = CATALOG.images.map((image) => ({ ...image, version: "" }));
+    expect(isIndexed(route, CATALOG)).toBe(true);
+    for (const catalog of [
+      { ...CATALOG, images: others },
+      { ...CATALOG, images: bare },
+      { ...CATALOG, images: unnamed },
+      { ...CATALOG, families: [] },
+    ]) {
+      expect(isIndexed(route, catalog)).toBe(false);
+      const head = headFor(en, route, catalog, FACTS);
+      expect(head).toContain('<meta name="robots" content="noindex" />');
+      expect(head).toContain(`<title>${systemPagesEn.systems.ubuntu.title}</title>`);
+    }
+    expect(isIndexed({ view: "marketplace" }, null)).toBe(true);
+    expect(isIndexed(route, null)).toBe(true);
   });
 
   it("escapes the text and works without a catalog", () => {

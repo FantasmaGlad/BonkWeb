@@ -1,11 +1,15 @@
-import { lazy, type ReactNode, Suspense, useMemo } from "react";
+import { lazy, type ReactNode, useMemo } from "react";
 import { Docs } from "../features/docs/Docs";
 import { Download } from "../features/download/Download";
 import { ProcessorPage } from "../features/download/ProcessorPage";
 import { Home } from "../features/home/Home";
 import { Marketplace } from "../features/marketplace/Marketplace";
+import { SystemView } from "../features/marketplace/SystemView";
 import { NotFound } from "../features/not-found/NotFound";
+import { useText } from "../i18n/I18nProvider";
 import { useLocation } from "../router/Router";
+import { LoadBoundary } from "../shared/components/LoadBoundary";
+import { titleOf } from "./meta";
 import { type Route, routeOf } from "./routes";
 import { usePageTitle } from "./usePageTitle";
 
@@ -22,6 +26,8 @@ const page = (route: Route): ReactNode => {
       return <Home />;
     case "marketplace":
       return <Marketplace />;
+    case "system":
+      return <SystemView key={route.system} system={route.system} />;
     case "docs":
       return <Docs />;
     case "download":
@@ -38,10 +44,17 @@ const page = (route: Route): ReactNode => {
 };
 
 export function Routes() {
+  const text = useText();
   const { path } = useLocation();
   const route = useMemo(() => routeOf(path), [path]);
 
-  usePageTitle(route.view === "release" ? undefined : route);
+  usePageTitle(route.view === "release" || route.view === "system" ? undefined : route);
 
-  return <Suspense fallback={null}>{page(route)}</Suspense>;
+  return route.view === "releases" || route.view === "release" ? (
+    <LoadBoundary key={route.view} title={titleOf(text, route)}>
+      {page(route)}
+    </LoadBoundary>
+  ) : (
+    page(route)
+  );
 }

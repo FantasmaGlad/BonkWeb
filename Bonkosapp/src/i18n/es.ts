@@ -66,6 +66,7 @@ export const es: Dictionary = {
     copied: "Copiado",
     catalogFailed:
       "El catálogo no se puede leer en este momento. Inténtelo de nuevo dentro de un momento.",
+    loadFailed: "No se ha podido cargar esta parte de la página. Vuelva a cargarla.",
     stats: (systems, images) => `${systems} sistemas, ${images} imágenes`,
     status: {
       shared:
@@ -112,6 +113,12 @@ export const es: Dictionary = {
         "Esto no es un SHA-256. Introduzca un solo hash de 64 caracteres: cifras y letras de la a a la f.",
       reading: "Se está leyendo el catálogo.",
       failed: "El catálogo no se puede leer: no se ha buscado este hash.",
+    },
+    images: {
+      title: "SHA-256 de cada imagen",
+      older: "Versiones sin soporte y versiones archivadas",
+      noHash: "El catálogo no tiene SHA-256 para esta imagen.",
+      copy: (image) => `Copiar el SHA-256 de ${image}`,
     },
     categoriesLabel: "Categorías",
     allCategories: "Todas",

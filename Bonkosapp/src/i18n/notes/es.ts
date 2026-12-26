@@ -1,4 +1,6 @@
 export const notesEs: Record<string, string> = {
+  "180-day evaluation; hash computed from Microsoft's file, none is published":
+    "Evaluación de 180 días; hash calculado sobre el archivo de Microsoft, que no publica ninguno",
   "90-day evaluation; hash computed from Microsoft's file, none is published":
     "Evaluación de 90 días; hash calculado sobre el archivo de Microsoft, que no publica ninguno",
   "Alpha.": "Alfa.",

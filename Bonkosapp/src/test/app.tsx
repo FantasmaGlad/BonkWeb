@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import axe from "axe-core";
-import { afterEach, beforeEach, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { App } from "../app/App";
 import { ar } from "../i18n/ar";
 import type { Dictionary } from "../i18n/en";
@@ -8,13 +8,33 @@ import { en } from "../i18n/en";
 import { es } from "../i18n/es";
 import { fr } from "../i18n/fr";
 import { hi } from "../i18n/hi";
-import { type Language, splitPath } from "../i18n/language";
+import { LANGUAGES, type Language, splitPath } from "../i18n/language";
+import { loadSystemPages } from "../i18n/systemPages";
+import { systemPagesAr } from "../i18n/systems/pages/ar";
+import { systemPagesEn } from "../i18n/systems/pages/en";
+import { systemPagesEs } from "../i18n/systems/pages/es";
+import { systemPagesFr } from "../i18n/systems/pages/fr";
+import { systemPagesHi } from "../i18n/systems/pages/hi";
+import { systemPagesZh } from "../i18n/systems/pages/zh";
 import { zh } from "../i18n/zh";
+import type { SystemPagesText } from "../types/systemPage";
 import { serveCatalog } from "./fixtures";
 
 export const DICTIONARIES: Record<Language, Dictionary> = { en, fr, es, zh, hi, ar };
 
+export const SYSTEM_TEXTS: Record<Language, SystemPagesText> = {
+  en: systemPagesEn,
+  fr: systemPagesFr,
+  es: systemPagesEs,
+  zh: systemPagesZh,
+  hi: systemPagesHi,
+  ar: systemPagesAr,
+};
+
+const loadTexts = () => Promise.all(LANGUAGES.map(({ code }) => loadSystemPages(code)));
+
 export const prepareAppTests = () => {
+  beforeAll(loadTexts);
   afterEach(cleanup);
   afterEach(() => vi.unstubAllGlobals());
   beforeEach(() => {

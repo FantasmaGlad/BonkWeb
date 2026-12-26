@@ -65,6 +65,7 @@ export const fr: Dictionary = {
     copy: "Copier",
     copied: "Copié",
     catalogFailed: "Le catalogue ne peut pas être lu pour le moment. Réessayez dans un instant.",
+    loadFailed: "Cette partie de la page n'a pas pu être chargée. Rechargez la page.",
     stats: (systems, images) => `${systems} systèmes, ${images} images`,
     status: {
       shared:
@@ -111,6 +112,12 @@ export const fr: Dictionary = {
         "Ce n'est pas un SHA-256. Entrez une seule empreinte de 64 caractères : chiffres et lettres de a à f.",
       reading: "Le catalogue est en cours de lecture.",
       failed: "Le catalogue ne peut pas être lu : cette empreinte n'a pas été cherchée.",
+    },
+    images: {
+      title: "SHA-256 de chaque image",
+      older: "Versions en fin de vie et archives",
+      noHash: "Le catalogue n'a pas de SHA-256 pour cette image.",
+      copy: (image) => `Copier le SHA-256 de ${image}`,
     },
     categoriesLabel: "Catégories",
     allCategories: "Tous",

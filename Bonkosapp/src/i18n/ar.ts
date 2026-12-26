@@ -64,6 +64,7 @@ export const ar: Dictionary = {
     copy: "نسخ",
     copied: "تم النسخ",
     catalogFailed: "تعذرت قراءة الكتالوج الآن. أعد المحاولة بعد لحظة.",
+    loadFailed: "تعذّر تحميل هذا الجزء من الصفحة. أعد تحميل الصفحة.",
     stats: (systems, images) => `الأنظمة: ${systems}، الصور: ${images}`,
     status: {
       shared:
@@ -107,6 +108,12 @@ export const ar: Dictionary = {
       invalid: "هذه ليست قيمة SHA-256. أدخل قيمة واحدة من 64 محرفًا: أرقام وحروف من a إلى f.",
       reading: "تجري قراءة الكتالوج.",
       failed: "تعذرت قراءة الكتالوج، فلم يُبحث عن هذه القيمة.",
+    },
+    images: {
+      title: "قيمة SHA-256 لكل صورة",
+      older: "إصدارات انتهى دعمها وإصدارات مؤرشفة",
+      noHash: "لا يحتوي الكتالوج على قيمة SHA-256 لهذه الصورة.",
+      copy: (image) => `نسخ قيمة SHA-256 للصورة ${image}`,
     },
     categoriesLabel: "الفئات",
     allCategories: "الكل",

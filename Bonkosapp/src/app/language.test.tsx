@@ -21,12 +21,12 @@ describe("language", () => {
   });
 
   it("links the same page in each language, by its own name", () => {
-    open("/fr/images/?system=ubuntu");
+    open("/fr/images/?system=haiku");
     const menu = within(header().getByRole("group"));
     expect(menu.queryByRole("link", { name: "Français" })).toBeNull();
     for (const { code, tag, name } of LANGUAGES.filter((entry) => entry.code !== "fr")) {
       const link = menu.getByRole("link", { name });
-      expect(link.getAttribute("href")).toBe(`${localized("/images/", code)}?system=ubuntu`);
+      expect(link.getAttribute("href")).toBe(`${localized("/images/", code)}?system=haiku`);
       expect(link.getAttribute("hreflang")).toBe(tag);
     }
   });
@@ -70,7 +70,8 @@ describe("language", () => {
 
   it.each([
     ["/fr/", "/fr/images/"],
-    ["/fr/images/?system=ubuntu", "/fr/images/"],
+    ["/fr/images/?system=haiku", "/fr/images/"],
+    ["/fr/images/ubuntu/", "/fr/images/"],
   ])("closes when a link followed from the keyboard changes the page (%s)", (from, to) => {
     const { menu } = opened(from);
     expect(menu.open).toBe(true);

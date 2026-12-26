@@ -9,8 +9,9 @@ export async function* siteFiles(entry, { template, catalog, visit }) {
     const text = await entry.loadDictionary(language);
     visit(path);
     const html = await render(entry, path, catalog, text);
-    const head = entry.head(page, catalog, text);
+    const head = await entry.head(page, catalog, text);
     yield { file: fileOf(path), content: fill(template, html, head, entry.entryOf(language)) };
   }
-  yield { file: "sitemap.xml", content: sitemap([...entry.PAGES, { path: "/commands/" }]) };
+  const listed = entry.PAGES.filter((page) => entry.indexed(page, catalog));
+  yield { file: "sitemap.xml", content: sitemap([...listed, { path: "/commands/" }]) };
 }

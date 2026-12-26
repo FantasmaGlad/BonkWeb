@@ -1,9 +1,15 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import { SYSTEM_PAGES } from "../src/data/systemPages.ts";
 import { LANGUAGES, splitPath } from "../src/i18n/language.ts";
 import * as entry from "../src/prerender.tsx";
-import { CATALOG } from "../src/test/fixtures.ts";
+import { CATALOG, image } from "../src/test/fixtures.ts";
 import { siteFiles } from "./site-files.mjs";
+
+const EVERY_SYSTEM = {
+  families: SYSTEM_PAGES.map(({ id, name }) => ({ id, name, icon: "" })),
+  images: SYSTEM_PAGES.map(({ id }) => image(id, id, "1")),
+};
 
 const mount = (container, catalog, text) => {
   const images = catalog?.images.length ?? "no";
@@ -46,7 +52,7 @@ it("writes one file for each page, in the language and at the address of that pa
 });
 
 it("lists every written page and the commands in the site map, not the page of unknown addresses", async () => {
-  const files = await written();
+  const files = await written(EVERY_SYSTEM);
   const listed = [...files.get("sitemap.xml").matchAll(/<loc>https:\/\/bonk-os\.app([^<]*)</g)];
   const pages = [...files.keys()].filter((file) => file.endsWith("index.html"));
   expect(listed.map(([, path]) => path)).toEqual([
@@ -54,6 +60,25 @@ it("lists every written page and the commands in the site map, not the page of u
     "/commands/",
   ]);
   expect(listed).toHaveLength(entry.PAGES.length + 1);
+});
+
+it("keeps a system without a hash out of the site map and of search engines, its page written", async () => {
+  const systems = entry.PAGES.filter(({ route }) => route.view === "system");
+  const files = await written(CATALOG);
+  for (const { route, path } of systems) {
+    const known = CATALOG.images.some(({ family }) => family === route.system);
+    const content = files.get(`${path}index.html`.slice(1));
+    expect(content.includes('content="noindex"'), path).toBe(!known);
+    expect(files.get("sitemap.xml").includes(`${path}</loc>`), path).toBe(known);
+  }
+});
+
+it("keeps every system in search engines when the catalog cannot be read", async () => {
+  const files = await written(null);
+  for (const { path } of entry.PAGES.filter(({ route }) => route.view === "system")) {
+    expect(files.get(`${path}index.html`.slice(1)), path).not.toContain('content="noindex"');
+    expect(files.get("sitemap.xml"), path).toContain(`${path}</loc>`);
+  }
 });
 
 it("gives the catalog to the page and to its description", async () => {

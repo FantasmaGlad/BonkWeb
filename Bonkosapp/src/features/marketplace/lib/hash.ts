@@ -13,9 +13,18 @@ const LONG_WORD = /[0-9a-z]{32,}/g;
 const OTHER_DIGEST_LENGTHS = new Set([32, 40, 56]);
 const OTHER_ALGORITHM =
   /(?:blake|gost|keccak|md5|ripemd|rmd|sha-?1|sha3|sha-?512|skein|sm3|streebog)[\w/-]*\s*(?:\([^\n]*\)\s*=|[:=])/;
-const CUT_SHORT = /[0-9a-f]{4,}(?:\.{3}|…)|(?:\.{3}|…)[0-9a-f]{4,}/;
-const IN_GROUPS = /(?:[0-9a-f]{2}[ :-]){8}|(?:[0-9a-f]{4,16}[ :]){4}/;
-const FIRST_WORD = /^[0-9a-f]{8,}(?![0-9a-z])/;
+const PARTS =
+  /[0-9a-f]{4,}(?:\.{3}|…)[0-9a-f]*|[0-9a-f]*(?:\.{3}|…)[0-9a-f]{4,}|(?:[0-9a-f]{2}[ :-]){7,}[0-9a-f]{2}(?![0-9a-z])/g;
+const IN_PAIRS =
+  /(?<![0-9a-z])(?<!(?<![0-9a-z])[0-9a-f]{2}[:-])[0-9a-f]{2}([:-])(?:[0-9a-f]{2}\1){30}[0-9a-f]{2}(?![0-9a-z]|[:-][0-9a-f])/g;
+const IN_BASE64 = /(?:(?<![\w\\/.%+-])|sha-?256-)[\w+/-]{43}(?![\w+/-]|\.\w)/;
+const CUT_PATH = /(?<=\s)(?:[a-z]:\\|\\\\|\/)(?:[^\n\\/]*[\\/])*[^\s\\/]*(?:\.{3}|…)[ \r]*$/gm;
+const FILE_NAMES =
+  /(?<=^\\?[0-9a-f]{64}(?: {2}| \*|\t))\S+[ \r]*$|\([^\n=]*\)\s*=|^sha256 hash of .+:[ \r]*$/gm;
+const BETWEEN_WORDS = /(?:[^\w\\/.-]|[\\/.-](?!\w))+/;
+const HEX_WORD = /^[0-9a-f_./\\-]{4,}$/;
+const HEX_LETTER = /[a-f]/;
+const SHORTEST_CUT = 8;
 const IN_A_NAME = /(?:[/._%-]|\S\\)[0-9a-f]{64}|[0-9a-f]{64}(?:[/\\_%-]|\.\w)/;
 
 const joined = (text: string): string => {
@@ -25,12 +34,34 @@ const joined = (text: string): string => {
   return !digest && SHA256.test(whole) ? whole : text;
 };
 
+const holdsShortHash = (text: string, hash: string): boolean => {
+  let run = "";
+  for (const word of text.split(BETWEEN_WORDS)) {
+    run = !word.includes(hash) && HEX_WORD.test(word) ? run + word : "";
+    if (run.length >= SHORTEST_CUT && HEX_LETTER.test(run)) {
+      return true;
+    }
+  }
+  return false;
+};
+
+const holdsPart = (text: string, hash: string): boolean => {
+  const unnamed = text.replace(FILE_NAMES, " ");
+  const parts = text.replace(CUT_PATH, "").match(PARTS) ?? [];
+  return (
+    parts.some((part) => HEX_LETTER.test(part)) ||
+    IN_BASE64.test(unnamed) ||
+    holdsShortHash(unnamed, hash)
+  );
+};
+
 const hashIn = (typed: string): string | undefined => {
-  const text = joined(typed).split("\n").map(joined).join("\n");
+  const whole = typed.match(LONG_WORD)
+    ? typed
+    : typed.replace(IN_PAIRS, (pairs) => pairs.replace(/[:-]/g, ""));
+  const text = joined(whole).split("\n").map(joined).join("\n");
   const [hash = "", ...others] = new Set(text.match(LONG_WORD));
-  const [first = hash] = FIRST_WORD.exec(text) ?? [];
-  const partial = CUT_SHORT.test(text) || IN_GROUPS.test(text);
-  const single = others.length === 0 && first === hash && !partial;
+  const single = others.length === 0 && !holdsPart(text, hash);
   const named = OTHER_ALGORITHM.test(text) || IN_A_NAME.test(text);
   return single && !named && SHA256.test(hash) ? hash : undefined;
 };

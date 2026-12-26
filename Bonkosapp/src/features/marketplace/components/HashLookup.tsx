@@ -1,11 +1,11 @@
 import type { KeyboardEvent } from "react";
-import { PATHS } from "../../../app/routes";
 import { useText } from "../../../i18n/I18nProvider";
 import { Link } from "../../../router/Link";
 import type { CatalogImage } from "../../../types/catalog";
 import { useHashLookup } from "../hooks/useHashLookup";
 import { PARAMS } from "../lib/filter";
 import type { HashAnswer } from "../lib/hash";
+import { systemLink } from "../lib/systemLink";
 import styles from "./HashLookup.module.css";
 
 const FIELD = "hash-lookup";
@@ -83,12 +83,7 @@ function Known({ image }: { image: CatalogImage }) {
         <code dir="ltr">{image.id}</code>
       </p>
       <p className={styles.links}>
-        <Link
-          to={PATHS.marketplace}
-          params={{ [PARAMS.system]: image.family, [PARAMS.image]: image.id }}
-        >
-          {text.view}
-        </Link>
+        <Link {...systemLink(image.family, { [PARAMS.image]: image.id })}>{text.view}</Link>
         <a href={image.url ?? image.official_page ?? image.homepage}>{text.official}</a>
       </p>
     </>

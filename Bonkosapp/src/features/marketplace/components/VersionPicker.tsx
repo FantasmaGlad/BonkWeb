@@ -1,22 +1,18 @@
 import { useText } from "../../../i18n/I18nProvider";
 import type { CatalogImage } from "../../../types/catalog";
 import type { ImageSelection } from "../hooks/useImageSelection";
+import { useVersionLabel } from "../hooks/useVersionLabel";
 import styles from "./VersionPicker.module.css";
 
 export function VersionPicker({ selection }: { selection: ImageSelection }) {
   const text = useText().market;
+  const versionLabel = useVersionLabel();
   const { selected, choices } = selection;
   const archived = choices.versions.filter((image) => image.channel === "archive");
   const current = choices.versions.filter((image) => image.channel !== "archive");
   const option = (image: CatalogImage) => (
     <option key={image.id} value={image.id}>
-      {[
-        image.version,
-        image.channel === "lts" ? text.lts : undefined,
-        image.channel === "end_of_life" ? text.endOfLife : undefined,
-      ]
-        .filter(Boolean)
-        .join(" · ")}
+      {versionLabel(image)}
     </option>
   );
   return (

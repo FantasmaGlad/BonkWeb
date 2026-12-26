@@ -1,13 +1,17 @@
 import { PROCESSORS, type Processor } from "../data/processors";
+import { hasPage, type SystemPageId } from "../data/systemPages";
 import { normalizePath } from "../router/address";
 
 export type View = "home" | "marketplace" | "docs" | "download" | "releases";
 
 export type Route =
   | { view: View }
+  | { view: "system"; system: SystemPageId }
   | { view: "processor"; processor: Processor }
   | { view: "release"; version: string }
   | { view: "notFound" };
+
+export type TitledRoute = Exclude<Route, { view: "system" }>;
 
 export const PATHS: Record<View, string> = {
   home: "/",
@@ -21,6 +25,8 @@ export const NOT_FOUND_ROUTE = { view: "notFound" } as const;
 
 export const COMMANDS_ANCHOR = "commands";
 
+export const systemPath = (system: SystemPageId): string => `${PATHS.marketplace}${system}/`;
+
 export const processorPath = (processor: Processor): string =>
   `${PATHS.download}${processor.slug}/`;
 
@@ -28,6 +34,8 @@ export const releasePath = (version: string): string => `${PATHS.releases}${vers
 
 export const pathOf = (route: Route): string => {
   switch (route.view) {
+    case "system":
+      return systemPath(route.system);
     case "processor":
       return processorPath(route.processor);
     case "release":
@@ -39,6 +47,7 @@ export const pathOf = (route: Route): string => {
   }
 };
 
+const SYSTEM_PATH = /^\/images\/([^/]+)\/$/;
 const RELEASE_PATH = /^\/releases\/(\d+\.\d+\.\d+)\/$/;
 
 export const routeOf = (path: string): Route => {
@@ -46,6 +55,10 @@ export const routeOf = (path: string): Route => {
   const view = (Object.keys(PATHS) as View[]).find((candidate) => PATHS[candidate] === normal);
   if (view) {
     return { view };
+  }
+  const system = SYSTEM_PATH.exec(normal)?.[1];
+  if (system && hasPage(system)) {
+    return { view: "system", system };
   }
   const processor = PROCESSORS.find((candidate) => processorPath(candidate) === normal);
   if (processor) {
@@ -55,7 +68,12 @@ export const routeOf = (path: string): Route => {
   return version ? { view: "release", version } : NOT_FOUND_ROUTE;
 };
 
-const SECTIONS = { processor: "download", release: "releases", notFound: undefined } as const;
+const SECTIONS = {
+  system: "marketplace",
+  processor: "download",
+  release: "releases",
+  notFound: undefined,
+} as const;
 
 export const viewOf = (path: string): View | undefined => {
   const { view } = routeOf(path);
