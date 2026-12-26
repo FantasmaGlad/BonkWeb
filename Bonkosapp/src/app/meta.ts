@@ -91,6 +91,8 @@ const trail = (text: Dictionary, route: IndexedRoute): Step[] => {
       return [install, { name: ARCH_LABELS[route.processor.arch], path: page }];
     case "releases":
       return [releases];
+    case "privacy":
+      return [{ name: text.footer.privacy, path: page }];
     case "release":
       return [releases, { name: `Bonk ${route.version}`, path: page }];
   }

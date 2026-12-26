@@ -10,6 +10,7 @@ export const es: Dictionary = {
     docs: "Cómo escribir y verificar una unidad USB de arranque | Bonk",
     download: "Descargar para Linux, Windows, macOS, FreeBSD, Android | Bonk",
     releases: "Todas las versiones y sus notas | Bonk",
+    privacy: "Política de privacidad | Bonk",
     processor: (name) => `Descargar para procesadores ${name} | Bonk`,
     release: (version) => `Versión ${version}: archivos y hashes | Bonk`,
     notFound: "Página no encontrada | Bonk",
@@ -22,6 +23,8 @@ export const es: Dictionary = {
     download: "Paquetes de Bonk para Linux, FreeBSD, Windows, macOS y Android, y sus comandos.",
     releases:
       "Todas las versiones publicadas de Bonk, con sus archivos para Linux, FreeBSD, Windows, macOS y Android por procesador.",
+    privacy:
+      "Sin cuenta, sin telemetría y sin publicidad: qué queda en el dispositivo, qué servidores se contactan, qué registran los sitios y el aviso legal.",
     processor: (name, systems) =>
       `Bonk para procesadores ${name}: la ventana y la línea de comandos para ${systems}.`,
     release: (version) =>
@@ -59,6 +62,7 @@ export const es: Dictionary = {
     catalog: "Catálogo firmado",
     packages: "Repositorios de paquetes",
     security: "Informar de una vulnerabilidad",
+    privacy: "Política de privacidad",
     policy: "Política de seguridad",
   },
   common: {

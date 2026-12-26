@@ -9,6 +9,9 @@ it("isolates the terms whose marks move in right-to-left text", () => {
   expect(isolated("صورة .qcow2 محوّلة")).toBe(`صورة ${kept(".qcow2")} محوّلة`);
   expect(isolated("عنوان https:// يُرفض")).toBe(`عنوان ${kept("https://")} يُرفض`);
   expect(isolated("على macOS 12+")).toBe(`على ${kept("macOS 12+")}`);
+  expect(isolated("القانون 2004-575 في 2028-06-30.")).toBe(
+    `القانون ${kept("2004-575")} في ${kept("2028-06-30")}.`,
+  );
   expect(isolated('افتح "Other image or options..." الآن')).toBe(
     `افتح ${kept('"Other image or options..."')} الآن`,
   );
@@ -20,6 +23,8 @@ it("leaves code, links and paths as they are", () => {
     "[security](https://security.bonk-os.app)",
     "[الدليل](/docs/#burn)",
     "`~/.bashrc`",
+    "[الصفحة](https://example.org/2028-06-30/a-1-2)",
+    "x86-64",
   ]) {
     expect(isolated(text)).toBe(text);
   }

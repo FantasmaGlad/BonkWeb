@@ -9,6 +9,7 @@ export const en = {
     docs: "How to write and verify a bootable USB drive | Bonk",
     download: "Download for Linux, Windows, macOS, FreeBSD, Android | Bonk",
     releases: "All versions and release notes | Bonk",
+    privacy: "Privacy policy | Bonk",
     processor: (name: string) => `Download for ${name} processors | Bonk`,
     release: (version: string) => `Version ${version}: files and checksums | Bonk`,
     notFound: "Page not found | Bonk",
@@ -21,6 +22,8 @@ export const en = {
     download: "Bonk packages for Linux, FreeBSD, Windows, macOS and Android, and its commands.",
     releases:
       "Every published version of Bonk, with its files for Linux, FreeBSD, Windows, macOS and Android by processor.",
+    privacy:
+      "No account, no telemetry, no advertising: what stays on the device, which hosts are contacted, what the sites record, and the legal notice.",
     processor: (name: string, systems: string) =>
       `Bonk for ${name} processors: the window and the command line for ${systems}.`,
     release: (version: string) =>
@@ -58,6 +61,7 @@ export const en = {
     catalog: "Signed catalog",
     packages: "Package repositories",
     security: "Report a vulnerability",
+    privacy: "Privacy policy",
     policy: "Security policy",
   },
   common: {

@@ -7,6 +7,7 @@ import { Home } from "../features/home/Home";
 import { Marketplace } from "../features/marketplace/Marketplace";
 import { SystemView } from "../features/marketplace/SystemView";
 import { NotFound } from "../features/not-found/NotFound";
+import { Privacy } from "../features/privacy/Privacy";
 import { useText } from "../i18n/I18nProvider";
 import { useLocation } from "../router/Router";
 import { LoadBoundary } from "../shared/components/LoadBoundary";
@@ -41,6 +42,8 @@ const page = (route: Route): ReactNode => {
       return <Releases />;
     case "release":
       return <ReleasePage version={route.version} />;
+    case "privacy":
+      return <Privacy />;
     case "notFound":
       return <NotFound />;
   }
