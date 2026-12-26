@@ -16,7 +16,9 @@ export const privacyZh: PrivacyText = {
         text(
           "Bonk 读取 U 盘和磁盘的型号、序列号和分区，用于显示它们并保护系统磁盘。这些信息、日志以及 `bonk diagnose` 的报告都留在设备上。",
         ),
-        text("卸载 Android 应用会删除其设置和文件。"),
+        text(
+          "卸载 Android 应用会删除其设置和目录。保存在“下载”文件夹中的镜像会一直保留，直到被手动删除。",
+        ),
       ],
     },
     {

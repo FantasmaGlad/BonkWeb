@@ -16,7 +16,9 @@ export const privacyEn: PrivacyText = {
         text(
           "Bonk reads the model, the serial number and the partitions of the drives to show them and to protect the system disk. This information, the logs and the reports of `bonk diagnose` stay on the device.",
         ),
-        text("Uninstalling the Android application deletes its settings and its files."),
+        text(
+          "Uninstalling the Android application deletes its settings and its catalog. An image saved in the Downloads folder stays there until it is deleted.",
+        ),
       ],
     },
     {

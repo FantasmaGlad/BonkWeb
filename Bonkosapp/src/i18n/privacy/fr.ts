@@ -16,7 +16,9 @@ export const privacyFr: PrivacyText = {
         text(
           "Bonk lit le modèle, le numéro de série et les partitions des disques pour les afficher et protéger le disque système. Ces informations, les journaux et les rapports de `bonk diagnose` restent sur l'appareil.",
         ),
-        text("Désinstaller l'application Android supprime ses réglages et ses fichiers."),
+        text(
+          "Désinstaller l'application Android supprime ses réglages et son catalogue. Une image enregistrée dans le dossier Téléchargements y reste jusqu'à sa suppression.",
+        ),
       ],
     },
     {
