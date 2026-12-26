@@ -12,6 +12,7 @@ it("isolates the terms whose marks move in right-to-left text", () => {
   expect(isolated("القانون 2004-575 في 2028-06-30.")).toBe(
     `القانون ${kept("2004-575")} في ${kept("2028-06-30")}.`,
   );
+  expect(isolated("المادة 6(1)(f) من")).toBe(`المادة ${kept("6(1)(f)")} من`);
   expect(isolated('افتح "Other image or options..." الآن')).toBe(
     `افتح ${kept('"Other image or options..."')} الآن`,
   );
@@ -25,6 +26,7 @@ it("leaves code, links and paths as they are", () => {
     "`~/.bashrc`",
     "[الصفحة](https://example.org/2028-06-30/a-1-2)",
     "x86-64",
+    "2028-06-30-beta",
   ]) {
     expect(isolated(text)).toBe(text);
   }

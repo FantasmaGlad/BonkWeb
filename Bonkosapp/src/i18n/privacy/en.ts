@@ -17,7 +17,7 @@ export const privacyEn: PrivacyText = {
           "Bonk reads the model, the serial number and the partitions of the drives to show them and to protect the system disk. This information, the logs and the reports of `bonk diagnose` stay on the device.",
         ),
         text(
-          "Uninstalling the Android application deletes its settings and its catalog. An image saved in the Downloads folder stays there until it is deleted.",
+          "Uninstalling the Android application deletes its settings and its catalog. An image saved in the Downloads folder stays there until it is deleted. On a computer, the settings, the catalog and the images stay in the folders of the user after Bonk is removed.",
         ),
       ],
     },
@@ -29,7 +29,7 @@ export const privacyEn: PrivacyText = {
           ["`INTERNET`", "Reads the catalog and downloads the chosen image."],
           [
             "`FOREGROUND_SERVICE`",
-            "Continues a download or a write when the application is in the background.",
+            "Continues a download (`FOREGROUND_SERVICE_DATA_SYNC`) or a write (`FOREGROUND_SERVICE_CONNECTED_DEVICE`) when the application is in the background.",
           ],
           ["`POST_NOTIFICATIONS`", "Shows the progress of that operation."],
           ["`WAKE_LOCK`", "Keeps the device awake until the operation ends."],
@@ -62,10 +62,10 @@ export const privacyEn: PrivacyText = {
       title: "Sites and downloads",
       blocks: [
         text(
-          "The sites set no cookie and load no script from a third party. The browser keeps `bonk-download`, the last download chosen on the home page, and the display choices of docs.bonk-os.app.",
+          "The sites set no cookie and load no script from a third party. The browser keeps `bonk-download`, the last download chosen on the home page, and the display state of docs.bonk-os.app.",
         ),
         text(
-          "GitHub hosts the sites, the catalog and the release files; Cloudflare serves the sites, the catalog and the package repositories. Both process the IP address, the browser and the path of each request, to deliver the files and to protect the service. The publisher of Bonk draws only daily numbers of downloads from them, without any IP address.",
+          "GitHub hosts the sites, the catalog and the release files; Cloudflare serves the sites, the catalog and the package repositories. Both process the IP address, the browser and the path of each request, to deliver the files and to protect the service. The publisher of Bonk keeps only daily numbers of downloads from them, without any IP address.",
         ),
         text(
           "Their logs follow their own policies: [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [Cloudflare](https://www.cloudflare.com/privacypolicy/).",
@@ -86,7 +86,7 @@ export const privacyEn: PrivacyText = {
       title: "Messages",
       blocks: [
         text(
-          "A message sent to an address of bonk-os.app serves only to answer it. Cloudflare relays it to the mail provider of the publisher. It is deleted once the matter is closed, or earlier on request.",
+          "A message sent to an address of bonk-os.app serves to answer it and, when it reports a vulnerability, to correct and publish it. Cloudflare relays it to the mail provider of the publisher. It is deleted once the matter is closed, or earlier on request.",
         ),
       ],
     },
@@ -95,7 +95,7 @@ export const privacyEn: PrivacyText = {
       title: "Legal basis and rights",
       blocks: [
         text(
-          "Requests to the sites and messages are processed for a legitimate interest, Article 6(1)(f) of the GDPR: deliver the files, protect the service, answer. Nothing is sold, and no decision is automated.",
+          "Requests to the sites and messages are processed for a legitimate interest, Article 6(1)(f) of the GDPR: deliver the files, protect the service, handle the messages. Nothing is sold, and no decision is automated.",
         ),
         text(
           "GitHub and Cloudflare are established in the United States and certified under the EU-U.S. Data Privacy Framework.",

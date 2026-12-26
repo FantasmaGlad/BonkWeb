@@ -17,7 +17,7 @@ export const privacyEs: PrivacyText = {
           "Bonk lee el modelo, el número de serie y las particiones de las unidades para mostrarlas y proteger el disco del sistema. Esta información, los registros y los informes de `bonk diagnose` permanecen en el dispositivo.",
         ),
         text(
-          "Al desinstalar la aplicación de Android se eliminan sus ajustes y su catálogo. Una imagen guardada en la carpeta Descargas permanece allí hasta que se borra.",
+          "Al desinstalar la aplicación de Android se eliminan sus ajustes y su catálogo. Una imagen guardada en la carpeta Descargas permanece allí hasta que se borra. En un ordenador, los ajustes, el catálogo y las imágenes permanecen en las carpetas del usuario después de quitar Bonk.",
         ),
       ],
     },
@@ -29,7 +29,7 @@ export const privacyEs: PrivacyText = {
           ["`INTERNET`", "Lee el catálogo y descarga la imagen elegida."],
           [
             "`FOREGROUND_SERVICE`",
-            "Continúa una descarga o una escritura cuando la aplicación está en segundo plano.",
+            "Continúa una descarga (`FOREGROUND_SERVICE_DATA_SYNC`) o una escritura (`FOREGROUND_SERVICE_CONNECTED_DEVICE`) cuando la aplicación está en segundo plano.",
           ],
           ["`POST_NOTIFICATIONS`", "Muestra el progreso de esa operación."],
           ["`WAKE_LOCK`", "Mantiene el dispositivo activo hasta que termina la operación."],
@@ -65,10 +65,10 @@ export const privacyEs: PrivacyText = {
       title: "Sitios y descargas",
       blocks: [
         text(
-          "Los sitios no instalan ninguna cookie ni cargan scripts de terceros. El navegador guarda `bonk-download`, la última descarga elegida en la página de inicio, y las opciones de visualización de docs.bonk-os.app.",
+          "Los sitios no instalan ninguna cookie ni cargan scripts de terceros. El navegador guarda `bonk-download`, la última descarga elegida en la página de inicio, y el estado de visualización de docs.bonk-os.app.",
         ),
         text(
-          "GitHub aloja los sitios, el catálogo y los archivos de las versiones; Cloudflare sirve los sitios, el catálogo y los repositorios de paquetes. Ambos tratan la dirección IP, el navegador y la ruta de cada petición, para entregar los archivos y proteger el servicio. El editor de Bonk solo obtiene de ellos cifras diarias de descargas, sin ninguna dirección IP.",
+          "GitHub aloja los sitios, el catálogo y los archivos de las versiones; Cloudflare sirve los sitios, el catálogo y los repositorios de paquetes. Ambos tratan la dirección IP, el navegador y la ruta de cada petición, para entregar los archivos y proteger el servicio. El editor de Bonk solo conserva de ellos cifras diarias de descargas, sin ninguna dirección IP.",
         ),
         text(
           "Sus registros siguen sus propias políticas: [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [Cloudflare](https://www.cloudflare.com/privacypolicy/).",
@@ -89,7 +89,7 @@ export const privacyEs: PrivacyText = {
       title: "Mensajes",
       blocks: [
         text(
-          "Un mensaje enviado a una dirección de bonk-os.app solo sirve para responderlo. Cloudflare lo transmite al proveedor de correo del editor. Se elimina una vez cerrado el asunto, o antes si se solicita.",
+          "Un mensaje enviado a una dirección de bonk-os.app sirve para responderlo y, si comunica una vulnerabilidad, para corregirla y publicarla. Cloudflare lo transmite al proveedor de correo del editor. Se elimina una vez cerrado el asunto, o antes si se solicita.",
         ),
       ],
     },
@@ -98,7 +98,7 @@ export const privacyEs: PrivacyText = {
       title: "Base jurídica y derechos",
       blocks: [
         text(
-          "Las peticiones a los sitios y los mensajes se tratan por un interés legítimo, artículo 6(1)(f) del RGPD: entregar los archivos, proteger el servicio, responder. No se vende nada y ninguna decisión es automatizada.",
+          "Las peticiones a los sitios y los mensajes se tratan por un interés legítimo, artículo 6(1)(f) del RGPD: entregar los archivos, proteger el servicio, tratar los mensajes. No se vende nada y ninguna decisión es automatizada.",
         ),
         text(
           "GitHub y Cloudflare están establecidos en Estados Unidos y certificados conforme al Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework).",

@@ -1,6 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { PRIVACY_DATE } from "../data/privacy";
+import { isolated } from "../i18n/isolate";
 import { LANGUAGES, type Language, localized } from "../i18n/language";
 import { privacyAr } from "../i18n/privacy/ar";
 import { privacyEn } from "../i18n/privacy/en";
@@ -8,6 +9,8 @@ import { privacyEs } from "../i18n/privacy/es";
 import { privacyFr } from "../i18n/privacy/fr";
 import { privacyHi } from "../i18n/privacy/hi";
 import { privacyZh } from "../i18n/privacy/zh";
+import { dateLabel } from "../shared/catalog/format";
+import { parseInline } from "../shared/text/inline";
 import { DICTIONARIES, open, prepareAppTests, violations } from "../test/app";
 import { shapeOf, textsOf } from "../test/commands";
 import { fixedParts, numbers } from "../test/translation";
@@ -24,6 +27,10 @@ const POLICIES: Record<Language, PrivacyText> = {
   hi: privacyHi,
   ar: privacyAr,
 };
+const visible = (text: string): string =>
+  parseInline(text)
+    .map((part) => part.text)
+    .join("");
 const said = ({ intro, parts }: PrivacyText): string[] => [
   intro,
   ...parts.flatMap(({ title, blocks }) => [title, ...blocks.flatMap(textsOf)]),
@@ -40,6 +47,11 @@ describe.each(LANGUAGES)("privacy policy ($code)", ({ code }) => {
     expect([...container.querySelectorAll("main section")].map((section) => section.id)).toEqual(
       privacyEn.parts.map(({ id }) => id),
     );
+    const shown = container.querySelector("main")?.textContent ?? "";
+    const policy = code === "ar" ? isolated(POLICIES.ar) : POLICIES[code];
+    for (const sentence of [policy.version(dateLabel(PRIVACY_DATE, code)), ...said(policy)]) {
+      expect(shown).toContain(visible(sentence));
+    }
     expect(await violations(container)).toEqual([]);
   });
 
@@ -76,20 +88,24 @@ describe("privacy policy", () => {
     }
   });
 
-  it("names each value that the site keeps in the browser", () => {
+  it("names the only value that the site keeps in the browser", () => {
     const sources = import.meta.glob("../**/*.{ts,tsx}", {
       query: "?raw",
       import: "default",
       eager: true,
     }) as Record<string, string>;
-    const kept = Object.entries(sources)
-      .filter(
-        ([path, source]) =>
-          !path.includes("test") && /(?:local|session)Storage\.setItem/.test(source),
-      )
-      .map(([path]) => path);
-    expect(kept).toEqual(["../features/home/hooks/useSmartDownload.ts"]);
-    expect(sources[kept[0] ?? ""]).toContain('"bonk-download"');
+    const keeping = Object.entries(sources).filter(
+      ([path, source]) =>
+        !/\btest\b/.test(path) &&
+        /document\.cookie|cookieStore|indexedDB|(?:local|session)Storage/.test(source),
+    );
+    expect(keeping.map(([path]) => path)).toEqual(["../features/home/hooks/useSmartDownload.ts"]);
+    const source = keeping[0]?.[1] ?? "";
+    expect(source).toContain('const SAVED = "bonk-download";');
+    expect(source.match(/Storage\S*/g)).toEqual([
+      "Storage.getItem(SAVED);",
+      "Storage.setItem(SAVED,",
+    ]);
     expect(said(privacyEn).join(" ")).toContain("`bonk-download`");
   });
 });

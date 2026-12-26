@@ -2,6 +2,7 @@ import { act, cleanup, render, screen, waitFor, within } from "@testing-library/
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { RELEASE } from "../data/releases";
 import { LANGUAGES, localized } from "../i18n/language";
+import { privacyFr } from "../i18n/privacy/fr";
 import { DICTIONARIES, GUIDE_TEXTS, prepareAppTests, SYSTEM_TEXTS, violations } from "../test/app";
 import { hashOf } from "../test/fixtures";
 
@@ -128,6 +129,11 @@ describe("direct arrival on a page whose texts load apart", () => {
   it("shows the commands of the download page from the first render", async () => {
     const { first } = await firstRender("/es/install/");
     expect(first).toContain("Resultado en JSON");
+  });
+
+  it("shows the privacy policy from the first render", async () => {
+    const { first } = await firstRender("/fr/privacy/");
+    expect(first).toContain(privacyFr.intro);
   });
 
   it("asks for the texts of the commands on the download page only", async () => {

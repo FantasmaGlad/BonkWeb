@@ -6,6 +6,7 @@ import { loadCommandTexts } from "./i18n/commandTexts";
 import { loadDictionary } from "./i18n/dictionaries";
 import { loadGuidePages } from "./i18n/guidePages";
 import { type Language, splitPath } from "./i18n/language";
+import { loadPrivacy } from "./i18n/privacyPage";
 import { loadSystemPages } from "./i18n/systemPages";
 import "./styles/tokens.css";
 import "./styles/base.css";
@@ -18,6 +19,8 @@ const textsOf = ({ view }: Route, language: Language) => {
       return [loadGuidePages(language)];
     case "download":
       return [loadCommandTexts(language)];
+    case "privacy":
+      return [loadPrivacy(language)];
     default:
       return [];
   }
