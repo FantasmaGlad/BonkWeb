@@ -1,4 +1,6 @@
 export const notesZh: Record<string, string> = {
+  "180-day evaluation; hash computed from Microsoft's file, none is published":
+    "180 天试用版；哈希值根据 Microsoft 的文件计算，Microsoft 未发布哈希值",
   "90-day evaluation; hash computed from Microsoft's file, none is published":
     "90 天试用版；哈希值根据 Microsoft 的文件计算，Microsoft 未发布哈希值",
   "Alpha.": "Alpha 版。",

@@ -1,0 +1,45 @@
+.hashes {
+  margin-bottom: 2.5rem;
+}
+
+.hashes h2 {
+  font-size: 1.375rem;
+}
+
+.hashes summary {
+  margin-top: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.version {
+  margin-top: 1.25rem;
+}
+
+.version ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.version li {
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.version p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.hash {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+
+.version :global(.note) {
+  display: inline-block;
+}

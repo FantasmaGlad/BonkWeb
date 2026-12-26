@@ -7,7 +7,11 @@ const OTHER = "0".repeat(63).concat("a");
 const SHA1 = "da39a3ee5e6b4b0d3255bfef95601890afd80709";
 const FILE = "ubuntu-26.04.1-desktop-amd64.iso";
 
-const pairs = (HASH.match(/../g) ?? []).join(" ");
+const inPairs = (hash: string, separator: string) => (hash.match(/../g) ?? []).join(separator);
+const pairs = inPairs(HASH, " ");
+const base64 = (hash: string) =>
+  btoa(String.fromCharCode(...(hash.match(/../g) ?? []).map((pair) => Number.parseInt(pair, 16))));
+const CUT_PATH = `Algorithm Hash Path\n--------- ---- ----\nSHA256    ${HASH.toUpperCase()} `;
 
 describe("reading a pasted hash", () => {
   it.each([
@@ -15,6 +19,22 @@ describe("reading a pasted hash", () => {
     ["with spaces around", `  ${HASH}\n`],
     ["in capitals", HASH.toUpperCase()],
     ["in pairs", pairs],
+    ["in pairs, with colons", inPairs(HASH, ":")],
+    ["in pairs, with colons and capitals", inPairs(HASH.toUpperCase(), ":")],
+    ["in pairs, with dashes", inPairs(HASH, "-")],
+    ["in pairs with colons, after a prefix", `sha256:${inPairs(HASH, ":")}`],
+    ["in pairs with colons, before a name", `${inPairs(HASH, ":")}  ${FILE}`],
+    ["in capitals and in small letters", `${HASH.toUpperCase()}\n${HASH}`],
+    ["in the output of Get-FileHash, path cut", `${CUT_PATH}C:\\Users\\me\\debian-2026...`],
+    ["in the output of Get-FileHash, path cut by one sign", `${CUT_PATH}C:\\Users\\me\\cafe…`],
+    [
+      "in the output of Get-FileHash, path cut after a space",
+      `${CUT_PATH}C:\\Users\\Ann Lee\\debian-2026...  \n`,
+    ],
+    ["in the output of Get-FileHash, share cut", `${CUT_PATH}\\\\nas\\iso\\debian-2026...`],
+    ["in the output of Get-FileHash, path of Linux cut", `${CUT_PATH}/home/me/debian-2026...`],
+    ["on a BSD line, name in hexadecimal", `SHA256 (deadbeef) = ${HASH}`],
+    ["on a SHA256SUMS line, name as long as a base64 hash", `${HASH}  ${"name-".repeat(8)}abc`],
     ["in groups of eight", (HASH.match(/.{8}/g) ?? []).join(" ")],
     ["on two lines", `${HASH.slice(0, 48)}\n${HASH.slice(48)}`],
     ["with a prefix", `sha256:${HASH}`],
@@ -72,6 +92,41 @@ describe("reading a pasted hash", () => {
       "a hash in groups of eight before another",
       `got ${(OTHER.match(/.{8}/g) ?? []).join(" ")} expected ${HASH}`,
     ],
+    ["a short hash without dots after another", `${HASH} deadbeef`],
+    ["a short hash without dots, further", `expected ${HASH} got 1f2e3d4c5b6a`],
+    ["a short hash without dots, first in its line", `expected ${HASH}\n1f2e3d4c5b6a`],
+    ["a short hash without dots before another", `got 1f2e3d4c5b, expected ${HASH}`],
+    ["a short hash after its prefix", `expected ${HASH}, got sha256:1f2e3d4c5b6a`],
+    ["a short hash in brackets", `${HASH} (was 1f2e3d4c5b6a)`],
+    ["a short hash that ends a sentence", `expected ${HASH}, got 1f2e3d4c5b6a.`],
+    ["a short hash between two BSD lines", `SHA256 (a) = 1f2e3d4c5b SHA256 (b) = ${HASH}`],
+    ["another hash in pairs, both with colons", `${inPairs(HASH, ":")}\n${inPairs(OTHER, ":")}`],
+    ["a short hash after a name", `${HASH}  ${FILE} 1f2e3d4c5b6a`],
+    ["the two ends of a hash before another", `got 1f2e 89ab expected ${HASH}`],
+    ["the two ends of a hash, longer", `got 1f2e3d 89abcdef expected ${HASH}`],
+    ["the two ends of a hash on two lines", `${HASH}\ngot 1f2e3d\n89abcd`],
+    [
+      "a hash in two parts before another",
+      `got ${OTHER.slice(0, 30)} ${OTHER.slice(30)} for ${HASH}`,
+    ],
+    ["a hash in two uneven parts", `got ${OTHER.slice(0, 60)} ${OTHER.slice(60)} for ${HASH}`],
+    ["a hash in two parts on its line", `${OTHER.slice(0, 48)} ${OTHER.slice(48)}\n${HASH}`],
+    ["a hash in base64 before another", `got ${base64(OTHER)} expected ${HASH}`],
+    ["a hash in base64 after another", `expected ${HASH}, got sha256-${base64(HASH)}`],
+    ["a hash in base64 with slashes", `${HASH} ${base64("fbefbe".repeat(10).concat("ffff"))}`],
+    ["a hash in base64 without its padding", `${HASH} ${base64(OTHER).replace("=", "")}`],
+    ["a hash in base64 for addresses", `${HASH} ${"-_3e".repeat(10)}abc`],
+    ["a hash in base64 alone", base64(HASH)],
+    ["another hash in pairs with dashes", `got ${inPairs(OTHER, "-")} expected ${HASH}`],
+    ["a SHA-1 in pairs with colons", inPairs(SHA1, ":")],
+    ["a SHA-1 in pairs with colons, beside", `${HASH}\n${inPairs(SHA1, ":")}`],
+    ["a SHA-512 in pairs with colons", inPairs(HASH + HASH, ":")],
+    ["pairs with two separators", inPairs(HASH, ":").replace(":", "-")],
+    ["pairs cut short", inPairs(HASH.slice(2), ":")],
+    ["pairs of another algorithm", `md5:${inPairs(HASH, ":")}`],
+    ["a cut path that holds another hash", `${CUT_PATH}C:\\iso\\${OTHER}...`],
+    ["a hash cut with dots after a path", `${HASH} C:\\iso 1f2e3d4c...`],
+    ["a hash cut with dots after a cut path", `${HASH} C:\\iso\\debian-2026... 1f2e3d4c...`],
     ["two hashes in CSV", `${OTHER},a\n${HASH} ,b`],
     ["two hashes in JSON", `{"a.iso": "${OTHER}", "b": ${HASH} }`],
     ["two hashes between bars", `${OTHER}| ${HASH}`],
@@ -98,6 +153,21 @@ describe("reading a pasted hash", () => {
     ["a text too long to be a line", `${HASH}  ${"a".repeat(5000)}`],
   ])("refuses %s", (_, typed) => {
     expect(readHash(typed)).toEqual({ kind: "invalid" });
+  });
+
+  it("reads letters of either case, whatever the hash holds", () => {
+    const mixed = [...HASH].map((sign, at) => (at % 2 ? sign.toUpperCase() : sign)).join("");
+    expect(mixed).not.toBe(HASH);
+    expect(readHash(mixed)).toEqual({ kind: "hash", hash: HASH });
+    expect(readHash(`${mixed} ${HASH}`)).toEqual({ kind: "hash", hash: HASH });
+  });
+
+  it("answers at once on a long text without an end in sight", () => {
+    for (const piece of ["1f:", "1f2e ", "c:\\a", "/a", "a-", "1f2e3d4c5b6a…", `${HASH} `]) {
+      const start = performance.now();
+      readHash(piece.repeat(2048).slice(0, 2048));
+      expect(performance.now() - start, piece).toBeLessThan(200);
+    }
   });
 
   it("reads up to 2048 characters", () => {

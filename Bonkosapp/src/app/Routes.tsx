@@ -4,6 +4,7 @@ import { Download } from "../features/download/Download";
 import { ProcessorPage } from "../features/download/ProcessorPage";
 import { Home } from "../features/home/Home";
 import { Marketplace } from "../features/marketplace/Marketplace";
+import { SystemView } from "../features/marketplace/SystemView";
 import { NotFound } from "../features/not-found/NotFound";
 import { useLocation } from "../router/Router";
 import { type Route, routeOf } from "./routes";
@@ -22,6 +23,8 @@ const page = (route: Route): ReactNode => {
       return <Home />;
     case "marketplace":
       return <Marketplace />;
+    case "system":
+      return <SystemView key={route.system} system={route.system} />;
     case "docs":
       return <Docs />;
     case "download":
@@ -41,7 +44,7 @@ export function Routes() {
   const { path } = useLocation();
   const route = useMemo(() => routeOf(path), [path]);
 
-  usePageTitle(route.view === "release" ? undefined : route);
+  usePageTitle(route.view === "release" || route.view === "system" ? undefined : route);
 
   return <Suspense fallback={null}>{page(route)}</Suspense>;
 }

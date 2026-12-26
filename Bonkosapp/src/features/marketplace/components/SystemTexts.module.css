@@ -1,0 +1,17 @@
+.texts {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 42rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.texts h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.texts p {
+  margin: 0;
+}

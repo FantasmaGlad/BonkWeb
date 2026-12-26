@@ -53,11 +53,11 @@ describe("looking up a hash", () => {
       "https://ubuntu.example/u26arm.iso",
     );
     const link = within(answer()).getByRole("link", { name: en.view });
-    expect(link.getAttribute("href")).toBe("/images/?system=ubuntu&image=u26arm");
+    expect(link.getAttribute("href")).toBe("/images/ubuntu/?image=u26arm");
     expect(await violations(container)).toEqual([]);
     fireEvent.click(link);
-    expect(address()).toBe("/images/?system=ubuntu&image=u26arm");
-    expect(screen.getByRole("article").textContent).toContain("--image u26arm --yes");
+    expect(address()).toBe("/images/ubuntu/?image=u26arm");
+    expect((await screen.findByRole("article")).textContent).toContain("--image u26arm --yes");
     expect(field().value).toBe("");
   });
 
@@ -86,6 +86,30 @@ describe("looking up a hash", () => {
     expect(answer().textContent).toBe(en.invalid);
     expect(field().value).toBe(typed);
     expect(address()).toBe("/images/");
+  });
+
+  it("names the image whatever the case of its letters, in the catalog as in the field", async () => {
+    const hash = "1F2e3D4c5B6a79880123456789AbCdEf".repeat(2);
+    const [first, ...rest] = CATALOG.images;
+    serveCatalog({ ...CATALOG, images: [{ ...first, sha256: hash }, ...rest] });
+    const { answer } = await opened("/images/");
+    for (const typed of [hash, hash.toLowerCase(), hash.toUpperCase()]) {
+      type("");
+      type(typed);
+      expect(answer().querySelector("code")?.textContent, typed).toBe(first?.id);
+      expect(location.hash).toBe(`#${hash.toLowerCase()}`);
+    }
+  });
+
+  it("keeps a text too long to be a hash in the field, and refuses it", async () => {
+    const { answer } = await opened("/images/");
+    const long = `${KNOWN}  ${"a".repeat(100_000)}`;
+    type(long);
+    expect(field().value).toBe(long);
+    expect(answer().textContent).toBe(en.invalid);
+    expect(address()).toBe("/images/");
+    type(KNOWN);
+    expect(answer().textContent).toContain(en.known);
   });
 
   it("gives the publisher's page when an image has no direct link", async () => {
@@ -245,19 +269,19 @@ describe("a hash in the address", () => {
 
 describe("on a system page", () => {
   it("looks in the whole catalog and keeps the system in the address", async () => {
-    const { container } = open("/images/?system=ubuntu");
+    const { container } = open("/images/?system=haiku");
     const page = await screen.findByRole("article");
     type(hashOf("tails"));
-    expect(address()).toBe(`/images/?system=ubuntu#${hashOf("tails")}`);
+    expect(address()).toBe(`/images/?system=haiku#${hashOf("tails")}`);
     expect(region(container).textContent).toContain("Tails 7.16");
     expect(await violations(container)).toEqual([]);
     fireEvent.click(within(page).getByRole("link", { name: en.view }));
-    expect(address()).toBe("/images/?system=tails&image=tails");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Tails");
+    expect(address()).toBe("/images/tails/?image=tails");
+    expect(await screen.findByRole("heading", { level: 1, name: "Tails" })).toBeTruthy();
   });
 
   it("comes with the catalog, so that nothing typed is lost", async () => {
-    const { container } = open(`/images/?system=ubuntu#${KNOWN}`);
+    const { container } = open(`/images/?system=haiku#${KNOWN}`);
     expect(screen.queryByRole("textbox", { name: en.label })).toBeNull();
     await screen.findByRole("article");
     expect(region(container).textContent).toContain(en.known);
@@ -265,17 +289,18 @@ describe("on a system page", () => {
 
   it("is there when the catalog cannot be read", async () => {
     vi.stubGlobal("fetch", () => Promise.reject(new Error("offline")));
-    const { container } = open(`/images/?system=ubuntu#${KNOWN}`);
+    const { container } = open(`/images/?system=haiku#${KNOWN}`);
     await screen.findByRole("alert");
     expect(region(container).textContent).toBe(en.failed);
   });
 
   it("empties the field when another image of the system is chosen", async () => {
-    open(`/images/?system=ubuntu#${KNOWN}`);
-    const page = await screen.findByRole("article");
+    open(`/images/ubuntu/#${KNOWN}`);
+    await screen.findByRole("button", { name: /^Kubuntu/ });
+    const page = screen.getByRole("article");
     expect(field().value).toBe(KNOWN);
     fireEvent.click(within(page).getByRole("button", { name: /^Kubuntu/ }));
-    expect(address()).toBe("/images/?system=ubuntu&image=k26");
+    expect(address()).toBe("/images/ubuntu/?image=k26");
     expect(field().value).toBe("");
   });
 });
@@ -314,7 +339,7 @@ describe("texts of the lookup", () => {
     expect(region(container).querySelector("bdi")?.dir).toBe("ltr");
     expect(field(text).dir).toBe("ltr");
     expect(screen.getByRole("link", { name: text.view }).getAttribute("href")).toBe(
-      `${localized("/images/", code)}?system=ubuntu&image=u26arm`,
+      `${localized("/images/ubuntu/", code)}?image=u26arm`,
     );
     expect(await violations(container)).toEqual([]);
   });

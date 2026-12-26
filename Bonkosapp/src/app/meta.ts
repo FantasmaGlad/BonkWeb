@@ -1,21 +1,28 @@
 import { ARCH_LABELS, OS_GROUPS } from "../data/platforms";
+import { nameOf } from "../data/systemPages";
 import type { Dictionary } from "../i18n/en";
 import { entryOf, type Language } from "../i18n/language";
-import { figuresOf, summarize } from "../shared/catalog/summary";
+import { figuresOf, summarize, systemOf } from "../shared/catalog/summary";
 import { processorSummary } from "../shared/machine/processor";
 import type { Catalog } from "../types/catalog";
+import type { SystemPagesText } from "../types/systemPage";
 import { alternatesFor, previewFor, urlOf } from "./preview";
-import { PATHS, pathOf, type Route } from "./routes";
+import { PATHS, pathOf, type Route, type TitledRoute } from "./routes";
 
 type IndexedRoute = Exclude<Route, { view: "notFound" }>;
 
 const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-type Facts = { version: string; source: string; language: Language };
+type Facts = {
+  version: string;
+  source: string;
+  language: Language;
+  systems: SystemPagesText["systems"];
+};
 type Step = { name: string; path: string };
 
-export const titleOf = (text: Dictionary, route: Route): string => {
+export const titleOf = (text: Dictionary, route: TitledRoute): string => {
   switch (route.view) {
     case "processor":
       return text.titles.processor(text.processors.names[route.processor.arch]);
@@ -26,8 +33,15 @@ export const titleOf = (text: Dictionary, route: Route): string => {
   }
 };
 
-const description = (text: Dictionary, route: IndexedRoute, catalog: Catalog | null): string => {
+const description = (
+  text: Dictionary,
+  route: IndexedRoute,
+  catalog: Catalog | null,
+  { systems }: Facts,
+): string => {
   switch (route.view) {
+    case "system":
+      return systems[route.system].description;
     case "processor":
       return processorSummary(text, route.processor);
     case "release":
@@ -53,6 +67,11 @@ const trail = (text: Dictionary, route: IndexedRoute): Step[] => {
       return [];
     case "marketplace":
       return [{ name: text.nav.systems, path: page }];
+    case "system":
+      return [
+        { name: text.nav.systems, path: PATHS.marketplace },
+        { name: nameOf(route.system), path: page },
+      ];
     case "docs":
       return [{ name: text.nav.docs, path: page }];
     case "download":
@@ -100,23 +119,36 @@ const structured = (
         ),
       };
 
+export const isIndexed = (route: Route, catalog: Catalog | null): boolean =>
+  route.view !== "notFound" &&
+  (route.view !== "system" ||
+    !catalog ||
+    Boolean(
+      systemOf(catalog, route.system)?.images.some(({ version, sha256 }) => version && sha256),
+    ));
+
+const NOT_INDEXED = `<meta name="robots" content="noindex" />`;
+
 export const headFor = (
   text: Dictionary,
   route: Route,
   catalog: Catalog | null,
   facts: Facts,
 ): string => {
-  const title = escapeHtml(titleOf(text, route));
+  const title = escapeHtml(
+    route.view === "system" ? facts.systems[route.system].title : titleOf(text, route),
+  );
   if (route.view === "notFound") {
-    return `<title>${title}</title>\n    <meta name="robots" content="noindex" />`;
+    return `<title>${title}</title>\n    ${NOT_INDEXED}`;
   }
   const url = urlOf(pathOf(route), facts.language);
-  const plain = description(text, route, catalog);
+  const plain = description(text, route, catalog, facts);
   const summary = escapeHtml(plain);
   const json = JSON.stringify(structured(text, route, plain, facts)).replace(/</g, "\\u003c");
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${summary}" />`,
+    ...(isIndexed(route, catalog) ? [] : [NOT_INDEXED]),
     `<link rel="canonical" href="${url}" />`,
     ...alternatesFor(pathOf(route)),
     ...previewFor({ view: route.view, title, summary, url, language: facts.language }),

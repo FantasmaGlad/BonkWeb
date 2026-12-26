@@ -39,7 +39,7 @@ describe("pages of a release with every file", () => {
 
   it.each(PAGES)("$path states no proof limit", async ({ path }) => {
     const { container } = open(path);
-    await new Promise((resolve) => setTimeout(resolve));
+    await screen.findByRole("heading", { level: 1 });
     expect(container.innerHTML).not.toMatch(PROOF);
   });
 

@@ -6,13 +6,11 @@ import { dateLabel } from "../../../shared/catalog/format";
 import { figuresOf, recentReleases, summarize } from "../../../shared/catalog/summary";
 import { Logo } from "../../../shared/components/Logo";
 import { useCatalog } from "../../../shared/hooks/useCatalog";
-import { PARAMS } from "../../marketplace/lib/filter";
+import { systemLink } from "../../marketplace/lib/systemLink";
 import styles from "./CatalogPreview.module.css";
 
 const LOGOS = 9;
 const RECENT = 6;
-
-const systemPage = (id: string) => ({ [PARAMS.system]: id });
 
 export function CatalogPreview({ id }: { id: string }) {
   const text = useText();
@@ -43,7 +41,7 @@ export function CatalogPreview({ id }: { id: string }) {
         <ul className={styles.list}>
           {recentReleases(systems, RECENT).map(({ family, latest }) => (
             <li key={family.id}>
-              <Link className={styles.row} to={PATHS.marketplace} params={systemPage(family.id)}>
+              <Link className={styles.row} {...systemLink(family.id)}>
                 <Logo src={logoOf(family)} size={40} />
                 <span className={styles.text}>
                   <strong>{family.name}</strong>

@@ -48,6 +48,11 @@ export const summaryOf = (
   };
 };
 
+export const systemOf = (catalog: Catalog, id: string): SystemSummary | undefined => {
+  const family = catalog.families.find((candidate) => candidate.id === id);
+  return family && summaryOf(family, imagesOf(catalog, family));
+};
+
 export const summarize = (catalog: Catalog): SystemSummary[] =>
   catalog.families
     .flatMap((family) => summaryOf(family, imagesOf(catalog, family)) ?? [])

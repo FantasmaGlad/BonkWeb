@@ -1,11 +1,10 @@
 import { existsSync } from "node:fs";
 import { act, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { LANGUAGES, splitPath } from "../i18n/language";
 import { head, mount, NOT_FOUND, PAGES, visitorTexts } from "../prerender";
 import { DICTIONARIES, open, prepareAppTests, violations } from "../test/app";
 import { browseAs, CATALOG, UBUNTU_FIREFOX } from "../test/fixtures";
-import { titleOf } from "./meta";
 
 prepareAppTests();
 
@@ -16,7 +15,10 @@ const prerendered = async (path: string): Promise<string> => {
   const root = await act(async () =>
     mount(container, CATALOG, DICTIONARIES[splitPath(path).language]),
   );
-  await act(async () => new Promise((resolve) => setTimeout(resolve, 20)));
+  await vi.waitUntil(async () => {
+    await act(async () => new Promise((resolve) => setTimeout(resolve)));
+    return container.querySelector("main h1");
+  });
   const html = container.innerHTML;
   act(() => root.unmount());
   container.remove();
@@ -57,10 +59,10 @@ describe("unknown address", () => {
     expect(await violations(container)).toEqual([]);
   });
 
-  it("has its own file, kept out of search engines and of the site map", () => {
+  it("has its own file, kept out of search engines and of the site map", async () => {
     expect(NOT_FOUND.path).toBe("/404.html");
     expect(PAGES.map(({ path }) => path)).not.toContain(NOT_FOUND.path);
-    const tags = head(NOT_FOUND, null, DICTIONARIES.en);
+    const tags = await head(NOT_FOUND, null, DICTIONARIES.en);
     expect(tags).toContain("<title>Page not found | Bonk</title>");
     expect(tags).toContain('<meta name="robots" content="noindex" />');
     expect(tags).not.toContain("canonical");
@@ -69,12 +71,14 @@ describe("unknown address", () => {
 
 describe("languages", () => {
   const tagsOf = (page: (typeof PAGES)[number]) => head(page, CATALOG, DICTIONARIES[page.language]);
+  const titleIn = (tags: string) => /<title>([^<]*)/.exec(tags)?.[1];
+  const descriptionIn = (tags: string) => /name="description" content="([^"]*)"/.exec(tags)?.[1];
 
-  it("give each page one address, its own canonical, and the same alternates", () => {
+  it("give each page one address, its own canonical, and the same alternates", async () => {
     expect(new Set(PAGES.map(({ path }) => path)).size).toBe(PAGES.length);
     expect(PAGES.length % LANGUAGES.length).toBe(0);
     for (const page of PAGES) {
-      const tags = tagsOf(page);
+      const tags = await tagsOf(page);
       const same = splitPath(page.path).path;
       expect(tags).toContain(`<link rel="canonical" href="https://bonk-os.app${page.path}" />`);
       const alternates = [...tags.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)];
@@ -87,10 +91,10 @@ describe("languages", () => {
     }
   });
 
-  it("show the window in the preview of the home and download pages, the logo elsewhere", () => {
+  it("show the window in the preview of the home and download pages, the logo elsewhere", async () => {
     const used = new Set<string>();
     for (const page of PAGES) {
-      const tags = [...tagsOf(page).matchAll(/property="og:image" content="([^"]*)"/g)];
+      const tags = [...(await tagsOf(page)).matchAll(/property="og:image" content="([^"]*)"/g)];
       const shown = ["home", "download"].includes(page.route.view) ? "app-" : "";
       const file = `/share/${shown}${page.language}.png`;
       expect(
@@ -103,24 +107,19 @@ describe("languages", () => {
     expect(used.size).toBe(2 * LANGUAGES.length);
   });
 
-  it("have a title that says the need, then the name", () => {
+  it("have a title that says the need, then the name", async () => {
     for (const page of [...PAGES, NOT_FOUND]) {
-      expect(titleOf(DICTIONARIES[page.language], page.route), page.path).toMatch(
-        /^(?!.*Bonk.*Bonk).+ \| Bonk$/,
-      );
+      expect(titleIn(await tagsOf(page)), page.path).toMatch(/^(?!.*Bonk.*Bonk).+ \| Bonk$/);
     }
   });
 
-  it("have a distinct title and description", () => {
-    for (const name of ["title", "description"]) {
-      const said = PAGES.map(
-        (page) =>
-          (name === "title" ? /<title>([^<]*)/ : /name="description" content="([^"]*)"/).exec(
-            tagsOf(page),
-          )?.[1],
-      );
+  const distinct = async (pages: typeof PAGES) => {
+    const tags = await Promise.all(pages.map(tagsOf));
+    for (const said of [tags.map(titleIn), tags.map(descriptionIn)]) {
       expect(said.every(Boolean)).toBe(true);
-      expect(new Set(said).size, name).toBe(PAGES.length);
+      expect(new Set(said).size).toBe(pages.length);
     }
-  });
+  };
+
+  it("have a distinct title and description", () => distinct(PAGES));
 });

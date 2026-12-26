@@ -10,6 +10,12 @@ import type { CatalogImage } from "../types/catalog";
 prepareAppTests();
 
 describe("systems", () => {
+  const opened = async (at: string) => {
+    const view = open(at);
+    await screen.findByRole("heading", { level: 2, name: /^(?:Chosen variant|Variante choisie)$/ });
+    return { ...view, page: screen.getByRole("article") };
+  };
+
   const cards = () =>
     within(screen.getByRole("main"))
       .getAllByRole("listitem")
@@ -50,7 +56,12 @@ describe("systems", () => {
   it("links each card to its system page, filters kept in the address", async () => {
     open("/images/?category=privacy");
     const card = await screen.findByRole("link", { name: /^Tails/ });
-    expect(card.getAttribute("href")).toBe("/images/?category=privacy&system=tails");
+    expect(card.getAttribute("href")).toBe("/images/tails/?category=privacy");
+    fireEvent.click(screen.getByRole("link", { name: /^All\d/ }));
+    fireEvent.click(screen.getByRole("link", { name: /^Exotic/ }));
+    expect(screen.getByRole("link", { name: /^Haiku/ }).getAttribute("href")).toBe(
+      "/images/?category=exotic&system=haiku",
+    );
   });
 
   it("shows the version, memory and drive on the card, as text", async () => {
@@ -67,15 +78,15 @@ describe("systems", () => {
         family.id === "ubuntu" ? { ...family, not_affiliated_with: "Canonical" } : family,
       ),
     });
-    open("/images/?system=ubuntu");
+    open("/images/ubuntu/");
     expect(await screen.findByText("Not affiliated with Canonical")).toBeTruthy();
   });
 
   it("opens a system page and updates size, hash and command", async () => {
     const { container } = open("/images/");
     fireEvent.click(await screen.findByRole("link", { name: /^Ubuntu/ }));
-    expect(location.search).toBe("?system=ubuntu");
-    const page = screen.getByRole("article");
+    expect(location.pathname).toBe("/images/ubuntu/");
+    const page = await screen.findByRole("article");
     expect(within(page).getByRole("heading", { level: 1, name: "Ubuntu" })).toBeTruthy();
     const read = () => page.textContent ?? "";
     expect(read()).toContain("bonk disk write <DISK> --image u26 --yes");
@@ -93,7 +104,7 @@ describe("systems", () => {
     fireEvent.change(within(page).getByRole("combobox", { name: "Architecture" }), {
       target: { value: "aarch64" },
     });
-    expect(location.search).toBe("?system=ubuntu&image=u26arm");
+    expect(location.search).toBe("?image=u26arm");
     expect(read()).toContain("--image u26arm --yes");
     expect(read()).toContain(hashOf("u26arm"));
 
@@ -109,19 +120,20 @@ describe("systems", () => {
     expect(within(trail).getByText("Ubuntu").getAttribute("aria-current")).toBe("page");
     fireEvent.click(within(trail).getByRole("link", { name: "Systems" }));
     expect(screen.queryByRole("article")).toBeNull();
-    expect(location.search).toBe("");
+    expect(`${location.pathname}${location.search}`).toBe("/images/");
   });
 
   it("reopens a page from the address, end-of-life version included", async () => {
-    open("/images/?system=ubuntu&image=u20");
-    const page = await screen.findByRole("article");
-    expect(within(page).getByRole("link", { name: "Publisher's page" })).toBeTruthy();
+    const { page } = await opened("/images/ubuntu/?image=u20");
+    const chosen = within(page).getByRole("heading", { name: "Chosen variant" }).parentElement;
+    expect(
+      within(chosen as HTMLElement).getByRole("link", { name: "Publisher's page" }),
+    ).toBeTruthy();
     expect(page.textContent).not.toContain("bonk disk write");
   });
 
   it("flags an image that does not boot from a drive and gives the command that burns it", async () => {
-    open("/fr/images/?system=fedora");
-    const page = await screen.findByRole("article");
+    const { page } = await opened("/fr/images/fedora/");
     expect(page.textContent).toContain("Disque optique ou machine virtuelle seulement");
     expect(page.textContent).not.toContain("bonk disk write");
     expect(page.textContent).toContain("bonk burn <DRIVE> --image f44 --yes");
@@ -188,8 +200,7 @@ describe("systems", () => {
   });
 
   it("puts no desktop heading over a system whose catalog entries state none", async () => {
-    open("/images/?system=tails");
-    const page = await screen.findByRole("article");
+    const { page } = await opened("/images/tails/");
     expect(within(page).queryByRole("heading", { name: "With a desktop" })).toBeNull();
     expect(within(page).queryByRole("heading", { name: "Desktop not stated" })).toBeNull();
     expect(within(page).getByRole("button", { name: /^USB image/ })).toBeTruthy();

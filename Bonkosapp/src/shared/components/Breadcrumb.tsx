@@ -1,4 +1,3 @@
-import type { MouseEvent } from "react";
 import { useText } from "../../i18n/I18nProvider";
 import type { Params } from "../../router/address";
 import { Link } from "../../router/Link";
@@ -8,7 +7,6 @@ type Crumb = {
   label: string;
   to?: string;
   params?: Params;
-  onFollow?: (event: MouseEvent) => void;
 };
 
 export function Breadcrumb({ trail }: { trail: readonly Crumb[] }) {
@@ -19,11 +17,7 @@ export function Breadcrumb({ trail }: { trail: readonly Crumb[] }) {
         {trail.map((crumb, index) => (
           <li key={crumb.label}>
             {crumb.to && index < trail.length - 1 ? (
-              <Link
-                to={crumb.to}
-                {...(crumb.params ? { params: crumb.params } : {})}
-                onClick={crumb.onFollow}
-              >
+              <Link to={crumb.to} {...(crumb.params ? { params: crumb.params } : {})}>
                 {crumb.label}
               </Link>
             ) : (
