@@ -6,6 +6,7 @@ export const checksums = (tag: string): string => `${SOURCE}/releases/download/$
 export const MIRROR = "https://gitlab.com/FantasmaGlad/Bonk";
 export const MIRROR_RELEASES = `${MIRROR}/-/releases`;
 export const COLLABORATION = "https://docs.bonk-os.app";
+export const DISCORD_BOT = "https://discord.bonk-os.app";
 export const SECURITY_MAIL = "security@bonk-os.app";
 export const COMMANDS_PAGE = "/commands/";
 export const PACKAGES = "https://packages.bonk-os.app";

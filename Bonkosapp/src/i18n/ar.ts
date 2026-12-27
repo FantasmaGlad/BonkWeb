@@ -55,6 +55,7 @@ export const ar: Dictionary = {
     source: "الشيفرة المصدرية",
     mirror: "نسخة احتياطية على GitLab",
     collaboration: "توثيق المشروع",
+    discordBot: "بوت Discord",
     mirrorReleases: "نسخة احتياطية على GitLab",
     releases: "كل الملفات وقيم التحقق",
     allCommands: "كل الأوامر",

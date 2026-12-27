@@ -2,6 +2,7 @@ import {
   CATALOG_FILE,
   COLLABORATION,
   COMMANDS_PAGE,
+  DISCORD_BOT,
   MIRROR,
   PACKAGES,
   RELEASES,
@@ -36,6 +37,7 @@ const COLUMNS: readonly { title: keyof FooterText; links: readonly FooterLink[] 
       { href: RELEASES, label: "releases" },
       { href: CATALOG_FILE, label: "catalog" },
       { href: PACKAGES, label: "packages" },
+      { href: DISCORD_BOT, label: "discordBot" },
     ],
   },
   {

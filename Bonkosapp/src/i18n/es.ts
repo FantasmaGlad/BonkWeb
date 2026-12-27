@@ -56,6 +56,7 @@ export const es: Dictionary = {
     source: "Código fuente",
     mirror: "Copia de respaldo en GitLab",
     collaboration: "Documentación del proyecto",
+    discordBot: "Bot de Discord",
     mirrorReleases: "copia de respaldo en GitLab",
     releases: "Todos los archivos y hashes",
     allCommands: "Todos los comandos",
