@@ -11,7 +11,7 @@ import { useCatalog } from "../../../shared/hooks/useCatalog";
 import { useOsDetection } from "../../../shared/hooks/useOsDetection";
 import type { SystemSummary } from "../../../types/system";
 import { useImageSelection } from "../hooks/useImageSelection";
-import { filterFromParams, PARAMS, paramsOfFilter } from "../lib/filter";
+import { filterFromParams, filterSystems, PARAMS, paramsOfFilter } from "../lib/filter";
 import { editionKey } from "../lib/selection";
 import { firstVariant, variantsOf } from "../lib/variants";
 import { HashLookup } from "./HashLookup";
@@ -60,8 +60,10 @@ function SystemColumns({ system }: { system: SystemSummary }) {
   const [params, setParams] = useSearchParams();
   const machine = useOsDetection();
   const { family, images } = system;
-  const arch = filterFromParams(params).arch || machine.arch;
-  const start = params.get(PARAMS.image) || firstVariant(family, images, arch)?.id || "";
+  const filter = filterFromParams(params);
+  const arch = filter.arch || machine.arch;
+  const searched = filterSystems([system], filter)[0]?.images ?? images;
+  const start = params.get(PARAMS.image) || firstVariant(family, searched, arch)?.id || "";
   const selection = useImageSelection(images, start, arch, (image) =>
     setParams({ [PARAMS.image]: image }, { replace: true }),
   );
