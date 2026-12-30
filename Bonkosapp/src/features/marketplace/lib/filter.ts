@@ -67,7 +67,10 @@ export const filterSystems = (
     const images = system.images.filter(
       (image) =>
         imageFits(image, filter) &&
-        named(words, `${familyText} ${image.name} ${image.edition ?? ""}`),
+        named(
+          words,
+          [familyText, image.name, image.version, image.edition ?? "", image.arch].join(" "),
+        ),
     );
     return summaryOf(family, images) ?? [];
   });
