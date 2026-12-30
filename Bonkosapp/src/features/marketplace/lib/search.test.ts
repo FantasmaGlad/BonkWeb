@@ -27,7 +27,7 @@ const images: CatalogImage[] = table.images.map((image) => ({
   family: image.family,
   name: image.name,
   version: image.version,
-  channel: "stable",
+  channel: image.channel as CatalogImage["channel"],
   released: "2026-01-01",
   arch: image.arch,
   homepage: "https://example.org/",
