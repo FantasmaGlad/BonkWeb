@@ -41,9 +41,9 @@ const familyFits = (family: SystemSummary["family"], filter: CatalogFilter): boo
   (filter.category === "all" || Boolean(family.uses?.includes(filter.category))) &&
   (!filter.base || family.category === filter.base);
 
-const named = (words: readonly string[], text: string): boolean => {
+const named = (words: readonly string[], text: string, arch: string): boolean => {
   const haystack = fold(text);
-  return words.every((word) => haystack.includes(word));
+  return words.every((word) => haystack.includes(word) || arch.startsWith(word));
 };
 
 export const filterSystems = (
@@ -67,7 +67,17 @@ export const filterSystems = (
     const images = system.images.filter(
       (image) =>
         imageFits(image, filter) &&
-        named(words, `${familyText} ${image.name} ${image.edition ?? ""}`),
+        named(
+          words,
+          [
+            familyText,
+            image.name,
+            image.version,
+            image.edition ?? "",
+            image.channel === "lts" ? "lts" : "",
+          ].join(" "),
+          image.arch,
+        ),
     );
     return summaryOf(family, images) ?? [];
   });

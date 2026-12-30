@@ -143,6 +143,19 @@ describe("page of a system", () => {
     expect(await chosen("/images/ubuntu/?arch=x86_64")).toBe("u26");
   });
 
+  it("chooses among the images the search asked for, else among all", async () => {
+    const chosen = async (address: string) => {
+      open(address);
+      await hashes();
+      const [, name] = /--image (\S+)/.exec(screen.getByRole("article").textContent ?? "") ?? [];
+      cleanup();
+      return name;
+    };
+    browseAs(UBUNTU_FIREFOX, "Linux x86_64");
+    expect(await chosen("/images/ubuntu/?q=ubuntu+24.04")).toBe("u24");
+    expect(await chosen("/images/ubuntu/?q=nothing")).toBe("u26");
+  });
+
   it("goes back to the list by an ordinary link, filters kept", async () => {
     open("/images/ubuntu/?image=u26&arch=aarch64");
     await hashes();
