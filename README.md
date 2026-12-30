@@ -23,10 +23,6 @@
   <a href="https://github.com/FantasmaGlad/BonkWeb/actions/workflows/site.yml"><img src="https://github.com/FantasmaGlad/BonkWeb/actions/workflows/site.yml/badge.svg?branch=main" alt="Site"></a>
 </p>
 
-## Build
-
-React, Vite and TypeScript, in `Bonkosapp/`. Pages are prerendered in six languages, one address per language.
-
 ## License
 
 MIT: [LICENSE](LICENSE). Logos and names of other projects belong to their owners.
