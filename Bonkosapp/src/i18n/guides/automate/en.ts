@@ -38,7 +38,7 @@ const RESULTS: readonly GuidePart[] = [
       ),
       AUTOMATE.explain,
       text(
-        "Bonk never asks a question: without `--yes`, it writes nothing and ends with code 2. A script cannot hang on a prompt.",
+        "Bonk itself never asks a question: without `--yes`, it writes nothing and ends with code 2. The system can ask for its permission to write, and the script then waits for the answer: `--elevate never` prevents that.",
       ),
     ],
   },
@@ -118,7 +118,7 @@ const FOLLOW: readonly GuidePart[] = [
     title: "Permission to write",
     blocks: [
       text(
-        "Each write asks the system for its permission. On a computer without a session, `--elevate never` fails with E4004 in place of asking. On Linux and FreeBSD, a script started as root through sudo or doas is not asked.",
+        "Each write asks the system for its permission, and a request without an answer keeps the script waiting. `--elevate never` fails with E4004 in place of asking. With `write-many.sh`, several requests can appear at once, one for each drive. On Linux and FreeBSD, a script started as root through sudo or doas is not asked.",
       ),
     ],
   },
@@ -136,12 +136,18 @@ const SERIES: GuidePart = {
       "Never fill this file with the whole list: a personal drive plugged in that day would be erased too. The script has no option for all the drives.",
     ),
     text(
-      "`write-many.sh` takes the identifier of a catalog image, the file, and the number of drives to write at once. It refuses an identifier that is absent or listed twice, then downloads the image and checks it, all before the first write.",
+      "`write-many.sh` needs a POSIX shell, such as the `sh` of Linux. It takes the identifier of a catalog image, the file, and the number of drives to write at once, from 1 to 99. It refuses an identifier that is absent or listed twice, then downloads the image and checks it, all before the first write.",
+    ),
+    text(
+      "Two drives with the same serial number can have the same identifier. The script refuses an identifier that appears twice in the list of drives, at the start and again before each write: unplug the other drive.",
     ),
     AUTOMATE.script,
     AUTOMATE.run,
     text(
-      "Each drive has its own `bonk` and its own file in the `results-` folder of the day, whose last line is the result or the error. The script writes all the drives, then ends with 0 when every one was written and read back, or with 1 when at least one failed. After Ctrl+C, the writes in progress stop and no other begins.",
+      "Each drive has its own `bonk` and its own file in the `results-` folder of the day, whose last line is the result or the error, unless the write was stopped. `written.txt`, in the same folder, lists the drives written and read back. The script writes every drive of the list, then ends with 0 when every one was written and read back, or with 1 when at least one failed.",
+    ),
+    text(
+      "After Ctrl+C, the script stops the writes in progress, starts no other, waits for them to end, then exits with 130. A drive whose write was stopped is not usable: write it again.",
     ),
     text(
       "Drives on one hub share its speed: more drives at once does not always finish sooner. Label a drive only once its line says that it was written and read back.",

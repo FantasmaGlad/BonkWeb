@@ -52,7 +52,7 @@ export const reuseFr: GuidePageText = {
         ),
         REUSE.plan,
         text(
-          "Vérifiez que le nom et la taille sont ceux de la clé, puis effacez-la et formatez-la. `DATA` est le nom qu'elle portera :",
+          "La réponse ne donne pas le modèle : vérifiez dans la liste de la première commande que cet identifiant a le modèle et la taille de la clé. Effacez-la ensuite et formatez-la. `DATA` est le nom qu'elle portera :",
         ),
         REUSE.format,
       ],

@@ -2,6 +2,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import axe from "axe-core";
 import { afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { App } from "../app/App";
+import { loadFilm } from "../features/docs/film/loadFilm";
 import { ar } from "../i18n/ar";
 import { loadCommandTexts } from "../i18n/commandTexts";
 import type { Dictionary } from "../i18n/en";
@@ -55,6 +56,7 @@ const loadTexts = () =>
     LANGUAGES.flatMap(({ code }) => [
       loadSystemPages(code),
       loadGuidePages(code),
+      loadFilm(code),
       loadCommandTexts(code),
       loadPrivacy(code),
     ]),

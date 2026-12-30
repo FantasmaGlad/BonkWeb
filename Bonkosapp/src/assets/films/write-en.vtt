@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00.000 --> 00:05.100
+Select the drive by its name and its size.
+
+00:05.100 --> 00:11.700
+Open the list, type netinst, choose Debian 13.8.0 netinst.
+
+00:11.700 --> 00:15.100
+Read the summary: this whole disk will be erased.
+
+00:15.100 --> 00:18.600
+After three seconds, choose Write and erase this disk.
+
+00:18.600 --> 00:31.000
+Bonk checks the image, then writes it, here 13 times faster.
+
+00:31.000 --> 00:34.400
+Bonk reads back everything it wrote: do not unplug the drive.
+
+00:34.400 --> 00:41.400
+The write is finished: close the message and unplug the drive.

@@ -38,7 +38,7 @@ const RESULTS: readonly GuidePart[] = [
       ),
       AUTOMATE.explain,
       text(
-        "Bonk nunca hace preguntas: sin `--yes`, no escribe nada y termina con el código 2. Un script no puede quedarse esperando una respuesta.",
+        "Bonk en sí nunca hace preguntas: sin `--yes`, no escribe nada y termina con el código 2. El sistema puede pedir permiso para escribir, y el script espera entonces la respuesta: `--elevate never` lo evita.",
       ),
     ],
   },
@@ -121,7 +121,7 @@ const FOLLOW: readonly GuidePart[] = [
     title: "Permiso para escribir",
     blocks: [
       text(
-        "Cada escritura pide permiso al sistema. En un equipo sin sesión, `--elevate never` falla con E4004 en lugar de pedirlo. En Linux y FreeBSD, un script iniciado como root con sudo o doas no recibe esa petición.",
+        "Cada escritura pide permiso al sistema, y una petición sin respuesta deja el script en espera. `--elevate never` falla con E4004 en lugar de pedirlo. Con `write-many.sh`, pueden aparecer varias peticiones a la vez, una por unidad. En Linux y FreeBSD, un script iniciado como root con sudo o doas no recibe esa petición.",
       ),
     ],
   },
@@ -139,12 +139,18 @@ const SERIES: GuidePart = {
       "Nunca llene este archivo con la lista completa: una unidad personal conectada ese día también se borraría. El script no tiene ninguna opción para todas las unidades.",
     ),
     text(
-      "`write-many.sh` recibe el identificador de una imagen del catálogo, el archivo y el número de unidades que se escriben a la vez. Rechaza un identificador ausente o repetido, después descarga la imagen y la comprueba, todo ello antes de la primera escritura.",
+      "`write-many.sh` necesita un shell POSIX, como el `sh` de Linux. Recibe el identificador de una imagen del catálogo, el archivo y el número de unidades que se escriben a la vez, de 1 a 99. Rechaza un identificador ausente o repetido, después descarga la imagen y la comprueba, todo ello antes de la primera escritura.",
+    ),
+    text(
+      "Dos unidades con el mismo número de serie pueden tener el mismo identificador. El script rechaza un identificador que aparece dos veces en la lista de unidades, al principio y de nuevo antes de cada escritura: desconecte la otra unidad.",
     ),
     AUTOMATE.script,
     AUTOMATE.run,
     text(
-      "Cada unidad tiene su propio `bonk` y su propio archivo en la carpeta `results-` del día, cuya última línea es el resultado o el error. El script escribe todas las unidades y termina con 0 cuando cada una se ha escrito y releído, o con 1 cuando al menos una ha fallado. Tras Ctrl+C, las escrituras en curso se detienen y no empieza ninguna otra.",
+      "Cada unidad tiene su propio `bonk` y su propio archivo en la carpeta `results-` del día, cuya última línea es el resultado o el error, salvo si la escritura se detuvo. `written.txt`, en la misma carpeta, enumera las unidades escritas y releídas. El script escribe todas las unidades de la lista y termina con 0 cuando cada una se ha escrito y releído, o con 1 cuando al menos una ha fallado.",
+    ),
+    text(
+      "Tras Ctrl+C, el script detiene las escrituras en curso, no empieza ninguna otra, espera a que terminen y acaba con 130. Una unidad cuya escritura se detuvo no se puede usar: escríbala de nuevo.",
     ),
     text(
       "Las unidades de un mismo concentrador comparten su velocidad: más unidades a la vez no siempre terminan antes. Etiquete una unidad solo cuando su línea diga que se ha escrito y releído.",

@@ -1,6 +1,7 @@
 import { figureFr } from "../../../data/figures/fr";
 import {
   ADVANCED_STARTUP_PAGE,
+  NOVO_PAGE,
   OPEN_APP_PAGE,
   SECURE_BOOT_PAGE,
   THIRD_PARTY_CA_PAGE,
@@ -58,7 +59,9 @@ const CHOOSE: readonly GuidePart[] = [
     id: "drive",
     title: "2. Choisir la clé",
     blocks: [
-      text("Branchez la clé, ouvrez Bonk, puis sélectionnez la clé dans la liste."),
+      text(
+        "Débranchez d'abord les autres clés USB et les disques externes. Branchez la clé, ouvrez Bonk, puis sélectionnez la clé dans la liste.",
+      ),
       figure(
         figureFr("write-drive"),
         "La fenêtre de Bonk : une clé USB de 15,7 Go dans la liste, sélectionnée, avec son nom et sa taille.",
@@ -74,6 +77,10 @@ const CHOOSE: readonly GuidePart[] = [
           "Débranchez la bonne : sa ligne disparaît en quelques secondes. Rebranchez-la et sélectionnez la ligne qui revient.",
         ],
         [
+          "Deux clés identiques",
+          "Ne branchez que celle à effacer : la liste montre le même nom et la même taille pour les deux.",
+        ],
+        [
           "Aucune clé dans la liste",
           "Essayez un autre port de l'ordinateur, sans hub. Sous macOS, autorisez l'accès aux volumes amovibles.",
         ],
@@ -85,17 +92,17 @@ const CHOOSE: readonly GuidePart[] = [
     title: "3. Choisir le système",
     blocks: [
       text(
-        "Ouvrez « Choisir un système... », tapez un nom, puis choisissez une ligne. La recherche de la fenêtre ne lit pas la version : tapez `debian`, et non `Debian 13`.",
+        "Ouvrez « Choisir un système... », tapez un nom, puis choisissez une ligne. Sur l'image, `netinst` trouve les programmes d'installation de Debian. La recherche de la fenêtre ne lit pas la version : tapez `debian`, et non `Debian 13`.",
       ),
       figure(
         figureFr("write-system"),
-        "La liste des systèmes ouverte : un champ de recherche, puis les images qui correspondent, chacune avec son nom et sa version.",
-        "Tapez le nom, puis choisissez la ligne de la version voulue.",
+        "La liste des systèmes ouverte : « netinst » dans le champ de recherche, puis les images qui correspondent, chacune avec son nom et sa version.",
+        "Pour un PC à processeur Intel ou AMD, prenez ici « Debian 13.8.0 netinst », et non la première ligne.",
       ),
       rows(
         [
           "Quelle ligne prendre",
-          "Pour un PC à processeur Intel ou AMD, une ligne sans nom de processeur. `aarch64` vaut pour les ordinateurs ARM64, `riscv64` pour RISC-V, `i686` pour les PC 32 bits.",
+          "Pour un PC à processeur Intel ou AMD, une ligne sans nom de processeur. Écartez les lignes `mac-netinst` : elles ne portent pas de nom de processeur, mais ne démarrent pas sur tous les PC. `aarch64` vaut pour les ordinateurs ARM64, `riscv64` pour RISC-V, `i686` pour les PC 32 bits.",
         ],
         [
           "Ce que veut dire `netinst`",
@@ -172,7 +179,9 @@ const WRITE: readonly GuidePart[] = [
     id: "check",
     title: "6. Attendre la vérification",
     blocks: [
-      text("Bonk relit toute la clé et la compare à l'image. Il n'y a rien à faire."),
+      text(
+        "Bonk relit tout ce qu'il a écrit, et non toute la clé, puis le compare à l'image. Il n'y a rien à faire.",
+      ),
       figure(
         figureFr("write-verify"),
         "La vérification en cours : la quantité relue, le total, la vitesse et un bouton pour annuler.",
@@ -227,15 +236,18 @@ const START: readonly GuidePart[] = [
           hp: ["HP", "`Esc`, puis `F9`."],
           lenovo: [
             "Lenovo",
-            "`F12`, ou `Fn` et `F12` ensemble. Sur un IdeaPad éteint, le petit bouton Novo ouvre aussi le menu.",
+            `\`F12\`, ou \`Fn\` et \`F12\` ensemble. Sur un IdeaPad éteint, le petit bouton Novo ouvre un menu qui y mène aussi ([page sur ce bouton](${NOVO_PAGE})).`,
           ],
-          msi: ["MSI", "`F11`."],
+          msiBoard: ["MSI, carte mère", "`F11`."],
           surface: [
             "Microsoft Surface",
             "Maintenez le bouton de volume bas, appuyez sur le bouton d'allumage, et relâchez le premier quand des points tournent sous le logo.",
           ],
         },
         "Page de {brand}",
+      ),
+      text(
+        "Pour une autre marque, le manuel du PC ou son premier écran nomme la touche du menu de démarrage.",
       ),
       text(
         `Sans touche, Windows sait aussi redémarrer sur un périphérique USB : ses paramètres, sous Système, puis Récupération, ouvrent le démarrage avancé ([page de Microsoft](${ADVANCED_STARTUP_PAGE})).`,

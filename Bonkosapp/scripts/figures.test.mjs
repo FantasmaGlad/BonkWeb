@@ -31,6 +31,18 @@ describe("images of the guides", () => {
     }
   });
 
+  it.each([
+    ["write-progress", { filled: 1547, bottom: 420 }],
+    ["write-verify", { filled: 1991, bottom: 420 }],
+    ["write-drive", { filled: 1255, bottom: 372 }],
+  ])("show on a phone what the text of %s names", (id, { filled, bottom }) => {
+    for (const language of ["en", "fr"]) {
+      const { box } = named(`${id}-${language}-light-narrow`);
+      expect(box.x + box.width).toBeGreaterThan(filled);
+      expect(box.y + box.height).toBeGreaterThan(bottom);
+    }
+  });
+
   it("give their size in points", () => {
     const sizes = sizesOf();
     expect(Object.keys(sizes)).toEqual(Object.keys(FIGURES));

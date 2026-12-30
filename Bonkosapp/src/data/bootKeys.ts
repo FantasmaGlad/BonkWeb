@@ -28,7 +28,7 @@ export const BOOT_KEYS = {
   gigabyte: {
     brand: "Gigabyte",
     keys: ["F12"],
-    source: "https://download.gigabyte.com/FileList/Manual/mb_manual_amd600series-bios_e_0104.pdf",
+    source: "https://download.gigabyte.com/FileList/Manual/mb_manual_intel700series-bios_e.pdf",
   },
   hp: {
     brand: "HP",
@@ -41,10 +41,10 @@ export const BOOT_KEYS = {
     keys: ["F12"],
     source: "https://support.lenovo.com/us/en/solutions/ht104668",
   },
-  msi: {
+  msiBoard: {
     brand: "MSI",
     keys: ["F11"],
-    source: "https://www.msi.com/support/technical_details/NB_OS_USB_Device_Detection",
+    source: "https://download-2.msi.com/archive/mnu_exe/mb/MAGX870TOMAHAWKWIFI_English.pdf",
   },
   surface: {
     brand: "Microsoft Surface",

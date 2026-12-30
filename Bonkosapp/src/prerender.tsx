@@ -3,12 +3,13 @@ import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
 import { headFor, isIndexed } from "./app/meta";
 import { NOT_FOUND_ROUTE, PATHS, pathOf, type Route, type View } from "./app/routes";
-import { GUIDE_PAGES } from "./data/guidePages";
+import { FILMED_GUIDE, GUIDE_PAGES } from "./data/guidePages";
 import { HISTORY } from "./data/history";
 import { SOURCE } from "./data/links";
 import { PROCESSORS } from "./data/processors";
 import { RELEASE } from "./data/releases";
 import { SYSTEM_PAGES } from "./data/systemPages";
+import { loadFilm } from "./features/docs/film/loadFilm";
 import type { Dictionary } from "./i18n/en";
 import { loadGuidePages } from "./i18n/guidePages";
 import { LANGUAGES, type Language, localized } from "./i18n/language";
@@ -85,9 +86,11 @@ export const head = async (
   catalog: Catalog | null,
   text: Dictionary,
 ): Promise<string> => {
-  const [{ systems }, guides] = await Promise.all([
+  const filmed = route.view === "guide" && route.guide === FILMED_GUIDE;
+  const [{ systems }, guides, film] = await Promise.all([
     loadSystemPages(language),
     loadGuidePages(language),
+    filmed ? loadFilm(language) : undefined,
   ]);
   return headFor(text, route, catalog, {
     version: RELEASE.version,
@@ -95,5 +98,6 @@ export const head = async (
     language,
     systems,
     guides,
+    film: film?.text,
   });
 };

@@ -16,12 +16,12 @@ const onPhone = (shot, y, height) => ({
 export const FIGURES = {
   "write-drive": inWindow(
     both({ x: 0, y: 0, width: 2400, height: 880 }),
-    both({ x: 28, y: 204, width: 744, height: 220 }),
+    both({ x: 28, y: 204, width: 1262, height: 176 }),
   ),
   "write-system": inWindow(panel(812), both(start(800, 812))),
   "write-summary": inWindow(panel(808), { en: start(824, 236, 748), fr: start(1000, 236, 748) }),
-  "write-progress": inWindow(panel(260), both(start(704, 56, 230))),
-  "write-verify": inWindow(panel(260), both(start(704, 56, 230))),
+  "write-progress": inWindow(panel(260), both(start(920, 260))),
+  "write-verify": inWindow(panel(260), both(start(1320, 260))),
   "write-done": inWindow(panel(288), { en: start(778, 48, 230), fr: start(724, 48, 230) }),
   "windows-system": inWindow(panel(832), both(start(1020, 832))),
   "windows-file": inWindow(panel(1024), both(start(1000, 1024))),

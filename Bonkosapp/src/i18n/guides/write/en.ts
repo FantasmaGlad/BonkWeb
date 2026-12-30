@@ -1,6 +1,7 @@
 import { figureEn } from "../../../data/figures/en";
 import {
   ADVANCED_STARTUP_PAGE,
+  NOVO_PAGE,
   OPEN_APP_PAGE,
   SECURE_BOOT_PAGE,
   THIRD_PARTY_CA_PAGE,
@@ -58,7 +59,9 @@ const CHOOSE: readonly GuidePart[] = [
     id: "drive",
     title: "2. Choose the drive",
     blocks: [
-      text("Plug in the drive, open Bonk, then select the drive in the list."),
+      text(
+        "Unplug the other USB drives and external disks first. Plug in the drive, open Bonk, then select the drive in the list.",
+      ),
       figure(
         figureEn("write-drive"),
         "The window of Bonk: one USB drive of 15.7 GB in the list, selected, with its name and its size.",
@@ -74,6 +77,10 @@ const CHOOSE: readonly GuidePart[] = [
           "Unplug the right one: its line disappears within a few seconds. Plug it in again and select the line that comes back.",
         ],
         [
+          "Two identical drives",
+          "Plug in only the one to erase: the list shows the same name and the same size for both.",
+        ],
+        [
           "No drive in the list",
           "Try another port of the computer, without a hub. On macOS, allow the access to removable volumes.",
         ],
@@ -85,17 +92,17 @@ const CHOOSE: readonly GuidePart[] = [
     title: "3. Choose the system",
     blocks: [
       text(
-        'Open "Choose a system...", type a name, then choose a line. The search of the window does not read the version: type `debian`, not `Debian 13`.',
+        'Open "Choose a system...", type a name, then choose a line. In the picture, `netinst` finds the installers of Debian. The search of the window does not read the version: type `debian`, not `Debian 13`.',
       ),
       figure(
         figureEn("write-system"),
-        "The open list of systems: a search field, then the images that match, each with its name and its version.",
-        "Type the name, then choose the line of the version you want.",
+        'The open list of systems: "netinst" in the search field, then the images that match, each with its name and its version.',
+        'For a PC with an Intel or AMD processor, take "Debian 13.8.0 netinst" here, not the first line.',
       ),
       rows(
         [
           "Which line to take",
-          "For a PC with an Intel or AMD processor, a line without a processor name. `aarch64` is for ARM64 computers, `riscv64` for RISC-V, `i686` for 32-bit PCs.",
+          "For a PC with an Intel or AMD processor, a line without a processor name. Leave out the `mac-netinst` lines: they carry no processor name, but do not start on every PC. `aarch64` is for ARM64 computers, `riscv64` for RISC-V, `i686` for 32-bit PCs.",
         ],
         [
           "What `netinst` means",
@@ -173,7 +180,7 @@ const WRITE: readonly GuidePart[] = [
     title: "6. Wait for the check",
     blocks: [
       text(
-        "Bonk reads the whole drive back and compares it with the image. There is nothing to do.",
+        "Bonk reads back everything it wrote, not the whole drive, and compares it with the image. There is nothing to do.",
       ),
       figure(
         figureEn("write-verify"),
@@ -226,15 +233,18 @@ const START: readonly GuidePart[] = [
           hp: ["HP", "`Esc`, then `F9`."],
           lenovo: [
             "Lenovo",
-            "`F12`, or `Fn` and `F12` together. On an IdeaPad turned off, the small Novo button also opens the menu.",
+            `\`F12\`, or \`Fn\` and \`F12\` together. On an IdeaPad turned off, the small Novo button opens a menu that also leads to it ([page on this button](${NOVO_PAGE})).`,
           ],
-          msi: ["MSI", "`F11`."],
+          msiBoard: ["MSI, motherboard", "`F11`."],
           surface: [
             "Microsoft Surface",
             "Hold the volume-down button, press the power button, and release the first when dots turn under the logo.",
           ],
         },
         "Page of {brand}",
+      ),
+      text(
+        "For another brand, the manual of the PC or its first screen names the key of the boot menu.",
       ),
       text(
         `Without a key, Windows can also restart on a USB device: its settings, under System, then Recovery, open the advanced startup ([page of Microsoft](${ADVANCED_STARTUP_PAGE})).`,

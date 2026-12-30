@@ -12,7 +12,7 @@ const MAKERS: Record<keyof typeof BOOT_KEYS, string> = {
   gigabyte: "gigabyte.com",
   hp: "hp.com",
   lenovo: "lenovo.com",
-  msi: "msi.com",
+  msiBoard: "msi.com",
   surface: "microsoft.com",
 };
 

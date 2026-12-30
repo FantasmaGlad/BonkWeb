@@ -38,7 +38,7 @@ const RESULTS: readonly GuidePart[] = [
       ),
       AUTOMATE.explain,
       text(
-        "Bonk ne pose jamais de question : sans `--yes`, il n'écrit rien et finit avec le code 2. Un script ne peut pas rester bloqué sur une demande.",
+        "Bonk lui-même ne pose jamais de question : sans `--yes`, il n'écrit rien et finit avec le code 2. Le système peut demander son autorisation d'écrire, et le script attend alors la réponse : `--elevate never` l'évite.",
       ),
     ],
   },
@@ -118,7 +118,7 @@ const FOLLOW: readonly GuidePart[] = [
     title: "L'autorisation d'écrire",
     blocks: [
       text(
-        "Chaque écriture demande son autorisation au système. Sur un ordinateur sans session, `--elevate never` échoue par E4004 au lieu de demander. Sous Linux et FreeBSD, un script lancé en root par sudo ou doas ne reçoit pas de demande.",
+        "Chaque écriture demande son autorisation au système, et une demande sans réponse laisse le script en attente. `--elevate never` échoue par E4004 au lieu de demander. Avec `write-many.sh`, plusieurs demandes peuvent s'afficher à la fois, une par clé. Sous Linux et FreeBSD, un script lancé en root par sudo ou doas ne reçoit pas de demande.",
       ),
     ],
   },
@@ -136,12 +136,18 @@ const SERIES: GuidePart = {
       "Ne remplissez jamais ce fichier avec toute la liste : une clé personnelle branchée ce jour-là serait effacée aussi. Le script n'a pas d'option pour toutes les clés.",
     ),
     text(
-      "`write-many.sh` prend l'identifiant d'une image du catalogue, le fichier, et le nombre de clés à écrire à la fois. Il refuse un identifiant absent ou écrit deux fois, puis télécharge l'image et la contrôle, le tout avant la première écriture.",
+      "`write-many.sh` demande un shell POSIX, comme le `sh` de Linux. Il prend l'identifiant d'une image du catalogue, le fichier, et le nombre de clés à écrire à la fois, de 1 à 99. Il refuse un identifiant absent ou écrit deux fois, puis télécharge l'image et la contrôle, le tout avant la première écriture.",
+    ),
+    text(
+      "Deux clés qui portent le même numéro de série peuvent avoir le même identifiant. Le script refuse un identifiant présent deux fois dans la liste des clés, au départ puis avant chaque écriture : débranchez l'autre clé.",
     ),
     AUTOMATE.script,
     AUTOMATE.run,
     text(
-      "Chaque clé a son propre `bonk` et son propre fichier dans le dossier `results-` du jour, dont la dernière ligne est le résultat ou l'erreur. Le script écrit toutes les clés, puis finit avec 0 quand chacune a été écrite et relue, ou avec 1 quand une au moins a échoué. Après Ctrl+C, les écritures en cours s'arrêtent et aucune autre ne commence.",
+      "Chaque clé a son propre `bonk` et son propre fichier dans le dossier `results-` du jour, dont la dernière ligne est le résultat ou l'erreur, sauf si l'écriture a été arrêtée. `written.txt`, dans le même dossier, liste les clés écrites et relues. Le script écrit toutes les clés de la liste, puis finit avec 0 quand chacune a été écrite et relue, ou avec 1 quand une au moins a échoué.",
+    ),
+    text(
+      "Après Ctrl+C, le script arrête les écritures en cours, n'en commence aucune autre, attend leur fin, puis finit avec 130. Une clé dont l'écriture a été arrêtée n'est pas utilisable : écrivez-la de nouveau.",
     ),
     text(
       "Les clés d'un même hub se partagent sa vitesse : plus de clés à la fois ne finit pas toujours plus tôt. N'étiquetez une clé qu'une fois que sa ligne la dit écrite et relue.",

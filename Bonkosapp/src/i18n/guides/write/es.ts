@@ -1,6 +1,7 @@
 import { figureEn } from "../../../data/figures/en";
 import {
   ADVANCED_STARTUP_PAGE,
+  NOVO_PAGE,
   OPEN_APP_PAGE,
   SECURE_BOOT_PAGE,
   THIRD_PARTY_CA_PAGE,
@@ -58,7 +59,9 @@ const CHOOSE: readonly GuidePart[] = [
     id: "drive",
     title: "2. Elegir la unidad",
     blocks: [
-      text("Conecte la unidad, abra Bonk y seleccione la unidad en la lista."),
+      text(
+        "Desconecte antes las demás unidades USB y los discos externos. Conecte la unidad, abra Bonk y seleccione la unidad en la lista.",
+      ),
       figure(
         figureEn("write-drive"),
         "La ventana de Bonk: una unidad USB de 15.7 GB en la lista, seleccionada, con su nombre y su tamaño.",
@@ -74,6 +77,10 @@ const CHOOSE: readonly GuidePart[] = [
           "Desconecte la correcta: su línea desaparece en unos segundos. Vuelva a conectarla y seleccione la línea que reaparece.",
         ],
         [
+          "Dos unidades idénticas",
+          "Conecte solo la que se va a borrar: la lista muestra el mismo nombre y el mismo tamaño para ambas.",
+        ],
+        [
           "Ninguna unidad en la lista",
           "Pruebe otro puerto del equipo, sin concentrador. En macOS, permita el acceso a los volúmenes extraíbles.",
         ],
@@ -85,17 +92,17 @@ const CHOOSE: readonly GuidePart[] = [
     title: "3. Elegir el sistema",
     blocks: [
       text(
-        'Abra "Choose a system...", escriba un nombre y elija una línea. La búsqueda de la ventana no lee la versión: escriba `debian`, no `Debian 13`.',
+        'Abra "Choose a system...", escriba un nombre y elija una línea. En la imagen, `netinst` encuentra los instaladores de Debian. La búsqueda de la ventana no lee la versión: escriba `debian`, no `Debian 13`.',
       ),
       figure(
         figureEn("write-system"),
-        "La lista de sistemas abierta: un campo de búsqueda y las imágenes que coinciden, cada una con su nombre y su versión.",
-        "Escriba el nombre y elija la línea de la versión deseada.",
+        'La lista de sistemas abierta: "netinst" en el campo de búsqueda y las imágenes que coinciden, cada una con su nombre y su versión.',
+        'Para un PC con procesador Intel o AMD, elija aquí "Debian 13.8.0 netinst", no la primera línea.',
       ),
       rows(
         [
           "Qué línea elegir",
-          "Para un PC con procesador Intel o AMD, una línea sin nombre de procesador. `aarch64` es para equipos ARM64, `riscv64` para RISC-V, `i686` para PC de 32 bits.",
+          "Para un PC con procesador Intel o AMD, una línea sin nombre de procesador. Descarte las líneas `mac-netinst`: no llevan nombre de procesador, pero no arrancan en todos los PC. `aarch64` es para equipos ARM64, `riscv64` para RISC-V, `i686` para PC de 32 bits.",
         ],
         [
           "Qué significa `netinst`",
@@ -172,7 +179,9 @@ const WRITE: readonly GuidePart[] = [
     id: "check",
     title: "6. Esperar la verificación",
     blocks: [
-      text("Bonk relee toda la unidad y la compara con la imagen. No hay nada que hacer."),
+      text(
+        "Bonk relee todo lo que ha escrito, no toda la unidad, y lo compara con la imagen. No hay nada que hacer.",
+      ),
       figure(
         figureEn("write-verify"),
         "La verificación en curso: la cantidad releída, el total, la velocidad y un botón para cancelar.",
@@ -224,15 +233,18 @@ const START: readonly GuidePart[] = [
           hp: ["HP", "`Esc` y después `F9`."],
           lenovo: [
             "Lenovo",
-            "`F12`, o `Fn` y `F12` juntas. En un IdeaPad apagado, el pequeño botón Novo también abre el menú.",
+            `\`F12\`, o \`Fn\` y \`F12\` juntas. En un IdeaPad apagado, el pequeño botón Novo abre un menú que también lleva a él ([página sobre este botón](${NOVO_PAGE})).`,
           ],
-          msi: ["MSI", "`F11`."],
+          msiBoard: ["MSI, placa base", "`F11`."],
           surface: [
             "Microsoft Surface",
             "Mantenga el botón de bajar volumen, pulse el botón de encendido y suelte el primero cuando giren unos puntos bajo el logotipo.",
           ],
         },
         "Página de {brand}",
+      ),
+      text(
+        "Para otra marca, el manual del PC o su primera pantalla indica la tecla del menú de arranque.",
       ),
       text(
         `Sin ninguna tecla, Windows también puede reiniciarse desde un dispositivo USB: su configuración, en Sistema y después Recuperación, abre el inicio avanzado ([página de Microsoft](${ADVANCED_STARTUP_PAGE})).`,

@@ -56,6 +56,16 @@ describe("a part of the site that cannot be loaded", () => {
     expect(await violations(container)).toEqual([]);
   });
 
+  it("leaves the steps of a guide when its film is missing", async () => {
+    vi.doMock("../i18n/films/fr.ts", offline);
+    const { container } = await start("/fr/docs/write-usb/", DICTIONARIES.fr);
+    expect((await screen.findByRole("alert")).textContent).toBe(DICTIONARIES.fr.common.loadFailed);
+    vi.doUnmock("../i18n/films/fr.ts");
+    const { parts, title } = GUIDE_TEXTS.fr["write-usb"];
+    expect(container.querySelectorAll("section").length).toBe(parts.length);
+    expect(document.title).toBe(title);
+  });
+
   it("leaves the downloads when the texts of the commands are missing", async () => {
     vi.doMock("../i18n/commands/es.ts", offline);
     const text = DICTIONARIES.es;

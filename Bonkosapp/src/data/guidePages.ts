@@ -9,5 +9,7 @@ export type GuidePageId = (typeof GUIDE_GROUPS)[GuideGroup][number];
 
 export const GUIDE_PAGES: readonly GuidePageId[] = Object.values(GUIDE_GROUPS).flat();
 
+export const FILMED_GUIDE: GuidePageId = "write-usb";
+
 export const isGuidePage = (id: string): id is GuidePageId =>
   (GUIDE_PAGES as readonly string[]).includes(id);

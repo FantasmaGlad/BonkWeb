@@ -68,10 +68,19 @@ describe("page of a guide", () => {
     },
   );
 
-  it("shows each image with its size, and waits to load all but the first", () => {
+  it("waits to load every image of a page that opens on a film", () => {
     const { container } = open(guidePath("write-usb"));
     const images = [...container.querySelectorAll("figure img")];
     expect(images.length).toBeGreaterThanOrEqual(6);
+    expect(new Set(images.map((image) => image.getAttribute("loading")))).toEqual(
+      new Set(["lazy"]),
+    );
+  });
+
+  it("shows each image with its size, and waits to load all but the first", () => {
+    const { container } = open(guidePath("bootable-usb-android"));
+    const images = [...container.querySelectorAll("figure img")];
+    expect(images.length).toBeGreaterThanOrEqual(4);
     expect(images.map((image) => image.getAttribute("loading"))).toEqual(
       images.map((_, index) => (index === 0 ? "eager" : "lazy")),
     );
@@ -79,6 +88,10 @@ describe("page of a guide", () => {
       expect(Number(image.getAttribute("width"))).toBeGreaterThan(0);
       expect(Number(image.getAttribute("height"))).toBeGreaterThan(0);
     }
+  });
+
+  it("shows on a phone, and at night, an image made for them", () => {
+    const { container } = open(guidePath("write-usb"));
     const [first] = container.querySelectorAll("picture");
     expect([...(first?.querySelectorAll("source") ?? [])].map(({ media }) => media)).toEqual([
       "(max-width: 40rem) and (prefers-color-scheme: dark)",

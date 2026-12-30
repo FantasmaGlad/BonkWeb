@@ -7,8 +7,8 @@
         "height": 440
       },
       "narrow": {
-        "width": 372,
-        "height": 110
+        "width": 631,
+        "height": 88
       }
     },
     "fr": {
@@ -18,8 +18,8 @@
         "height": 440
       },
       "narrow": {
-        "width": 372,
-        "height": 110
+        "width": 631,
+        "height": 88
       }
     }
   },
@@ -79,8 +79,8 @@
         "height": 130
       },
       "narrow": {
-        "width": 352,
-        "height": 28
+        "width": 460,
+        "height": 130
       }
     },
     "fr": {
@@ -90,8 +90,8 @@
         "height": 130
       },
       "narrow": {
-        "width": 352,
-        "height": 28
+        "width": 460,
+        "height": 130
       }
     }
   },
@@ -103,8 +103,8 @@
         "height": 130
       },
       "narrow": {
-        "width": 352,
-        "height": 28
+        "width": 660,
+        "height": 130
       }
     },
     "fr": {
@@ -114,8 +114,8 @@
         "height": 130
       },
       "narrow": {
-        "width": 352,
-        "height": 28
+        "width": 660,
+        "height": 130
       }
     }
   },

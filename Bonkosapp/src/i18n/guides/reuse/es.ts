@@ -52,7 +52,7 @@ export const reuseEs: GuidePageText = {
         ),
         REUSE.plan,
         text(
-          "Compruebe que el nombre y el tamaño son los de la unidad; después bórrela y formatéela. `DATA` es el nombre que llevará:",
+          "La respuesta no da el modelo: compruebe en la lista del primer comando que este identificador tiene el modelo y el tamaño de la unidad. Después bórrela y formatéela. `DATA` es el nombre que llevará:",
         ),
         REUSE.format,
       ],

@@ -2,6 +2,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
 import { type Route, routeOf } from "./app/routes";
+import { FILMED_GUIDE } from "./data/guidePages";
+import { loadFilm } from "./features/docs/film/loadFilm";
 import { loadCommandTexts } from "./i18n/commandTexts";
 import { loadDictionary } from "./i18n/dictionaries";
 import { loadGuidePages } from "./i18n/guidePages";
@@ -11,12 +13,15 @@ import { loadSystemPages } from "./i18n/systemPages";
 import "./styles/tokens.css";
 import "./styles/base.css";
 
-const textsOf = ({ view }: Route, language: Language) => {
-  switch (view) {
+const textsOf = (route: Route, language: Language) => {
+  switch (route.view) {
     case "system":
       return [loadSystemPages(language)];
     case "guide":
-      return [loadGuidePages(language)];
+      return [
+        loadGuidePages(language),
+        ...(route.guide === FILMED_GUIDE ? [loadFilm(language)] : []),
+      ];
     case "download":
       return [loadCommandTexts(language)];
     case "privacy":

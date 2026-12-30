@@ -2,8 +2,7 @@
   margin: 0 0 1.5rem;
 }
 
-.figure img,
-.film {
+.figure img {
   display: block;
   box-sizing: border-box;
   max-width: 100%;
@@ -17,8 +16,4 @@
   margin-top: 0.5rem;
   color: var(--muted);
   font-size: 0.9375rem;
-}
-
-.film {
-  margin-top: 2rem;
 }

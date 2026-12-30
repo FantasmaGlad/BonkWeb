@@ -1,3 +1,4 @@
+import { SITE } from "../data/links";
 import { ARCH_LABELS, OS_GROUPS } from "../data/platforms";
 import { nameOf } from "../data/systemPages";
 import type { Dictionary } from "../i18n/en";
@@ -5,6 +6,7 @@ import { entryOf, type Language } from "../i18n/language";
 import { figuresOf, summarize, systemOf } from "../shared/catalog/summary";
 import { processorSummary } from "../shared/machine/processor";
 import type { Catalog } from "../types/catalog";
+import type { FilmText } from "../types/film";
 import type { GuidePagesText } from "../types/guide";
 import type { SystemPagesText } from "../types/systemPage";
 import { alternatesFor, previewFor, urlOf } from "./preview";
@@ -21,6 +23,7 @@ type Facts = {
   language: Language;
   systems: SystemPagesText["systems"];
   guides: GuidePagesText;
+  film?: FilmText | undefined;
 };
 type Step = { name: string; path: string };
 
@@ -132,6 +135,26 @@ const structured = (
         ),
       };
 
+const filmData = ({ film, label, description }: FilmText): object => ({
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: label,
+  description: description.replaceAll("`", ""),
+  thumbnailUrl: `${SITE}${film.poster}`,
+  contentUrl: `${SITE}${film.video}`,
+  uploadDate: film.published,
+  duration: `PT${Math.round(film.seconds)}S`,
+  inLanguage: film.language,
+});
+
+const script = (data: object): string =>
+  `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+
+const filmTags = (text: FilmText): readonly string[] => [
+  `<link rel="preload" as="image" href="${text.film.poster}" fetchpriority="high" />`,
+  script(filmData(text)),
+];
+
 export const isIndexed = (route: Route, catalog: Catalog | null): boolean =>
   route.view !== "notFound" &&
   (route.view !== "system" ||
@@ -159,7 +182,6 @@ export const headFor = (
   const url = urlOf(pathOf(route), facts.language);
   const plain = description(text, route, catalog, facts);
   const summary = escapeHtml(plain);
-  const json = JSON.stringify(structured(text, route, plain, facts)).replace(/</g, "\\u003c");
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${summary}" />`,
@@ -167,6 +189,7 @@ export const headFor = (
     `<link rel="canonical" href="${url}" />`,
     ...alternatesFor(pathOf(route)),
     ...previewFor({ view: route.view, title, summary, url, language: facts.language }),
-    `<script type="application/ld+json">${json}</script>`,
+    script(structured(text, route, plain, facts)),
+    ...(facts.film ? filmTags(facts.film) : []),
   ].join("\n    ");
 };

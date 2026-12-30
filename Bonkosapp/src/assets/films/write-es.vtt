@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00.000 --> 00:05.100
+Seleccione la unidad por su nombre y su tamaño.
+
+00:05.100 --> 00:11.700
+Abra la lista, escriba netinst y elija Debian 13.8.0 netinst.
+
+00:11.700 --> 00:15.100
+Lea el resumen: se borrará todo este disco.
+
+00:15.100 --> 00:18.600
+Pasados tres segundos, elija Write and erase this disk.
+
+00:18.600 --> 00:31.000
+Bonk comprueba la imagen y la escribe, aquí 13 veces más rápido.
+
+00:31.000 --> 00:34.400
+Bonk relee todo lo que ha escrito: no desconecte la unidad.
+
+00:34.400 --> 00:41.400
+La escritura ha terminado: cierre el mensaje y desconecte la unidad.

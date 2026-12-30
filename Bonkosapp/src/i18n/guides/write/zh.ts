@@ -1,6 +1,7 @@
 import { figureEn } from "../../../data/figures/en";
 import {
   ADVANCED_STARTUP_PAGE,
+  NOVO_PAGE,
   OPEN_APP_PAGE,
   SECURE_BOOT_PAGE,
   THIRD_PARTY_CA_PAGE,
@@ -49,7 +50,7 @@ const CHOOSE: readonly GuidePart[] = [
     id: "drive",
     title: "2. 选择 U 盘",
     blocks: [
-      text("插入 U 盘，打开 Bonk，然后在列表中选择该 U 盘。"),
+      text("请先拔出其他 U 盘和外接磁盘。插入 U 盘，打开 Bonk，然后在列表中选择该 U 盘。"),
       figure(
         figureEn("write-drive"),
         "Bonk 的窗口：列表中有一个 15.7 GB 的 U 盘，已被选中，显示其名称和容量。",
@@ -64,6 +65,7 @@ const CHOOSE: readonly GuidePart[] = [
           "列表中有多个 U 盘",
           "拔出要使用的那个：它所在的行会在几秒内消失。重新插入后，选择再次出现的那一行。",
         ],
+        ["两个相同的 U 盘", "只插入要清空的那一个：列表中两者显示相同的名称和容量。"],
         [
           "列表中没有 U 盘",
           "换用计算机上的另一个接口，不要经过集线器。在 macOS 上，请允许访问可移动宗卷。",
@@ -76,17 +78,17 @@ const CHOOSE: readonly GuidePart[] = [
     title: "3. 选择系统",
     blocks: [
       text(
-        '打开 "Choose a system..."，输入名称，然后选择一行。窗口中的搜索不识别版本号：请输入 `debian`，而不是 `Debian 13`。',
+        '打开 "Choose a system..."，输入名称，然后选择一行。图中，`netinst` 会找到 Debian 的安装程序。窗口中的搜索不识别版本号：请输入 `debian`，而不是 `Debian 13`。',
       ),
       figure(
         figureEn("write-system"),
-        "展开的系统列表：上方是搜索框，下方是匹配的镜像，每个都显示名称和版本。",
-        "输入名称，然后选择所需版本的那一行。",
+        '展开的系统列表：搜索框中是 "netinst"，下方是匹配的镜像，每个都显示名称和版本。',
+        '对于使用 Intel 或 AMD 处理器的 PC，此处请选择 "Debian 13.8.0 netinst"，而不是第一行。',
       ),
       rows(
         [
           "应选择哪一行",
-          "对于使用 Intel 或 AMD 处理器的 PC，选择不带处理器名称的行。`aarch64` 用于 ARM64 计算机，`riscv64` 用于 RISC-V，`i686` 用于 32 位 PC。",
+          "对于使用 Intel 或 AMD 处理器的 PC，选择不带处理器名称的行。请排除 `mac-netinst` 行：它们不带处理器名称，但并非在所有 PC 上都能启动。`aarch64` 用于 ARM64 计算机，`riscv64` 用于 RISC-V，`i686` 用于 32 位 PC。",
         ],
         ["`netinst` 的含义", "一种安装程序，在安装过程中从网络获取系统的其余部分。"],
         ["列表始终为空", "请缩短搜索内容。如果完全没有显示任何系统，说明计算机无法连接网络。"],
@@ -143,7 +145,7 @@ const WRITE: readonly GuidePart[] = [
     id: "check",
     title: "6. 等待校验",
     blocks: [
-      text("Bonk 回读整个 U 盘，并与镜像进行比对。您无需执行任何操作。"),
+      text("Bonk 回读它写入的全部内容，而不是整个 U 盘，并与镜像进行比对。您无需执行任何操作。"),
       figure(
         figureEn("write-verify"),
         "正在校验：显示已回读的数据量、总量、速度，以及一个取消按钮。",
@@ -191,9 +193,9 @@ const START: readonly GuidePart[] = [
           hp: ["HP", "先按 `Esc`，再按 `F9`。"],
           lenovo: [
             "Lenovo",
-            "`F12`，或同时按 `Fn` 和 `F12`。在已关机的 IdeaPad 上，小的 Novo 按钮也可打开该菜单。",
+            `\`F12\`，或同时按 \`Fn\` 和 \`F12\`。在已关机的 IdeaPad 上，小的 Novo 按钮会打开一个菜单，从中也可进入启动菜单（[关于此按钮的页面](${NOVO_PAGE})）。`,
           ],
-          msi: ["MSI", "`F11`。"],
+          msiBoard: ["MSI，主板", "`F11`。"],
           surface: [
             "Microsoft Surface",
             "按住音量减小键，按一下电源键，当徽标下方出现转动的圆点时松开音量减小键。",
@@ -201,6 +203,7 @@ const START: readonly GuidePart[] = [
         },
         "{brand} 的页面",
       ),
+      text("其他品牌请查看 PC 的说明书或开机时的第一个画面，其中会注明启动菜单的按键。"),
       text(
         `不使用按键时，Windows 也可以从 USB 设备重新启动：在其设置的“系统”下的“恢复”中可打开高级启动（[Microsoft 的页面](${ADVANCED_STARTUP_PAGE})）。`,
       ),

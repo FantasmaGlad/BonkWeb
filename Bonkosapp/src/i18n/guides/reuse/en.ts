@@ -52,7 +52,7 @@ export const reuseEn: GuidePageText = {
         ),
         REUSE.plan,
         text(
-          "Check that the name and the size are those of the drive, then erase it and format it. `DATA` is the name it will carry:",
+          "The answer does not give the model: check in the list of the first command that this identifier has the model and the size of the drive. Then erase it and format it. `DATA` is the name it will carry:",
         ),
         REUSE.format,
       ],

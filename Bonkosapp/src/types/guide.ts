@@ -17,14 +17,6 @@ export type GuideBlock =
 
 export type FigureBlock = Extract<GuideBlock, { kind: "figure" }>;
 
-export type GuideVideo = {
-  sources: readonly { src: string; type: string }[];
-  poster: string;
-  width: number;
-  height: number;
-  label: string;
-};
-
 export type GuidePart = {
   id: string;
   title: string;
@@ -38,7 +30,6 @@ export type GuidePageText = {
   title: string;
   description: string;
   intro: string;
-  video?: GuideVideo;
   parts: readonly GuidePart[];
 };
 
