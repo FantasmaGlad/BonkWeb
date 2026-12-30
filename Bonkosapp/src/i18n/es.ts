@@ -67,6 +67,8 @@ export const es: Dictionary = {
     policy: "Política de seguridad",
   },
   common: {
+    firstDrive:
+      "¿Primera unidad? La [guía ilustrada](/docs/write-usb/) va de la descarga al arranque.",
     copy: "Copiar",
     copied: "Copiado",
     catalogFailed:
@@ -239,23 +241,39 @@ export const es: Dictionary = {
       "Desde la unidad o el disco vacíos hasta el soporte escrito y verificado, en la ventana o en la línea de comandos.",
     contents: "Contenido",
     pages: {
-      title: "Guías por necesidad",
+      groups: {
+        first: "Primeros pasos",
+        need: "Según la necesidad",
+        scripts: "Scripts y series",
+      },
       items: {
-        "verify-iso": {
-          title: "Verificar una ISO antes de escribirla",
-          need: "Saber que una imagen descargada es la del editor: SHA-256, firma y la comprobación que hace Bonk.",
+        "write-usb": {
+          title: "Crear un primer USB de arranque",
+          need: "De una unidad vacía a un PC que arranca desde ella, con una imagen por paso y sin comandos.",
         },
-        "bootable-usb-android": {
-          title: "Crear un USB de arranque desde Android",
-          need: "Escribir una unidad desde un teléfono o una tableta, sin ordenador y sin root.",
+        "reuse-usb": {
+          title: "Volver a usar una unidad para archivos",
+          need: "Tras una escritura, la unidad parece vacía o ilegible: devolverle todo su tamaño.",
         },
         "windows-usb-linux-mac": {
           title: "Crear una unidad de Windows desde Linux o un Mac",
           need: "Instalar Windows en un PC cuando el equipo disponible no funciona con Windows.",
         },
+        "bootable-usb-android": {
+          title: "Crear un USB de arranque desde Android",
+          need: "Escribir una unidad desde un teléfono o una tableta, sin ordenador y sin root.",
+        },
         "multiboot-usb": {
           title: "Poner varios sistemas en una unidad USB",
           need: "Llevar varias imágenes ISO y elegir una en un menú al arrancar.",
+        },
+        "verify-iso": {
+          title: "Verificar una ISO antes de escribirla",
+          need: "Saber que una imagen descargada es la del editor: SHA-256, firma y la comprobación que hace Bonk.",
+        },
+        automate: {
+          title: "Escribir unidades USB desde un script, una o varias",
+          need: "JSON, códigos de salida, hash obligatorio, ensayos, progreso y un script para varias unidades.",
         },
       },
     },

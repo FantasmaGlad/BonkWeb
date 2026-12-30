@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { ANDROID } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const androidAr: GuidePageText = {
   title: "إنشاء وحدة USB قابلة للإقلاع من هاتف Android | Bonk",
@@ -30,9 +31,30 @@ export const androidAr: GuidePageText = {
           "صِل الوحدة بالهاتف وافتح Bonk.",
           'اختر "Allow access"، ثم اقبل طلب Android. لا يقرأ Bonk إلا الوحدات المسموح بها بهذه الطريقة.',
           "اختر الوحدة، ثم اختر نظامًا من قائمة الكتالوج: يأتي الرابط والقيمة معه.",
+        ),
+        figure(
+          figureEn("android-system"),
+          "كتالوج التطبيق مفتوحًا على Debian: كل صورة بإصدارها، مع زر لتنزيلها وزر لكتابتها.",
+          'يقود الزر "Catalog" إلى هناك أيضًا: يختار "Write this image" صورة بطاقته.',
+        ),
+        stepsFrom(
+          4,
           'أما لملف من الهاتف أو لعنوان https:// فافتح "Other image or options..." بدلًا من ذلك وأعطِ قيمة SHA-256 من الناشر. وهي لازمة في حالة العنوان.',
           'اقرأ الملخص، ثم اختر "Write and erase this disk". يصبح الزر فعالًا بعد ثلاث ثوانٍ من اختيار الصورة.',
+        ),
+        figure(
+          figureEn("android-write"),
+          "الملخص على الهاتف: الصورة، والقرص الذي سيُمسح، والتحذير من فقدان كل بياناته، والزر الذي يبدأ الكتابة.",
+          "يجب أن يكون الاسم والحجم هما اسم الوحدة الموصولة بالهاتف وحجمها.",
+        ),
+        stepsFrom(
+          6,
           "اترك الوحدة موصولة حتى ظهور النتيجة. ويمكن استعمال تطبيق آخر في هذه الأثناء.",
+        ),
+        figure(
+          figureEn("android-progress"),
+          "الكتابة جارية على الهاتف: المقدار المكتوب، والسرعة، والشريط، وزر للإلغاء.",
+          "تبقى الوحدة موصولة حتى عند فتح تطبيق آخر.",
         ),
         text(
           "يُستخرج ملف ISO الخاص بـ Windows من الهاتف كما يُستخرج من الحاسوب: تبيّن الصفحة الخاصة بـ[وحدة Windows](/docs/windows-usb-linux-mac/) أي ملف ISO تأخذ. وعلى Chromebook، شارك الوحدة أولًا مع Google Play Store.",
@@ -63,6 +85,11 @@ export const androidAr: GuidePageText = {
       blocks: [
         text(
           "يعطي Bonk الحجم المكتوب، ويذكر أن الوحدة أُعيدت قراءتها وجرى التحقق منها. صِل الوحدة بالحاسوب، وافتح قائمة الإقلاع عند تشغيله، واختر الوحدة.",
+        ),
+        figure(
+          figureEn("android-result"),
+          "النتيجة على الهاتف: انتهت الكتابة، وأُعيدت قراءة الوحدة وجرى التحقق منها.",
+          "يمكن الآن فصل الوحدة.",
         ),
       ],
     },

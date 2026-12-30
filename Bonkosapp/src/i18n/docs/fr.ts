@@ -28,14 +28,12 @@ export const guidesFr: readonly Guide[] = [
     summary: "Choisir la clé, puis l'image, puis confirmer.",
     blocks: [
       {
-        kind: "steps",
-        items: [
-          "Branchez la clé et ouvrez Bonk. La liste montre les disques que Bonk peut écrire ; le disque sur lequel tourne votre système n'y figure jamais.",
-          "Sélectionnez la clé, puis choisissez un système dans le menu du catalogue. Pour un fichier de cet ordinateur ou une adresse https://, ouvrez plutôt « Autre image ou options... ».",
-          "Pour un fichier ou une adresse, donnez l'empreinte SHA-256 de l'éditeur, ou le chemin ou l'adresse de son fichier SHA256SUMS : Bonk la contrôle avant de toucher à la clé. Une adresse l'exige.",
-          "Lisez le récapitulatif : l'image, la clé et l'avertissement. Le bouton « Écrire et effacer ce disque » devient actif trois secondes après le choix de l'image, et de nouveau après chaque changement d'image.",
-          "Bonk écrit, puis relit la clé. À la fin, la clé est écrite et relue.",
-        ],
+        kind: "text",
+        text: "Chaque étape d'une première clé a son image sur la [page illustrée](/docs/write-usb/) : la clé, le système, le récapitulatif, l'écriture et la vérification.",
+      },
+      {
+        kind: "text",
+        text: "Pour un fichier de cet ordinateur ou une adresse https://, ouvrez « Autre image ou options... » au lieu du menu du catalogue. Donnez l'empreinte SHA-256 de l'éditeur, ou le chemin ou l'adresse de son fichier SHA256SUMS : Bonk la contrôle avant de toucher à la clé. Une adresse l'exige.",
       },
       {
         kind: "text",
@@ -83,6 +81,10 @@ export const guidesFr: readonly Guide[] = [
       {
         kind: "text",
         text: "Toutes les commandes et options sont dans la [référence des commandes](/commands/).",
+      },
+      {
+        kind: "text",
+        text: "Résultats JSON, codes de sortie et plusieurs clés à la fois sont sur la [page sur les scripts](/docs/automate/).",
       },
     ],
   },
@@ -187,6 +189,10 @@ export const guidesFr: readonly Guide[] = [
         text: "Après une image système, une clé ne montre plus toute sa taille. `bonk format` lui donne une table de partitions, une partition et un système de fichiers : FAT32 jusqu'à 32 Gio, exFAT au-delà.",
       },
       { kind: "command", value: "bonk format <DISK> --label DATA --yes" },
+      {
+        kind: "text",
+        text: "La [page sur les fichiers](/docs/reuse-usb/) dit pourquoi la clé paraît vide après une écriture, et donne la commande qui montre d'abord le plan.",
+      },
     ],
   },
   burnFr,

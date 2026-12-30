@@ -9,6 +9,10 @@
   margin-bottom: 1rem;
 }
 
+.first {
+  margin: 1.25rem 0 0;
+}
+
 .badges {
   display: flex;
   flex-wrap: wrap;

@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { ANDROID } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const androidHi: GuidePageText = {
   title: "Android फ़ोन से बूट योग्य USB ड्राइव बनाएँ | Bonk",
@@ -32,9 +33,27 @@ export const androidHi: GuidePageText = {
           "ड्राइव को फ़ोन से जोड़ें और Bonk खोलें।",
           '"Allow access" चुनें, फिर Android का अनुरोध स्वीकार करें। Bonk केवल वे ड्राइव पढ़ता है जिन्हें इस तरह अनुमति मिली हो।',
           "ड्राइव चुनें, फिर कैटलॉग मेनू में एक सिस्टम चुनें: लिंक और हैश उसके साथ आते हैं।",
+        ),
+        figure(
+          figureEn("android-system"),
+          "ऐप का कैटलॉग, Debian पर खुला: हर इमेज अपने संस्करण के साथ, एक बटन डाउनलोड के लिए और एक लिखने के लिए।",
+          '"Catalog" बटन भी यहीं लाता है: "Write this image" अपने कार्ड की इमेज चुनता है।',
+        ),
+        stepsFrom(
+          4,
           'फ़ोन की किसी फ़ाइल या https:// पते के लिए, इसके बजाय "Other image or options..." खोलें और प्रकाशक का SHA-256 दें। पते के लिए यह ज़रूरी है।',
           'सारांश पढ़ें, फिर "Write and erase this disk" चुनें। इमेज चुनने के तीन सेकंड बाद यह बटन सक्रिय होता है।',
-          "परिणाम आने तक ड्राइव लगी रहने दें। इस बीच कोई दूसरा ऐप इस्तेमाल किया जा सकता है।",
+        ),
+        figure(
+          figureEn("android-write"),
+          "फ़ोन पर सारांश: इमेज, मिटाई जाने वाली डिस्क, यह चेतावनी कि उसका सारा डेटा मिट जाएगा, और लिखना शुरू करने वाला बटन।",
+          "नाम और आकार फ़ोन से जुड़ी ड्राइव के ही होने चाहिए।",
+        ),
+        stepsFrom(6, "परिणाम आने तक ड्राइव लगी रहने दें। इस बीच कोई दूसरा ऐप इस्तेमाल किया जा सकता है।"),
+        figure(
+          figureEn("android-progress"),
+          "फ़ोन पर लिखना जारी है: लिखी गई मात्रा, गति, पट्टी और रद्द करने का बटन।",
+          "दूसरा ऐप खुला हो तब भी ड्राइव लगी रहती है।",
         ),
         text(
           "Windows ISO फ़ोन से भी वैसे ही निकाली जाती है जैसे कंप्यूटर से: [Windows ड्राइव](/docs/windows-usb-linux-mac/) का पेज बताता है कि कौन-सी ISO लें। Chromebook पर पहले ड्राइव को Google Play Store के साथ साझा करें।",
@@ -65,6 +84,11 @@ export const androidHi: GuidePageText = {
       blocks: [
         text(
           "Bonk लिखा गया आकार बताता है और यह भी कि ड्राइव दोबारा पढ़ी और जाँची गई। ड्राइव को कंप्यूटर में लगाएँ, कंप्यूटर चालू होते समय उसका बूट मेनू खोलें, और ड्राइव चुनें।",
+        ),
+        figure(
+          figureEn("android-result"),
+          "फ़ोन पर परिणाम: लिखना पूरा हुआ, ड्राइव दोबारा पढ़ी और जाँची गई।",
+          "अब ड्राइव निकाली जा सकती है।",
         ),
       ],
     },

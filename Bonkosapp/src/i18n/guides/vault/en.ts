@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { VAULT } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, text } from "../blocks";
 
 export const vaultEn: GuidePageText = {
   title: "Put several Linux ISOs on one USB drive | Bonk",
@@ -28,6 +29,9 @@ export const vaultEn: GuidePageText = {
       blocks: [
         text(
           "The menu starts the live images of Debian, Ubuntu and Fedora, and of systems built on them, Linux Mint, Arch Linux, Manjaro, Garuda Linux, OpenMandriva, Mageia, antiX and MX Linux. It also starts the Anaconda installer (Fedora, Rocky Linux, AlmaLinux, CentOS Stream) and the Agama installer of openSUSE.",
+        ),
+        text(
+          "GParted and Clonezilla start from the menu too. The Debian netinst installer does not: Bonk refuses it with E7004.",
         ),
         text(
           "Bonk recognizes an image by its content, not by its name, and says before the copy whether the menu can start it:",
@@ -58,6 +62,11 @@ export const vaultEn: GuidePageText = {
           'Select the drive, then "Use as a vault (several ISO images)...".',
           'Choose "Prepare as a vault...", read the warning, then "Erase and prepare".',
           'Choose "Add an ISO..." for each image. Bonk checks its family, copies it, then reads it back.',
+        ),
+        figure(
+          figureEn("vault-images"),
+          "The vault panel: two images with their size, Clonezilla and GParted, then the buttons to add an ISO, update GRUB and close.",
+          "The list shows each image already copied and read back: add as many as the drive holds.",
         ),
         text(
           "The Android app has the same panel. Add the images with Bonk rather than with a file manager: it copies each one in a single piece and records the position some systems need to start.",

@@ -1,0 +1,24 @@
+.figure {
+  margin: 0 0 1.5rem;
+}
+
+.figure img,
+.film {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.figure figcaption {
+  max-width: 46rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.film {
+  margin-top: 2rem;
+}

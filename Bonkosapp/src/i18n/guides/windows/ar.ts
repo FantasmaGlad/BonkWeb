@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const windowsAr: GuidePageText = {
   title: "إنشاء وحدة USB لتثبيت Windows 11 من Linux أو Mac | Bonk",
@@ -46,6 +47,19 @@ export const windowsAr: GuidePageText = {
         steps(
           "صِل الوحدة وافتح Bonk. في macOS اسمح بالوصول إلى وحدات التخزين القابلة للإزالة عندما يطلب النظام ذلك.",
           'اختر الوحدة. لنسخة التقييم، اختر Windows من قائمة الكتالوج. ولملف ISO من نسخة البيع، افتح "Other image or options..."، واختر الملف والصق قيمة SHA-256 الخاصة به.',
+        ),
+        figure(
+          figureEn("windows-system"),
+          "قائمة الأنظمة مفتوحة على البحث windows: نسخ تقييم من Windows Server وWindows 11 LTSC، كل منها مع مدتها.",
+          "لنسخة التقييم: اكتب `windows`، ثم اختر سطر الإصدار.",
+        ),
+        figure(
+          figureEn("windows-file"),
+          "الخيارات مفتوحة: حقل مسار ملف ISO، وحقل قيمة SHA-256 الخاصة به، ومربع وحدة Windows محدّدًا من أجل جدول MBR.",
+          'لملف ISO من نسخة البيع: يفتح "Choose the image..." الملف، وتوضع قيمة SHA-256 الخاصة به في الحقل الثاني.',
+        ),
+        stepsFrom(
+          3,
           'أبقِ المربع "Windows drive: MBR table" محدّدًا، إلا إذا كان الحاسوب يحتاج إلى GPT.',
           'اختر "Write and erase this disk"، ثم اقبل الإذن الذي يطلبه النظام.',
         ),

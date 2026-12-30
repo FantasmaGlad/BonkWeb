@@ -1,5 +1,6 @@
 import { useText } from "../../../i18n/I18nProvider";
 import { FirstScreen } from "../../../shared/components/FirstScreen";
+import { InlineText } from "../../../shared/components/InlineText";
 import { DownloadCount } from "./DownloadCount";
 import styles from "./Hero.module.css";
 import { ReleaseBadge } from "./ReleaseBadge";
@@ -14,6 +15,9 @@ export function Hero({ next }: { next: string }) {
           <h1 id="hero-title">{text.home.title}</h1>
           <p className="lead">{text.home.lead}</p>
           <SmartDownload />
+          <p className={styles.first}>
+            <InlineText text={text.common.firstDrive} />
+          </p>
           <div className={styles.badges}>
             <ReleaseBadge />
             <DownloadCount />

@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const windowsEs: GuidePageText = {
   title: "Crear un USB de Windows 11 desde Linux o un Mac | Bonk",
@@ -48,6 +49,19 @@ export const windowsEs: GuidePageText = {
         steps(
           "Conecte la unidad y abra Bonk. En macOS, permita el acceso a los volúmenes extraíbles cuando el sistema lo pida.",
           'Seleccione la unidad. Para una evaluación, elija Windows en el menú del catálogo. Para una ISO comercial, abra "Other image or options...", elija el archivo y pegue su SHA-256.',
+        ),
+        figure(
+          figureEn("windows-system"),
+          "La lista de sistemas abierta con la búsqueda windows: evaluaciones de Windows Server y de Windows 11 LTSC, cada una con su duración.",
+          "Para una evaluación: escriba `windows` y elija la línea de la edición.",
+        ),
+        figure(
+          figureEn("windows-file"),
+          "Las opciones abiertas: el campo de la ruta de la ISO, el de su SHA-256 y la casilla de la unidad de Windows, marcada, para una tabla MBR.",
+          'Para una ISO comercial: "Choose the image..." abre el archivo, y su SHA-256 va en el segundo campo.',
+        ),
+        stepsFrom(
+          3,
           'Deje marcada la casilla "Windows drive: MBR table", salvo que el equipo necesite GPT.',
           'Elija "Write and erase this disk" y acepte la autorización que pide el sistema.',
         ),

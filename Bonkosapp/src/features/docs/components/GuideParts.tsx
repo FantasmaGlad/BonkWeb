@@ -4,6 +4,7 @@ import styles from "./GuideParts.module.css";
 import { GuideSection } from "./GuideSection";
 
 export function GuideParts({ parts }: { parts: readonly GuidePart[] }) {
+  const first = parts.flatMap(({ blocks }) => blocks).find(({ kind }) => kind === "figure");
   return (
     <div className={styles.layout}>
       <nav className={styles.contents} aria-label={useText().docs.contents}>
@@ -17,7 +18,7 @@ export function GuideParts({ parts }: { parts: readonly GuidePart[] }) {
       </nav>
       <div>
         {parts.map((part) => (
-          <GuideSection key={part.id} guide={part} />
+          <GuideSection key={part.id} guide={part} first={first} />
         ))}
       </div>
     </div>

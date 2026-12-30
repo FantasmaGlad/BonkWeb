@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const windowsZh: GuidePageText = {
   title: "在 Linux 或 Mac 上制作 Windows 11 安装 U 盘 | Bonk",
@@ -46,6 +47,19 @@ export const windowsZh: GuidePageText = {
         steps(
           "插入 U 盘并打开 Bonk。在 macOS 上，系统询问时请允许访问可移动宗卷。",
           '选择 U 盘。对于评估版，在目录菜单中选择 Windows。对于零售版 ISO，打开 "Other image or options..."，选择文件并粘贴其 SHA-256。',
+        ),
+        figure(
+          figureEn("windows-system"),
+          "以 windows 为搜索内容展开的系统列表：Windows Server 和 Windows 11 LTSC 的评估版，每个都注明期限。",
+          "对于评估版：输入 `windows`，然后选择所需版本的那一行。",
+        ),
+        figure(
+          figureEn("windows-file"),
+          "已展开的选项：ISO 路径的输入框、其 SHA-256 的输入框，以及已勾选的 Windows U 盘复选框，对应 MBR 分区表。",
+          '对于零售版 ISO："Choose the image..." 用于打开文件，其 SHA-256 填入第二个输入框。',
+        ),
+        stepsFrom(
+          3,
           '保持 "Windows drive: MBR table" 复选框处于勾选状态，除非计算机需要 GPT。',
           '选择 "Write and erase this disk"，然后同意系统请求的授权。',
         ),

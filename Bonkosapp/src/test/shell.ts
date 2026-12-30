@@ -4,6 +4,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   symlinkSync,
@@ -64,6 +65,8 @@ export const shellFolder = () => {
       );
     },
     write: (name: string, content: string) => writeFileSync(join(folder, name), content),
+    folder: (name: string) => mkdirSync(join(folder, name)),
+    list: () => readdirSync(folder),
     read: (name: string) => readFileSync(join(folder, name), "utf8"),
     run: (script: string, ...args: string[]) => {
       const { status, stdout, stderr } = spawnSync("/bin/sh", [script, ...args], {

@@ -1,6 +1,7 @@
+import { figureFr } from "../../../data/figures/fr";
 import { ANDROID } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const androidFr: GuidePageText = {
   title: "Créer une clé USB bootable depuis un téléphone Android | Bonk",
@@ -32,9 +33,30 @@ export const androidFr: GuidePageText = {
           "Branchez la clé au téléphone et ouvrez Bonk.",
           "Choisissez « Autoriser l'accès », puis acceptez la demande d'Android. Bonk ne lit que les clés autorisées ainsi.",
           "Sélectionnez la clé, puis choisissez un système dans le menu du catalogue : le lien et l'empreinte viennent avec lui.",
+        ),
+        figure(
+          figureFr("android-system"),
+          "Le catalogue de l'application ouvert sur Debian : chaque image avec sa version, un bouton pour la télécharger et un pour l'écrire.",
+          "Le bouton « Catalogue » y mène aussi : « Écrire cette image » choisit l'image de sa carte.",
+        ),
+        stepsFrom(
+          4,
           "Pour un fichier du téléphone ou une adresse https://, ouvrez plutôt « Autre image ou options... » et donnez le SHA-256 de l'éditeur. Une adresse l'exige.",
           "Lisez le récapitulatif, puis choisissez « Écrire et effacer ce disque ». Le bouton devient actif trois secondes après le choix de l'image.",
+        ),
+        figure(
+          figureFr("android-write"),
+          "Le récapitulatif sur le téléphone : l'image, le disque à effacer, l'avertissement que toutes ses données seront perdues et le bouton qui lance l'écriture.",
+          "Le nom et la taille doivent être ceux de la clé branchée au téléphone.",
+        ),
+        stepsFrom(
+          6,
           "Laissez la clé branchée jusqu'au résultat. Une autre application peut servir pendant ce temps.",
+        ),
+        figure(
+          figureFr("android-progress"),
+          "L'écriture en cours sur le téléphone : la quantité écrite, la vitesse, la barre et un bouton pour annuler.",
+          "La clé reste branchée, même quand une autre application est ouverte.",
         ),
         text(
           "Une ISO Windows s'extrait depuis le téléphone comme depuis un ordinateur : la page sur la [clé Windows](/docs/windows-usb-linux-mac/) dit quelle ISO prendre. Sur un Chromebook, partagez d'abord la clé avec Google Play Store.",
@@ -65,6 +87,11 @@ export const androidFr: GuidePageText = {
       blocks: [
         text(
           "Bonk donne la taille écrite et dit que la clé a été relue et vérifiée. Branchez la clé à l'ordinateur, ouvrez son menu de démarrage quand il s'allume, et choisissez la clé.",
+        ),
+        figure(
+          figureFr("android-result"),
+          "Le résultat sur le téléphone : l'écriture est terminée, la clé a été relue et vérifiée.",
+          "La clé peut être débranchée.",
         ),
       ],
     },

@@ -28,14 +28,12 @@ export const guidesEn: readonly Guide[] = [
     summary: "Choose a drive, then an image, then confirm.",
     blocks: [
       {
-        kind: "steps",
-        items: [
-          "Plug in the drive and open Bonk. The list shows the drives Bonk can write to; the disk your system runs from is never among them.",
-          'Select the drive, then choose a system in the catalog menu. For a file of this computer or an https:// address, open "Other image or options..." instead.',
-          "For a file or an address, give the publisher's SHA-256 hash, or the path or address of its SHA256SUMS file: Bonk checks it before touching the drive. An address requires it.",
-          'Read the summary: the image, the drive and the warning. The button "Write and erase this disk" becomes active three seconds after the image is chosen, and again after each change of image.',
-          "Bonk writes, then reads the drive back. When it is done, the drive is written and verified.",
-        ],
+        kind: "text",
+        text: "Each step of a first drive has its picture on the [illustrated page](/docs/write-usb/): the drive, the system, the summary, the write and the check.",
+      },
+      {
+        kind: "text",
+        text: 'For a file of this computer or an https:// address, open "Other image or options..." in place of the catalog menu. Give the publisher\'s SHA-256 hash, or the path or address of its SHA256SUMS file: Bonk checks it before touching the drive. An address requires it.',
       },
       {
         kind: "text",
@@ -80,6 +78,10 @@ export const guidesEn: readonly Guide[] = [
       {
         kind: "text",
         text: "Every command and option is in the [command reference](/commands/).",
+      },
+      {
+        kind: "text",
+        text: "JSON results, exit codes and several drives at once are on the [page on scripts](/docs/automate/).",
       },
     ],
   },
@@ -184,6 +186,10 @@ export const guidesEn: readonly Guide[] = [
         text: "After a system image, a drive no longer shows its full size. `bonk format` gives it a partition table, one partition and a file system: FAT32 up to 32 GiB, exFAT above.",
       },
       { kind: "command", value: "bonk format <DISK> --label DATA --yes" },
+      {
+        kind: "text",
+        text: "The [page on files](/docs/reuse-usb/) says why the drive looks empty after a write, and gives the command that shows the plan first.",
+      },
     ],
   },
   burnEn,

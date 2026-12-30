@@ -28,14 +28,12 @@ export const guidesEs: readonly Guide[] = [
     summary: "Elegir la unidad, después la imagen y, por último, confirmar.",
     blocks: [
       {
-        kind: "steps",
-        items: [
-          "Conecte la unidad y abra Bonk. La lista muestra las unidades en las que Bonk puede escribir; el disco desde el que funciona el sistema nunca aparece en ella.",
-          'Seleccione la unidad y elija un sistema en el menú del catálogo. Para un archivo de este equipo o una dirección https:// abra "Other image or options..." en su lugar.',
-          "Para un archivo o una dirección, indique el hash SHA-256 del editor, o la ruta o la dirección de su archivo SHA256SUMS: Bonk lo comprueba antes de tocar la unidad. Una dirección lo exige.",
-          'Lea el resumen: la imagen, la unidad y la advertencia. El botón "Write and erase this disk" se activa tres segundos después de elegir la imagen, y de nuevo tras cada cambio de imagen.',
-          "Bonk escribe y, después, relee la unidad. Al terminar, la unidad queda escrita y verificada.",
-        ],
+        kind: "text",
+        text: "Cada paso de una primera unidad tiene su imagen en la [página ilustrada](/docs/write-usb/): la unidad, el sistema, el resumen, la escritura y la verificación.",
+      },
+      {
+        kind: "text",
+        text: 'Para un archivo de este equipo o una dirección https://, abra "Other image or options..." en lugar del menú del catálogo. Indique el hash SHA-256 del editor, o la ruta o la dirección de su archivo SHA256SUMS: Bonk lo comprueba antes de tocar la unidad. Una dirección lo exige.',
       },
       {
         kind: "text",
@@ -80,6 +78,10 @@ export const guidesEs: readonly Guide[] = [
       {
         kind: "text",
         text: "Todos los comandos y opciones aparecen en la [referencia de comandos](/commands/).",
+      },
+      {
+        kind: "text",
+        text: "Los resultados JSON, los códigos de salida y varias unidades a la vez están en la [página sobre scripts](/docs/automate/).",
       },
     ],
   },
@@ -184,6 +186,10 @@ export const guidesEs: readonly Guide[] = [
         text: "Tras una imagen de sistema, una unidad ya no muestra todo su tamaño. `bonk format` le da una tabla de particiones, una partición y un sistema de archivos: FAT32 hasta 32 GiB, exFAT por encima.",
       },
       { kind: "command", value: "bonk format <DISK> --label DATA --yes" },
+      {
+        kind: "text",
+        text: "La [página sobre archivos](/docs/reuse-usb/) dice por qué la unidad parece vacía tras una escritura, y da el comando que muestra primero el plan.",
+      },
     ],
   },
   burnEs,

@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { VAULT } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, text } from "../blocks";
 
 export const vaultEs: GuidePageText = {
   title: "Poner varias ISO de Linux en una sola unidad USB | Bonk",
@@ -28,6 +29,9 @@ export const vaultEs: GuidePageText = {
       blocks: [
         text(
           "El menú arranca las imágenes live de Debian, Ubuntu y Fedora, y de sistemas basados en ellos, Linux Mint, Arch Linux, Manjaro, Garuda Linux, OpenMandriva, Mageia, antiX y MX Linux. También arranca el instalador Anaconda (Fedora, Rocky Linux, AlmaLinux, CentOS Stream) y el instalador Agama de openSUSE.",
+        ),
+        text(
+          "GParted y Clonezilla también arrancan desde el menú. El instalador netinst de Debian no: Bonk lo rechaza con E7004.",
         ),
         text(
           "Bonk reconoce una imagen por su contenido, no por su nombre, y dice antes de la copia si el menú puede arrancarla:",
@@ -58,6 +62,11 @@ export const vaultEs: GuidePageText = {
           'Seleccione la unidad y después "Use as a vault (several ISO images)...".',
           'Elija "Prepare as a vault...", lea la advertencia y después elija "Erase and prepare".',
           'Elija "Add an ISO..." para cada imagen. Bonk comprueba su familia, la copia y después la relee.',
+        ),
+        figure(
+          figureEn("vault-images"),
+          "El panel de la bóveda: dos imágenes con su tamaño, Clonezilla y GParted, y los botones para añadir una ISO, actualizar GRUB y cerrar.",
+          "La lista muestra cada imagen ya copiada y releída: añada tantas como quepan en la unidad.",
         ),
         text(
           "La aplicación de Android tiene el mismo panel. Añada las imágenes con Bonk y no con un gestor de archivos: copia cada una de una sola pieza y anota la posición que algunos sistemas necesitan para arrancar.",

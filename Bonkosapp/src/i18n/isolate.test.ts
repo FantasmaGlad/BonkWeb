@@ -51,3 +51,10 @@ it("never puts a mark in a command to copy", () => {
   expect(kept).toEqual(command);
   expect(text).not.toEqual({ kind: "text", text: "ملف .deb" });
 });
+
+it("never puts a mark in the address of an image", () => {
+  const figure = { id: "write-drive", light: { wide: { src: "/assets/a-1-2.webp 780w" } } };
+  const kept = isolated({ kind: "figure", figure, alt: "ملف .deb", caption: "ملف .deb" });
+  expect(kept.figure).toEqual(figure);
+  expect(kept.alt).not.toBe("ملف .deb");
+});

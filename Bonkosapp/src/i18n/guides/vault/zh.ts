@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { VAULT } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, text } from "../blocks";
 
 export const vaultZh: GuidePageText = {
   title: "在一个 U 盘上放置多个 Linux ISO | Bonk",
@@ -24,6 +25,9 @@ export const vaultZh: GuidePageText = {
       blocks: [
         text(
           "菜单可以启动 Debian、Ubuntu 和 Fedora 以及基于它们的系统的 live 镜像，还有 Linux Mint、Arch Linux、Manjaro、Garuda Linux、OpenMandriva、Mageia、antiX 和 MX Linux。它也能启动 Anaconda 安装程序（Fedora、Rocky Linux、AlmaLinux、CentOS Stream）和 openSUSE 的 Agama 安装程序。",
+        ),
+        text(
+          "GParted 和 Clonezilla 也可从该菜单启动。Debian 的 netinst 安装程序则不能：Bonk 会以 E7004 拒绝它。",
         ),
         text("Bonk 根据内容而不是名称来识别镜像，并在复制之前说明菜单能否启动它："),
         VAULT.family,
@@ -50,6 +54,11 @@ export const vaultZh: GuidePageText = {
           '选择 U 盘，然后选择 "Use as a vault (several ISO images)..."。',
           '选择 "Prepare as a vault..."，阅读警告，然后选择 "Erase and prepare"。',
           '为每个镜像选择 "Add an ISO..."。Bonk 检查其系列，复制镜像，然后回读。',
+        ),
+        figure(
+          figureEn("vault-images"),
+          "保险库面板：两个镜像 Clonezilla 和 GParted 及其大小，以及用于添加 ISO、更新 GRUB 和关闭的按钮。",
+          "列表显示每个已复制并回读的镜像：只要 U 盘容量足够，可继续添加。",
         ),
         text(
           "Android 应用也有相同的面板。请使用 Bonk 而不是文件管理器添加镜像：它将每个镜像连续地复制为一整块，并记录某些系统启动时所需的位置。",

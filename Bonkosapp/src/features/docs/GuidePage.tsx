@@ -8,6 +8,7 @@ import { Breadcrumb } from "../../shared/components/Breadcrumb";
 import { LoadBoundary } from "../../shared/components/LoadBoundary";
 import { useLoaded } from "../../shared/hooks/useLoaded";
 import type { GuidePagesText } from "../../types/guide";
+import { GuideFilm } from "./components/GuideFilm";
 import { GuideParts } from "./components/GuideParts";
 import styles from "./Docs.module.css";
 
@@ -36,11 +37,12 @@ export function GuidePage({ guide }: { guide: GuidePageId }) {
 }
 
 function GuideText({ guide, texts }: { guide: GuidePageId; texts: Loading }) {
-  const { title, intro, parts } = useLoaded(texts)[guide];
+  const { title, intro, video, parts } = useLoaded(texts)[guide];
   useDocumentTitle(title);
   return (
     <>
       <p className="lead">{intro}</p>
+      {video ? <GuideFilm video={video} /> : null}
       <GuideParts parts={parts} />
     </>
   );

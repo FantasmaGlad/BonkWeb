@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { ANDROID } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const androidEn: GuidePageText = {
   title: "Make a bootable USB drive from an Android phone | Bonk",
@@ -32,9 +33,30 @@ export const androidEn: GuidePageText = {
           "Plug the drive into the phone and open Bonk.",
           'Choose "Allow access", then accept the request of Android. Bonk reads only the drives allowed this way.',
           "Select the drive, then choose a system in the catalog menu: the link and the hash come with it.",
+        ),
+        figure(
+          figureEn("android-system"),
+          "The catalog of the app open on Debian: each image with its version, a button to download it and a button to write it.",
+          'The "Catalog" button also leads there: "Write this image" chooses the image of its card.',
+        ),
+        stepsFrom(
+          4,
           'For a file of the phone or an https:// address, open "Other image or options..." instead and give the publisher\'s SHA-256. An address requires it.',
           'Read the summary, then choose "Write and erase this disk". The button becomes active three seconds after the image is chosen.',
+        ),
+        figure(
+          figureEn("android-write"),
+          "The summary on the phone: the image, the disk to erase, the warning that all its data will be lost and the button that starts the write.",
+          "The name and the size must be those of the drive plugged into the phone.",
+        ),
+        stepsFrom(
+          6,
           "Leave the drive plugged in until the result. Another app can be used meanwhile.",
+        ),
+        figure(
+          figureEn("android-progress"),
+          "The write in progress on the phone: the amount written, the speed, the bar and a button to cancel.",
+          "The drive stays plugged in, even when another app is open.",
         ),
         text(
           "A Windows ISO is extracted from the phone as it is from a computer: the page on the [Windows drive](/docs/windows-usb-linux-mac/) says which ISO to take. On a Chromebook, share the drive with Google Play Store first.",
@@ -65,6 +87,11 @@ export const androidEn: GuidePageText = {
       blocks: [
         text(
           "Bonk gives the size written and says that the drive was read back and verified. Plug the drive into the computer, open its boot menu when it starts, and choose the drive.",
+        ),
+        figure(
+          figureEn("android-result"),
+          "The result on the phone: the write is finished, the drive was read back and verified.",
+          "The drive can be unplugged.",
         ),
       ],
     },

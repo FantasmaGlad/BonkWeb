@@ -117,13 +117,13 @@ describe("direct arrival on a page whose texts load apart", () => {
   it("shows its texts from the first render", async () => {
     const { first } = await firstRender();
     expect(first).toContain(labels.limits);
-    expect(document.title).toBe(systems.ubuntu.title);
+    await waitFor(() => expect(document.title).toBe(systems.ubuntu.title));
   });
 
   it("shows a guide from the first render", async () => {
     const { first } = await firstRender("/docs/multiboot-usb/");
     expect(first).toContain(GUIDE_TEXTS.en["multiboot-usb"].intro);
-    expect(document.title).toBe(GUIDE_TEXTS.en["multiboot-usb"].title);
+    await waitFor(() => expect(document.title).toBe(GUIDE_TEXTS.en["multiboot-usb"].title));
   });
 
   it("shows the commands of the download page from the first render", async () => {

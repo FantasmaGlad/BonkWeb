@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { GUIDE_PAGES } from "../data/guidePages";
+import { GUIDE_GROUPS, GUIDE_PAGES, type GuideGroup, type GuidePageId } from "../data/guidePages";
 import { LANGUAGES, localized } from "../i18n/language";
 import { PAGES } from "../prerender";
 import { DICTIONARIES, GUIDE_TEXTS, header, open, prepareAppTests, violations } from "../test/app";
@@ -68,6 +68,36 @@ describe("page of a guide", () => {
     },
   );
 
+  it("shows each image with its size, and waits to load all but the first", () => {
+    const { container } = open(guidePath("write-usb"));
+    const images = [...container.querySelectorAll("figure img")];
+    expect(images.length).toBeGreaterThanOrEqual(6);
+    expect(images.map((image) => image.getAttribute("loading"))).toEqual(
+      images.map((_, index) => (index === 0 ? "eager" : "lazy")),
+    );
+    for (const image of container.querySelectorAll("figure :is(img, source)")) {
+      expect(Number(image.getAttribute("width"))).toBeGreaterThan(0);
+      expect(Number(image.getAttribute("height"))).toBeGreaterThan(0);
+    }
+    const [first] = container.querySelectorAll("picture");
+    expect([...(first?.querySelectorAll("source") ?? [])].map(({ media }) => media)).toEqual([
+      "(max-width: 40rem) and (prefers-color-scheme: dark)",
+      "(max-width: 40rem)",
+      "(prefers-color-scheme: dark)",
+    ]);
+  });
+
+  it("goes on counting the steps after an image", () => {
+    const { container } = open(guidePath("windows-usb-linux-mac"));
+    const lists = [...container.querySelectorAll("#window ol")];
+    let next = 1;
+    for (const list of lists) {
+      expect(Number(list.getAttribute("start") ?? 1)).toBe(next);
+      next += list.children.length;
+    }
+    expect(lists.length).toBeGreaterThan(1);
+  });
+
   it("is written for each language", () => {
     const paths = PAGES.map(({ path }) => path);
     for (const { code } of LANGUAGES) {
@@ -84,20 +114,34 @@ describe("the guides elsewhere", () => {
     async ({ code }) => {
       const { pages, contents } = DICTIONARIES[code].docs;
       const { container } = open(localized("/docs/", code));
-      const list = screen.getByRole("region", { name: pages.title });
-      expect(
-        within(list)
-          .getAllByRole("link")
-          .map((link) => link.getAttribute("href")),
-      ).toEqual(GUIDE_PAGES.map((guide) => localized(guidePath(guide), code)));
-      for (const guide of GUIDE_PAGES) {
-        expect(list.textContent).toContain(pages.items[guide].need);
-      }
+      const groups = Object.entries(GUIDE_GROUPS) as [GuideGroup, readonly GuidePageId[]][];
+      const regions = groups.map(([group, guides]) => {
+        const region = screen.getByRole("region", { name: pages.groups[group] });
+        const links = within(region).getAllByRole("link");
+        expect(links.map((link) => link.getAttribute("href"))).toEqual(
+          guides.map((guide) => localized(guidePath(guide), code)),
+        );
+        for (const guide of guides) {
+          expect(region.textContent).toContain(pages.items[guide].need);
+        }
+        return region;
+      });
+      const last = regions.at(-1) as HTMLElement;
       const nav = screen.getByRole("navigation", { name: contents });
-      expect(list.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(last.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(await violations(container)).toEqual([]);
     },
   );
+
+  it.each(["/", "/install/", "/ar/", "/ar/install/"])("give the first drive from %s", (address) => {
+    const { container } = open(address);
+    const path = guidePath("write-usb");
+    const href = address.startsWith("/ar") ? localized(path, "ar") : path;
+    const links = [...container.querySelectorAll("main a")].map((link) =>
+      link.getAttribute("href"),
+    );
+    expect(links.filter((link) => link === href)).toEqual([href]);
+  });
 
   it("are reached from the check of each system page", () => {
     open("/fr/images/debian/");

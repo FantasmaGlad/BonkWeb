@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const windowsHi: GuidePageText = {
   title: "Linux या Mac पर Windows 11 की USB ड्राइव बनाएँ | Bonk",
@@ -46,6 +47,19 @@ export const windowsHi: GuidePageText = {
         steps(
           "ड्राइव लगाएँ और Bonk खोलें। macOS पर, सिस्टम के पूछने पर हटाने योग्य वॉल्यूम के एक्सेस की अनुमति दें।",
           'ड्राइव चुनें। मूल्यांकन संस्करण के लिए कैटलॉग मेनू में Windows चुनें। रिटेल ISO के लिए "Other image or options..." खोलें, फ़ाइल चुनें और उसका SHA-256 पेस्ट करें।',
+        ),
+        figure(
+          figureEn("windows-system"),
+          "windows खोजने पर खुली सिस्टम की सूची: Windows Server और Windows 11 LTSC के मूल्यांकन संस्करण, हर एक अपनी अवधि के साथ।",
+          "मूल्यांकन संस्करण के लिए: `windows` लिखें, फिर उस संस्करण की पंक्ति चुनें।",
+        ),
+        figure(
+          figureEn("windows-file"),
+          "खुले हुए विकल्प: ISO के पथ का फ़ील्ड, उसके SHA-256 का फ़ील्ड, और MBR टेबल के लिए Windows ड्राइव का निशान लगा बॉक्स।",
+          'रिटेल ISO के लिए: "Choose the image..." फ़ाइल खोलता है, और उसका SHA-256 दूसरे फ़ील्ड में जाता है।',
+        ),
+        stepsFrom(
+          3,
           '"Windows drive: MBR table" बॉक्स पर निशान लगा रहने दें, जब तक कंप्यूटर को GPT की ज़रूरत न हो।',
           '"Write and erase this disk" चुनें, फिर सिस्टम जो अनुमति माँगे उसे स्वीकार करें।',
         ),

@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { VAULT } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, text } from "../blocks";
 
 export const vaultAr: GuidePageText = {
   title: "وضع عدة ملفات ISO لنظام Linux على وحدة USB واحدة | Bonk",
@@ -28,6 +29,9 @@ export const vaultAr: GuidePageText = {
       blocks: [
         text(
           "تقلع القائمة صور live لأنظمة Debian وUbuntu وFedora وللأنظمة المبنية عليها، وLinux Mint وArch Linux وManjaro وGaruda Linux وOpenMandriva وMageia وantiX وMX Linux. وتقلع أيضًا مثبّت Anaconda (Fedora وRocky Linux وAlmaLinux وCentOS Stream) ومثبّت Agama الخاص بـ openSUSE.",
+        ),
+        text(
+          "يقلع GParted وClonezilla أيضًا من القائمة. أما مثبّت Debian netinst فلا: يرفضه Bonk برمز E7004.",
         ),
         text(
           "يتعرّف Bonk على الصورة من محتواها لا من اسمها، ويبيّن قبل النسخ هل تستطيع القائمة إقلاعها:",
@@ -58,6 +62,11 @@ export const vaultAr: GuidePageText = {
           'اختر الوحدة، ثم "Use as a vault (several ISO images)...".',
           'اختر "Prepare as a vault..."، واقرأ التحذير، ثم اختر "Erase and prepare".',
           'اختر "Add an ISO..." لكل صورة. يتحقق Bonk من عائلتها، وينسخها، ثم يعيد قراءتها.',
+        ),
+        figure(
+          figureEn("vault-images"),
+          "لوحة الخزنة: صورتان مع حجمهما، Clonezilla وGParted، ثم أزرار إضافة ملف ISO وتحديث GRUB والإغلاق.",
+          "تعرض القائمة كل صورة نُسخت وأُعيدت قراءتها: أضف ما تتسع له الوحدة.",
         ),
         text(
           "في تطبيق Android اللوحة نفسها. أضف الصور باستخدام Bonk لا بمدير ملفات: فهو ينسخ كل صورة في قطعة واحدة، ويسجّل الموضع الذي تحتاجه بعض الأنظمة للإقلاع.",

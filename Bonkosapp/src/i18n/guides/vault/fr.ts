@@ -1,6 +1,7 @@
+import { figureFr } from "../../../data/figures/fr";
 import { VAULT } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, text } from "../blocks";
 
 export const vaultFr: GuidePageText = {
   title: "Mettre plusieurs ISO Linux sur une seule clé USB | Bonk",
@@ -32,6 +33,9 @@ export const vaultFr: GuidePageText = {
           "Le menu démarre les images live de Debian, d'Ubuntu et de Fedora, et de systèmes construits sur eux, Linux Mint, Arch Linux, Manjaro, Garuda Linux, OpenMandriva, Mageia, antiX et MX Linux. Il démarre aussi le programme d'installation Anaconda (Fedora, Rocky Linux, AlmaLinux, CentOS Stream) et le programme d'installation Agama d'openSUSE.",
         ),
         text(
+          "GParted et Clonezilla démarrent aussi depuis le menu. Le programme d'installation netinst de Debian, non : Bonk le refuse par E7004.",
+        ),
+        text(
           "Bonk reconnaît une image à son contenu, pas à son nom, et dit avant la copie si le menu sait la démarrer :",
         ),
         VAULT.family,
@@ -60,6 +64,11 @@ export const vaultFr: GuidePageText = {
           "Sélectionnez la clé, puis « Utiliser comme coffre (plusieurs images ISO)... ».",
           "Choisissez « Préparer en coffre... », lisez l'avertissement, puis « Effacer et préparer ».",
           "Choisissez « Ajouter une ISO... » pour chaque image. Bonk contrôle sa famille, la copie, puis la relit.",
+        ),
+        figure(
+          figureFr("vault-images"),
+          "Le panneau du coffre : deux images avec leur taille, Clonezilla et GParted, puis les boutons pour ajouter une ISO, mettre à jour GRUB et fermer.",
+          "La liste montre chaque image déjà copiée et relue : ajoutez-en autant que la clé en contient.",
         ),
         text(
           "L'application Android a le même panneau. Ajoutez les images avec Bonk plutôt qu'avec un gestionnaire de fichiers : il copie chacune d'un seul tenant et note la position dont certains systèmes ont besoin pour démarrer.",
