@@ -59,7 +59,7 @@ const SAFETY: readonly GuidePart[] = [
   },
   {
     id: "rehearse",
-    title: "不使用 U 盘进行演练",
+    title: "不使用 U 盘进行试运行",
     blocks: [
       text(
         "`--dry-run` 查找磁盘，应用安全过滤器，分析镜像并给出计划。它不向 U 盘写入任何内容，但会下载镜像：",
@@ -109,7 +109,7 @@ const FOLLOW: readonly GuidePart[] = [
   },
   {
     id: "rights",
-    title: "写入权限",
+    title: "写入许可",
     blocks: [
       text(
         "每次写入都会向系统申请许可，请求无人答复时，脚本会一直等待。`--elevate never` 会以 E4004 失败，而不是提出请求。使用 `write-many.sh` 时，可能同时出现多个请求，每个 U 盘一个。在 Linux 和 FreeBSD 上，通过 sudo 或 doas 以 root 身份启动的脚本不会收到请求。",
@@ -152,6 +152,6 @@ export const automateZh: GuidePageText = {
   description:
     "JSON 结果、退出代码、强制哈希值、试运行、模拟磁盘、进度事件、bonk serve 协议，以及一个写入多个 U 盘的脚本。",
   intro:
-    "`bonk` 命令从不提问，以 JSON 给出结果，并以稳定的代码结束。本页先说明脚本可以依赖的内容，再给出一个脚本，用于写入一份事先核对过的 U 盘列表。",
+    "`bonk` 命令从不提问，以 JSON 给出结果，并以稳定的代码结束。本页先说明脚本可以依赖的内容，再给出一个脚本，用于写入一份事先核对过的列表中的各个 U 盘。",
   parts: [...RESULTS, ...SAFETY, ...FOLLOW, SERIES],
 };

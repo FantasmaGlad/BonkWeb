@@ -40,7 +40,7 @@ export const vaultFr: GuidePageText = {
         ),
         VAULT.family,
         text(
-          "Windows et NixOS ne démarrent pas depuis un coffre et demandent une clé à eux : voir la [clé Windows](/docs/windows-usb-linux-mac/) et le [mode hybride](/docs/#hybrid).",
+          "Windows et NixOS ne démarrent pas depuis un coffre et demandent chacun leur clé : voir la [clé Windows](/docs/windows-usb-linux-mac/) et le [mode hybride](/docs/#hybrid).",
         ),
       ],
     },
@@ -71,7 +71,7 @@ export const vaultFr: GuidePageText = {
           "La liste montre chaque image déjà copiée et relue : ajoutez-en autant que la clé en contient.",
         ),
         text(
-          "L'application Android a le même panneau. Ajoutez les images avec Bonk plutôt qu'avec un gestionnaire de fichiers : il copie chacune d'un seul tenant et note la position dont certains systèmes ont besoin pour démarrer.",
+          "L'application Android a le même panneau. Ajoutez les images avec Bonk plutôt qu'avec un gestionnaire de fichiers : Bonk copie chacune d'un seul tenant et note la position dont certains systèmes ont besoin pour démarrer.",
         ),
       ],
     },

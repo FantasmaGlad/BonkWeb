@@ -21,7 +21,7 @@ export const androidEs: GuidePageText = {
           "La aplicación Bonk, desde la [página de descarga](/install/), y un adaptador si la unidad no encaja en el puerto. Una tarjeta SD se conecta con un lector USB.",
         ),
         text(
-          "Una unidad al menos tan grande como la imagen. La escritura la borra por completo: copie primero lo que contiene.",
+          "Una unidad al menos tan grande como la imagen. La escritura borra toda la unidad: copie primero lo que contiene.",
         ),
       ],
     },
@@ -31,7 +31,7 @@ export const androidEs: GuidePageText = {
       blocks: [
         steps(
           "Conecte la unidad al teléfono y abra Bonk.",
-          'Elija "Allow access" y acepte la petición de Android. Bonk solo lee las unidades autorizadas de este modo.',
+          'Elija "Allow access" y acepte la petición de Android. Bonk lee únicamente las unidades autorizadas de este modo.',
           "Seleccione la unidad y elija un sistema en el menú del catálogo: el enlace y el hash vienen con él.",
         ),
         figure(
@@ -42,7 +42,7 @@ export const androidEs: GuidePageText = {
         stepsFrom(
           4,
           'Para un archivo del teléfono o una dirección https://, abra en su lugar "Other image or options..." e indique el SHA-256 del editor. Una dirección lo exige.',
-          'Lea el resumen y elija "Write and erase this disk". El botón se activa tres segundos después de elegir la imagen.',
+          'Lea el resumen y elija "Write and erase this disk". El botón queda disponible tres segundos después de elegir la imagen.',
         ),
         figure(
           figureEn("android-write"),

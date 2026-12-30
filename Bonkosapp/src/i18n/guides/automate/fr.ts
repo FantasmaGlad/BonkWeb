@@ -139,7 +139,7 @@ const SERIES: GuidePart = {
       "`write-many.sh` demande un shell POSIX, comme le `sh` de Linux. Il prend l'identifiant d'une image du catalogue, le fichier, et le nombre de clés à écrire à la fois, de 1 à 99. Il refuse un identifiant absent ou écrit deux fois, puis télécharge l'image et la contrôle, le tout avant la première écriture.",
     ),
     text(
-      "Deux clés qui portent le même numéro de série peuvent avoir le même identifiant. Le script refuse un identifiant présent deux fois dans la liste des clés, au départ puis avant chaque écriture : débranchez l'autre clé.",
+      "Deux clés qui portent le même numéro de série peuvent avoir le même identifiant. Le script refuse un identifiant présent deux fois parmi les clés branchées, au départ puis avant chaque écriture : débranchez l'autre clé.",
     ),
     AUTOMATE.script,
     AUTOMATE.run,
@@ -160,6 +160,6 @@ export const automateFr: GuidePageText = {
   description:
     "Résultats JSON, codes de sortie, empreintes imposées, essais à blanc, disques simulés, progression, protocole de bonk serve, et un script pour plusieurs clés USB.",
   intro:
-    "La commande `bonk` ne pose aucune question, donne ses résultats en JSON et finit par un code stable. Cette page porte ce sur quoi un script peut compter, puis un script qui écrit une liste de clés relue d'abord.",
+    "La commande `bonk` ne pose aucune question, donne ses résultats en JSON et finit par un code stable. Cette page porte ce sur quoi un script peut compter, puis un script qui écrit les clés d'une liste lue d'abord.",
   parts: [...RESULTS, ...SAFETY, ...FOLLOW, SERIES],
 };

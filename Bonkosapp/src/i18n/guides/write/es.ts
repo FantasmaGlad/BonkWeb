@@ -48,7 +48,7 @@ const PREPARE: readonly GuidePart[] = [
         ],
       ),
       text(
-        "Autorice solo un archivo que proceda de este sitio. La guía explica cómo [comprobar su firma](/docs/#release).",
+        "Autorice únicamente archivos que procedan de este sitio. La guía explica cómo [comprobar su firma](/docs/#release).",
       ),
     ],
   },
@@ -92,7 +92,7 @@ const CHOOSE: readonly GuidePart[] = [
     title: "3. Elegir el sistema",
     blocks: [
       text(
-        'Abra "Choose a system...", escriba un nombre y elija una línea. En la imagen, `netinst` encuentra los instaladores de Debian. La búsqueda de la ventana no lee la versión: escriba `debian`, no `Debian 13`.',
+        'Abra "Choose a system...", escriba un nombre y elija una línea. En la captura, `netinst` encuentra los instaladores de Debian. La búsqueda de la ventana no lee la versión: escriba `debian`, no `Debian 13`.',
       ),
       figure(
         figureEn("write-system"),
@@ -130,7 +130,7 @@ const CHOOSE: readonly GuidePart[] = [
       rows(
         [
           "Qué aparece",
-          'El botón "Write and erase this disk" cuenta tres segundos y después se activa.',
+          'El botón "Write and erase this disk" cuenta tres segundos y después queda disponible.',
         ],
         [
           "No es la unidad correcta",
@@ -151,7 +151,7 @@ const WRITE: readonly GuidePart[] = [
     title: "5. Escribir",
     blocks: [
       text(
-        'Elija "Write and erase this disk". El sistema puede pedir su contraseña: protege los discos, y Bonk necesita su permiso.',
+        'Elija "Write and erase this disk". El sistema protege los discos y puede pedirle su contraseña: Bonk necesita el permiso del sistema.',
       ),
       figure(
         figureEn("write-progress"),
@@ -180,7 +180,7 @@ const WRITE: readonly GuidePart[] = [
     title: "6. Esperar la verificación",
     blocks: [
       text(
-        "Bonk relee todo lo que ha escrito, no toda la unidad, y lo compara con la imagen. No hay nada que hacer.",
+        "Bonk relee todo lo que ha escrito, no toda la unidad, y lo compara con la imagen. No tiene que hacer nada.",
       ),
       figure(
         figureEn("write-verify"),

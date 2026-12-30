@@ -18,7 +18,7 @@ export const windowsEs: GuidePageText = {
           "Bonk, desde la [página de descarga](/install/). En macOS, la ventana está en el .dmg, y la línea de comandos procede de Homebrew o del script de instalación.",
         ),
         text(
-          "Una unidad más grande que la ISO: 16 GB cuando la ISO supera los 8 GB, como algunas recientes. La escritura la borra por completo.",
+          "Una unidad más grande que la ISO: 16 GB cuando la ISO supera los 8 GB, como algunas recientes. La escritura borra toda la unidad.",
         ),
         text("Una ISO de Windows, comercial o de evaluación."),
       ],
@@ -121,7 +121,7 @@ export const windowsEs: GuidePageText = {
           "Secure Boot puede seguir activado: el cargador de arranque de la ISO se copia sin cambios, con la firma de Microsoft. Bonk nombra su certificado al final de la escritura, y en el campo `secure_boot` del resultado JSON.",
         ),
         text(
-          `En tres casos el equipo lo rechaza. Un cargador firmado con Microsoft Windows Production PCA 2011 no arranca en un PC que haya revocado este certificado. Un cargador firmado con Windows UEFI CA 2023 no arranca en un PC cuyo firmware no conozca este certificado. Un cargador más antiguo que la versión mínima registrada en el firmware (SVN) tampoco arranca, aunque esté firmado con Windows UEFI CA 2023: consulte la [página de Microsoft](${REVOCATION_PAGE}). En los dos primeros casos, elija una ISO cuyo cargador lleve el otro certificado, o desactive Secure Boot durante la instalación; en el tercero, elija una ISO más reciente.`,
+          `En tres casos el equipo rechaza el cargador de arranque. Un cargador firmado con Microsoft Windows Production PCA 2011 no arranca en un PC que haya revocado este certificado. Un cargador firmado con Windows UEFI CA 2023 no arranca en un PC cuyo firmware no conozca este certificado. Un cargador más antiguo que la versión mínima registrada en el firmware (SVN) tampoco arranca, aunque esté firmado con Windows UEFI CA 2023: consulte la [página de Microsoft](${REVOCATION_PAGE}). En los dos primeros casos, elija una ISO cuyo cargador lleve el otro certificado, o desactive Secure Boot durante la instalación; en el tercero, elija una ISO más reciente.`,
         ),
         text(
           "En un PC donde BitLocker cifra Windows, suspenda BitLocker antes de desactivar Secure Boot y tenga a mano la clave de recuperación: Windows puede pedirla tras un cambio de Secure Boot.",
@@ -155,7 +155,7 @@ export const windowsEs: GuidePageText = {
           ],
           [
             "`E4002`",
-            "Un archivo releído difiere de la ISO. Cambie de puerto o de lector, y después de unidad.",
+            "Un archivo releído difiere de la ISO. Cambie de puerto o de lector y, después, cambie de unidad.",
           ],
         ),
       ],

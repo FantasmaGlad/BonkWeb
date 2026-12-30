@@ -15,7 +15,7 @@ export const vaultEs: GuidePageText = {
       title: "Qué hace falta",
       blocks: [
         text(
-          "Una unidad más grande que todas las imágenes juntas. La preparación la borra por completo; las adiciones posteriores no borran nada.",
+          "Una unidad más grande que todas las imágenes juntas. La preparación borra toda la unidad; las adiciones posteriores no borran nada.",
         ),
         text(
           "Una conexión de red para la preparación: el cargador de arranque GRUB procede del catálogo firmado, y Bonk comprueba su hash.",
@@ -38,7 +38,7 @@ export const vaultEs: GuidePageText = {
         ),
         VAULT.family,
         text(
-          "Windows y NixOS no arrancan desde una bóveda y necesitan una unidad propia: véanse la [unidad de Windows](/docs/windows-usb-linux-mac/) y el [modo híbrido](/docs/#hybrid).",
+          "Windows y NixOS no arrancan desde una bóveda y cada uno necesita una unidad propia: véanse la [unidad de Windows](/docs/windows-usb-linux-mac/) y el [modo híbrido](/docs/#hybrid).",
         ),
       ],
     },
@@ -47,7 +47,7 @@ export const vaultEs: GuidePageText = {
       title: "Secure Boot y BitLocker",
       blocks: [
         text(
-          "Desactive Secure Boot en la configuración del firmware del equipo: Microsoft no firma el GRUB de la bóveda.",
+          "Desactive Secure Boot en los ajustes del firmware del equipo: Microsoft no firma el GRUB de la bóveda.",
         ),
         text(
           "En un PC donde BitLocker cifra Windows, suspenda primero BitLocker y tenga a mano la clave de recuperación: Windows puede pedirla tras un cambio de Secure Boot.",
@@ -69,7 +69,7 @@ export const vaultEs: GuidePageText = {
           "La lista muestra cada imagen ya copiada y releída: añada tantas como quepan en la unidad.",
         ),
         text(
-          "La aplicación de Android tiene el mismo panel. Añada las imágenes con Bonk y no con un gestor de archivos: copia cada una de una sola pieza y anota la posición que algunos sistemas necesitan para arrancar.",
+          "La aplicación de Android tiene el mismo panel. Añada las imágenes con Bonk y no con un gestor de archivos: Bonk copia cada una de una sola pieza y anota la posición que algunos sistemas necesitan para arrancar.",
         ),
       ],
     },
@@ -110,7 +110,7 @@ export const vaultEs: GuidePageText = {
         rows(
           [
             "`E7004`",
-            "El menú no puede arrancar esta ISO. Escríbala en una unidad propia con `bonk disk write`.",
+            "El menú no puede arrancar esta ISO. Escríbala en una unidad aparte con `bonk disk write`.",
           ],
           [
             "`E7005`",

@@ -172,8 +172,8 @@ const DANGERS: Partial<Record<GuidePageId, readonly (readonly [en: string, fr: s
       "Le script écrit toutes les clés de la liste, puis finit avec 0",
     ],
     [
-      "Two drives with the same serial number can have the same identifier. The script refuses an identifier that appears twice in the list of drives, at the start and again before each write: unplug the other drive.",
-      "Deux clés qui portent le même numéro de série peuvent avoir le même identifiant. Le script refuse un identifiant présent deux fois dans la liste des clés, au départ puis avant chaque écriture : débranchez l'autre clé.",
+      "Two drives with the same serial number can have the same identifier. The script refuses an identifier that appears twice among the connected drives, at the start and again before each write: unplug the other drive.",
+      "Deux clés qui portent le même numéro de série peuvent avoir le même identifiant. Le script refuse un identifiant présent deux fois parmi les clés branchées, au départ puis avant chaque écriture : débranchez l'autre clé.",
     ],
     [
       "After Ctrl+C, the script stops the writes in progress, starts no other, waits for them to end, then exits with 130. A drive whose write was stopped is not usable: write it again.",

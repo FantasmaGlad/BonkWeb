@@ -9,7 +9,7 @@ export const filmTextEs: FilmText = {
     'La ventana de Bonk en un equipo, sin sonido. Se selecciona la unidad, se escribe `netinst` en la lista de sistemas y se elige "Debian 13.8.0 netinst". El resumen nombra el disco que se borrará, y el botón espera tres segundos. Bonk escribe la imagen y la relee, 13 veces más rápido que en la realidad, hasta "WRITE FINISHED". Los pasos siguientes dicen lo mismo, con una imagen para cada uno.',
   controls: {
     play: "Reproducir",
-    pause: "Pausa",
+    pause: "Pausar",
     position: "Posición",
     speed: "Velocidad",
     full: "Pantalla completa",

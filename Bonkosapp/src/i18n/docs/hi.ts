@@ -156,7 +156,7 @@ export const guidesHi: readonly Guide[] = [
     blocks: [
       {
         kind: "text",
-        text: "वॉल्ट Secure Boot बंद होने पर BIOS और UEFI दोनों में शुरू होता है। BitLocker से एन्क्रिप्ट किए गए Windows PC पर, Secure Boot बदलने से पहले BitLocker को स्थगित करें।",
+        text: "वॉल्ट Secure Boot बंद होने पर BIOS और UEFI दोनों में शुरू होता है। BitLocker से एन्क्रिप्ट किए गए Windows PC पर, Secure Boot बदलने से पहले BitLocker को निलंबित करें।",
       },
       {
         kind: "text",

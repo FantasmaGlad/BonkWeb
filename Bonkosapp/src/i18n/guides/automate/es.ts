@@ -109,7 +109,7 @@ const FOLLOW: readonly GuidePart[] = [
       ),
       AUTOMATE.serve,
       text(
-        "`disk.write` recibe las opciones del comando en `params`, y envía los mismos eventos de progreso, cada uno con su `request_id`. Solo funciona una escritura a la vez: una segunda petición se rechaza con E6001, y `cancel` detiene la primera. `watch.start` anuncia las unidades que se conectan o se retiran.",
+        "`disk.write` recibe las opciones del comando en `params`, y envía los mismos eventos de progreso, cada uno con su `request_id`. Solo se ejecuta una escritura a la vez: una segunda petición se rechaza con E6001, y `cancel` detiene la primera. `watch.start` anuncia las unidades que se conectan o se retiran.",
       ),
       text(
         "Mantenga abierta la entrada estándar hasta la respuesta: cerrarla cancela la escritura en curso y termina el servicio.",
@@ -163,6 +163,6 @@ export const automateEs: GuidePageText = {
   description:
     "Resultados JSON, códigos de salida, hash obligatorio, ensayos, discos simulados, progreso, el protocolo de bonk serve y un script que escribe varias unidades USB.",
   intro:
-    "El comando `bonk` no hace preguntas, da sus resultados en JSON y termina con un código estable. Esta página reúne aquello en lo que un script puede confiar y, después, un script que escribe una lista de unidades leída antes.",
+    "El comando `bonk` no hace preguntas, da sus resultados en JSON y termina con un código estable. Esta página reúne aquello en lo que un script puede confiar y, después, un script que escribe las unidades de una lista leída antes.",
   parts: [...RESULTS, ...SAFETY, ...FOLLOW, SERIES],
 };

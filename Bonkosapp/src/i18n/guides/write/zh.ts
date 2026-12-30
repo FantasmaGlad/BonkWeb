@@ -17,7 +17,7 @@ const PREPARE: readonly GuidePart[] = [
       text(
         "一个容量不小于系统镜像的 U 盘：8 GB 可容纳大多数系统，16 GB 可容纳几乎所有系统，包括近期的 Windows。写入会清空整个 U 盘：请先将其中的文件复制到别处。",
       ),
-      text("一台已连接网络的计算机。Bonk 从发布方下载系统并进行校验。"),
+      text("一台已连接网络的计算机。Bonk 从发布方下载系统并进行检查。"),
     ],
   },
   {
@@ -40,7 +40,7 @@ const PREPARE: readonly GuidePart[] = [
           "手机也可以写入 U 盘：请参阅[关于 Android 的页面](/docs/bootable-usb-android/)。",
         ],
       ),
-      text("只允许运行来自本网站的文件。指南说明了如何[检查其签名](/docs/#release)。"),
+      text("请只允许运行来自本网站的文件。指南说明了如何[检查其签名](/docs/#release)。"),
     ],
   },
 ];
@@ -123,7 +123,7 @@ const WRITE: readonly GuidePart[] = [
     title: "5. 写入",
     blocks: [
       text(
-        '选择 "Write and erase this disk"。系统可能会要求输入您的密码：它保护磁盘，而 Bonk 需要得到它的许可。',
+        '选择 "Write and erase this disk"。系统保护磁盘，可能会要求输入您的密码：Bonk 需要得到系统的许可。',
       ),
       figure(
         figureEn("write-progress"),
@@ -208,7 +208,7 @@ const START: readonly GuidePart[] = [
         `不使用按键时，Windows 也可以从 USB 设备重新启动：在其设置的“系统”下的“恢复”中可打开高级启动（[Microsoft 的页面](${ADVANCED_STARTUP_PAGE})）。`,
       ),
       text(
-        "启动菜单只对本次启动有效：磁盘的常规启动顺序保持不变。如果您改为在固件设置中更改了该顺序，请在安装后将内置磁盘重新排在首位。否则，每次启动都会再次打开安装程序。",
+        "启动菜单只对本次启动有效：磁盘的常规启动顺序保持不变。如果您改为在固件设置中更改了该顺序，请在安装后将内部磁盘重新排在首位。否则，每次启动都会再次打开安装程序。",
       ),
     ],
   },

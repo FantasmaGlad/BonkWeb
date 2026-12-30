@@ -74,7 +74,7 @@ const CHOOSE: readonly GuidePart[] = [
         ],
         [
           "Several drives in the list",
-          "Unplug the right one: its line disappears within a few seconds. Plug it in again and select the line that comes back.",
+          "Unplug the drive to write: its line disappears within a few seconds. Plug it in again and select the line that comes back.",
         ],
         [
           "Two identical drives",

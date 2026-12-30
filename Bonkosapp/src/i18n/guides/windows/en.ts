@@ -62,7 +62,7 @@ export const windowsEn: GuidePageText = {
         ),
         stepsFrom(
           3,
-          'Keep the box "Windows drive: MBR table" ticked, unless the computer needs GPT.',
+          'Keep the box "Windows drive: MBR table" ticked, unless the PC that will receive Windows needs GPT.',
           'Choose "Write and erase this disk", then accept the authorization the system asks for.',
         ),
       ],

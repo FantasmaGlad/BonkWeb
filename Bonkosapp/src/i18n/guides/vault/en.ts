@@ -38,7 +38,7 @@ export const vaultEn: GuidePageText = {
         ),
         VAULT.family,
         text(
-          "Windows and NixOS do not start from a vault and need a drive of their own: see the [Windows drive](/docs/windows-usb-linux-mac/) and [hybrid mode](/docs/#hybrid).",
+          "Windows and NixOS do not start from a vault, and each needs a drive of its own: see the [Windows drive](/docs/windows-usb-linux-mac/) and [hybrid mode](/docs/#hybrid).",
         ),
       ],
     },
@@ -69,7 +69,7 @@ export const vaultEn: GuidePageText = {
           "The list shows each image already copied and read back: add as many as the drive holds.",
         ),
         text(
-          "The Android app has the same panel. Add the images with Bonk rather than with a file manager: it copies each one in a single piece and records the position some systems need to start.",
+          "The Android app has the same panel. Add the images with Bonk rather than with a file manager: Bonk copies each one in a single piece and records the position some systems need to start.",
         ),
       ],
     },

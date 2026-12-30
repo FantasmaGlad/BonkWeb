@@ -32,7 +32,7 @@ export const vaultZh: GuidePageText = {
         text("Bonk 根据内容而不是名称来识别镜像，并在复制之前说明菜单能否启动它："),
         VAULT.family,
         text(
-          "Windows 和 NixOS 不能从保险库启动，需要单独的 U 盘：参见 [Windows U 盘](/docs/windows-usb-linux-mac/)和[混合模式](/docs/#hybrid)。",
+          "Windows 和 NixOS 不能从保险库启动，各自需要单独的 U 盘：参见 [Windows U 盘](/docs/windows-usb-linux-mac/)和[混合模式](/docs/#hybrid)。",
         ),
       ],
     },
@@ -100,7 +100,10 @@ export const vaultZh: GuidePageText = {
           ["`E7005`", "没有足以容纳该 ISO 的连续可用空间。请删除一个镜像，或准备更大的 U 盘。"],
           ["`E7006`", "保险库中已有同名的 ISO。"],
           ["`E7003`", "该 U 盘不是保险库，或其卷已损坏。`bonk vault init` 会准备并清空该 U 盘。"],
-          ["`E3009`", "无法读取目录，因此无法获取 GRUB。`bonk network check` 显示当前使用的线路。"],
+          [
+            "`E3009`",
+            "无法读取镜像目录，因此无法获取 GRUB。`bonk network check` 显示当前使用的线路。",
+          ],
         ),
       ],
     },

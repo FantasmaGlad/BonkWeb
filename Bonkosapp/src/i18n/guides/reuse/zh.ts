@@ -39,7 +39,7 @@ export const reuseZh: GuidePageText = {
       blocks: [
         text("插入 U 盘，并记下第一列中它的标识符："),
         REUSE.disks,
-        text("用该标识符替换 `<DISK>`。此命令说明将要执行的操作，不会清除任何内容："),
+        text("用该标识符替换 `<DISK>`。此命令仅说明实际执行时会做什么，不会清除任何内容："),
         REUSE.plan,
         text(
           "其输出不显示型号：请在第一条命令的列表中确认，该标识符的型号和容量与该 U 盘一致。然后将其清空并格式化。`DATA` 是它将使用的名称：",

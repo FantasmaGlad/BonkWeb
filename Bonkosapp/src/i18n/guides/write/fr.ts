@@ -92,7 +92,7 @@ const CHOOSE: readonly GuidePart[] = [
     title: "3. Choisir le système",
     blocks: [
       text(
-        "Ouvrez « Choisir un système... », tapez un nom, puis choisissez une ligne. Sur l'image, `netinst` trouve les programmes d'installation de Debian. La recherche de la fenêtre ne lit pas la version : tapez `debian`, et non `Debian 13`.",
+        "Ouvrez « Choisir un système... », tapez un nom, puis choisissez une ligne. Sur la capture, `netinst` trouve les programmes d'installation de Debian. La recherche de la fenêtre ne lit pas la version : tapez `debian`, et non `Debian 13`.",
       ),
       figure(
         figureFr("write-system"),

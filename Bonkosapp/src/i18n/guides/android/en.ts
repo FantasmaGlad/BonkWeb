@@ -56,10 +56,10 @@ export const androidEn: GuidePageText = {
         figure(
           figureEn("android-progress"),
           "The write in progress on the phone: the amount written, the speed, the bar and a button to cancel.",
-          "The drive stays plugged in, even when another app is open.",
+          "Leave the drive plugged in, even when another app is open.",
         ),
         text(
-          "A Windows ISO is extracted from the phone as it is from a computer: the page on the [Windows drive](/docs/windows-usb-linux-mac/) says which ISO to take. On a Chromebook, share the drive with Google Play Store first.",
+          "A phone extracts a Windows ISO to the drive as a computer does: the page on the [Windows drive](/docs/windows-usb-linux-mac/) says which ISO to take. On a Chromebook, share the drive with Google Play Store first.",
         ),
       ],
     },

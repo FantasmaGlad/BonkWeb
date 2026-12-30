@@ -62,7 +62,7 @@ export const windowsFr: GuidePageText = {
         ),
         stepsFrom(
           3,
-          "Gardez cochée la case « Clé Windows : table MBR », sauf si l'ordinateur demande GPT.",
+          "Gardez cochée la case « Clé Windows : table MBR », sauf si le PC qui recevra Windows demande GPT.",
           "Choisissez « Écrire et effacer ce disque », puis acceptez l'autorisation que demande le système.",
         ),
       ],

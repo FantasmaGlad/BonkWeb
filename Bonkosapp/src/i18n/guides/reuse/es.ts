@@ -45,7 +45,7 @@ export const reuseEs: GuidePageText = {
       id: "format",
       title: "Devolver a la unidad todo su tamaño",
       blocks: [
-        text("Conecte la unidad y anote su identificador, en la primera columna:"),
+        text("Conecte la unidad y anote su identificador, que aparece en la primera columna:"),
         REUSE.disks,
         text(
           "Ponga este identificador en lugar de `<DISK>`. Este comando dice lo que se haría, y no borra nada:",

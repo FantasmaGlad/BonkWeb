@@ -116,7 +116,7 @@ export const androidFr: GuidePageText = {
           ],
           [
             "`E4002`",
-            "La clé relue diffère de l'image. Recommencez sans concentrateur ou avec un autre adaptateur, puis avec une autre clé.",
+            "La clé relue diffère de l'image. Recommencez sans hub ou avec un autre adaptateur, puis avec une autre clé.",
           ],
         ),
       ],

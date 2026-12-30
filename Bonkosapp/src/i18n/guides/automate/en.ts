@@ -55,7 +55,7 @@ const SAFETY: readonly GuidePart[] = [
       AUTOMATE.hash,
       AUTOMATE.sums,
       text(
-        "`--image <ID>` takes the link and the hash from the signed catalog. An https:// address requires a hash; a local file does not, and a script gives one every time.",
+        "`--image <ID>` takes the link and the hash from the signed catalog. An https:// address requires a hash; a local file does not, but give one in every script.",
       ),
     ],
   },
@@ -139,7 +139,7 @@ const SERIES: GuidePart = {
       "`write-many.sh` needs a POSIX shell, such as the `sh` of Linux. It takes the identifier of a catalog image, the file, and the number of drives to write at once, from 1 to 99. It refuses an identifier that is absent or listed twice, then downloads the image and checks it, all before the first write.",
     ),
     text(
-      "Two drives with the same serial number can have the same identifier. The script refuses an identifier that appears twice in the list of drives, at the start and again before each write: unplug the other drive.",
+      "Two drives with the same serial number can have the same identifier. The script refuses an identifier that appears twice among the connected drives, at the start and again before each write: unplug the other drive.",
     ),
     AUTOMATE.script,
     AUTOMATE.run,
@@ -160,6 +160,6 @@ export const automateEn: GuidePageText = {
   description:
     "JSON results, exit codes, required hashes, dry runs, simulated disks, progress events, the bonk serve protocol, and a script that writes several USB drives.",
   intro:
-    "The `bonk` command asks no question, gives its results in JSON and ends with a stable code. This page holds what a script can rely on, then a script that writes a list of drives that was read first.",
+    "The `bonk` command asks no question, gives its results in JSON and ends with a stable code. This page holds what a script can rely on, then a script that writes the drives of a list you read first.",
   parts: [...RESULTS, ...SAFETY, ...FOLLOW, SERIES],
 };
