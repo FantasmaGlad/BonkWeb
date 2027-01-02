@@ -23,7 +23,7 @@ export function CommandBlock({ value }: { value: string }) {
           </span>
         ))}
       </pre>
-      <CopyButton value={value} />
+      <CopyButton key={value} value={value} />
     </div>
   );
 }

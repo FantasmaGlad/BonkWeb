@@ -57,7 +57,7 @@ const kept = (query: Query): string[] =>
 
 const offered = table.cases.filter(({ query }) => !("media" in query));
 
-describe("search rule shared with Bonk", () => {
+describe("search rule shared with Bonk, less the cases that filter by medium", () => {
   it.each(offered.map((c) => [c.name, c.query as Query, c.images] as const))(
     "%s",
     (_, query, expected) => {

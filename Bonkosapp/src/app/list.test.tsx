@@ -1,8 +1,8 @@
 import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { LANGUAGES, localized } from "../i18n/language";
 import { DICTIONARIES, open, prepareAppTests, violations } from "../test/app";
-import { CATALOG, image, serveCatalog } from "../test/fixtures";
+import { CATALOG, hashOf, image, serveCatalog } from "../test/fixtures";
 
 prepareAppTests();
 
@@ -13,7 +13,7 @@ const names = (root: HTMLElement) =>
   [...root.querySelectorAll("li strong")].map((name) => name.textContent);
 const cards = () => names(screen.getByRole("main"));
 const results = () => document.getElementById("results") as HTMLElement;
-const search = () => screen.getByRole("textbox", { name: market.search });
+const search = () => screen.getByRole<HTMLTextAreaElement>("textbox", { name: market.search });
 const type = (value: string) => fireEvent.change(search(), { target: { value } });
 const category = (name: RegExp) => within(aside()).getByRole("link", { name });
 const aside = () => screen.getByRole("complementary");
@@ -113,6 +113,52 @@ describe("list of the systems", () => {
     await waitFor(() => expect(cards()).toHaveLength(4));
   });
 
+  it("adds nothing to the history when the active choice is clicked again", async () => {
+    history.pushState(null, "", "/");
+    open("/images/?category=office");
+    await ready();
+    const all = new RegExp(`^${market.allCategories}`);
+    const pages = history.length;
+    fireEvent.click(category(/^Office/));
+    expect(history.length).toBe(pages);
+    expect(address()).toBe("/images/?category=office");
+    fireEvent.click(category(all));
+    expect(history.length).toBe(pages + 1);
+    fireEvent.click(category(all));
+    expect(history.length).toBe(pages + 1);
+    expect(cards()).toHaveLength(4);
+  });
+
+  it("comes back to its first systems after a choice, unless they are in sight", async () => {
+    const shown = vi.fn();
+    HTMLElement.prototype.scrollIntoView = function scrolled(this: HTMLElement) {
+      shown(this.id, cards());
+    };
+    onTestFinished(() => void Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView"));
+    open("/images/?category=office&base=ubuntu&arch=x86_64");
+    await ready();
+    const top = vi.spyOn(
+      document.getElementById("systems") as HTMLElement,
+      "getBoundingClientRect",
+    );
+    top.mockReturnValue({ top: 40 } as DOMRect);
+    fireEvent.click(category(/^Server/));
+    expect(shown).not.toHaveBeenCalled();
+    top.mockReturnValue({ top: -900 } as DOMRect);
+    pick(market.base, "");
+    fireEvent.click(category(/^Office/));
+    fireEvent.click(chip(processors.names.x86_64) as HTMLElement);
+    pick(market.arch, "x86_64");
+    fireEvent.click(screen.getByRole("button", { name: market.clear }));
+    expect(shown.mock.calls).toEqual([
+      ["systems", ["Ubuntu"]],
+      ["systems", ["Ubuntu", "Fedora"]],
+      ["systems", ["Ubuntu", "Fedora"]],
+      ["systems", ["Ubuntu", "Fedora"]],
+      ["systems", ["Ubuntu", "Fedora", "Tails", "Haiku"]],
+    ]);
+  });
+
   it("finds a system by the name of its use", async () => {
     open("/fr/images/?q=exotique");
     await waitFor(() => expect(cards()).toEqual(["Haiku"]));
@@ -170,12 +216,41 @@ describe("active filters", () => {
   });
 });
 
+describe("clearing everything", () => {
+  it.each([
+    ["a name", "ubuntu"],
+    ["a hash", hashOf("u26arm")],
+    ["a refused hash", "1f2e3d4c5b6a79880123"],
+  ])("empties the field of %s too", async (_, typed) => {
+    open("/images/?category=office&arch=x86_64");
+    await ready();
+    type(typed);
+    expect(search().value).toBe(typed);
+    fireEvent.click(screen.getByRole("button", { name: market.clear }));
+    expect(search().value).toBe("");
+    expect(search().getAttribute("aria-invalid")).toBeNull();
+    expect(`${address()}${location.hash}`).toBe("/images/");
+    expect(cards()).toHaveLength(4);
+  });
+
+  it("empties it from the list without a match too", async () => {
+    open("/images/?category=gaming&base=ubuntu");
+    await screen.findByText(market.noMatch);
+    type("1f2e3d4c5b6a79880123");
+    const clear = screen.getAllByRole("button", { name: market.clear }).at(-1);
+    fireEvent.click(clear as HTMLElement);
+    expect(search().value).toBe("");
+    expect(address()).toBe("/images/");
+  });
+});
+
 describe("menu", () => {
   const button = () =>
     screen.getByRole("button", {
       name: new RegExp(`^(?:${market.menuOpen}|${market.menuHide})$`),
     });
   const drawer = () => screen.queryByRole("dialog");
+  const settled = () => waitFor(() => expect(history.state).toBeNull());
 
   it("folds the column on a large screen, for as long as the page lives", async () => {
     open("/images/");
@@ -235,6 +310,57 @@ describe("menu", () => {
       close();
       expect(drawer()).toBeNull();
       expect(document.activeElement).toBe(button());
+    }
+    await settled();
+  });
+
+  const close = () => fireEvent.click(screen.getByRole("button", { name: market.menuClose }));
+
+  it("is closed first by Back, the page and its choices kept", async () => {
+    onScreen(false);
+    open("/images/?category=office");
+    await ready();
+    fireEvent.click(button());
+    act(() => history.back());
+    await waitFor(() => expect(drawer()).toBeNull());
+    expect(address()).toBe("/images/?category=office");
+    fireEvent.click(button());
+    const base = within(drawer() as HTMLElement).getByRole("combobox", { name: market.base });
+    fireEvent.change(base, { target: { value: "ubuntu" } });
+    expect(drawer()).toBeTruthy();
+    act(() => history.back());
+    await waitFor(() => expect(drawer()).toBeNull());
+    expect(address()).toBe("/images/?category=office&base=ubuntu");
+    act(() => history.back());
+    await waitFor(() => expect(address()).toBe("/images/?category=office"));
+    await waitFor(() => expect(cards()).toEqual(["Ubuntu", "Fedora"]));
+  });
+
+  it("leaves no step behind it in the history, however it is closed", async () => {
+    onScreen(false);
+    open("/images/");
+    await ready();
+    act(() => history.pushState(null, "", "/images/?category=office"));
+    act(() => void dispatchEvent(new PopStateEvent("popstate")));
+    for (const again of [false, true]) {
+      fireEvent.click(button());
+      close();
+      if (again) {
+        fireEvent.click(button());
+        close();
+      }
+      await settled();
+      expect(address()).toBe("/images/?category=office");
+    }
+    fireEvent.click(button());
+    const pages = history.length;
+    fireEvent.click(screen.getByRole("link", { name: /^Server/ }));
+    expect(drawer()).toBeNull();
+    expect(history.length).toBe(pages);
+    expect(address()).toBe("/images/?category=server");
+    for (const before of ["/images/?category=office", "/images/"]) {
+      act(() => history.back());
+      await waitFor(() => expect(address()).toBe(before));
     }
   });
 

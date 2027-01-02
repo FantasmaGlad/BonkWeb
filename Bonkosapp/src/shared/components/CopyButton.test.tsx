@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { I18nProvider } from "../../i18n/I18nProvider";
 import { DICTIONARIES } from "../../test/app";
+import { CommandBlock } from "./CommandBlock";
 import { CopyButton } from "./CopyButton";
 
 const { common, market } = DICTIONARIES.en;
@@ -54,4 +55,18 @@ it("says that the copy is refused, until the next one", async () => {
 it("says so too in a browser without a clipboard, with the words of its caller", async () => {
   await press(shown(undefined, market.images.copyFailed));
   expect(status()).toBe(market.images.copyFailed);
+});
+
+it("says nothing beside a command that takes the place of the copied one", async () => {
+  vi.stubGlobal("navigator", { clipboard: { writeText: async () => undefined } });
+  const block = (value: string) => (
+    <I18nProvider text={DICTIONARIES.en}>
+      <CommandBlock value={value} />
+    </I18nProvider>
+  );
+  const { rerender } = render(block("apt install bonk"));
+  await press(screen.getByRole("button"));
+  expect(status()).toBe(common.copied);
+  rerender(block("dnf install bonk"));
+  expect(status()).toBe("");
 });

@@ -117,6 +117,32 @@ describe("page of a system", () => {
     expect((await hashes()).getByRole("button", { name: "Copied" })).toBe(button);
   });
 
+  it("copies the hash of the chosen image, and says it of that image only", async () => {
+    const writeText = vi.fn(async (_: string) => undefined);
+    vi.stubGlobal("navigator", { ...navigator, language: "en", clipboard: { writeText } });
+    open("/images/ubuntu/?image=u26");
+    await hashes();
+    const title = screen.getByRole("heading", { name: "Chosen variant" });
+    const chosen = within(title.closest("section") as HTMLElement);
+    const pick = (value: string) =>
+      fireEvent.change(chosen.getByRole("combobox", { name: "Version" }), { target: { value } });
+    const copy = (id: string) =>
+      act(async () => fireEvent.click(chosen.getByRole("button", { name: images.copy(id) })));
+    await copy("u26");
+    expect(writeText).toHaveBeenLastCalledWith(hashOf("u26"));
+    expect(chosen.getByRole("button", { name: "Copied" })).toBeTruthy();
+    pick("u24");
+    expect(chosen.getByText("desktop 24.04.5 · x86_64 · 2.0 GB")).toBeTruthy();
+    expect(chosen.queryAllByText("Copied")).toEqual([]);
+    writeText.mockRejectedValueOnce(new Error("denied"));
+    await copy("u24");
+    expect(writeText).toHaveBeenLastCalledWith(hashOf("u24"));
+    expect(writeText.mock.lastCall?.[0]).toMatch(/^[0-9a-f]{64}$/);
+    expect(chosen.getByText(images.copyFailed)).toBeTruthy();
+    pick("u26");
+    expect(chosen.queryByText(images.copyFailed)).toBeNull();
+  });
+
   it("leads from the head to the hashes of the system, whatever its parameters", async () => {
     open("/images/ubuntu/?image=k26");
     const list = await hashes();

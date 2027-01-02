@@ -18,12 +18,17 @@ export const NO_FILTER: CatalogFilter = {
   desktop: "",
 };
 
+const FILTER_KEYS = Object.keys(NO_FILTER) as (keyof CatalogFilter)[];
+
 export const CHOICES = ["category", "arch", "desktop", "base"] as const;
 
 export type Choice = (typeof CHOICES)[number];
 
 export const isChosen = (filter: CatalogFilter, choice: Choice): boolean =>
   filter[choice] !== NO_FILTER[choice];
+
+export const sameFilter = (a: CatalogFilter, b: CatalogFilter): boolean =>
+  FILTER_KEYS.every((key) => a[key] === b[key]);
 
 export const isFiltered = (filter: CatalogFilter): boolean =>
   Boolean(filter.query) || CHOICES.some((choice) => isChosen(filter, choice));
@@ -97,8 +102,6 @@ export const PARAMS = {
   system: "system",
   image: "image",
 } as const satisfies Record<keyof CatalogFilter | "system" | "image", string>;
-
-const FILTER_KEYS = Object.keys(NO_FILTER) as (keyof CatalogFilter)[];
 
 export const filterFromParams = (params: URLSearchParams): CatalogFilter =>
   Object.fromEntries(

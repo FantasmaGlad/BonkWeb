@@ -53,9 +53,7 @@ function Systems() {
         <h1>{market.title}</h1>
         <p>{market.intro}</p>
       </header>
-      {store.openId && !catalog && !failed ? null : (
-        <CatalogSearch query={store.filter.query} onSearch={store.search} />
-      )}
+      {store.openId && !catalog && !failed ? null : <CatalogSearch store={store} />}
       {failed ? (
         <p role="alert" className="notice">
           {text.common.catalogFailed}
@@ -95,12 +93,12 @@ function Results({ catalog, store }: { catalog: Catalog; store: CatalogStore }) 
 
 function NoMatch({ store }: { store: CatalogStore }) {
   const market = useText().market;
-  const { filter, choose } = store;
+  const { filter, choose, clear } = store;
   const crossed = filter.query && CHOICES.some((choice) => isChosen(filter, choice));
   return (
     <div className={styles.empty}>
       <p>{market.noMatch}</p>
-      <ClearAll onClear={choose} />
+      <ClearAll onClear={clear} />
       {crossed ? (
         <button
           type="button"

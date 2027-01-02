@@ -138,6 +138,7 @@ function Verification({
           <dd>
             <HashValue sha256={sha256} />
             <CopyButton
+              key={image.id}
               value={sha256}
               label={text.images.copy(image.id)}
               failed={text.images.copyFailed}

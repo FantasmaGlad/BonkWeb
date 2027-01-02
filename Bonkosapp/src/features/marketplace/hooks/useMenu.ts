@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useMedia } from "../../../shared/hooks/useMedia";
+import { useBackCloses } from "./useBackCloses";
 
 const WIDE = "(min-width: 1024px)";
 
@@ -10,6 +11,7 @@ export function useMenu() {
   const [column, setColumn] = useState(unfolded);
   const [open, setOpen] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
+  const { hold, leave } = useBackCloses(drawer);
   const close = () => drawer.current?.close();
 
   useEffect(() => {
@@ -35,8 +37,14 @@ export function useMenu() {
       setColumn(unfolded);
     } else {
       setOpen(true);
+      hold();
     }
   };
 
-  return { wide, column, open, drawer, toggle, close, closed: () => setOpen(false) };
+  const closed = () => {
+    setOpen(false);
+    leave();
+  };
+
+  return { wide, column, open, drawer, toggle, hold, close, closed };
 }

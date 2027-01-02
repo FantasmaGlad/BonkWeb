@@ -20,10 +20,12 @@ export function ActiveFilters({
   catalog,
   filter,
   onChange,
+  onClear,
 }: {
   catalog: Catalog;
   filter: CatalogFilter;
   onChange: (next: CatalogFilter) => void;
+  onClear: () => void;
 }) {
   const text = useText().market;
   const labelOf = useChoiceLabel(catalog);
@@ -54,19 +56,19 @@ export function ActiveFilters({
           );
         })}
       </ul>
-      {chosen.length > 1 ? <ClearAll onClear={onChange} /> : null}
+      {chosen.length > 1 ? <ClearAll onClear={onClear} /> : null}
     </div>
   );
 }
 
-export function ClearAll({ onClear }: { onClear: (next: CatalogFilter) => void }) {
+export function ClearAll({ onClear }: { onClear: () => void }) {
   return (
     <button
       type="button"
       className={styles.clear}
       onClick={() => {
         focusResults();
-        onClear(NO_FILTER);
+        onClear();
       }}
     >
       {useText().market.clear}

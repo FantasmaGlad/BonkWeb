@@ -91,6 +91,7 @@ describe("reading a pasted hash", () => {
     ],
     ["between French quotes", `Empreinte « ${HASH} »`],
     ["between Chinese marks", `SHA-256：“${HASH}”，`],
+    ["with an invisible joiner inside", `${HASH.slice(0, 8)}\u034f${HASH.slice(8)}`],
     ["between invisible marks", `\u2066${HASH}\u2069\ufeff`],
   ])("accepts it %s", (_, typed) => {
     expect(readHash(typed)).toEqual({ kind: "hash", hash: HASH });

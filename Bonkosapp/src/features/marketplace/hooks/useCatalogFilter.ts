@@ -7,7 +7,15 @@ import { summarize } from "../../../shared/catalog/summary";
 import type { Catalog, CatalogFamily } from "../../../types/catalog";
 import type { CatalogFilter } from "../../../types/system";
 import { countsOf } from "../lib/counts";
-import { filterFromParams, filterSystems, PARAMS, paramsOfFilter } from "../lib/filter";
+import {
+  filterFromParams,
+  filterSystems,
+  NO_FILTER,
+  PARAMS,
+  paramsOfFilter,
+  sameFilter,
+} from "../lib/filter";
+import { useHashLookup } from "./useHashLookup";
 
 const useDescription = (catalog: Catalog | null) => {
   const descriptions = useText().market.systems;
@@ -21,6 +29,7 @@ const useDescription = (catalog: Catalog | null) => {
 
 export function useCatalogFilter(catalog: Catalog | null) {
   const describe = useDescription(catalog);
+  const lookup = useHashLookup();
   const [params, setParams] = useSearchParams();
   const filter = useMemo(() => filterFromParams(params), [params]);
   const all = useMemo(() => (catalog ? summarize(catalog) : []), [catalog]);
@@ -31,15 +40,25 @@ export function useCatalogFilter(catalog: Catalog | null) {
   const systems = useMemo(() => filterSystems(all, filter, describe), [all, filter, describe]);
   const counts = useMemo(() => countsOf(all, filter, describe), [all, filter, describe]);
   const openId = params.get(PARAMS.system) ?? "";
+  const choose = (next: CatalogFilter) => {
+    if (!sameFilter(next, filter)) {
+      setParams(paramsOfFilter(next), { scroll: false });
+    }
+  };
   return {
     filter,
+    lookup,
     systems,
     counts,
     current: systems.filter(({ family }) => !archived.has(family.id)),
     archives: systems.filter(({ family }) => archived.has(family.id)),
     openId,
     opened: all.find((system) => system.family.id === openId),
-    choose: (next: CatalogFilter) => setParams(paramsOfFilter(next), { scroll: false }),
+    choose,
+    clear: () => {
+      lookup.forget();
+      choose(NO_FILTER);
+    },
     search: (query: string) => setParams({ [PARAMS.query]: query }, { replace: true }),
   };
 }

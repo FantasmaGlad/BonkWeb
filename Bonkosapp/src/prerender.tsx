@@ -71,7 +71,7 @@ export const mount = (container: HTMLElement, catalog: Catalog | null, text: Dic
   root.render(
     <StrictMode>
       <DetectionContext value={false}>
-        <App catalog={catalog} text={text} />
+        <App catalog={{ catalog, failed: false }} text={text} />
       </DetectionContext>
     </StrictMode>,
   );

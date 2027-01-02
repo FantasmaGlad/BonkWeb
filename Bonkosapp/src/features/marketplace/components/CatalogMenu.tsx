@@ -13,6 +13,24 @@ import { ActiveFilters } from "./ActiveFilters";
 import styles from "./CatalogMenu.module.css";
 import { MenuPanel } from "./MenuPanel";
 
+const choicesIn = (store: CatalogStore, menu: ReturnType<typeof useMenu>) => {
+  const fromStart = (change: () => void) => {
+    flushSync(change);
+    showFirstSystems();
+  };
+  const choose = (next: CatalogFilter) => fromStart(() => store.choose(next));
+  const fromDrawer = (next: CatalogFilter) => {
+    choose(next);
+    menu.close();
+    focusResults();
+  };
+  const inDrawer = (next: CatalogFilter) => {
+    choose(next);
+    menu.hold();
+  };
+  return { choose, clear: () => fromStart(store.clear), fromDrawer, inDrawer };
+};
+
 export function CatalogMenu({
   catalog,
   store,
@@ -23,22 +41,14 @@ export function CatalogMenu({
   children: ReactNode;
 }) {
   const menu = useMenu();
-  const choose = (next: CatalogFilter) => {
-    flushSync(() => store.choose(next));
-    showFirstSystems();
-  };
-  const fromDrawer = (next: CatalogFilter) => {
-    choose(next);
-    menu.close();
-    focusResults();
-  };
+  const { choose, clear, fromDrawer, inDrawer } = choicesIn(store, menu);
   return (
     <>
       <div className={styles.bar}>
         <Toggle menu={menu} />
         <Count store={store} />
       </div>
-      <ActiveFilters catalog={catalog} filter={store.filter} onChange={choose} />
+      <ActiveFilters catalog={catalog} filter={store.filter} onChange={choose} onClear={clear} />
       <div className={styles.layout}>
         <Column folded={!menu.column || menu.open}>
           <MenuPanel catalog={catalog} store={store} onCategory={choose} onList={choose} />
@@ -54,7 +64,7 @@ export function CatalogMenu({
         onDismiss={menu.close}
         onClosed={menu.closed}
       >
-        <MenuPanel catalog={catalog} store={store} onCategory={fromDrawer} onList={choose} />
+        <MenuPanel catalog={catalog} store={store} onCategory={fromDrawer} onList={inDrawer} />
       </Drawer>
     </>
   );
