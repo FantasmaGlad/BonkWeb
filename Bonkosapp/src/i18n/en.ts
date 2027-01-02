@@ -55,6 +55,7 @@ export const en = {
     source: "Source code",
     mirror: "Backup copy on GitLab",
     collaboration: "Project documentation",
+    support: "Support",
     discordBot: "Discord bot",
     mirrorReleases: "backup copy on GitLab",
     releases: "All files and checksums",

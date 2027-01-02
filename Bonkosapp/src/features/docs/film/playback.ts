@@ -49,6 +49,9 @@ export const usePlayback = (seconds: number) => {
   };
 
   const press = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) {
+      return;
+    }
     const step = STEPS[event.key];
     if (step !== undefined) {
       event.preventDefault();

@@ -122,6 +122,19 @@ describe("controls of the film", () => {
     expect(video.currentTime).toBe(text.film.seconds);
   });
 
+  it.each(["altKey", "ctrlKey", "metaKey"])(
+    "leave the keys pressed with %s to the browser",
+    async (modifier) => {
+      const { position, video } = await filmIn();
+      video.currentTime = 12;
+      for (const key of ["ArrowLeft", "ArrowRight", " "]) {
+        expect(fireEvent.keyDown(position, { key, [modifier]: true }), key).toBe(true);
+      }
+      expect(video.currentTime).toBe(12);
+      expect(play).not.toHaveBeenCalled();
+    },
+  );
+
   it("follow the film, and leave the other keys to the page", async () => {
     const { position, video } = await filmIn();
     video.currentTime = 12;

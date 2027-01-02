@@ -2,8 +2,9 @@ import { screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { APPS } from "../data/releases";
 import { en } from "../i18n/en";
+import { LANGUAGES, localized } from "../i18n/language";
 import { PAGES } from "../prerender";
-import { open, prepareAppTests } from "../test/app";
+import { DICTIONARIES, open, prepareAppTests } from "../test/app";
 
 vi.mock("../data/releases.json", async () => {
   const { APP_PLATFORMS, CLI_PLATFORMS } = await import("../data/platforms");
@@ -68,6 +69,20 @@ describe("pages of a release with every file", () => {
       "https://example.org/bonk-cli-9.0.0-freebsd-i686.tar.gz",
     ]);
   });
+
+  it.each(LANGUAGES)(
+    "links the support page beside the project, in the footer ($code)",
+    ({ code }) => {
+      open(localized("/", code));
+      const { project, source, support } = DICTIONARIES[code].footer;
+      const footer = within(screen.getByRole("contentinfo"));
+      const link = footer.getByRole("link", { name: support });
+      expect(link.getAttribute("href")).toBe("https://github.com/sponsors/FantasmaGlad");
+      const column = footer.getByRole("heading", { name: project }).parentElement as HTMLElement;
+      expect(within(column).getByRole("link", { name: source })).toBeTruthy();
+      expect(column.contains(link)).toBe(true);
+    },
+  );
 
   it("links the signed catalog to its JSON file, in the footer", () => {
     const file = "https://catalog.bonk-os.app/v2/catalog.json";

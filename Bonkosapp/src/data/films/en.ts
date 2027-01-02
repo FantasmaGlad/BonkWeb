@@ -8,6 +8,6 @@ export const filmEn: FilmFiles = {
   width: 2400,
   height: 1350,
   seconds: 41.433333,
-  published: "2026-12-30",
+  published: "2027-01-02",
   language: "en",
 };

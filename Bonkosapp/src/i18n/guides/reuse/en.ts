@@ -45,7 +45,9 @@ export const reuseEn: GuidePageText = {
       id: "format",
       title: "Give the drive its full size back",
       blocks: [
-        text("Plug in the drive and note its identifier, in the first column:"),
+        text(
+          "Unplug the other USB drives and external disks first. Plug in the drive and note its identifier, in the first column:",
+        ),
         REUSE.disks,
         text(
           "Put this identifier in place of `<DISK>`. This command says what would be done, and erases nothing:",

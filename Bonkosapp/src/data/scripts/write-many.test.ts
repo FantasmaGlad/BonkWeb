@@ -10,7 +10,7 @@ const TWINS = "two drives have this identifier, unplug the other one";
 const BONK = `
 cat > /dev/null
 printf '%s\\n' "$*" >> calls
-count() { echo $(($(wc -l < "$1"))); }
+count() { grep -c '' "$1"; }
 case "$1 $2" in
   "disk list")
     if [ -e hold-list ]; then
@@ -22,12 +22,13 @@ case "$1 $2" in
   "catalog download")
     if [ -e hold-second-list ]; then mv hold-second-list hold-list; fi
     if [ -e next.txt ]; then mv next.txt drives.txt; fi
+    if [ -e no-mark ]; then ln -s missing/stop "$(echo results-*)/stop"; fi
     echo '{}'; exit "$(cat download)" ;;
   "disk write")
     trap 'echo "$3" >> cancelled; exit 5' TERM
     mkdir "busy/$3"
     echo "$3" >> started
-    ls busy | wc -l >> peaks
+    ls busy | count - >> peaks
     tries=0
     while [ "$(count started)" -lt "$(cat together)" ] || [ -e "hold-$3" ]; do
       tries=$((tries + 1))
@@ -46,6 +47,13 @@ case "$1 $2" in
     echo "$3" >> ended ;;
 esac`;
 
+const COUNT = `
+if [ -e hold-count ]; then
+  echo counting > counting
+  until [ -e resume ]; do sleep 0.02; done
+fi
+exec '${programPath("wc")}' "$@"`;
+
 const SHELLS = [["sh"], ["bash"], ["busybox", "sh"]].flatMap(([name = "", ...applet]) => {
   const path = programPath(name);
   return path ? [{ name, interpreter: [path, ...applet] as [string, ...string[]] }] : [];
@@ -62,9 +70,10 @@ describe.each(SHELLS)("write-many.sh with $name", ({ interpreter }) => {
 
   beforeEach(() => {
     shell = shellFolder(interpreter);
-    for (const name of ["sort", "uniq", "date", "mkdir", "mv", "ls", "wc", "sleep"]) {
+    for (const name of ["sort", "uniq", "date", "mkdir", "mv", "ls", "ln", "grep", "sleep"]) {
       shell.link(name);
     }
+    shell.program("wc", COUNT);
     shell.write("write-many.sh", AUTOMATE.script.value);
     present("present.json", DISKS);
     shell.write("download", "0");
@@ -209,6 +218,61 @@ describe.each(SHELLS)("write-many.sh with $name", ({ interpreter }) => {
     expect(lines("cancelled").toSorted()).toEqual(["usb-a-0:0", "usb-b-0:0"]);
     expect(await closed).toContain("0 of 5 drives written and read back\n");
     expect(writes().length).toBe(2);
+  });
+
+  it.each([
+    ["SIGINT", 130],
+    ["SIGTERM", 143],
+  ] as const)(
+    "stops every write after %s even when it cannot leave its mark",
+    async (name, code) => {
+      shell.write("drives.txt", DISKS.join("\n"));
+      shell.write("no-mark", "");
+      shell.write("hold-usb-a-0:0", "");
+      shell.write("hold-usb-b-0:0", "");
+      const { signal, exited, closed } = shell.start("write-many.sh", "debian", "drives.txt", "2");
+      await vi.waitFor(() => expect(lines("started").length).toBe(2), { timeout: 3000 });
+      signal(name, "script");
+      expect(await exited).toBe(code);
+      expect(await closed).toContain("0 of 5 drives written and read back\n");
+      expect(lines("cancelled").toSorted()).toEqual(["usb-a-0:0", "usb-b-0:0"]);
+      expect(writes().length).toBe(2);
+    },
+  );
+
+  it("stops a part that had just been started when the stop came", async () => {
+    const noted = '  shares="$shares $!"';
+    expect(AUTOMATE.script.value.split(noted).length).toBe(2);
+    shell.write(
+      "write-many.sh",
+      AUTOMATE.script.value.replace(
+        noted,
+        () =>
+          `  until [ -e started ]; do sleep 0.02; done\n  [ "$share" -ne 1 ] || kill $$\n${noted}`,
+      ),
+    );
+    shell.write("drives.txt", DISKS.join("\n"));
+    shell.write("hold-usb-a-0:0", "");
+    const { exited, closed } = shell.start("write-many.sh", "debian", "drives.txt", "2");
+    expect(await exited).toBe(143);
+    expect(await closed).toContain("0 of 5 drives written and read back\n");
+    expect(lines("cancelled")).toEqual(["usb-a-0:0"]);
+    expect(writes().length).toBe(1);
+  });
+
+  it("gives the whole count after a second Ctrl+C", async () => {
+    shell.write("drives.txt", DISKS.join("\n"));
+    shell.write("hold-count", "");
+    shell.write("hold-usb-b-0:0", "");
+    shell.write("hold-usb-c-0:0", "");
+    const { signal, exited, closed } = shell.start("write-many.sh", "debian", "drives.txt", "2");
+    await vi.waitFor(() => expect(lines("started").length).toBe(3), { timeout: 3000 });
+    signal("SIGINT", "group");
+    await vi.waitFor(() => expect(shell.list()).toContain("counting"), { timeout: 3000 });
+    signal("SIGINT", "group");
+    shell.write("resume", "");
+    expect(await exited).toBe(130);
+    expect(await closed).toContain("1 of 5 drives written and read back\n");
   });
 
   it("does not start the write whose drive was being checked at the stop", async () => {

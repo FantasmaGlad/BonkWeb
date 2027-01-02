@@ -37,7 +37,7 @@ export const reuseZh: GuidePageText = {
       id: "format",
       title: "让 U 盘恢复完整容量",
       blocks: [
-        text("插入 U 盘，并记下第一列中它的标识符："),
+        text("请先拔出其他 U 盘和外接磁盘。插入 U 盘，并记下第一列中它的标识符："),
         REUSE.disks,
         text("用该标识符替换 `<DISK>`。此命令仅说明实际执行时会做什么，不会清除任何内容："),
         REUSE.plan,
