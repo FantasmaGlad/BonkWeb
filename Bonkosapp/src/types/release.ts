@@ -56,26 +56,21 @@ export type OsGroup = {
   archNames?: Partial<Record<BuildArch, string>>;
 };
 
-type ChannelBase = {
+type CliPackage = { cli: string; swaps: boolean };
+
+export type PackageManager = {
   id: string;
   anchor: string;
   name: string;
   scope: string;
   os: Os;
   logo: string;
-};
-
-export type ComingManager = ChannelBase & { review: string };
-
-export type PackageManager = ChannelBase & {
   distros?: readonly Distro[];
   status?: "shared";
-  swaps: boolean;
   install: string;
   script?: string;
-  cli: string;
   update: string;
   remove: string;
-};
+} & (CliPackage | { cli?: undefined; swaps?: undefined });
 
-export type Channel = PackageManager | ComingManager;
+export type CliManager = PackageManager & CliPackage;
