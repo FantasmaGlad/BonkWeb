@@ -1,22 +1,26 @@
 import { useEffect, useState } from "react";
 
+const COPIED_MS = 3000;
+
 export function useClipboard() {
-  const [copied, setCopied] = useState(false);
+  const [outcome, setOutcome] = useState<"copied" | "failed">();
 
   useEffect(() => {
-    if (!copied) {
+    if (outcome !== "copied") {
       return;
     }
-    const timer = setTimeout(() => setCopied(false), 1600);
+    const timer = setTimeout(() => setOutcome(undefined), COPIED_MS);
     return () => clearTimeout(timer);
-  }, [copied]);
+  }, [outcome]);
 
-  const copy = (value: string) => {
-    navigator.clipboard?.writeText(value).then(
-      () => setCopied(true),
-      () => undefined,
-    );
+  const copy = async (value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setOutcome("copied");
+    } catch {
+      setOutcome("failed");
+    }
   };
 
-  return { copied, copy };
+  return { outcome, copy };
 }

@@ -35,6 +35,8 @@ export type CatalogImage = {
   media?: "usb" | "sd" | "optical";
   ram_mb?: number;
   ram_source?: string;
+  status?: "online" | "stale";
+  checked?: string;
 };
 
 export type Term = { id: string } & LocalText;

@@ -16,7 +16,7 @@ export function VersionPicker({ selection }: { selection: ImageSelection }) {
     </option>
   );
   return (
-    <div className={styles.picker}>
+    <div className={`scripted ${styles.picker}`}>
       <label>
         <span className="note">{text.version}</span>
         <select value={selected.id} onChange={(event) => selection.setVersion(event.target.value)}>

@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
+import { firstCatalog } from "./app/firstCatalog";
 import { type Route, routeOf } from "./app/routes";
 import { FILMED_GUIDE } from "./data/guidePages";
 import { loadFilm } from "./features/docs/film/loadFilm";
@@ -34,13 +35,15 @@ const textsOf = (route: Route, language: Language) => {
 const root = document.getElementById("root");
 if (root) {
   const { language, path } = splitPath(location.pathname);
-  const [text] = await Promise.all([
+  const route = routeOf(path);
+  const [text, catalog] = await Promise.all([
     loadDictionary(language),
-    Promise.allSettled<unknown>(textsOf(routeOf(path), language)),
+    firstCatalog(route, location.search),
+    Promise.allSettled<unknown>(textsOf(route, language)),
   ]);
   createRoot(root).render(
     <StrictMode>
-      <App text={text} />
+      <App text={text} catalog={catalog} />
     </StrictMode>,
   );
 }

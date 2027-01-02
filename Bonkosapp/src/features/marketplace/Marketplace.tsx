@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { PATHS } from "../../app/routes";
 import { taxonomyOf } from "../../data/categories";
 import { hasPage } from "../../data/systemPages";
@@ -29,6 +30,12 @@ function Systems() {
   const market = text.market;
   const { catalog, failed } = useCatalog();
   const store = useCatalogFilter(catalog);
+  const opened = store.opened?.family.id;
+  useEffect(() => {
+    if (opened) {
+      scrollTo(0, 0);
+    }
+  }, [opened]);
   if (catalog && store.opened) {
     return (
       <SystemPage

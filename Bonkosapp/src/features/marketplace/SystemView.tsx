@@ -5,8 +5,6 @@ import { loadSystemPages } from "../../i18n/systemPages";
 import { systemOf } from "../../shared/catalog/summary";
 import { LoadBoundary } from "../../shared/components/LoadBoundary";
 import { useCatalog } from "../../shared/hooks/useCatalog";
-import type { SystemSummary } from "../../types/system";
-import { ImageHashes } from "./components/ImageHashes";
 import { SystemPage } from "./components/SystemPage";
 import { SystemTexts } from "./components/SystemTexts";
 import styles from "./SystemView.module.css";
@@ -18,7 +16,7 @@ export function SystemView({ system: id }: { system: SystemPageId }) {
   const system = useMemo(() => (catalog ? systemOf(catalog, id) : undefined), [catalog, id]);
   const name = nameOf(id);
   return (
-    <SystemPage id={id} name={name} system={system} hashes={<Hashes system={system} />}>
+    <SystemPage id={id} name={name} system={system} unread={<Unread />}>
       <LoadBoundary title={`${name} | Bonk`}>
         <SystemTexts id={id} texts={texts} />
       </LoadBoundary>
@@ -26,12 +24,9 @@ export function SystemView({ system: id }: { system: SystemPageId }) {
   );
 }
 
-function Hashes({ system }: { system: SystemSummary | undefined }): ReactNode {
+function Unread(): ReactNode {
   const text = useText();
   const { catalog, failed } = useCatalog();
-  if (system) {
-    return <ImageHashes system={system} />;
-  }
   if (!catalog && !failed) {
     return <div className={styles.loading} aria-hidden="true" />;
   }

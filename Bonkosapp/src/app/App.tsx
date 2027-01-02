@@ -6,7 +6,7 @@ import type { Catalog } from "../types/catalog";
 import { Layout } from "./Layout";
 import { Routes } from "./Routes";
 
-export function App({ text, catalog }: { text: Dictionary; catalog?: Catalog | null }) {
+export function App({ text, catalog }: { text: Dictionary; catalog?: Catalog | null | undefined }) {
   return (
     <RouterProvider>
       <I18nProvider text={text}>

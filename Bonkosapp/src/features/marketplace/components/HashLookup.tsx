@@ -24,7 +24,7 @@ export function HashLookup() {
     }
   };
   return (
-    <div className={styles.lookup}>
+    <div className={`scripted ${styles.lookup}`}>
       <label htmlFor={FIELD}>{text.label}</label>
       <textarea
         id={FIELD}

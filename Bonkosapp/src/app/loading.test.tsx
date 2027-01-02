@@ -102,9 +102,11 @@ describe("a part of the site that cannot be loaded", () => {
 
 describe("direct arrival on a page whose texts load apart", () => {
   const { labels, systems } = SYSTEM_TEXTS.en;
-  const firstRender = async (address = "/images/ubuntu/") => {
+  const firstRender = async (address = "/images/ubuntu/", served = false) => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", false);
-    vi.stubGlobal("fetch", () => new Promise(() => undefined));
+    if (!served) {
+      vi.stubGlobal("fetch", () => Promise.reject(new Error("offline")));
+    }
     history.replaceState(null, "", address);
     const root = document.createElement("div");
     root.id = "root";
@@ -128,6 +130,21 @@ describe("direct arrival on a page whose texts load apart", () => {
     const { first } = await firstRender();
     expect(first).toContain(labels.limits);
     await waitFor(() => expect(document.title).toBe(systems.ubuntu.title));
+  });
+
+  it.each(["/images/ubuntu/", "/images/"])(
+    "shows the catalog from the first render of %s",
+    async (at) => {
+      const { first } = await firstRender(at, true);
+      expect(first).toContain("26.04.1");
+    },
+  );
+
+  it("shows a filtered list without waiting for the catalog", async () => {
+    const { first, root } = await firstRender("/images/?q=ubuntu", true);
+    expect(first).toContain(DICTIONARIES.en.market.title);
+    expect(first).not.toContain("26.04.1");
+    await waitFor(() => expect(root.textContent).toContain("26.04.1"));
   });
 
   it("shows a guide from the first render", async () => {

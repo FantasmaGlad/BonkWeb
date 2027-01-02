@@ -72,6 +72,7 @@ export const es: Dictionary = {
       "¿Primera unidad? La [guía ilustrada](/docs/write-usb/) va de la descarga al arranque.",
     copy: "Copiar",
     copied: "Copiado",
+    copyFailed: "Copia rechazada: seleccione el texto",
     catalogFailed:
       "El catálogo no se puede leer en este momento. Inténtelo de nuevo dentro de un momento.",
     loadFailed: "No se ha podido cargar esta parte de la página. Vuelva a cargarla.",
@@ -127,6 +128,12 @@ export const es: Dictionary = {
       older: "Versiones sin soporte y versiones archivadas",
       noHash: "El catálogo no tiene SHA-256 para esta imagen.",
       copy: (image) => `Copiar el SHA-256 de ${image}`,
+      copyFailed: "Copia rechazada: seleccione el hash",
+      jump: (images) => `Imágenes y su SHA-256 (${images})`,
+      whole: "Mostrar los hashes completos",
+      check:
+        "Para comprobar un archivo, calcule su SHA-256 y péguelo abajo: la página indica a qué imagen corresponde. [Cómo calcularlo](/docs/verify-iso/)",
+      stale: (date) => `El archivo del editor no se ha podido comprobar desde el ${date}.`,
     },
     categoriesLabel: "Categorías",
     allCategories: "Todas",

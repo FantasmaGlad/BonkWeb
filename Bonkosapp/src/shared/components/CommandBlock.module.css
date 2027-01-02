@@ -18,6 +18,10 @@
   overflow-wrap: anywhere;
 }
 
+.command button {
+  margin-block: -0.625rem;
+}
+
 .line {
   display: block;
   padding-inline-start: 1.5rem;

@@ -12,7 +12,9 @@ import { InlineText } from "../../../shared/components/InlineText";
 import type { CatalogImage } from "../../../types/catalog";
 import { useBonkLink } from "../hooks/useBonkLink";
 import { imageCommand, targetPlaceholder } from "../lib/command";
+import { HashValue } from "./HashValue";
 import styles from "./ImageActions.module.css";
+import { StaleNote } from "./StaleNote";
 
 const LIST_COMMAND = ESSENTIAL_FLOW[0]?.line ?? "";
 
@@ -122,8 +124,8 @@ function Verification({
   const text = useText().market;
   const language = useLanguage();
   return (
-    <details className={styles.block}>
-      <summary>{text.verification}</summary>
+    <section className={styles.block} aria-labelledby="verification-title">
+      <h3 id="verification-title">{text.verification}</h3>
       <dl className={styles.facts}>
         {image.size_bytes ? (
           <div>
@@ -134,10 +136,16 @@ function Verification({
         <div>
           <dt className="note">SHA-256</dt>
           <dd>
-            <code>{sha256}</code> <CopyButton value={sha256} />
+            <HashValue sha256={sha256} />
+            <CopyButton
+              value={sha256}
+              label={text.images.copy(image.id)}
+              failed={text.images.copyFailed}
+            />
           </dd>
         </div>
       </dl>
-    </details>
+      <StaleNote image={image} />
+    </section>
   );
 }

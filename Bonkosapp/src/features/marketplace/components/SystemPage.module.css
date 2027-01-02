@@ -34,6 +34,11 @@
   font-size: 1.0625rem;
 }
 
+.name {
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 860px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
