@@ -36,7 +36,7 @@ const written = async (catalog = null) => {
 it("writes one file for each page, in the language and at the address of that page", async () => {
   const files = await written();
   const paths = [...entry.PAGES, entry.NOT_FOUND].map(({ path }) => path);
-  expect(files.size).toBe(paths.length + 1);
+  expect(files.size).toBe(paths.length + 2);
   for (const path of paths) {
     const content = files.get(path === "/404.html" ? "404.html" : `${path}index.html`.slice(1));
     const page = new DOMParser().parseFromString(content ?? "", "text/html");
@@ -60,6 +60,9 @@ it("lists every written page and the commands in the site map, not the page of u
     "/commands/",
   ]);
   expect(listed).toHaveLength(entry.PAGES.length + 1);
+  expect([...Object.keys(JSON.parse(files.get("pages.json"))), "/commands/"]).toEqual(
+    listed.map(([, path]) => path),
+  );
 });
 
 it("keeps a system without a hash out of the site map and of search engines, its page written", async () => {

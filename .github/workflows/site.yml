@@ -108,6 +108,8 @@ jobs:
     if: needs.changes.outputs.build == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.changed.outputs.changed }}
     defaults:
       run:
         working-directory: Bonkosapp
@@ -131,6 +133,9 @@ jobs:
       - name: Commands page, rendered from the checked commands data
         run: node scripts/commands-page.mjs "$RUNNER_TEMP/commands-data"
       - run: pnpm build
+      - name: Pages whose text differs from the served site
+        id: changed
+        run: node scripts/indexnow.mjs compare
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
@@ -152,6 +157,27 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  announcement:
+    name: announcement
+    needs: [build, publication]
+    if: needs.build.outputs.changed != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: Bonkosapp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Tell the search engines of IndexNow which pages changed
+        env:
+          CHANGED: ${{ needs.build.outputs.changed }}
+        run: node scripts/indexnow.mjs send
 
   prune:
     name: prune
