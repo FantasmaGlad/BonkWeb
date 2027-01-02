@@ -123,6 +123,14 @@ optgroup {
   font-size: 0.9375rem;
 }
 
+.steady::after {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  content: attr(data-other);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -130,6 +138,20 @@ optgroup {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+html .unscripted {
+  display: none;
+}
+
+@media (scripting: none) {
+  html .scripted {
+    display: none;
+  }
+
+  html .unscripted {
+    display: inline;
+  }
 }
 
 [dir="rtl"] :is(pre, code) {

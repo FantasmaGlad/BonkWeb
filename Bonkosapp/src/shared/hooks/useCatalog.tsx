@@ -1,28 +1,25 @@
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
-import { loadCatalog } from "../../data/catalogService";
-import type { Catalog } from "../../types/catalog";
+import { type CatalogState, readCatalog } from "../../data/catalogService";
 
-type CatalogState = { catalog: Catalog | null; failed: boolean };
+const UNREAD: CatalogState = { catalog: null, failed: false };
 
-const CatalogContext = createContext<CatalogState>({ catalog: null, failed: false });
+const CatalogContext = createContext(UNREAD);
 
 export function CatalogProvider({
   given,
   children,
 }: {
-  given?: Catalog | null | undefined;
+  given?: CatalogState | undefined;
   children: ReactNode;
 }) {
-  const [state, setState] = useState<CatalogState>({ catalog: given ?? null, failed: false });
+  const [state, setState] = useState(given ?? UNREAD);
 
   useEffect(() => {
-    if (given !== undefined) {
+    if (given) {
       return;
     }
     let current = true;
-    loadCatalog()
-      .then((catalog) => current && setState({ catalog, failed: false }))
-      .catch(() => current && setState({ catalog: null, failed: true }));
+    readCatalog().then((read) => current && setState(read));
     return () => {
       current = false;
     };

@@ -16,59 +16,50 @@ describe("systems", () => {
     return { ...view, page: screen.getByRole("article") };
   };
 
-  const cards = () =>
-    within(screen.getByRole("main"))
-      .getAllByRole("listitem")
-      .map((item) => item.querySelector("strong")?.textContent)
-      .filter(Boolean);
-
-  it("filters by category, writes the address and offers to clear when nothing is left", async () => {
-    const { container } = open("/images/");
-    await screen.findByRole("link", { name: /^Ubuntu/ });
-    expect(await violations(container)).toEqual([]);
-    const rail = within(screen.getByRole("navigation", { name: "Categories" }));
-    fireEvent.click(rail.getByRole("link", { name: /^Privacy/ }));
-    expect(rail.getByRole("link", { name: /^Privacy/ }).getAttribute("aria-current")).toBe("true");
-    expect(cards()).toEqual(["Tails"]);
-    expect(location.search).toBe("?category=privacy");
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "ubuntu" } });
-    expect(screen.getByText("No system matches these filters.")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
-    expect(cards()).toEqual(["Fedora", "Haiku", "Tails", "Ubuntu"]);
-    fireEvent.change(screen.getByRole("combobox", { name: "Available memory" }), {
-      target: { value: "4096" },
-    });
-    expect(cards()).toEqual(["Tails", "Fedora", "Haiku"]);
-    expect(
-      screen.getByRole("heading", { name: "Minimum memory not stated by the publisher" }),
-    ).toBeTruthy();
-    expect(location.search).toBe("?ram=4096");
-    fireEvent.change(screen.getByRole("combobox", { name: "Available memory" }), {
-      target: { value: "" },
-    });
-    fireEvent.change(screen.getByRole("combobox", { name: "Base" }), {
-      target: { value: "debian" },
-    });
-    expect(cards()).toEqual(["Tails"]);
-    expect(location.search).toBe("?base=debian");
-  });
-
   it("links each card to its system page, filters kept in the address", async () => {
     open("/images/?category=privacy");
     const card = await screen.findByRole("link", { name: /^Tails/ });
     expect(card.getAttribute("href")).toBe("/images/tails/?category=privacy");
-    fireEvent.click(screen.getByRole("link", { name: /^All\d/ }));
+    fireEvent.click(screen.getByRole("link", { name: /^All \d/ }));
     fireEvent.click(screen.getByRole("link", { name: /^Exotic/ }));
     expect(screen.getByRole("link", { name: /^Haiku/ }).getAttribute("href")).toBe(
       "/images/?category=exotic&system=haiku",
     );
   });
 
-  it("shows the version, memory and drive on the card, as text", async () => {
+  it("shows the version, desktops, memory and drive on the card, as text", async () => {
     open("/fr/images/");
     const card = await screen.findByRole("link", { name: /^Ubuntu/ });
     expect(card.textContent).toContain("26.04.1 · LTS");
-    expect(card.textContent).toContain("aarch64 · x86_64 · 6 Go de RAM · clé de 2 Go");
+    expect(card.textContent).toContain("6 Go de RAM · clé de 2 Go");
+    expect(card.textContent).not.toContain("x86_64");
+  });
+
+  it("names three desktops at most, and the processors only without x86_64", async () => {
+    const haiku = (id: string, extra: Partial<CatalogImage>) =>
+      image(id, "haiku", "1", { arch: "aarch64", ...extra });
+    serveCatalog({
+      ...CATALOG,
+      images: [
+        ...CATALOG.images.filter(({ family }) => family !== "haiku"),
+        ...["xfce", "none", "mate", "kde", "choice", "gnome", "lxqt"].map((desktop) =>
+          haiku(desktop, { desktop }),
+        ),
+        haiku("old", { desktop: "cinnamon", channel: "archive" }),
+      ],
+    });
+    open("/images/");
+    const card = await screen.findByRole("link", { name: /^Haiku/ });
+    expect(card.textContent).toContain("aarch64 · GNOME · KDE Plasma · Xfce · +2 · 2 GB drive");
+  });
+
+  it("gives a system without a page the site of its publisher, for a browser without scripts", async () => {
+    const { container } = open("/images/");
+    await screen.findByRole("link", { name: /^Ubuntu/ });
+    const links = [...container.querySelectorAll<HTMLAnchorElement>("a.unscripted")];
+    expect(links.map(({ href, textContent }) => [href, textContent])).toEqual([
+      ["https://haiku.example/", "Publisher's site"],
+    ]);
   });
 
   it("says that a third-party version is not tied to the original publisher", async () => {

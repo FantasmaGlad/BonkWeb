@@ -1,0 +1,8 @@
+.value {
+  display: block;
+  max-width: var(--hash-width, 17ch);
+  overflow: clip;
+  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  white-space: var(--hash-lines, nowrap);
+}

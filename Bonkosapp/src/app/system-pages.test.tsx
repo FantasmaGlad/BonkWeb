@@ -19,18 +19,23 @@ const serveUbuntu = (...images: CatalogImage[]) =>
   });
 
 describe("page of a system", () => {
-  it("puts the trail, the head, the hashes, the lookup, the choice and the texts in order", async () => {
+  it("puts the trail, the head, the choice, the texts, the hashes and the lookup in order", async () => {
     const { container } = open("/images/ubuntu/");
     await hashes();
     const order = [
       screen.getByRole("navigation", { name: "Breadcrumb" }),
       screen.getByRole("heading", { level: 1, name: "Ubuntu" }),
-      screen.getByRole("heading", { name: images.title }),
-      screen.getByRole("textbox"),
+      screen.getByRole("link", { name: images.jump(6) }),
       screen.getByRole("heading", { name: "Chosen variant" }),
+      screen.getByRole("link", { name: /^Download the image/ }),
+      screen.getByRole("heading", { name: "Variants" }),
       screen.getByRole("heading", { name: labels.choose }),
       screen.getByRole("heading", { name: labels.verify }),
       screen.getByRole("heading", { name: labels.limits }),
+      screen.getByRole("heading", { name: images.title }),
+      screen.getByRole("textbox"),
+      screen.getByRole("checkbox", { name: images.whole }),
+      screen.getByRole("heading", { name: "26.04.1 · LTS" }),
     ];
     for (const [index, element] of order.slice(1).entries()) {
       const before = order[index] as HTMLElement;
@@ -60,7 +65,10 @@ describe("page of a system", () => {
     for (const { id, arch, url, sha256 } of ubuntu.filter((one) => one.sha256)) {
       const row = rows.find((one) => one.textContent?.includes(sha256 ?? "")) as HTMLElement;
       expect(row.textContent, id).toContain(arch);
-      expect(row.textContent, id).toContain(id);
+      const code = row.querySelector("code");
+      expect(row.querySelectorAll("code"), id).toHaveLength(1);
+      expect(code?.childNodes, id).toHaveLength(1);
+      expect(code?.textContent, id).toBe(sha256);
       const link = within(row).getByRole("link", { name: `${id}.iso` });
       expect(link.getAttribute("href")).toBe(url);
       expect(link.querySelector("bdi")?.dir).toBe("ltr");
@@ -107,6 +115,86 @@ describe("page of a system", () => {
     await act(async () => fireEvent.click(button));
     expect(writeText).toHaveBeenCalledWith(hashOf("tails"));
     expect((await hashes()).getByRole("button", { name: "Copied" })).toBe(button);
+  });
+
+  it("copies the hash of the chosen image, and says it of that image only", async () => {
+    const writeText = vi.fn(async (_: string) => undefined);
+    vi.stubGlobal("navigator", { ...navigator, language: "en", clipboard: { writeText } });
+    open("/images/ubuntu/?image=u26");
+    await hashes();
+    const title = screen.getByRole("heading", { name: "Chosen variant" });
+    const chosen = within(title.closest("section") as HTMLElement);
+    const pick = (value: string) =>
+      fireEvent.change(chosen.getByRole("combobox", { name: "Version" }), { target: { value } });
+    const copy = (id: string) =>
+      act(async () => fireEvent.click(chosen.getByRole("button", { name: images.copy(id) })));
+    await copy("u26");
+    expect(writeText).toHaveBeenLastCalledWith(hashOf("u26"));
+    expect(chosen.getByRole("button", { name: "Copied" })).toBeTruthy();
+    pick("u24");
+    expect(chosen.getByText("desktop 24.04.5 · x86_64 · 2.0 GB")).toBeTruthy();
+    expect(chosen.queryAllByText("Copied")).toEqual([]);
+    writeText.mockRejectedValueOnce(new Error("denied"));
+    await copy("u24");
+    expect(writeText).toHaveBeenLastCalledWith(hashOf("u24"));
+    expect(writeText.mock.lastCall?.[0]).toMatch(/^[0-9a-f]{64}$/);
+    expect(chosen.getByText(images.copyFailed)).toBeTruthy();
+    pick("u26");
+    expect(chosen.queryByText(images.copyFailed)).toBeNull();
+  });
+
+  it("leads from the head to the hashes of the system, whatever its parameters", async () => {
+    open("/images/ubuntu/?image=k26");
+    const list = await hashes();
+    const link = screen.getByRole("link", { name: images.jump(6) });
+    expect(link.getAttribute("href")).toBe("#sha256");
+    expect(document.getElementById("sha256")).toBe(
+      list.getByRole("heading", { name: images.title }).closest("section"),
+    );
+  });
+
+  it("names the chosen image, and shows its size and its hash without a fold", async () => {
+    open("/images/ubuntu/");
+    await hashes();
+    const chosen = screen
+      .getByRole("heading", { name: "Chosen variant" })
+      .closest("section") as HTMLElement;
+    expect(within(chosen).getByText("desktop 26.04.1 · x86_64 · 6.5 GB")).toBeTruthy();
+    expect(within(chosen).getByText(hashOf("u26")).closest("details")).toBeNull();
+    expect(within(chosen).getByRole("button", { name: images.copy("u26") })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /^Kubuntu/ }));
+    expect(within(chosen).getByText("Kubuntu 26.04.1 · x86_64 · 2.0 GB")).toBeTruthy();
+  });
+
+  it("goes back to the chosen variant when the columns are stacked, and stays put otherwise", async () => {
+    for (const stacked of [true, false]) {
+      vi.stubGlobal("matchMedia", () => ({ matches: stacked }));
+      open("/images/ubuntu/");
+      await hashes();
+      const row = screen.getByRole("button", { name: /^Kubuntu/ });
+      row.focus();
+      fireEvent.click(row);
+      const title = screen.getByRole("heading", { name: "Chosen variant" });
+      expect(document.activeElement, String(stacked)).toBe(stacked ? title : row);
+      cleanup();
+    }
+  });
+
+  it("says since when the file of the publisher could not be checked", async () => {
+    const fields = { name: "Ubuntu", edition: "desktop", checked: "2026-12-27" };
+    serveUbuntu(
+      image("u26", "ubuntu", "26.04", { ...fields, status: "online" }),
+      image("u24", "ubuntu", "24.04", { ...fields, status: "stale" }),
+    );
+    open("/images/ubuntu/?image=u26");
+    const said = images.stale("December 27, 2026");
+    const list = await hashes();
+    expect(screen.getAllByText(said)).toHaveLength(1);
+    expect(list.getByText(said).closest("li")?.textContent).toContain("u24.iso");
+    cleanup();
+    open("/images/ubuntu/?image=u24");
+    await hashes();
+    expect(screen.getAllByText(said)).toHaveLength(2);
   });
 
   it("keeps the chosen image and the hash in its own address", async () => {
@@ -250,11 +338,14 @@ describe("former address of a system", () => {
     await waitFor(() => expect(address()).toBe("/images/tails/"));
   });
 
-  it("stays the address of a system without a page", async () => {
+  it("stays the address of a system without a page, its hashes included", async () => {
+    const scroll = vi.fn();
+    vi.stubGlobal("scrollTo", scroll);
     open("/images/?system=haiku&image=haiku");
     await screen.findByRole("article");
     expect(address()).toBe("/images/?system=haiku&image=haiku");
-    expect(screen.queryByRole("heading", { name: images.title })).toBeNull();
+    expect((await hashes()).getByText(hashOf("haiku"))).toBeTruthy();
+    expect(scroll).toHaveBeenCalled();
     const trail = within(screen.getByRole("navigation", { name: "Breadcrumb" }));
     fireEvent.click(trail.getByRole("link", { name: "Systems" }));
     expect(address()).toBe("/images/");

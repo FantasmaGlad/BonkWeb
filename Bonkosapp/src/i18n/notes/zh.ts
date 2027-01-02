@@ -4,8 +4,6 @@ export const notesZh: Record<string, string> = {
   "90-day evaluation; hash computed from Microsoft's file, none is published":
     "90 天试用版；哈希值根据 Microsoft 的文件计算，Microsoft 未发布哈希值",
   "Alpha.": "Alpha 版。",
-  "Applied to an official Windows installation with the publisher's tool; no image to write.":
-    "通过发布方的工具应用于官方 Windows 安装；没有可写入的镜像。",
   "Build for AMD Zen processors (znver1).": "针对 AMD Zen 处理器的构建版本（znver1）。",
   "CAINE 15.0 is a beta.": "CAINE 15.0 为测试版。",
   "CD or virtual machine only: the file has no USB boot sector. Hash computed from the publisher's file; it matches the MD5 the publisher lists.":
@@ -65,9 +63,5 @@ export const notesZh: Record<string, string> = {
     "Ubuntu 18.04 LTS 的标准支持已于 2023 年 5 月 31 日结束。",
   "Ubuntu 20.04 LTS standard support ended on 31 May 2025.":
     "Ubuntu 20.04 LTS 的标准支持已于 2025 年 5 月 31 日结束。",
-  "Unofficial Windows 10 build by NTDEV; Windows 10 support has ended. Windows license and activation remain the user's.":
-    "NTDEV 制作的非官方 Windows 10 版本；Windows 10 的支持已经结束。Windows 许可证和激活由用户自行负责。",
-  "Unofficial Windows 11 build by NTDEV; Windows license and activation remain the user's. Core: no Windows Update or recovery, Defender disabled, meant for test virtual machines.":
-    "NTDEV 制作的非官方 Windows 11 版本；Windows 许可证和激活由用户自行负责。Core：无 Windows Update 或恢复功能，已禁用 Defender，仅供测试用虚拟机使用。",
   "Windows 10 support ended on 14 October 2025.": "Windows 10 的支持已于 2025 年 10 月 14 日结束。",
 };

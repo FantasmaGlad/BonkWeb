@@ -45,8 +45,9 @@ it("writes every hash of a system in its page, the versions past their support i
   const listed = CATALOG.images.filter(({ family }) => family === "ubuntu");
   const page = await rendered("/fr/images/ubuntu/", CATALOG);
   const main = page.querySelector("main").textContent;
-  for (const { id, sha256 } of listed) {
-    expect(main, id).toContain(id);
+  const links = [...page.querySelectorAll("#sha256 li a")].map((link) => link.href);
+  for (const { id, sha256, url, official_page } of listed) {
+    expect(links, id).toContain(url ?? official_page);
     expect(main, id).toContain(sha256 ?? "20.04.6");
   }
   const { market } = await textOf("/fr/images/ubuntu/");

@@ -6,8 +6,8 @@ export type HashAnswer =
   | { kind: "empty" | "invalid" | "reading" | "failed" | "unknown" }
   | { kind: "known"; image: CatalogImage };
 
-const LONGEST = 2048;
-const INVISIBLE = /\p{Cf}/gu;
+export const LONGEST = 2048;
+export const INVISIBLE = /[\p{Cf}\p{DI}]/gu;
 const SHA256 = /^[0-9a-f]{64}$/;
 const LONG_WORD = /[0-9a-z]{32,}/g;
 const OTHER_DIGEST_LENGTHS = new Set([32, 40, 56]);

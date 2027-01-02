@@ -4,8 +4,6 @@ export const notesEs: Record<string, string> = {
   "90-day evaluation; hash computed from Microsoft's file, none is published":
     "Evaluación de 90 días; hash calculado sobre el archivo de Microsoft, que no publica ninguno",
   "Alpha.": "Alfa.",
-  "Applied to an official Windows installation with the publisher's tool; no image to write.":
-    "Se aplica a una instalación oficial de Windows con la herramienta del editor; no hay imagen que escribir.",
   "Build for AMD Zen processors (znver1).": "Compilación para procesadores AMD Zen (znver1).",
   "CAINE 15.0 is a beta.": "CAINE 15.0 es una beta.",
   "CD or virtual machine only: the file has no USB boot sector. Hash computed from the publisher's file; it matches the MD5 the publisher lists.":
@@ -73,10 +71,6 @@ export const notesEs: Record<string, string> = {
     "El soporte estándar de Ubuntu 18.04 LTS terminó el 31 de mayo de 2023.",
   "Ubuntu 20.04 LTS standard support ended on 31 May 2025.":
     "El soporte estándar de Ubuntu 20.04 LTS terminó el 31 de mayo de 2025.",
-  "Unofficial Windows 10 build by NTDEV; Windows 10 support has ended. Windows license and activation remain the user's.":
-    "Versión no oficial de Windows 10 de NTDEV; el soporte de Windows 10 ha terminado. La licencia y la activación de Windows siguen siendo responsabilidad del usuario.",
-  "Unofficial Windows 11 build by NTDEV; Windows license and activation remain the user's. Core: no Windows Update or recovery, Defender disabled, meant for test virtual machines.":
-    "Versión no oficial de Windows 11 de NTDEV; la licencia y la activación de Windows siguen siendo responsabilidad del usuario. Core: sin Windows Update ni recuperación, Defender desactivado, pensada para máquinas virtuales de prueba.",
   "Windows 10 support ended on 14 October 2025.":
     "El soporte de Windows 10 terminó el 14 de octubre de 2025.",
 };

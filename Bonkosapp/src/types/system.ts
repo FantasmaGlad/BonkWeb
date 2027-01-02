@@ -18,8 +18,5 @@ export type CatalogFilter = {
   category: CategoryId;
   base: string;
   arch: string;
-  ramMb: number;
-  driveGb: number;
   desktop: string;
-  media: string;
 };

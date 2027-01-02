@@ -11,6 +11,8 @@ const bytes = async (url: string): Promise<Uint8Array<ArrayBuffer>> => {
   return new Uint8Array(await response.arrayBuffer());
 };
 
+export type CatalogState = { catalog: Catalog | null; failed: boolean };
+
 export const loadCatalog = async (): Promise<Catalog> => {
   const [manifest, signature] = await Promise.all([bytes(CATALOG_FILE), bytes(CATALOG_SIGNATURE)]);
   if (!(await ed25519Available())) {
@@ -19,3 +21,9 @@ export const loadCatalog = async (): Promise<Catalog> => {
   }
   return JSON.parse(await verifiedText(manifest, signature, TRUSTED_KEYS, Date.now() / 1000));
 };
+
+export const readCatalog = (): Promise<CatalogState> =>
+  loadCatalog().then(
+    (catalog) => ({ catalog, failed: false }),
+    () => ({ catalog: null, failed: true }),
+  );

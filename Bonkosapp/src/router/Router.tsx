@@ -10,6 +10,7 @@ import {
 } from "react";
 import { type Language, localized, splitPath } from "../i18n/language";
 import { buildHref, type Params, patchSearch } from "./address";
+import { onStep } from "./step";
 
 type Location = { language: Language; path: string; search: string; hash: string };
 type NavigateOptions = { replace?: boolean; scroll?: boolean };
@@ -35,7 +36,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const navigate = useCallback((to: string, options: NavigateOptions = {}) => {
-    if (options.replace) {
+    if (options.replace || onStep()) {
       history.replaceState(null, "", to);
     } else {
       history.pushState(null, "", to);

@@ -132,13 +132,7 @@ export const systemsFr: Record<string, string> = {
     "Système live graphique pour sauvegarder, restaurer et cloner des disques, compatible avec Clonezilla.",
   grml: "Système live fondé sur Debian, pour le dépannage en ligne de commande.",
   tribblix: "Système fondé sur illumos, descendant d'OpenSolaris.",
-  tiny11: "Windows 11 allégé par NTDEV pour les PC modestes.",
-  tiny10: "Windows 10 allégé par NTDEV, avec Defender et BitLocker conservés.",
   genode: "Sculpt OS, système d'usage général bâti sur le cadre à composants Genode.",
-  atlasos:
-    "Modification de Windows pour la performance et la vie privée, appliquée à une installation officielle.",
-  revios:
-    "Modification de Windows pour la performance et la vie privée, appliquée à une installation officielle.",
   "sergei-strelec":
     "Trousse de dépannage sur Windows PE : sauvegarde, partitions, récupération et diagnostic.",
   nhvboot:

@@ -1,21 +1,22 @@
+import { useEffect } from "react";
 import { PATHS } from "../../app/routes";
-import { taxonomyOf } from "../../data/categories";
 import { hasPage } from "../../data/systemPages";
 import { useText } from "../../i18n/I18nProvider";
 import { useSearchParams } from "../../router/Router";
-import { architecturesOf, basesOf, desktopsOf } from "../../shared/catalog/facets";
-import { figuresOf } from "../../shared/catalog/summary";
 import { Breadcrumb } from "../../shared/components/Breadcrumb";
+import { buttonClass } from "../../shared/components/button";
 import { useCatalog } from "../../shared/hooks/useCatalog";
 import type { Catalog } from "../../types/catalog";
-import { CategoryRail } from "./components/CategoryRail";
+import type { SystemSummary } from "../../types/system";
+import { ClearAll } from "./components/ActiveFilters";
+import { CatalogMenu } from "./components/CatalogMenu";
+import { CatalogSearch } from "./components/CatalogSearch";
 import { FormerAddress } from "./components/FormerAddress";
-import { HashLookup } from "./components/HashLookup";
-import { SpecFilters } from "./components/SpecFilters";
 import { SystemCard } from "./components/SystemCard";
 import { SystemPage } from "./components/SystemPage";
-import { useCatalogFilter } from "./hooks/useCatalogFilter";
-import { isFiltered, PARAMS, paramsOfFilter, splitByRam } from "./lib/filter";
+import { type CatalogStore, useCatalogFilter } from "./hooks/useCatalogFilter";
+import { CHOICES, isChosen, NO_FILTER, PARAMS, paramsOfFilter } from "./lib/filter";
+import { focusResults } from "./lib/reveal";
 import styles from "./Marketplace.module.css";
 
 export function Marketplace() {
@@ -29,6 +30,12 @@ function Systems() {
   const market = text.market;
   const { catalog, failed } = useCatalog();
   const store = useCatalogFilter(catalog);
+  const opened = store.opened?.family.id;
+  useEffect(() => {
+    if (opened) {
+      scrollTo(0, 0);
+    }
+  }, [opened]);
   if (catalog && store.opened) {
     return (
       <SystemPage
@@ -44,9 +51,9 @@ function Systems() {
       <header className={styles.head}>
         <Breadcrumb trail={[{ label: "Bonk", to: PATHS.home }, { label: text.nav.systems }]} />
         <h1>{market.title}</h1>
-        <p className="lead">{market.intro}</p>
+        <p>{market.intro}</p>
       </header>
-      {store.openId && !catalog && !failed ? null : <HashLookup />}
+      {store.openId && !catalog && !failed ? null : <CatalogSearch store={store} />}
       {failed ? (
         <p role="alert" className="notice">
           {text.common.catalogFailed}
@@ -61,83 +68,54 @@ function Systems() {
   );
 }
 
-type Store = ReturnType<typeof useCatalogFilter>;
-type System = Store["systems"][number];
-
-function Results({ catalog, store }: { catalog: Catalog; store: Store }) {
-  const text = useText();
-  const market = text.market;
-  const { filter, systems } = store;
-  const { fitting, unstated } = splitByRam(systems, filter);
-  const shown = figuresOf(systems);
-  const taxonomy = taxonomyOf(catalog);
+function Results({ catalog, store }: { catalog: Catalog; store: CatalogStore }) {
+  const market = useText().market;
+  const { current, archives } = store;
   return (
-    <>
-      <Tools catalog={catalog} store={store} />
-      <CategoryRail
-        systems={store.all}
-        uses={taxonomy.uses}
-        filter={filter}
-        onChange={store.setFilter}
-      />
-      <p className={styles.count} aria-live="polite">
-        {text.common.stats(shown.systems, shown.images)}
-      </p>
-      {fitting.length ? <Grid systems={fitting} store={store} /> : null}
-      {unstated.length ? (
-        <section aria-labelledby="unstated-title">
-          <h2 id="unstated-title" className={styles.group}>
-            {market.ramUnstated}
-          </h2>
-          <Grid systems={unstated} store={store} />
-        </section>
-      ) : null}
-      {systems.length ? null : (
-        <p className={styles.empty}>
-          {market.noMatch}{" "}
-          {isFiltered(filter) ? (
-            <button type="button" onClick={store.clear}>
-              {market.clear}
-            </button>
-          ) : null}
-        </p>
-      )}
+    <CatalogMenu catalog={catalog} store={store}>
       {store.openId ? (
         <p role="alert" className="notice">
           {market.unknownSystem}
         </p>
       ) : null}
-    </>
+      {current.length ? <Grid systems={current} store={store} /> : null}
+      {archives.length ? (
+        <section className={styles.archives} aria-labelledby="archives-title">
+          <h2 id="archives-title">{market.archives}</h2>
+          <p className="muted">{market.archivesNote}</p>
+          <Grid systems={archives} store={store} />
+        </section>
+      ) : null}
+      {store.systems.length ? null : <NoMatch store={store} />}
+    </CatalogMenu>
   );
 }
 
-function Tools({ catalog, store }: { catalog: Catalog; store: Store }) {
+function NoMatch({ store }: { store: CatalogStore }) {
   const market = useText().market;
-  const { filter } = store;
+  const { filter, choose, clear } = store;
+  const crossed = filter.query && CHOICES.some((choice) => isChosen(filter, choice));
   return (
-    <div className={styles.tools}>
-      <label className={styles.search}>
-        <span className="visually-hidden">{market.search}</span>
-        <input
-          type="search"
-          value={filter.query}
-          placeholder={market.searchPlaceholder}
-          autoComplete="off"
-          onChange={(event) => store.setFilter({ ...filter, query: event.target.value })}
-        />
-      </label>
-      <SpecFilters
-        bases={basesOf(catalog, taxonomyOf(catalog).bases)}
-        architectures={architecturesOf(catalog)}
-        desktops={desktopsOf(catalog)}
-        filter={filter}
-        onChange={store.setFilter}
-      />
+    <div className={styles.empty}>
+      <p>{market.noMatch}</p>
+      <ClearAll onClear={clear} />
+      {crossed ? (
+        <button
+          type="button"
+          className={buttonClass("secondary")}
+          onClick={() => {
+            focusResults();
+            choose({ ...NO_FILTER, query: filter.query });
+          }}
+        >
+          {market.searchAll}
+        </button>
+      ) : null}
     </div>
   );
 }
 
-function Grid({ systems, store }: { systems: readonly System[]; store: Store }) {
+function Grid({ systems, store }: { systems: readonly SystemSummary[]; store: CatalogStore }) {
   const params = paramsOfFilter(store.filter);
   return (
     <ul className={styles.grid}>

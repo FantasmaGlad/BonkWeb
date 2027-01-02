@@ -1,5 +1,11 @@
 .copy {
+  position: relative;
   flex: none;
+  max-width: 100%;
+}
+
+.copy button {
+  min-height: 2.75rem;
   padding: 0.25rem 0;
   border: 0;
   background: none;
@@ -7,12 +13,19 @@
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
+  text-align: start;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
-.copy:hover {
+.copy button:hover {
   text-decoration-thickness: 2px;
+}
+
+.failed {
+  display: block;
+  color: var(--warn);
+  font-size: 0.8125rem;
 }

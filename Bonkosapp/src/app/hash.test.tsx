@@ -11,7 +11,9 @@ const UNKNOWN = "ab".repeat(32);
 const texts = (code: Language) => DICTIONARIES[code].market.hash;
 const en = texts("en");
 
-const field = (text = en) => screen.getByRole<HTMLTextAreaElement>("textbox", { name: text.label });
+const box = (name: string) => screen.getByRole<HTMLTextAreaElement>("textbox", { name });
+const field = (code: Language = "en") => box(DICTIONARIES[code].market.search);
+const pageField = () => box(en.label);
 const region = (container: HTMLElement) =>
   container.querySelector('main [aria-live="polite"]') as HTMLElement;
 const type = (value: string) => fireEvent.change(field(), { target: { value } });
@@ -25,18 +27,19 @@ const opened = async (at: string) => {
 };
 
 describe("looking up a hash", () => {
-  it("has its label, its help and an empty live region from the first render", async () => {
+  it("shares the field of the search, with an empty live region from the first render", async () => {
     const { container } = open("/images/");
-    expect(document.getElementById(field().getAttribute("aria-describedby") ?? "")).toBeTruthy();
+    expect(screen.getAllByRole("textbox")).toEqual([field()]);
     expect(field().getAttribute("aria-invalid")).toBeNull();
     for (const [name, value] of [
       ["spellcheck", "false"],
       ["autocorrect", "off"],
       ["autocapitalize", "off"],
       ["autocomplete", "off"],
-      ["dir", "ltr"],
+      ["enterkeyhint", "search"],
+      ["dir", null],
     ]) {
-      expect(field().getAttribute(name ?? ""), name).toBe(value);
+      expect(field().getAttribute(name as string), name as string).toBe(value);
     }
     expect(region(container).textContent).toBe("");
     await ready();
@@ -58,7 +61,7 @@ describe("looking up a hash", () => {
     fireEvent.click(link);
     expect(address()).toBe("/images/ubuntu/?image=u26arm");
     expect((await screen.findByRole("article")).textContent).toContain("--image u26arm --yes");
-    expect(field().value).toBe("");
+    expect(pageField().value).toBe("");
   });
 
   it("keeps a pasted line in view, without the line break that ends it", async () => {
@@ -166,12 +169,18 @@ describe("looking up a hash", () => {
     expect(region(container).textContent).toBe(en.failed);
   });
 
-  it("empties with Escape and does nothing with Enter", async () => {
+  it("empties with Escape, and leaves the field with Enter without a line break", async () => {
     const { answer } = await opened("/images/?category=office");
     type(UNKNOWN);
+    field().focus();
+    const composed = createEvent.keyDown(field(), { key: "Enter", isComposing: true });
+    fireEvent(field(), composed);
+    expect(composed.defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(field());
     const enter = createEvent.keyDown(field(), { key: "Enter" });
     fireEvent(field(), enter);
     expect(enter.defaultPrevented).toBe(true);
+    expect(document.activeElement).not.toBe(field());
     expect(field().value).toBe(UNKNOWN);
     fireEvent.keyDown(field(), { key: "Escape" });
     expect(field().value).toBe("");
@@ -209,9 +218,9 @@ describe("a hash in the address", () => {
     expect(header().getByRole("group").querySelector("a")?.getAttribute("href")).toContain(
       `#${KNOWN}`,
     );
-    type("not a hash");
+    type(KNOWN.slice(1));
     expect(address()).toBe("/images/?category=office");
-    expect(field().value).toBe("not a hash");
+    expect(field().value).toBe(KNOWN.slice(1));
     type(UNKNOWN);
     expect(address()).toBe(`/images/?category=office#${UNKNOWN}`);
     type("");
@@ -223,7 +232,7 @@ describe("a hash in the address", () => {
   it("keeps the language of the page", async () => {
     open("/fr/images/?category=office");
     await ready();
-    fireEvent.change(field(texts("fr")), { target: { value: KNOWN } });
+    fireEvent.change(field("fr"), { target: { value: KNOWN } });
     expect(address()).toBe(`/fr/images/?category=office#${KNOWN}`);
   });
 
@@ -233,18 +242,19 @@ describe("a hash in the address", () => {
     act(() => void dispatchEvent(new PopStateEvent("popstate")));
     expect(field().value).toBe(KNOWN);
     expect(answer().textContent).toContain(en.known);
-    type("not a hash");
+    type(KNOWN.slice(1));
     expect(address()).toBe("/images/#main");
     type(KNOWN);
     expect(address()).toBe(`/images/#${KNOWN}`);
   });
 
   it("leaves another fragment alone", async () => {
-    await opened("/images/#main");
-    expect(field().value).toBe("");
-    type("not a hash");
-    type("");
-    expect(address()).toBe("/images/#main");
+    open("/images/ubuntu/#main");
+    await screen.findByRole("button", { name: /^Kubuntu/ });
+    expect(pageField().value).toBe("");
+    fireEvent.change(pageField(), { target: { value: "not a hash" } });
+    fireEvent.change(pageField(), { target: { value: "" } });
+    expect(address()).toBe("/images/ubuntu/#main");
   });
 
   it("leads the field when the visitor goes back and forward", async () => {
@@ -260,10 +270,39 @@ describe("a hash in the address", () => {
 
   it("goes away with its field when a filter rewrites the address", async () => {
     const { answer } = await opened(`/images/#${KNOWN}`);
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "ubuntu" } });
-    expect(address()).toBe("/images/?q=ubuntu");
+    fireEvent.click(screen.getByRole("link", { name: /^Office/ }));
+    expect(address()).toBe("/images/?category=office");
     expect(field().value).toBe("");
     expect(answer().textContent).toBe("");
+  });
+
+  it("takes the place of a name, and gives it back, one field for both", async () => {
+    const { answer } = await opened("/images/?q=ubuntu&category=office");
+    expect(field().value).toBe("ubuntu");
+    expect(field().dir).toBe("auto");
+    type(`${KNOWN}  ubuntu.iso`);
+    expect(address()).toBe(`/images/?category=office#${KNOWN}`);
+    expect(answer().textContent).toContain(en.known);
+    type("fedora");
+    expect(address()).toBe("/images/?category=office&q=fedora");
+    expect(field().value).toBe("fedora");
+    expect(answer().textContent).toBe("");
+  });
+
+  it("is never written there when the field refuses it", async () => {
+    const { answer } = await opened("/images/?q=ubuntu");
+    for (const refused of [KNOWN.slice(0, 20), `${KNOWN}a`, `${KNOWN} ${UNKNOWN}`]) {
+      type(refused);
+      expect(address(), refused).toBe("/images/");
+      expect(field().value).toBe(refused);
+      expect(answer().textContent).toBe(en.invalid);
+    }
+  });
+
+  it("wins over a name in the same address", async () => {
+    const { answer } = await opened(`/images/?q=ubuntu#${KNOWN}`);
+    expect(field().value).toBe(KNOWN);
+    expect(answer().textContent).toContain(en.known);
   });
 });
 
@@ -271,7 +310,7 @@ describe("on a system page", () => {
   it("looks in the whole catalog and keeps the system in the address", async () => {
     const { container } = open("/images/?system=haiku");
     const page = await screen.findByRole("article");
-    type(hashOf("tails"));
+    fireEvent.change(pageField(), { target: { value: hashOf("tails") } });
     expect(address()).toBe(`/images/?system=haiku#${hashOf("tails")}`);
     expect(region(container).textContent).toContain("Tails 7.16");
     expect(await violations(container)).toEqual([]);
@@ -298,10 +337,10 @@ describe("on a system page", () => {
     open(`/images/ubuntu/#${KNOWN}`);
     await screen.findByRole("button", { name: /^Kubuntu/ });
     const page = screen.getByRole("article");
-    expect(field().value).toBe(KNOWN);
+    expect(pageField().value).toBe(KNOWN);
     fireEvent.click(within(page).getByRole("button", { name: /^Kubuntu/ }));
     expect(address()).toBe("/images/ubuntu/?image=k26");
-    expect(field().value).toBe("");
+    expect(pageField().value).toBe("");
   });
 });
 
@@ -337,7 +376,7 @@ describe("texts of the lookup", () => {
     const { container } = open(`${localized("/images/", code)}#${KNOWN}`);
     await waitFor(() => expect(region(container).textContent).toContain(text.known));
     expect(region(container).querySelector("bdi")?.dir).toBe("ltr");
-    expect(field(text).dir).toBe("ltr");
+    expect(field(code).dir).toBe("auto");
     expect(screen.getByRole("link", { name: text.view }).getAttribute("href")).toBe(
       `${localized("/images/ubuntu/", code)}?image=u26arm`,
     );

@@ -7,7 +7,7 @@ type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   params?: Params;
 };
 
-const plainClick = (event: MouseEvent) =>
+export const plainClick = (event: MouseEvent) =>
   event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
 
 export function Link({ to, params, onClick, ...rest }: Props) {

@@ -20,17 +20,18 @@
 }
 
 .facts {
-  display: grid;
-  gap: 0.625rem;
-  margin: 0.75rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin: 0.5rem 0 0;
   font-size: 0.9375rem;
 }
 
 .facts dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 2.75rem;
   margin: 0;
-}
-
-.block summary {
-  font-weight: 600;
-  cursor: pointer;
 }

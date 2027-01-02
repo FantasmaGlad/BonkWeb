@@ -48,7 +48,4 @@ export const termLabel = (list: readonly Term[], id: string, language: Language)
   return term?.[language] ?? TERMS[language]?.[id] ?? term?.en ?? id;
 };
 
-export const RAM_CHOICES_MB: readonly number[] = [512, 1024, 2048, 4096, 8192, 16384];
-export const MEDIA_CHOICES = ["usb", "sd", "optical"] as const;
 export const DRIVE_SIZES_GB: readonly number[] = [1, 2, 4, 8, 16, 32, 64, 128];
-export const DRIVE_CHOICES_GB = DRIVE_SIZES_GB.filter((size) => size >= 2 && size <= 32);
