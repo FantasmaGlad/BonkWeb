@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const windowsHi: GuidePageText = {
   title: "Linux या Mac पर Windows 11 की USB ड्राइव बनाएँ | Bonk",
@@ -17,7 +18,7 @@ export const windowsHi: GuidePageText = {
           "Bonk, [डाउनलोड पेज](/install/) से। macOS पर विंडो .dmg में है, और कमांड लाइन Homebrew या इंस्टॉल स्क्रिप्ट से आती है।",
         ),
         text(
-          "ISO से बड़ी ड्राइव: ISO 8 GB से बड़ी हो तो 16 GB, जैसी कुछ हालिया ISO हैं। लिखने से ड्राइव पूरी मिट जाती है।",
+          "ISO से बड़ी ड्राइव: ISO 8 GB से बड़ी हो तो 16 GB, जैसी कुछ हालिया ISO हैं। लिखने से पूरी ड्राइव मिट जाती है।",
         ),
         text("Windows की ISO, रिटेल या मूल्यांकन वाली।"),
       ],
@@ -29,7 +30,7 @@ export const windowsHi: GuidePageText = {
         rows(
           [
             "रिटेल",
-            `[Microsoft के पेज](${RETAIL_PAGE}) की Windows 11 ISO, x64 प्रोसेसर के लिए। इसमें कई संस्करण हैं, और प्रोडक्ट की उनमें से एक चुनती है। वही पेज भाषा के अनुसार उसका SHA-256 देता है।`,
+            `[Microsoft के पेज](${RETAIL_PAGE}) की Windows 11 ISO, x64 प्रोसेसर के लिए। इसमें कई एडिशन हैं, और प्रोडक्ट कुंजी उनमें से एक चुनती है। वही पेज भाषा के अनुसार उसका SHA-256 देता है।`,
           ],
           [
             "मूल्यांकन",
@@ -46,7 +47,20 @@ export const windowsHi: GuidePageText = {
         steps(
           "ड्राइव लगाएँ और Bonk खोलें। macOS पर, सिस्टम के पूछने पर हटाने योग्य वॉल्यूम के एक्सेस की अनुमति दें।",
           'ड्राइव चुनें। मूल्यांकन संस्करण के लिए कैटलॉग मेनू में Windows चुनें। रिटेल ISO के लिए "Other image or options..." खोलें, फ़ाइल चुनें और उसका SHA-256 पेस्ट करें।',
-          '"Windows drive: MBR table" बॉक्स पर निशान लगा रहने दें, जब तक कंप्यूटर को GPT की ज़रूरत न हो।',
+        ),
+        figure(
+          figureEn("windows-system"),
+          "windows खोजने पर खुली सिस्टम की सूची: Windows Server और Windows 11 LTSC के मूल्यांकन संस्करण, हर एक अपनी अवधि के साथ।",
+          "मूल्यांकन संस्करण के लिए: `windows` लिखें, फिर उस एडिशन की पंक्ति चुनें।",
+        ),
+        figure(
+          figureEn("windows-file"),
+          "खुले हुए विकल्प: ISO के पथ का फ़ील्ड, उसके SHA-256 का फ़ील्ड, और MBR टेबल के लिए Windows ड्राइव का निशान लगा बॉक्स।",
+          'रिटेल ISO के लिए: "Choose the image..." फ़ाइल खोलता है, और उसका SHA-256 दूसरे फ़ील्ड में जाता है।',
+        ),
+        stepsFrom(
+          3,
+          '"Windows drive: MBR table" बॉक्स पर निशान लगा रहने दें; उसे केवल तब हटाएँ जब कंप्यूटर को GPT की ज़रूरत हो।',
           '"Write and erase this disk" चुनें, फिर सिस्टम जो अनुमति माँगे उसे स्वीकार करें।',
         ),
       ],
@@ -100,10 +114,10 @@ export const windowsHi: GuidePageText = {
           "Secure Boot चालू रह सकता है: ISO का बूट लोडर बिना बदलाव के, Microsoft के हस्ताक्षर के साथ कॉपी होता है। Bonk लिखने के अंत में और JSON परिणाम के `secure_boot` फ़ील्ड में उसके प्रमाणपत्र का नाम बताता है।",
         ),
         text(
-          `तीन स्थितियों में कंप्यूटर उसे अस्वीकार करता है। Microsoft Windows Production PCA 2011 से हस्ताक्षरित लोडर ऐसे PC पर शुरू नहीं होता जिसने यह प्रमाणपत्र रद्द कर दिया हो। Windows UEFI CA 2023 से हस्ताक्षरित लोडर ऐसे PC पर शुरू नहीं होता जिसका फ़र्मवेयर यह प्रमाणपत्र न जानता हो। फ़र्मवेयर में दर्ज न्यूनतम संस्करण (SVN) से पुराना लोडर भी शुरू नहीं होता, चाहे वह Windows UEFI CA 2023 से हस्ताक्षरित हो: [Microsoft का पेज](${REVOCATION_PAGE}) देखें। पहली दो स्थितियों में ऐसी ISO लें जिसके लोडर में दूसरा प्रमाणपत्र हो, या इंस्टॉलेशन के दौरान Secure Boot बंद कर दें; तीसरी में अधिक नई ISO लें।`,
+          `तीन स्थितियों में कंप्यूटर बूट लोडर को अस्वीकार करता है। Microsoft Windows Production PCA 2011 से हस्ताक्षरित लोडर ऐसे PC पर शुरू नहीं होता जिसने यह प्रमाणपत्र रद्द कर दिया हो। Windows UEFI CA 2023 से हस्ताक्षरित लोडर ऐसे PC पर शुरू नहीं होता जिसका फ़र्मवेयर यह प्रमाणपत्र न जानता हो। फ़र्मवेयर में दर्ज न्यूनतम संस्करण (SVN) से पुराना लोडर भी शुरू नहीं होता, चाहे वह Windows UEFI CA 2023 से हस्ताक्षरित हो: [Microsoft का पेज](${REVOCATION_PAGE}) देखें। पहली दो स्थितियों में ऐसी ISO लें जिसके लोडर में इन दोनों में से दूसरा प्रमाणपत्र हो, या इंस्टॉलेशन के दौरान Secure Boot बंद कर दें; तीसरी में अधिक नई ISO लें।`,
         ),
         text(
-          "जिस PC पर BitLocker Windows को एन्क्रिप्ट करता है, वहाँ Secure Boot बंद करने से पहले BitLocker को निलंबित करें और रिकवरी की पास रखें: Secure Boot बदलने के बाद Windows उसे माँग सकता है।",
+          "जिस PC पर BitLocker Windows को एन्क्रिप्ट करता है, वहाँ Secure Boot बंद करने से पहले BitLocker को निलंबित करें और रिकवरी कुंजी अपने पास रखें: Secure Boot बदलने के बाद Windows उसे माँग सकता है।",
         ),
       ],
     },

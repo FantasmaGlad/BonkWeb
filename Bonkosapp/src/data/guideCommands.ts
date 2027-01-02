@@ -5,6 +5,7 @@ import verifyPs1 from "./scripts/verify.ps1?raw";
 import verifySh from "./scripts/verify.sh?raw";
 import windowsUsbSh from "./scripts/windows-usb.sh?raw";
 import writeSh from "./scripts/write.sh?raw";
+import writeManySh from "./scripts/write-many.sh?raw";
 import { TERMUX_DEVICES, throughTermux } from "./termux";
 
 type CommandBlock = Extract<GuideBlock, { kind: "command" }>;
@@ -70,4 +71,29 @@ export const VAULT = {
   list: command("bonk vault list <DISK>"),
   script: command(vaultSh),
   run: command("sh vault.sh <DISK> <ID> <ID>"),
+};
+
+export const REUSE = {
+  disks: command("bonk disk list"),
+  plan: command("bonk format <DISK> --dry-run"),
+  format: command("bonk format <DISK> --label DATA --yes"),
+};
+
+export const AUTOMATE = {
+  list: command("bonk disk list --json"),
+  schema: command("bonk schema write"),
+  explain: command("bonk explain E3005"),
+  hash: command("bonk disk write <DISK> image.iso --sha256 <HEX> --yes --json"),
+  sums: command("bonk disk write <DISK> image.iso --sha256-file SHA256SUMS --yes --json"),
+  dryRun: command("bonk disk write <DISK> --image <ID> --dry-run --json"),
+  simulate: command(
+    "bonk disk write --simulate drive.img image.iso --size 16000000000 --yes --json",
+  ),
+  capture: command("bonk diagnose --capture --output report.json"),
+  replay: command("bonk disk list --fixture report.json --json"),
+  progress: command("bonk disk write <DISK> --image <ID> --yes --progress json"),
+  serve: command(`echo '{"id":1,"method":"methods"}' | bonk serve`),
+  disks: command("bonk disk list"),
+  script: command(writeManySh),
+  run: command("sh write-many.sh <ID> drives.txt 4"),
 };

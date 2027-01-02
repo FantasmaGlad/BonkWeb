@@ -28,14 +28,12 @@ export const guidesZh: readonly Guide[] = [
     summary: "先选择 U 盘，再选择镜像，最后确认。",
     blocks: [
       {
-        kind: "steps",
-        items: [
-          "插入 U 盘并打开 Bonk。列表中显示 Bonk 可以写入的 U 盘；系统所在的磁盘永远不会出现在其中。",
-          '选择 U 盘，然后在目录菜单中选择一个系统。若要使用本计算机上的文件或 https:// 地址，请改为打开 "Other image or options..."。',
-          "对于文件或地址，请提供发布方的 SHA-256 哈希值，或其 SHA256SUMS 文件的路径或地址：Bonk 会在触碰 U 盘之前进行校验。使用地址时必须提供。",
-          '阅读摘要：镜像、U 盘和警告。在选定镜像三秒后，"Write and erase this disk" 按钮变为可用，每次更换镜像后同样如此。',
-          "Bonk 写入后会回读 U 盘。完成后，U 盘即已写入并校验。",
-        ],
+        kind: "text",
+        text: "制作第一个 U 盘的每一步在[图文页面](/docs/write-usb/)上都有图片：U 盘、系统、摘要、写入和校验。",
+      },
+      {
+        kind: "text",
+        text: '若要使用本计算机上的文件或 https:// 地址，请打开 "Other image or options..."，而不是目录菜单。请提供发布方的 SHA-256 哈希值，或其 SHA256SUMS 文件的路径或地址：Bonk 会在触碰 U 盘之前进行校验。使用地址时必须提供。',
       },
       {
         kind: "text",
@@ -80,6 +78,10 @@ export const guidesZh: readonly Guide[] = [
       {
         kind: "text",
         text: "所有命令和选项见[命令参考](/commands/)。",
+      },
+      {
+        kind: "text",
+        text: "JSON 结果、退出代码以及同时写入多个 U 盘，见[关于脚本的页面](/docs/automate/)。",
       },
     ],
   },
@@ -184,6 +186,10 @@ export const guidesZh: readonly Guide[] = [
         text: "写入系统镜像后，U 盘不再显示完整容量。`bonk format` 为其创建分区表、一个分区和一个文件系统：32 GiB 及以下使用 FAT32，超过 32 GiB 使用 exFAT。",
       },
       { kind: "command", value: "bonk format <DISK> --label DATA --yes" },
+      {
+        kind: "text",
+        text: "[关于存放文件的页面](/docs/reuse-usb/)说明为什么写入后 U 盘看起来是空的，并给出先显示计划的命令。",
+      },
     ],
   },
   burnZh,

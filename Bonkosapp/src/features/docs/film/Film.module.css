@@ -1,0 +1,131 @@
+.place {
+  max-width: 56rem;
+  margin-top: 2rem;
+}
+
+.film {
+  margin: 0;
+}
+
+.film figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.player {
+  position: relative;
+}
+
+.player video {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.player video::cue {
+  font-size: clamp(0.875rem, 2.2vw, 1.125rem);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.waiting {
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  .waiting {
+    display: none;
+  }
+}
+
+.play {
+  min-width: 6.5rem;
+}
+
+.play::before {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 16 / 9;
+  content: "";
+}
+
+.position {
+  flex: 1 1 6rem;
+  min-width: 4rem;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.time {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.speeds {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.speeds button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.speeds button:hover {
+  color: var(--ink);
+}
+
+.speeds button[aria-pressed="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+
+.full {
+  margin-inline-start: auto;
+}
+
+.player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem 0.5rem;
+  background: var(--paper);
+}
+
+.player:fullscreen video {
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  object-fit: contain;
+}
+
+.player:fullscreen video::cue {
+  font-size: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.player:fullscreen .play::before {
+  inset: 0 0 7rem;
+  aspect-ratio: auto;
+}

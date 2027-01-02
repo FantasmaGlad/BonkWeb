@@ -27,7 +27,10 @@ export const isolated = <T>(value: T): T => {
   }
   if (value && typeof value === "object") {
     return Object.fromEntries(
-      Object.entries(value).map(([key, entry]) => [key, isolated(entry)]),
+      Object.entries(value).map(([key, entry]) => [
+        key,
+        key === "figure" || key === "film" ? entry : isolated(entry),
+      ]),
     ) as T;
   }
   return value;

@@ -1,4 +1,4 @@
-import type { GuidePageId } from "../data/guidePages";
+import type { GuideGroup, GuidePageId } from "../data/guidePages";
 import { guidesEn } from "./docs/en";
 import { systemsEn } from "./systems/en";
 
@@ -66,6 +66,8 @@ export const en = {
     policy: "Security policy",
   },
   common: {
+    firstDrive:
+      "First drive? The [illustrated guide](/docs/write-usb/) goes from the download to the startup.",
     copy: "Copy",
     copied: "Copied",
     catalogFailed: "The catalog cannot be read right now. Try again in a moment.",
@@ -235,23 +237,39 @@ export const en = {
       "From a blank drive or disc to a written and verified one, in the window or on the command line.",
     contents: "Contents",
     pages: {
-      title: "Guides by need",
+      groups: {
+        first: "First steps",
+        need: "By need",
+        scripts: "Scripts and series",
+      } satisfies Record<GuideGroup, string>,
       items: {
-        "verify-iso": {
-          title: "Verify an ISO before writing it",
-          need: "Know that a downloaded image is the publisher's: SHA-256, signature, and the check Bonk makes.",
+        "write-usb": {
+          title: "Make a first bootable USB drive",
+          need: "From an empty drive to a PC that starts on it, with a picture for each step and no command.",
         },
-        "bootable-usb-android": {
-          title: "Make a bootable USB drive from Android",
-          need: "Write a drive from a phone or a tablet, without a computer and without root.",
+        "reuse-usb": {
+          title: "Use a drive for files again",
+          need: "After a write, the drive looks empty or unreadable: give it back its full size.",
         },
         "windows-usb-linux-mac": {
           title: "Make a Windows drive from Linux or a Mac",
           need: "Install Windows on a PC when the computer at hand does not run it.",
         },
+        "bootable-usb-android": {
+          title: "Make a bootable USB drive from Android",
+          need: "Write a drive from a phone or a tablet, without a computer and without root.",
+        },
         "multiboot-usb": {
           title: "Put several systems on one USB drive",
           need: "Carry several ISO images and choose one from a menu at startup.",
+        },
+        "verify-iso": {
+          title: "Verify an ISO before writing it",
+          need: "Know that a downloaded image is the publisher's: SHA-256, signature, and the check Bonk makes.",
+        },
+        automate: {
+          title: "Write USB drives from a script, one or many",
+          need: "JSON, exit codes, required hashes, dry runs, progress, and a script for several drives.",
         },
       } satisfies Record<GuidePageId, { title: string; need: string }>,
     },

@@ -25,6 +25,8 @@ export const textsOf = (block: GuideBlock): readonly string[] => {
       return [];
     case "rows":
       return block.rows.flatMap(({ term, text }) => [term, text]);
+    case "figure":
+      return [block.alt, block.caption];
   }
 };
 
@@ -35,6 +37,17 @@ export const commandLines = (parts: readonly GuidePart[]): string[] =>
     ),
   );
 
+const fixedOf = (block: GuideBlock) => {
+  switch (block.kind) {
+    case "steps":
+      return { start: block.start };
+    case "figure":
+      return { figure: block.figure.id };
+    default:
+      return {};
+  }
+};
+
 const CALL = /(?<![\w.-])bonk (?:[^\n|&;)'"]|"[^"\n]*")+/g;
 
 export const bonkCalls = (value: string): string[] =>
@@ -44,6 +57,8 @@ export const shapeOf = (parts: readonly GuidePart[]) =>
   parts.map(({ id, blocks }) => ({
     id,
     blocks: blocks.map((block) =>
-      block.kind === "command" ? block : { kind: block.kind, texts: textsOf(block).length },
+      block.kind === "command"
+        ? block
+        : { kind: block.kind, texts: textsOf(block).length, ...fixedOf(block) },
     ),
   }));

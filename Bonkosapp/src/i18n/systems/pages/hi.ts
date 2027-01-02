@@ -27,7 +27,7 @@ export const systemPagesHi: SystemPagesText = {
       verify:
         "cdimage.debian.org के हर फ़ोल्डर में `SHA256SUMS` और `SHA512SUMS` हैं, जिनके हस्ताक्षर `SHA256SUMS.sign` और `SHA512SUMS.sign` में हैं। साइनिंग कुंजियाँ और उनके फ़िंगरप्रिंट [Verifying authenticity of Debian images](https://www.debian.org/CD/verify) पर हैं, और Debian keyring में भी।",
       limits:
-        "Debian 13 से 32-bit PC के लिए कोई इंस्टॉलर नहीं है: i686 के लिए आख़िरी रिलीज़ Debian 12 है, जिसका दीर्घकालिक समर्थन 2028-06-30 तक है। टेक्स्ट इंस्टॉल के लिए 512 MB मेमोरी चाहिए। Secure Boot चालू होने पर कुछ नए PC Debian को तब तक अस्वीकार करते हैं, जब तक फ़र्मवेयर सेटिंग्स में Microsoft 3rd Party UEFI सर्टिफ़िकेट की अनुमति न दी जाए।",
+        "Debian 13 से 32-bit PC के लिए कोई इंस्टॉलर नहीं है: i686 के लिए आख़िरी रिलीज़ Debian 12 है, जिसका दीर्घकालिक समर्थन 2028-06-30 तक है। टेक्स्ट इंस्टॉल के लिए 512 MB मेमोरी चाहिए। Secure Boot चालू होने पर कुछ नए PC Debian को तब तक अस्वीकार करते हैं, जब तक फ़र्मवेयर सेटिंग्स में Microsoft 3rd Party UEFI प्रमाणपत्र की अनुमति न दी जाए।",
     },
     arch: {
       title: "Arch Linux ISO: मौजूदा इमेज का SHA-256 | Bonk",

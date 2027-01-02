@@ -28,14 +28,12 @@ export const guidesHi: readonly Guide[] = [
     summary: "ड्राइव चुनें, फिर इमेज, फिर पुष्टि करें।",
     blocks: [
       {
-        kind: "steps",
-        items: [
-          "USB ड्राइव लगाएँ और Bonk खोलें। सूची में वे ड्राइव दिखती हैं जिन पर Bonk लिख सकता है; वह डिस्क, जिससे सिस्टम चलता है, कभी इस सूची में नहीं होती।",
-          'ड्राइव चुनें, फिर कैटलॉग मेनू में एक सिस्टम चुनें। इस कंप्यूटर की फ़ाइल या https:// पते के लिए, इसके बजाय "Other image or options..." खोलें।',
-          "फ़ाइल या पते के लिए प्रकाशक का SHA-256 हैश दें, या उनकी SHA256SUMS फ़ाइल का पथ या पता: Bonk ड्राइव को छूने से पहले उसे जाँचता है। पता देने पर यह ज़रूरी है।",
-          'सारांश पढ़ें: इमेज, ड्राइव और चेतावनी। इमेज चुनने के तीन सेकंड बाद "Write and erase this disk" बटन सक्रिय होता है, और हर इमेज बदलने पर फिर से।',
-          "Bonk लिखता है, फिर ड्राइव को पढ़कर जाँचता है। पूरा होने पर ड्राइव लिखी और जाँची हुई होती है।",
-        ],
+        kind: "text",
+        text: "पहली ड्राइव के हर चरण की तस्वीर [सचित्र पेज](/docs/write-usb/) पर है: ड्राइव, सिस्टम, सारांश, लिखना और जाँच।",
+      },
+      {
+        kind: "text",
+        text: 'इस कंप्यूटर की फ़ाइल या https:// पते के लिए, कैटलॉग मेनू के बजाय "Other image or options..." खोलें। प्रकाशक का SHA-256 हैश दें, या उनकी SHA256SUMS फ़ाइल का पथ या पता: Bonk ड्राइव को छूने से पहले उसे जाँचता है। पता देने पर यह ज़रूरी है।',
       },
       {
         kind: "text",
@@ -80,6 +78,10 @@ export const guidesHi: readonly Guide[] = [
       {
         kind: "text",
         text: "हर कमांड और विकल्प [कमांड संदर्भ](/commands/) में है।",
+      },
+      {
+        kind: "text",
+        text: "JSON परिणाम, एग्ज़िट कोड और एक साथ कई ड्राइव [स्क्रिप्ट वाले पेज](/docs/automate/) पर हैं।",
       },
     ],
   },
@@ -154,7 +156,7 @@ export const guidesHi: readonly Guide[] = [
     blocks: [
       {
         kind: "text",
-        text: "वॉल्ट Secure Boot बंद होने पर BIOS और UEFI दोनों में शुरू होता है। BitLocker से एन्क्रिप्ट किए गए Windows PC पर, Secure Boot बदलने से पहले BitLocker को स्थगित करें।",
+        text: "वॉल्ट Secure Boot बंद होने पर BIOS और UEFI दोनों में शुरू होता है। BitLocker से एन्क्रिप्ट किए गए Windows PC पर, Secure Boot बदलने से पहले BitLocker को निलंबित करें।",
       },
       {
         kind: "text",
@@ -184,6 +186,10 @@ export const guidesHi: readonly Guide[] = [
         text: "सिस्टम इमेज के बाद ड्राइव अपना पूरा आकार नहीं दिखाती। `bonk format` उसे एक partition table, एक partition और एक फ़ाइल सिस्टम देता है: 32 GiB तक FAT32, उससे ऊपर exFAT।",
       },
       { kind: "command", value: "bonk format <DISK> --label DATA --yes" },
+      {
+        kind: "text",
+        text: "[फ़ाइलों वाला पेज](/docs/reuse-usb/) बताता है कि लिखने के बाद ड्राइव खाली क्यों लगती है, और वह कमांड देता है जो पहले योजना दिखाता है।",
+      },
     ],
   },
   burnHi,

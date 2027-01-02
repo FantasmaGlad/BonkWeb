@@ -1,6 +1,7 @@
+import { figureFr } from "../../../data/figures/fr";
 import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const windowsFr: GuidePageText = {
   title: "Créer une clé USB Windows 11 sous Linux ou sur Mac | Bonk",
@@ -48,7 +49,20 @@ export const windowsFr: GuidePageText = {
         steps(
           "Branchez la clé et ouvrez Bonk. Sous macOS, autorisez l'accès aux volumes amovibles quand le système le demande.",
           "Sélectionnez la clé. Pour une évaluation, choisissez Windows dans le menu du catalogue. Pour une ISO du commerce, ouvrez « Autre image ou options... », choisissez le fichier et collez son SHA-256.",
-          "Gardez cochée la case « Clé Windows : table MBR », sauf si l'ordinateur demande GPT.",
+        ),
+        figure(
+          figureFr("windows-system"),
+          "La liste des systèmes ouverte sur la recherche windows : des évaluations de Windows Server et de Windows 11 LTSC, chacune avec sa durée.",
+          "Pour une évaluation : tapez `windows`, puis choisissez la ligne de l'édition.",
+        ),
+        figure(
+          figureFr("windows-file"),
+          "Les options ouvertes : le champ du chemin de l'ISO, celui de son SHA-256, et la case de la clé Windows, cochée, pour une table MBR.",
+          "Pour une ISO du commerce : « Choisir l'image... » ouvre le fichier, et son SHA-256 va dans le second champ.",
+        ),
+        stepsFrom(
+          3,
+          "Gardez cochée la case « Clé Windows : table MBR », sauf si le PC qui recevra Windows demande GPT.",
           "Choisissez « Écrire et effacer ce disque », puis acceptez l'autorisation que demande le système.",
         ),
       ],

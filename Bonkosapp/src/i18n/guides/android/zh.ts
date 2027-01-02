@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { ANDROID } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const androidZh: GuidePageText = {
   title: "用 Android 手机制作可启动 U 盘 | Bonk",
@@ -30,9 +31,27 @@ export const androidZh: GuidePageText = {
           "将 U 盘连接到手机，并打开 Bonk。",
           '选择 "Allow access"，然后接受 Android 的请求。Bonk 只读取以这种方式授权的 U 盘。',
           "选择 U 盘，然后在目录菜单中选择一个系统：链接和哈希值会一并提供。",
+        ),
+        figure(
+          figureEn("android-system"),
+          "应用中的目录，已打开 Debian：每个镜像都有版本号、下载按钮和写入按钮。",
+          '也可通过 "Catalog" 按钮到达此处："Write this image" 选择该卡片中的镜像。',
+        ),
+        stepsFrom(
+          4,
           '若要使用手机上的文件或 https:// 地址，请改为打开 "Other image or options..."，并提供发布方的 SHA-256。使用地址时必须提供。',
           '阅读摘要，然后选择 "Write and erase this disk"。选定镜像三秒后，该按钮变为可用。',
-          "在显示结果之前，请勿拔出 U 盘。在此期间可以使用其他应用。",
+        ),
+        figure(
+          figureEn("android-write"),
+          "手机上的摘要：镜像、将被清空的磁盘、所有数据都会丢失的警告，以及开始写入的按钮。",
+          "名称和容量必须与连接到手机的 U 盘一致。",
+        ),
+        stepsFrom(6, "在显示结果之前，请勿拔出 U 盘。在此期间可以使用其他应用。"),
+        figure(
+          figureEn("android-progress"),
+          "手机上正在写入：显示已写入的数据量、速度、进度条，以及一个取消按钮。",
+          "即使打开了其他应用，也请保持 U 盘连接。",
         ),
         text(
           "手机与计算机一样，会将 Windows ISO 解压到 U 盘：关于 [Windows U 盘](/docs/windows-usb-linux-mac/)的页面说明应选择哪个 ISO。在 Chromebook 上，请先将 U 盘与 Google Play Store 共享。",
@@ -63,6 +82,11 @@ export const androidZh: GuidePageText = {
       blocks: [
         text(
           "Bonk 给出写入的大小，并说明 U 盘已回读并校验。将 U 盘插入计算机，在开机时打开启动菜单，然后选择该 U 盘。",
+        ),
+        figure(
+          figureEn("android-result"),
+          "手机上的结果：写入已完成，U 盘已回读并校验。",
+          "现在可以拔出 U 盘。",
         ),
       ],
     },

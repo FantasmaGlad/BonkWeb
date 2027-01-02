@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { routeOf } from "../../app/routes";
 import { UBUNTU_FINGERPRINT } from "../../data/guideCommands";
-import { GUIDE_PAGES, type GuidePageId } from "../../data/guidePages";
+import { GUIDE_GROUPS, GUIDE_PAGES, type GuidePageId } from "../../data/guidePages";
 import { SYSTEM_PAGES } from "../../data/systemPages";
 import { DICTIONARIES, GUIDE_TEXTS } from "../../test/app";
 import { bonkCalls, commandLines, shapeOf, textsOf, unknownFlags } from "../../test/commands";
@@ -13,6 +13,7 @@ import { LANGUAGES, type Language } from "../language";
 const english = GUIDE_TEXTS.en;
 const translated = LANGUAGES.filter(({ code }) => code !== "en");
 const guides = GUIDE_PAGES.map((guide) => ({ guide }));
+const scripted = [...GUIDE_GROUPS.need, ...GUIDE_GROUPS.scripts].map((guide) => ({ guide }));
 
 const said = (parts: readonly GuidePart[]): string[] =>
   parts.flatMap(({ title, blocks }) => [title, ...blocks.flatMap(textsOf)]);
@@ -87,7 +88,7 @@ describe("a guide", () => {
     expect(unknownFlags("bonk nothing")).toBe("unknown command");
   });
 
-  it.each(guides)("ends with a script that asks for JSON ($guide)", ({ guide }) => {
+  it.each(scripted)("ends with a script that asks for JSON ($guide)", ({ guide }) => {
     const last = english[guide].parts.at(-1);
     expect(last?.id).toBe("script");
     const scripts = commandLines(last ? [last] : []).filter((line) => line.includes("\n"));
@@ -100,11 +101,16 @@ describe("a guide", () => {
     const writes = commandLines(english[guide].parts)
       .flatMap(bonkCalls)
       .filter(
-        (line) => / (?:"|<)/.test(line) && /^bonk (?:disk write|vault (?:init|add)) /.test(line),
+        (line) =>
+          / (?:"|<)/.test(line) && /^bonk (?:disk write|format|vault (?:init|add)) /.test(line),
       );
     for (const line of writes) {
-      expect(line).toContain("--yes");
+      expect(line).toMatch(/ --(?:yes|dry-run)\b/);
     }
+  });
+
+  it("asks a first drive for no command", () => {
+    expect(commandLines(english["write-usb"].parts)).toEqual([]);
   });
 
   it.each(guides)("names each part once ($guide)", ({ guide }) => {

@@ -67,6 +67,8 @@ export const fr: Dictionary = {
     policy: "Politique de sécurité",
   },
   common: {
+    firstDrive:
+      "Première clé ? Le [guide illustré](/docs/write-usb/) va du téléchargement au démarrage.",
     copy: "Copier",
     copied: "Copié",
     catalogFailed: "Le catalogue ne peut pas être lu pour le moment. Réessayez dans un instant.",
@@ -238,23 +240,39 @@ export const fr: Dictionary = {
       "De la clé ou du disque vierge au support écrit et relu, dans la fenêtre ou en ligne de commande.",
     contents: "Sommaire",
     pages: {
-      title: "Guides par besoin",
+      groups: {
+        first: "Premiers pas",
+        need: "Selon le besoin",
+        scripts: "Scripts et série",
+      },
       items: {
-        "verify-iso": {
-          title: "Vérifier une ISO avant de l'écrire",
-          need: "Savoir qu'une image téléchargée est celle de l'éditeur : SHA-256, signature, et le contrôle que fait Bonk.",
+        "write-usb": {
+          title: "Créer une première clé USB amorçable",
+          need: "D'une clé vide à un PC qui démarre dessus, avec une image par étape et sans commande.",
         },
-        "bootable-usb-android": {
-          title: "Créer une clé USB bootable depuis Android",
-          need: "Écrire une clé depuis un téléphone ou une tablette, sans ordinateur et sans root.",
+        "reuse-usb": {
+          title: "Rendre une clé aux fichiers",
+          need: "Après une écriture, la clé paraît vide ou illisible : lui rendre toute sa taille.",
         },
         "windows-usb-linux-mac": {
           title: "Créer une clé Windows depuis Linux ou un Mac",
           need: "Installer Windows sur un PC quand l'ordinateur disponible ne le fait pas tourner.",
         },
+        "bootable-usb-android": {
+          title: "Créer une clé USB bootable depuis Android",
+          need: "Écrire une clé depuis un téléphone ou une tablette, sans ordinateur et sans root.",
+        },
         "multiboot-usb": {
           title: "Mettre plusieurs systèmes sur une clé USB",
           need: "Emporter plusieurs images ISO et en choisir une dans un menu au démarrage.",
+        },
+        "verify-iso": {
+          title: "Vérifier une ISO avant de l'écrire",
+          need: "Savoir qu'une image téléchargée est celle de l'éditeur : SHA-256, signature, et le contrôle que fait Bonk.",
+        },
+        automate: {
+          title: "Écrire des clés USB par script, une ou plusieurs",
+          need: "JSON, codes de sortie, empreintes imposées, essais à blanc, progression, et un script pour plusieurs clés.",
         },
       },
     },

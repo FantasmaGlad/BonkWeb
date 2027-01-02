@@ -19,7 +19,8 @@ describe("address of a guide", () => {
     },
   );
 
-  it("names the four guides once", () => {
-    expect(new Set(GUIDE_PAGES).size).toBe(4);
+  it("names the seven guides once, the one for a first drive before the others", () => {
+    expect(new Set(GUIDE_PAGES).size).toBe(7);
+    expect(GUIDE_PAGES[0]).toBe("write-usb");
   });
 });

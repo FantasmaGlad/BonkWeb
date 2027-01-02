@@ -52,6 +52,9 @@ export function Download() {
         <Contents />
       </FirstScreen>
       <Section section="apps" description={text.appsText}>
+        <p>
+          <InlineText text={all.common.firstDrive} />
+        </p>
         <ProcessorNav detected={machine.arch} />
         <AppDownloads platforms={APPS} arch={machine.arch} />
       </Section>

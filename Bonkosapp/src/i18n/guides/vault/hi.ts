@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { VAULT } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, text } from "../blocks";
 
 export const vaultHi: GuidePageText = {
   title: "एक USB ड्राइव पर कई Linux ISO रखें | Bonk",
@@ -13,7 +14,9 @@ export const vaultHi: GuidePageText = {
       id: "need",
       title: "क्या चाहिए",
       blocks: [
-        text("सभी इमेज के कुल आकार से बड़ी ड्राइव। तैयारी उसे पूरा मिटा देती है; बाद में जोड़ने से कुछ नहीं मिटता।"),
+        text(
+          "सभी इमेज के कुल आकार से बड़ी ड्राइव। तैयारी पूरी ड्राइव मिटा देती है; बाद में जोड़ने से कुछ नहीं मिटता।",
+        ),
         text(
           "तैयारी के लिए नेटवर्क कनेक्शन: GRUB बूट लोडर हस्ताक्षरित कैटलॉग से आता है, और Bonk उसका हैश जाँचता है।",
         ),
@@ -28,11 +31,14 @@ export const vaultHi: GuidePageText = {
           "मेनू Debian, Ubuntu और Fedora की, और उन पर बने सिस्टम की live इमेज शुरू करता है, साथ ही Linux Mint, Arch Linux, Manjaro, Garuda Linux, OpenMandriva, Mageia, antiX और MX Linux। वह Anaconda इंस्टॉलर (Fedora, Rocky Linux, AlmaLinux, CentOS Stream) और openSUSE का Agama इंस्टॉलर भी शुरू करता है।",
         ),
         text(
+          "GParted और Clonezilla भी मेनू से शुरू होते हैं। Debian का netinst इंस्टॉलर नहीं: Bonk उसे E7004 से अस्वीकार करता है।",
+        ),
+        text(
           "Bonk इमेज को नाम से नहीं, उसकी सामग्री से पहचानता है, और कॉपी करने से पहले बताता है कि मेनू उसे शुरू कर सकता है या नहीं:",
         ),
         VAULT.family,
         text(
-          "Windows और NixOS वॉल्ट से शुरू नहीं होते और उन्हें अपनी अलग ड्राइव चाहिए: देखें [Windows ड्राइव](/docs/windows-usb-linux-mac/) और [हाइब्रिड मोड](/docs/#hybrid)।",
+          "Windows और NixOS वॉल्ट से शुरू नहीं होते और हर एक को अपनी अलग ड्राइव चाहिए: देखें [Windows ड्राइव](/docs/windows-usb-linux-mac/) और [हाइब्रिड मोड](/docs/#hybrid)।",
         ),
       ],
     },
@@ -44,7 +50,7 @@ export const vaultHi: GuidePageText = {
           "कंप्यूटर की फ़र्मवेयर सेटिंग में Secure Boot बंद करें: वॉल्ट के GRUB पर Microsoft के हस्ताक्षर नहीं होते।",
         ),
         text(
-          "जिस PC पर BitLocker Windows को एन्क्रिप्ट करता है, वहाँ पहले BitLocker को निलंबित करें और रिकवरी की पास रखें: Secure Boot बदलने के बाद Windows उसे माँग सकता है।",
+          "जिस PC पर BitLocker Windows को एन्क्रिप्ट करता है, वहाँ पहले BitLocker को निलंबित करें और रिकवरी कुंजी अपने पास रखें: Secure Boot बदलने के बाद Windows उसे माँग सकता है।",
         ),
       ],
     },
@@ -57,8 +63,13 @@ export const vaultHi: GuidePageText = {
           '"Prepare as a vault..." चुनें, चेतावनी पढ़ें, फिर "Erase and prepare" चुनें।',
           'हर इमेज के लिए "Add an ISO..." चुनें। Bonk उसका परिवार जाँचता है, उसे कॉपी करता है, फिर दोबारा पढ़ता है।',
         ),
+        figure(
+          figureEn("vault-images"),
+          "वॉल्ट का पैनल: Clonezilla और GParted, दो इमेज अपने आकार के साथ, फिर ISO जोड़ने, GRUB अपडेट करने और बंद करने के बटन।",
+          "सूची हर वह इमेज दिखाती है जो कॉपी होकर दोबारा पढ़ी जा चुकी है: ड्राइव में जितनी समाएँ उतनी जोड़ें।",
+        ),
         text(
-          "Android ऐप में भी यही पैनल है। इमेज फ़ाइल मैनेजर से नहीं, Bonk से जोड़ें: वह हर इमेज को एक ही अखंड टुकड़े में कॉपी करता है और वह स्थान दर्ज करता है जो कुछ सिस्टम को शुरू होने के लिए चाहिए।",
+          "Android ऐप में भी यही पैनल है। इमेज फ़ाइल मैनेजर से नहीं, Bonk से जोड़ें: Bonk हर इमेज को एक ही अखंड टुकड़े में कॉपी करता है और वह स्थान दर्ज करता है जो कुछ सिस्टम को शुरू होने के लिए चाहिए।",
         ),
       ],
     },
@@ -101,7 +112,7 @@ export const vaultHi: GuidePageText = {
           ["`E7006`", "इस नाम की ISO वॉल्ट में पहले से है।"],
           [
             "`E7003`",
-            "ड्राइव वॉल्ट नहीं है, या उसका वॉल्यूम क्षतिग्रस्त है। `bonk vault init` उसे तैयार करता है, और मिटा देता है।",
+            "ड्राइव वॉल्ट नहीं है, या उसका वॉल्यूम क्षतिग्रस्त है। `bonk vault init` ड्राइव को तैयार करता है, और उसे मिटा देता है।",
           ],
           [
             "`E3009`",

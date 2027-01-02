@@ -56,6 +56,16 @@ describe("a part of the site that cannot be loaded", () => {
     expect(await violations(container)).toEqual([]);
   });
 
+  it("leaves the steps of a guide when its film is missing", async () => {
+    vi.doMock("../i18n/films/fr.ts", offline);
+    const { container } = await start("/fr/docs/write-usb/", DICTIONARIES.fr);
+    expect((await screen.findByRole("alert")).textContent).toBe(DICTIONARIES.fr.common.loadFailed);
+    vi.doUnmock("../i18n/films/fr.ts");
+    const { parts, title } = GUIDE_TEXTS.fr["write-usb"];
+    expect(container.querySelectorAll("section").length).toBe(parts.length);
+    expect(document.title).toBe(title);
+  });
+
   it("leaves the downloads when the texts of the commands are missing", async () => {
     vi.doMock("../i18n/commands/es.ts", offline);
     const text = DICTIONARIES.es;
@@ -117,13 +127,13 @@ describe("direct arrival on a page whose texts load apart", () => {
   it("shows its texts from the first render", async () => {
     const { first } = await firstRender();
     expect(first).toContain(labels.limits);
-    expect(document.title).toBe(systems.ubuntu.title);
+    await waitFor(() => expect(document.title).toBe(systems.ubuntu.title));
   });
 
   it("shows a guide from the first render", async () => {
     const { first } = await firstRender("/docs/multiboot-usb/");
     expect(first).toContain(GUIDE_TEXTS.en["multiboot-usb"].intro);
-    expect(document.title).toBe(GUIDE_TEXTS.en["multiboot-usb"].title);
+    await waitFor(() => expect(document.title).toBe(GUIDE_TEXTS.en["multiboot-usb"].title));
   });
 
   it("shows the commands of the download page from the first render", async () => {

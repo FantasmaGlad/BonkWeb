@@ -1,0 +1,282 @@
+{
+  "write-drive": {
+    "en": {
+      "dark": true,
+      "wide": {
+        "width": 1200,
+        "height": 440
+      },
+      "narrow": {
+        "width": 631,
+        "height": 88
+      }
+    },
+    "fr": {
+      "dark": true,
+      "wide": {
+        "width": 1200,
+        "height": 440
+      },
+      "narrow": {
+        "width": 631,
+        "height": 88
+      }
+    }
+  },
+  "write-system": {
+    "en": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 406
+      },
+      "narrow": {
+        "width": 400,
+        "height": 406
+      }
+    },
+    "fr": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 406
+      },
+      "narrow": {
+        "width": 400,
+        "height": 406
+      }
+    }
+  },
+  "write-summary": {
+    "en": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 404
+      },
+      "narrow": {
+        "width": 412,
+        "height": 118
+      }
+    },
+    "fr": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 404
+      },
+      "narrow": {
+        "width": 500,
+        "height": 118
+      }
+    }
+  },
+  "write-progress": {
+    "en": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 130
+      },
+      "narrow": {
+        "width": 460,
+        "height": 130
+      }
+    },
+    "fr": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 130
+      },
+      "narrow": {
+        "width": 460,
+        "height": 130
+      }
+    }
+  },
+  "write-verify": {
+    "en": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 130
+      },
+      "narrow": {
+        "width": 660,
+        "height": 130
+      }
+    },
+    "fr": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 130
+      },
+      "narrow": {
+        "width": 660,
+        "height": 130
+      }
+    }
+  },
+  "write-done": {
+    "en": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 144
+      },
+      "narrow": {
+        "width": 389,
+        "height": 24
+      }
+    },
+    "fr": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 144
+      },
+      "narrow": {
+        "width": 362,
+        "height": 24
+      }
+    }
+  },
+  "windows-system": {
+    "en": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 416
+      },
+      "narrow": {
+        "width": 510,
+        "height": 416
+      }
+    },
+    "fr": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 416
+      },
+      "narrow": {
+        "width": 510,
+        "height": 416
+      }
+    }
+  },
+  "windows-file": {
+    "en": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 512
+      },
+      "narrow": {
+        "width": 500,
+        "height": 512
+      }
+    },
+    "fr": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 512
+      },
+      "narrow": {
+        "width": 500,
+        "height": 512
+      }
+    }
+  },
+  "vault-images": {
+    "en": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 142
+      },
+      "narrow": {
+        "width": 410,
+        "height": 142
+      }
+    },
+    "fr": {
+      "dark": true,
+      "wide": {
+        "width": 792,
+        "height": 142
+      },
+      "narrow": {
+        "width": 410,
+        "height": 142
+      }
+    }
+  },
+  "android-system": {
+    "en": {
+      "dark": false,
+      "wide": {
+        "width": 360,
+        "height": 546
+      }
+    },
+    "fr": {
+      "dark": false,
+      "wide": {
+        "width": 360,
+        "height": 546
+      }
+    }
+  },
+  "android-write": {
+    "en": {
+      "dark": false,
+      "wide": {
+        "width": 360,
+        "height": 623
+      }
+    },
+    "fr": {
+      "dark": false,
+      "wide": {
+        "width": 360,
+        "height": 623
+      }
+    }
+  },
+  "android-progress": {
+    "en": {
+      "dark": false,
+      "wide": {
+        "width": 360,
+        "height": 470
+      }
+    },
+    "fr": {
+      "dark": false,
+      "wide": {
+        "width": 360,
+        "height": 470
+      }
+    }
+  },
+  "android-result": {
+    "en": {
+      "dark": false,
+      "wide": {
+        "width": 360,
+        "height": 517
+      }
+    },
+    "fr": {
+      "dark": false,
+      "wide": {
+        "width": 360,
+        "height": 517
+      }
+    }
+  }
+}

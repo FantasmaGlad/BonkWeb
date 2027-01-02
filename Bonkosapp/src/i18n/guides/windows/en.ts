@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const windowsEn: GuidePageText = {
   title: "Make a Windows 11 USB installer on Linux or a Mac | Bonk",
@@ -48,7 +49,20 @@ export const windowsEn: GuidePageText = {
         steps(
           "Plug in the drive and open Bonk. On macOS, allow the access to removable volumes when the system asks.",
           'Select the drive. For an evaluation, choose Windows in the catalog menu. For a retail ISO, open "Other image or options...", choose the file and paste its SHA-256.',
-          'Keep the box "Windows drive: MBR table" ticked, unless the computer needs GPT.',
+        ),
+        figure(
+          figureEn("windows-system"),
+          "The open list of systems, searched for windows: evaluations of Windows Server and Windows 11 LTSC, each with its duration.",
+          "For an evaluation: type `windows`, then choose the line of the edition.",
+        ),
+        figure(
+          figureEn("windows-file"),
+          "The options opened: the field for the path of the ISO, the field for its SHA-256, and the box of the Windows drive, ticked, for an MBR table.",
+          'For a retail ISO: "Choose the image..." opens the file, and its SHA-256 goes in the second field.',
+        ),
+        stepsFrom(
+          3,
+          'Keep the box "Windows drive: MBR table" ticked, unless the PC that will receive Windows needs GPT.',
           'Choose "Write and erase this disk", then accept the authorization the system asks for.',
         ),
       ],

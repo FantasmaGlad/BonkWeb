@@ -1,5 +1,13 @@
 import { expect, it } from "vitest";
-import { ANDROID, UBUNTU_FINGERPRINT, VAULT, VERIFY, WINDOWS } from "./guideCommands";
+import {
+  ANDROID,
+  AUTOMATE,
+  REUSE,
+  UBUNTU_FINGERPRINT,
+  VAULT,
+  VERIFY,
+  WINDOWS,
+} from "./guideCommands";
 
 const linesOf = (commands: Record<string, { value: string }>) =>
   Object.fromEntries(
@@ -57,5 +65,31 @@ it("gives the commands of the vault", () => {
     file: "bonk hash debian.iso\nbonk vault add <DISK> debian.iso --yes",
     list: "bonk vault list <DISK>",
     run: "sh vault.sh <DISK> <ID> <ID>",
+  });
+});
+
+it("gives the commands that format a drive, the plan first", () => {
+  expect(Object.values(linesOf(REUSE))).toEqual([
+    "bonk disk list",
+    "bonk format <DISK> --dry-run",
+    "bonk format <DISK> --label DATA --yes",
+  ]);
+});
+
+it("gives the commands of a script", () => {
+  expect(linesOf(AUTOMATE)).toEqual({
+    list: "bonk disk list --json",
+    schema: "bonk schema write",
+    explain: "bonk explain E3005",
+    hash: "bonk disk write <DISK> image.iso --sha256 <HEX> --yes --json",
+    sums: "bonk disk write <DISK> image.iso --sha256-file SHA256SUMS --yes --json",
+    dryRun: "bonk disk write <DISK> --image <ID> --dry-run --json",
+    simulate: "bonk disk write --simulate drive.img image.iso --size 16000000000 --yes --json",
+    capture: "bonk diagnose --capture --output report.json",
+    replay: "bonk disk list --fixture report.json --json",
+    progress: "bonk disk write <DISK> --image <ID> --yes --progress json",
+    serve: `echo '{"id":1,"method":"methods"}' | bonk serve`,
+    disks: "bonk disk list",
+    run: "sh write-many.sh <ID> drives.txt 4",
   });
 });

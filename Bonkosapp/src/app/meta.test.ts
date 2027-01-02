@@ -1,9 +1,13 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { loadFilm } from "../features/docs/film/loadFilm";
 import { en } from "../i18n/en";
 import { fr } from "../i18n/fr";
 import { guidePagesEn } from "../i18n/guides/en";
+import { guidePagesFr } from "../i18n/guides/fr";
 import { systemPagesEn } from "../i18n/systems/pages/en";
 import { CATALOG } from "../test/fixtures";
+import { mp4Facts } from "../test/mp4";
 import { headFor, isIndexed } from "./meta";
 
 const FACTS = {
@@ -115,6 +119,30 @@ describe("head of prerendered pages", () => {
       ["Guide", "https://bonk-os.app/docs/"],
       [en.docs.pages.items["verify-iso"].title, "https://bonk-os.app/docs/verify-iso/"],
     ]);
+  });
+
+  it("describes the film of a guide by its files, its length and its day", async () => {
+    const { text } = await loadFilm("fr");
+    const facts = { ...FACTS, language: "fr", guides: guidePagesFr, film: text } as const;
+    const head = headFor(fr, { view: "guide", guide: "write-usb" }, null, facts);
+    const [, film] = [...head.matchAll(/ld\+json">(.*)<\/script>/g)].map(([, data = "{}"]) =>
+      JSON.parse(data),
+    );
+    expect(head).toContain(
+      `<link rel="preload" as="image" href="${text.film.poster}" fetchpriority="high" />`,
+    );
+    const bytes = readFileSync("src/assets/films/write-fr.mp4");
+    expect(film).toEqual({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: text.label,
+      description: text.description.replaceAll("`", ""),
+      thumbnailUrl: `https://bonk-os.app${text.film.poster}`,
+      contentUrl: `https://bonk-os.app${text.film.video}`,
+      uploadDate: "2026-12-30",
+      duration: `PT${Math.round(mp4Facts(bytes).seconds)}S`,
+      inLanguage: "fr",
+    });
   });
 
   it("keeps a system out of search engines while the catalog gives it no version or no hash", () => {

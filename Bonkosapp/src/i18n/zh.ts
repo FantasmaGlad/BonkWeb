@@ -65,6 +65,7 @@ export const zh: Dictionary = {
     policy: "安全政策",
   },
   common: {
+    firstDrive: "第一次制作 U 盘？[图文指南](/docs/write-usb/)从下载一直讲到启动。",
     copy: "复制",
     copied: "已复制",
     catalogFailed: "目前无法读取目录。请稍后重试。",
@@ -228,23 +229,39 @@ export const zh: Dictionary = {
     intro: "从空白 U 盘或光盘到写入并校验完成，可在窗口或命令行中操作。",
     contents: "目录",
     pages: {
-      title: "按需求查找指南",
+      groups: {
+        first: "入门",
+        need: "按需求",
+        scripts: "脚本与批量写入",
+      },
       items: {
-        "verify-iso": {
-          title: "写入前校验 ISO",
-          need: "确认下载的镜像确实来自发布方：SHA-256、签名，以及 Bonk 所做的检查。",
+        "write-usb": {
+          title: "制作第一个可启动 U 盘",
+          need: "从空白 U 盘到能从它启动的 PC，每一步都有图片，无需命令。",
         },
-        "bootable-usb-android": {
-          title: "用 Android 制作可启动 U 盘",
-          need: "用手机或平板电脑写入 U 盘，无需计算机，也无需 root。",
+        "reuse-usb": {
+          title: "将 U 盘重新用于存放文件",
+          need: "写入之后，U 盘看起来是空的或无法读取：让它恢复完整容量。",
         },
         "windows-usb-linux-mac": {
           title: "在 Linux 或 Mac 上制作 Windows U 盘",
           need: "手边的计算机不运行 Windows 时，为 PC 安装 Windows。",
         },
+        "bootable-usb-android": {
+          title: "用 Android 制作可启动 U 盘",
+          need: "用手机或平板电脑写入 U 盘，无需计算机，也无需 root。",
+        },
         "multiboot-usb": {
           title: "在一个 U 盘上放置多个系统",
           need: "随身携带多个 ISO 镜像，启动时从菜单中选择。",
+        },
+        "verify-iso": {
+          title: "写入前校验 ISO",
+          need: "确认下载的镜像确实来自发布方：SHA-256、签名，以及 Bonk 所做的检查。",
+        },
+        automate: {
+          title: "用脚本写入一个或多个 U 盘",
+          need: "JSON、退出代码、强制哈希值、试运行、进度，以及用于多个 U 盘的脚本。",
         },
       },
     },

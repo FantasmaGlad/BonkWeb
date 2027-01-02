@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { ANDROID } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const androidEs: GuidePageText = {
   title: "Crear un USB de arranque desde un teléfono Android | Bonk",
@@ -20,7 +21,7 @@ export const androidEs: GuidePageText = {
           "La aplicación Bonk, desde la [página de descarga](/install/), y un adaptador si la unidad no encaja en el puerto. Una tarjeta SD se conecta con un lector USB.",
         ),
         text(
-          "Una unidad al menos tan grande como la imagen. La escritura la borra por completo: copie primero lo que contiene.",
+          "Una unidad al menos tan grande como la imagen. La escritura borra toda la unidad: copie primero lo que contiene.",
         ),
       ],
     },
@@ -30,11 +31,32 @@ export const androidEs: GuidePageText = {
       blocks: [
         steps(
           "Conecte la unidad al teléfono y abra Bonk.",
-          'Elija "Allow access" y acepte la petición de Android. Bonk solo lee las unidades autorizadas de este modo.',
+          'Elija "Allow access" y acepte la petición de Android. Bonk lee únicamente las unidades autorizadas de este modo.',
           "Seleccione la unidad y elija un sistema en el menú del catálogo: el enlace y el hash vienen con él.",
+        ),
+        figure(
+          figureEn("android-system"),
+          "El catálogo de la aplicación abierto en Debian: cada imagen con su versión, un botón para descargarla y otro para escribirla.",
+          'El botón "Catalog" también lleva ahí: "Write this image" elige la imagen de su tarjeta.',
+        ),
+        stepsFrom(
+          4,
           'Para un archivo del teléfono o una dirección https://, abra en su lugar "Other image or options..." e indique el SHA-256 del editor. Una dirección lo exige.',
-          'Lea el resumen y elija "Write and erase this disk". El botón se activa tres segundos después de elegir la imagen.',
+          'Lea el resumen y elija "Write and erase this disk". El botón queda disponible tres segundos después de elegir la imagen.',
+        ),
+        figure(
+          figureEn("android-write"),
+          "El resumen en el teléfono: la imagen, el disco que se borrará, la advertencia de que se perderán todos sus datos y el botón que inicia la escritura.",
+          "El nombre y el tamaño deben ser los de la unidad conectada al teléfono.",
+        ),
+        stepsFrom(
+          6,
           "Deje la unidad conectada hasta el resultado. Mientras tanto se puede usar otra aplicación.",
+        ),
+        figure(
+          figureEn("android-progress"),
+          "La escritura en curso en el teléfono: la cantidad escrita, la velocidad, la barra y un botón para cancelar.",
+          "La unidad sigue conectada, incluso con otra aplicación abierta.",
         ),
         text(
           "Una ISO de Windows se extrae desde el teléfono igual que desde un ordenador: la página sobre la [unidad de Windows](/docs/windows-usb-linux-mac/) dice qué ISO elegir. En un Chromebook, comparta primero la unidad con Google Play Store.",
@@ -65,6 +87,11 @@ export const androidEs: GuidePageText = {
       blocks: [
         text(
           "Bonk da el tamaño escrito e indica que la unidad se ha releído y verificado. Conecte la unidad al ordenador, abra su menú de arranque al encenderlo y elija la unidad.",
+        ),
+        figure(
+          figureEn("android-result"),
+          "El resultado en el teléfono: la escritura ha terminado, la unidad se ha releído y verificado.",
+          "Ya se puede desconectar la unidad.",
         ),
       ],
     },

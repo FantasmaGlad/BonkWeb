@@ -1,6 +1,7 @@
+import { figureEn } from "../../../data/figures/en";
 import { RETAIL_PAGE, REVOCATION_PAGE, WINDOWS } from "../../../data/guideCommands";
 import type { GuidePageText } from "../../../types/guide";
-import { rows, steps, text } from "../blocks";
+import { figure, rows, steps, stepsFrom, text } from "../blocks";
 
 export const windowsZh: GuidePageText = {
   title: "在 Linux 或 Mac 上制作 Windows 11 安装 U 盘 | Bonk",
@@ -46,6 +47,19 @@ export const windowsZh: GuidePageText = {
         steps(
           "插入 U 盘并打开 Bonk。在 macOS 上，系统询问时请允许访问可移动宗卷。",
           '选择 U 盘。对于评估版，在目录菜单中选择 Windows。对于零售版 ISO，打开 "Other image or options..."，选择文件并粘贴其 SHA-256。',
+        ),
+        figure(
+          figureEn("windows-system"),
+          "以 windows 为搜索内容展开的系统列表：Windows Server 和 Windows 11 LTSC 的评估版，每个都注明期限。",
+          "对于评估版：输入 `windows`，然后选择所需版本的那一行。",
+        ),
+        figure(
+          figureEn("windows-file"),
+          "已展开的选项：ISO 路径的输入框、其 SHA-256 的输入框，以及已勾选的 Windows U 盘复选框，对应 MBR 分区表。",
+          '对于零售版 ISO："Choose the image..." 用于打开文件，其 SHA-256 填入第二个输入框。',
+        ),
+        stepsFrom(
+          3,
           '保持 "Windows drive: MBR table" 复选框处于勾选状态，除非计算机需要 GPT。',
           '选择 "Write and erase this disk"，然后同意系统请求的授权。',
         ),
@@ -100,7 +114,7 @@ export const windowsZh: GuidePageText = {
           "Secure Boot 可以保持开启：ISO 的引导加载程序原样复制，并保留 Microsoft 的签名。Bonk 在写入结束时，以及在 JSON 结果的 `secure_boot` 字段中，给出其证书的名称。",
         ),
         text(
-          `有三种情况计算机会拒绝启动。由 Microsoft Windows Production PCA 2011 签名的加载程序，无法在已吊销该证书的 PC 上启动。由 Windows UEFI CA 2023 签名的加载程序，无法在固件不认识该证书的 PC 上启动。低于固件中所记录最低版本（SVN）的加载程序同样无法启动，即使由 Windows UEFI CA 2023 签名：请参阅 [Microsoft 的页面](${REVOCATION_PAGE})。前两种情况下，请选用加载程序带有另一证书的 ISO，或在安装期间关闭 Secure Boot；第三种情况下，请选用更新的 ISO。`,
+          `在三种情况下，计算机会拒绝从该 U 盘启动。由 Microsoft Windows Production PCA 2011 签名的加载程序，无法在已吊销该证书的 PC 上启动。由 Windows UEFI CA 2023 签名的加载程序，无法在固件不认识该证书的 PC 上启动。低于固件中所记录最低版本（SVN）的加载程序同样无法启动，即使由 Windows UEFI CA 2023 签名：请参阅 [Microsoft 的页面](${REVOCATION_PAGE})。前两种情况下，请选用加载程序带有这两个证书中另一个的 ISO，或在安装期间关闭 Secure Boot；第三种情况下，请选用更新的 ISO。`,
         ),
         text(
           "在使用 BitLocker 加密 Windows 的 PC 上，关闭 Secure Boot 之前请先暂停 BitLocker，并备好恢复密钥：更改 Secure Boot 之后，Windows 可能会要求输入该密钥。",
