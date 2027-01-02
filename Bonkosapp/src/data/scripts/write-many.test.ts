@@ -261,6 +261,12 @@ describe.each(SHELLS)("write-many.sh with $name", ({ interpreter }) => {
   });
 
   it("gives the whole count after a second Ctrl+C", async () => {
+    const counted = "$(wc -l ";
+    expect(AUTOMATE.script.value.split(counted).length).toBe(2);
+    shell.write(
+      "write-many.sh",
+      AUTOMATE.script.value.replace(counted, () => "$(bin/wc -l "),
+    );
     shell.write("drives.txt", DISKS.join("\n"));
     shell.write("hold-count", "");
     shell.write("hold-usb-b-0:0", "");
