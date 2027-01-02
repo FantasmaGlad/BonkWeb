@@ -45,7 +45,9 @@ export const reuseFr: GuidePageText = {
       id: "format",
       title: "Rendre à la clé toute sa taille",
       blocks: [
-        text("Branchez la clé et notez son identifiant, dans la première colonne :"),
+        text(
+          "Débranchez d'abord les autres clés USB et les disques externes. Branchez la clé et notez son identifiant, dans la première colonne :",
+        ),
         REUSE.disks,
         text(
           "Mettez cet identifiant à la place de `<DISK>`. Cette commande dit ce qui serait fait, et n'efface rien :",

@@ -45,7 +45,6 @@ export const systemsFr: Record<string, string> = {
     "Base de serveur fondée sur Debian, d'où TurnKey tire ses applications prêtes à l'emploi.",
   freedombox: "Serveur personnel fondé sur Debian, pour héberger ses propres services chez soi.",
   vyos: "Routeur et pare-feu fondé sur Debian, configuré en ligne de commande.",
-  batocera: "Système de jeu rétro qui démarre directement sur un menu d'émulateurs.",
   recalbox:
     "Système de jeu rétro pour les jeux des consoles de salon, des consoles portables, des ordinateurs et des bornes d'arcade.",
   chimeraos:
@@ -54,7 +53,6 @@ export const systemsFr: Record<string, string> = {
     "Système indépendant avec musl, des outils de base issus de FreeBSD et le gestionnaire de services dinit.",
   aerynos:
     "Distribution Linux indépendante, avec ses propres outils de paquets et des mises à jour atomiques que l'on peut annuler.",
-  porteus: "Petit système live modulaire fondé sur Slackware.",
   minios: "Système live portable fondé sur Debian, qui peut garder ses modifications sur la clé.",
   slax: "Petit système portable fondé sur Debian, avec son propre bureau, fait pour démarrer sur une clé USB.",
   altlinux: "Distribution indépendante à paquets RPM maintenue en Russie, ici avec GNOME.",
@@ -117,7 +115,6 @@ export const systemsFr: Record<string, string> = {
     "Distribution en publication continue fondée sur Ubuntu, avec le bureau Unicorn construit sur Xfce.",
   nitrux: "Distribution fondée sur Debian, sans systemd, avec une image pour les cartes NVIDIA.",
   slackware: "La plus ancienne distribution encore maintenue, installée en mode texte.",
-  puppy: "Distribution très légère qui fonctionne entièrement en mémoire vive.",
   centos: "Distribution de Red Hat qui précède RHEL : ce qui deviendra la prochaine version.",
   oraclelinux:
     "Distribution d'entreprise d'Oracle, compatible avec RHEL, avec le noyau UEK au choix.",

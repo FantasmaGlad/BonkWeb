@@ -51,15 +51,23 @@ wait_for() {
   done
 }
 
+leave_mark() {
+  true > "$results/stop"
+}
+
+stopping() {
+  [ -n "$stopped" ] || [ -e "$results/stop" ]
+}
+
 write_drive() {
   present=$(bonk disk list --json < /dev/null) || present=
   check_drive "$1" || return
   {
-    [ ! -e "$results/stop" ] || exit 5
+    ! stopping || exit 5
     exec bonk disk write "$1" --image "$image" --yes --progress json
   } < /dev/null > "$results/$1.jsonl" 2> "$results/$1.log" &
   writer=$!
-  [ ! -e "$results/stop" ] || kill "$writer" 2> /dev/null
+  ! stopping || kill "$writer" 2> /dev/null
   wait_for "$writer"
   writer=
   if [ "$code" -eq 0 ]; then
@@ -67,14 +75,14 @@ write_drive() {
   else
     echo "failed, code $code: $1" >&2
   fi
-  [ "$code" -ne 5 ] || : > "$results/stop"
+  [ "$code" -ne 5 ] || leave_mark
 }
 
 write_share() {
   trap '' INT QUIT HUP
-  trap '[ -z "$writer" ] || kill "$writer" 2> /dev/null' TERM
-  turn=0 writer=
-  while [ ! -e "$results/stop" ] && { IFS= read -r disk || [ -n "$disk" ]; }; do
+  turn=0 writer= stopped=
+  trap 'stopped=1; [ -z "$writer" ] || kill "$writer" 2> /dev/null' TERM
+  while ! stopping && { IFS= read -r disk || [ -n "$disk" ]; }; do
     turn=$((turn % limit + 1))
     [ "$turn" -ne "$1" ] || write_drive "$disk"
   done
@@ -82,7 +90,7 @@ write_share() {
 
 stop() {
   interrupted=$1
-  : > "$results/stop"
+  leave_mark
   kill $shares 2> /dev/null
 }
 
@@ -100,6 +108,7 @@ done
 for share in $shares; do
   wait_for "$share"
 done
+trap '' HUP INT QUIT TERM
 written=$(($(wc -l < "$results/written.txt")))
 echo "$written of $asked drives written and read back"
 [ -z "$interrupted" ] || exit "$interrupted"

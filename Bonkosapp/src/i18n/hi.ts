@@ -55,6 +55,7 @@ export const hi: Dictionary = {
     source: "सोर्स कोड",
     mirror: "GitLab पर बैकअप प्रति",
     collaboration: "प्रोजेक्ट दस्तावेज़",
+    support: "समर्थन",
     discordBot: "Discord बॉट",
     mirrorReleases: "GitLab पर बैकअप प्रति",
     releases: "सभी फ़ाइलें और चेकसम",

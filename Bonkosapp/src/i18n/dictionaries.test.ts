@@ -48,6 +48,11 @@ describe("dictionaries", () => {
     }
   });
 
+  it.each(translated)("describes the same systems as the English text (%s)", (_, text) => {
+    const described = Object.keys(text.market.systems);
+    expect(described.toSorted()).toEqual(Object.keys(DICTIONARIES.en.market.systems).toSorted());
+  });
+
   it.each(translated)("gives every note and every system a text (%s)", (_, text) => {
     for (const { path, text: value } of [
       ...leaves(text.market.notes, "/notes"),

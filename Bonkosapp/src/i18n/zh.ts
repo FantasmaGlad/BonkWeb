@@ -54,6 +54,7 @@ export const zh: Dictionary = {
     source: "源代码",
     mirror: "GitLab 备份副本",
     collaboration: "项目文档",
+    support: "支持",
     discordBot: "Discord 机器人",
     mirrorReleases: "GitLab 备份副本",
     releases: "所有文件和哈希值",

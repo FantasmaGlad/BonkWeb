@@ -139,7 +139,7 @@ describe("head of prerendered pages", () => {
       description: text.description.replaceAll("`", ""),
       thumbnailUrl: `https://bonk-os.app${text.film.poster}`,
       contentUrl: `https://bonk-os.app${text.film.video}`,
-      uploadDate: "2026-12-30",
+      uploadDate: "2027-01-02",
       duration: `PT${Math.round(mp4Facts(bytes).seconds)}S`,
       inLanguage: "fr",
     });

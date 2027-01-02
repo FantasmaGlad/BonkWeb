@@ -9,6 +9,7 @@ import {
   SECURITY_MAIL,
   SECURITY_POLICY,
   SOURCE,
+  SPONSOR,
 } from "../data/links";
 import { RELEASE } from "../data/releases";
 import { useText } from "../i18n/I18nProvider";
@@ -46,6 +47,7 @@ const COLUMNS: readonly { title: keyof FooterText; links: readonly FooterLink[] 
       { href: SOURCE, label: "source" },
       { href: MIRROR, label: "mirror" },
       { href: COLLABORATION, label: "collaboration" },
+      { href: SPONSOR, label: "support" },
       { href: PATHS.privacy, label: "privacy", internal: true },
       { href: SECURITY_POLICY, label: "policy" },
       { href: `mailto:${SECURITY_MAIL}`, label: "security" },

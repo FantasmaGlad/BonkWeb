@@ -44,7 +44,6 @@ export const systemsEs: Record<string, string> = {
     "Base de servidor basada en Debian, a partir de la cual TurnKey crea sus dispositivos listos para usar.",
   freedombox: "Servidor personal basado en Debian, para alojar sus propios servicios en casa.",
   vyos: "Router y cortafuegos basado en Debian, configurado desde su línea de comandos.",
-  batocera: "Sistema de juegos retro que arranca directamente en un menú de emuladores.",
   recalbox:
     "Sistema de juegos retro para los juegos de consolas de sobremesa, portátiles, ordenadores y máquinas recreativas.",
   chimeraos:
@@ -53,7 +52,6 @@ export const systemsEs: Record<string, string> = {
     "Sistema independiente con musl, un espacio de usuario básico de FreeBSD y el gestor de servicios dinit.",
   aerynos:
     "Distribución Linux independiente con sus propias herramientas de paquetes y actualizaciones atómicas que se pueden revertir.",
-  porteus: "Sistema live pequeño y modular basado en Slackware.",
   minios: "Sistema live portátil basado en Debian que puede conservar sus cambios en la unidad.",
   slax: "Sistema portátil pequeño basado en Debian, con su propio escritorio, pensado para ejecutarse desde una unidad USB.",
   altlinux: "Distribución independiente basada en RPM, mantenida en Rusia, aquí con GNOME.",
@@ -119,7 +117,6 @@ export const systemsEs: Record<string, string> = {
     "Distribución basada en Ubuntu de publicación continua, con el escritorio Unicorn, sobre Xfce.",
   nitrux: "Distribución basada en Debian sin systemd, con una imagen para tarjetas NVIDIA.",
   slackware: "La distribución más antigua que sigue mantenida, se instala en modo texto.",
-  puppy: "Distribución muy ligera que se ejecuta por completo desde la memoria.",
   centos: "Distribución de Red Hat anterior a RHEL: lo que será la próxima versión.",
   oraclelinux:
     "Distribución empresarial de Oracle, compatible con RHEL, con el núcleo UEK opcional.",

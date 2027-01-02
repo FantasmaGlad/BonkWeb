@@ -22,7 +22,7 @@ export function LanguageMenu() {
       open={open}
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary ref={button} aria-label={`${label}: ${shown} (${current.toUpperCase()})`}>
+      <summary ref={button} aria-label={`${label}: ${shown}, ${current.toUpperCase()}`}>
         <span className={styles.name}>{shown}</span>
         <span className={styles.code}>{current.toUpperCase()}</span>
       </summary>

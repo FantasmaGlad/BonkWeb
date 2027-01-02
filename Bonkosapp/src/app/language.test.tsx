@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { LANGUAGES, localized } from "../i18n/language";
+import { entryOf, LANGUAGES, localized } from "../i18n/language";
 import { header, open, prepareAppTests } from "../test/app";
 import { browseAs, UBUNTU_FIREFOX } from "../test/fixtures";
 
@@ -35,12 +35,23 @@ describe("language", () => {
     open("/fr/install/#apt");
     const menu = header().getByRole("group") as HTMLDetailsElement;
     const button = menu.querySelector("summary");
-    expect(button?.getAttribute("aria-label")).toBe("Langue: Français (FR)");
+    expect(button?.getAttribute("aria-label")).toBe("Langue: Français, FR");
     expect(menu.querySelector('a[hreflang="es"]')?.getAttribute("href")).toBe("/es/install/#apt");
     menu.open = true;
     fireEvent(menu, new Event("toggle"));
     fireEvent.keyDown(window, { key: "Escape" });
     expect(menu.open).toBe(false);
+  });
+
+  it.each(LANGUAGES)("has the text it shows in its name, outside brackets ($code)", ({ code }) => {
+    open(localized("/", code));
+    const button = header().getByRole("group").querySelector("summary");
+    const name = button?.getAttribute("aria-label")?.replaceAll(/\([^)]*\)/g, "");
+    const shown = [...(button?.querySelectorAll("span") ?? [])].map((span) => span.textContent);
+    expect(shown).toEqual([entryOf(code).name, code.toUpperCase()]);
+    for (const text of shown) {
+      expect(name).toContain(text);
+    }
   });
 
   const opened = (address: string) => {

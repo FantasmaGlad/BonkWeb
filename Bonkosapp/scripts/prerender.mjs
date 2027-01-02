@@ -2,6 +2,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { JSDOM } from "jsdom";
 import { CATALOG_FILE, CATALOG_SIGNATURE, SITE } from "../src/data/links.ts";
 import { catalogResponder, readFiles } from "./catalog-files.mjs";
+import { catalogGaps } from "./catalog-gaps.mjs";
 import { siteFiles } from "./site-files.mjs";
 
 const DIST = new URL("../dist/", import.meta.url);
@@ -66,6 +67,12 @@ function browser() {
 const dom = browser();
 const entry = await import(ENTRY.href);
 const catalog = await verifiedCatalog(entry.loadCatalog);
+if (catalog) {
+  const { market } = await entry.loadDictionary("en");
+  for (const gap of catalogGaps(catalog, Object.keys(market.systems))) {
+    console.warn(`catalog and descriptions differ: ${gap}`);
+  }
+}
 const template = await readFile(new URL("index.html", DIST), "utf8");
 const visit = (path) => dom.reconfigure({ url: `${SITE}${path}` });
 for await (const { file, content } of siteFiles(entry, { template, catalog, visit })) {
