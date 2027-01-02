@@ -36,9 +36,16 @@ const DESKTOP_ORDER = [
   "sway",
 ];
 
-const desktopRank = (image: CatalogImage): number => {
-  const rank = DESKTOP_ORDER.indexOf(image.desktop ?? "");
+const rankOf = (desktop: string | undefined): number => {
+  const rank = DESKTOP_ORDER.indexOf(desktop ?? "");
   return rank < 0 ? DESKTOP_ORDER.length : rank;
+};
+
+export const byDesktop = (a: string, b: string): number => rankOf(a) - rankOf(b);
+
+export const desktopsIn = (images: readonly CatalogImage[]): string[] => {
+  const offered = new Set(images.filter(supported).map(({ desktop }) => desktop));
+  return DESKTOP_ORDER.filter((desktop) => offered.has(desktop));
 };
 
 export type Variant = {
@@ -82,7 +89,7 @@ export const variantsOf = (
   const rank = (variant: Variant) => [
     GROUPS.indexOf(variant.group),
     Number(!writable(variant.image)),
-    desktopRank(variant.image),
+    rankOf(variant.image.desktop),
   ];
   const compare = (a: Variant, b: Variant) =>
     rank(a).reduce((order, value, index) => order || value - (rank(b)[index] ?? 0), 0);

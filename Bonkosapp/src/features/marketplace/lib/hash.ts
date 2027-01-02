@@ -6,7 +6,7 @@ export type HashAnswer =
   | { kind: "empty" | "invalid" | "reading" | "failed" | "unknown" }
   | { kind: "known"; image: CatalogImage };
 
-const LONGEST = 2048;
+export const LONGEST = 2048;
 const INVISIBLE = /\p{Cf}/gu;
 const SHA256 = /^[0-9a-f]{64}$/;
 const LONG_WORD = /[0-9a-z]{32,}/g;

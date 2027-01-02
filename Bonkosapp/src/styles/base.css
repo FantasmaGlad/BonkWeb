@@ -140,9 +140,17 @@ optgroup {
   white-space: nowrap;
 }
 
+html .unscripted {
+  display: none;
+}
+
 @media (scripting: none) {
   html .scripted {
     display: none;
+  }
+
+  html .unscripted {
+    display: inline;
   }
 }
 

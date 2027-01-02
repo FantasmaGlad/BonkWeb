@@ -4,6 +4,7 @@ import type { Stated, SystemSummary } from "../../types/system";
 import { distinct } from "./facets";
 import { driveFor } from "./format";
 import { compareVersions, memoryOf, supported, writable } from "./images";
+import { inListOrder } from "./order";
 
 const imagesOf = (catalog: Catalog, family: { id: string; name: string }): CatalogImage[] =>
   catalog.images
@@ -56,7 +57,7 @@ export const systemOf = (catalog: Catalog, id: string): SystemSummary | undefine
 export const summarize = (catalog: Catalog): SystemSummary[] =>
   catalog.families
     .flatMap((family) => summaryOf(family, imagesOf(catalog, family)) ?? [])
-    .sort((a, b) => a.family.name.localeCompare(b.family.name));
+    .sort((a, b) => inListOrder(a.family, b.family));
 
 type CatalogFigures = { systems: number; images: number };
 

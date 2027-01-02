@@ -4,8 +4,6 @@ export const notesAr: Record<string, string> = {
   "90-day evaluation; hash computed from Microsoft's file, none is published":
     "نسخة تقييم لمدة 90 يومًا؛ قيمة hash محسوبة من ملف Microsoft، ولا تنشر Microsoft أي قيمة.",
   "Alpha.": "نسخة ألفا.",
-  "Applied to an official Windows installation with the publisher's tool; no image to write.":
-    "تُطبَّق على تثبيت Windows رسمي بأداة الناشر؛ لا توجد صورة لكتابتها.",
   "Build for AMD Zen processors (znver1).": "بناء لمعالجات AMD Zen (znver1).",
   "CAINE 15.0 is a beta.": "CAINE 15.0 نسخة تجريبية.",
   "CD or virtual machine only: the file has no USB boot sector. Hash computed from the publisher's file; it matches the MD5 the publisher lists.":
@@ -66,9 +64,5 @@ export const notesAr: Record<string, string> = {
     "انتهى الدعم القياسي لـ Ubuntu 18.04 LTS في 31 مايو 2023.",
   "Ubuntu 20.04 LTS standard support ended on 31 May 2025.":
     "انتهى الدعم القياسي لـ Ubuntu 20.04 LTS في 31 مايو 2025.",
-  "Unofficial Windows 10 build by NTDEV; Windows 10 support has ended. Windows license and activation remain the user's.":
-    "بناء غير رسمي لـ Windows 10 من NTDEV؛ انتهى دعم Windows 10. تبقى رخصة Windows وتفعيله على عاتق المستخدم.",
-  "Unofficial Windows 11 build by NTDEV; Windows license and activation remain the user's. Core: no Windows Update or recovery, Defender disabled, meant for test virtual machines.":
-    "بناء غير رسمي لـ Windows 11 من NTDEV؛ تبقى رخصة Windows وتفعيله على عاتق المستخدم. Core: دون Windows Update أو الاستعادة، مع إيقاف Defender، ومخصص لآلات افتراضية للاختبار.",
   "Windows 10 support ended on 14 October 2025.": "انتهى دعم Windows 10 في 14 أكتوبر 2025.",
 };

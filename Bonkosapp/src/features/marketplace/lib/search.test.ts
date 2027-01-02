@@ -52,12 +52,13 @@ const kept = (query: Query): string[] =>
     category: query.uses ?? "all",
     base: query.base ?? "",
     desktop: query.desktop ?? "",
-    media: query.media ?? "",
     arch: query.arch ?? "",
   }).flatMap((system) => system.images.map((image) => image.id));
 
+const offered = table.cases.filter(({ query }) => !("media" in query));
+
 describe("search rule shared with Bonk", () => {
-  it.each(table.cases.map((c) => [c.name, c.query as Query, c.images] as const))(
+  it.each(offered.map((c) => [c.name, c.query as Query, c.images] as const))(
     "%s",
     (_, query, expected) => {
       expect(kept(query)).toEqual(expected);

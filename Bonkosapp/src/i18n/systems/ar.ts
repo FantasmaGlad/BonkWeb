@@ -106,11 +106,7 @@ export const systemsAr: Record<string, string> = {
   rescuezilla: "نظام live رسومي لنسخ الأقراص احتياطيًا واستعادتها واستنساخها، متوافق مع Clonezilla.",
   grml: "نظام live مبني على Debian للإصلاح من سطر الأوامر.",
   tribblix: "نظام مبني على illumos، من سلالة OpenSolaris.",
-  tiny11: "نسخة من Windows 11 مختصرة من NTDEV للحواسيب المتواضعة.",
-  tiny10: "نسخة من Windows 10 مختصرة من NTDEV، مع بقاء Defender وBitLocker.",
   genode: "Sculpt OS، نظام عام الغرض مبني على إطار مكونات Genode.",
-  atlasos: "تعديل لـ Windows من أجل الأداء والخصوصية، يُطبَّق على تثبيت رسمي.",
-  revios: "تعديل لـ Windows من أجل الأداء والخصوصية، يُطبَّق على تثبيت رسمي.",
   "sergei-strelec": "مجموعة أدوات إنقاذ Windows PE: نسخ احتياطي وتقسيم واستعادة وتشخيص.",
   nhvboot: "مجموعة أدوات إنقاذ Windows PE للإصلاح والنسخ الاحتياطي واستعادة البيانات.",
   "hirens-bootcd":

@@ -2,14 +2,7 @@ import { describe, expect, it } from "vitest";
 import { figuresOf, recentReleases, summarize, summaryOf } from "../../../shared/catalog/summary";
 import { CATALOG, image } from "../../../test/fixtures";
 import type { CatalogFilter } from "../../../types/system";
-import {
-  filterFromParams,
-  filterSystems,
-  mediaOf,
-  NO_FILTER,
-  paramsOfFilter,
-  splitByRam,
-} from "./filter";
+import { filterFromParams, filterSystems, NO_FILTER, paramsOfFilter } from "./filter";
 import { choicesFor, defaultImage, editionKey, reselect } from "./selection";
 import { editionBeyond, firstVariant, groupOf, variantsOf } from "./variants";
 
@@ -39,8 +32,8 @@ describe("summary", () => {
     expect(counted.systems).toBe(ALL.length);
   });
 
-  it("summarizes each system by its latest maintained release, sorted by name", () => {
-    expect(ALL.map((system) => system.family.id)).toEqual(["fedora", "haiku", "tails", "ubuntu"]);
+  it("summarizes each system by its latest maintained release, in the order of the list", () => {
+    expect(ALL.map((system) => system.family.id)).toEqual(["ubuntu", "fedora", "tails", "haiku"]);
     expect(ubuntu?.latest.id).toBe("u26");
     expect(ubuntu?.architectures).toEqual(["aarch64", "x86_64"]);
     expect(ubuntu?.memory).toEqual({ value: 6144, source: "https://ubuntu.example/desktop" });
@@ -68,7 +61,7 @@ describe("latest releases", () => {
 
 describe("filters", () => {
   it("groups by the uses the catalog gives each family", () => {
-    expect(ids({ category: "office" })).toEqual(["fedora", "ubuntu"]);
+    expect(ids({ category: "office" })).toEqual(["ubuntu", "fedora"]);
     expect(ids({ category: "server" })).toEqual(["ubuntu"]);
     expect(ids({ category: "privacy" })).toEqual(["tails"]);
     expect(ids({ category: "exotic" })).toEqual(["haiku"]);
@@ -88,53 +81,58 @@ describe("filters", () => {
     expect(ids({ query: "KUBUNTU" })).toEqual(["ubuntu"]);
     expect(ids({ query: "workstation" })).toEqual(["fedora"]);
     expect(ids({ query: "nothing" })).toEqual([]);
-    const described = filterSystems(ALL, { ...NO_FILTER, query: "systeme live" }, (id) =>
+    const described = filterSystems(ALL, { ...NO_FILTER, query: "systeme live" }, ({ id }) =>
       id === "tails" ? "Système live" : "",
     );
     expect(described.map((system) => system.family.id)).toEqual(["tails"]);
   });
 
-  it("filters by processor, memory and drive, without promising what the publisher does not say", () => {
+  it("keeps the images of the processor asked", () => {
     expect(ids({ arch: "aarch64" })).toEqual(["ubuntu"]);
-    expect(ids({ ramMb: 4096 })).toEqual(["fedora", "haiku", "tails"]);
-    expect(ids({ ramMb: 8192 })).toEqual(["fedora", "haiku", "tails", "ubuntu"]);
-    expect(ids({ driveGb: 4 })).toEqual(["fedora", "haiku", "ubuntu"]);
-    const small = filterSystems(ALL, { ...NO_FILTER, driveGb: 4 });
-    expect(small.find((system) => system.family.id === "ubuntu")?.latest.id).toBe("u26arm");
+    const arm = filterSystems(ALL, { ...NO_FILTER, arch: "aarch64" });
+    expect(arm[0]?.images.map((image) => image.id)).toEqual(["u26arm"]);
   });
 
-  it("sets apart, without hiding them, systems whose publisher does not state the memory", () => {
-    const filter = { ...NO_FILTER, ramMb: 4096 };
-    const { fitting, unstated } = splitByRam(filterSystems(ALL, filter), filter);
-    expect(fitting.map((system) => system.family.id)).toEqual(["tails"]);
-    expect(unstated.map((system) => system.family.id)).toEqual(["fedora", "haiku"]);
-    expect(splitByRam(ALL, NO_FILTER).unstated).toEqual([]);
+  it("puts first the system a search names, then those it starts, holds or only describes", () => {
+    const family = (id: string, name: string) => ({ id, name, icon: "" });
+    const families = [
+      family("arch", "Arch Linux"),
+      family("linuxmint", "Linux Mint"),
+      family("bodhi", "Bodhi"),
+      family("mint", "Mint"),
+      family("minty", "Minty"),
+      family("ubuntu", "Ubuntu"),
+      family("edubuntu", "Edubuntu"),
+    ];
+    const systems = summarize({ families, images: families.map(({ id }) => image(id, id, "1")) });
+    const found = (query: string) =>
+      filterSystems(systems, { ...NO_FILTER, query }, ({ id }) =>
+        id === "bodhi" ? "Based on Ubuntu, close to Mint" : "",
+      ).map((system) => system.family.id);
+    expect(found(" MINT ")).toEqual(["mint", "minty", "linuxmint", "bodhi"]);
+    expect(found("ubuntu")).toEqual(["ubuntu", "edubuntu", "bodhi"]);
+    expect(found("linux mint")).toEqual(["linuxmint"]);
   });
 
   it("reads and writes the state in the address", () => {
-    const params = new URLSearchParams(
-      "q=pro&category=server&base=debian&arch=aarch64&ram=2048&drive=8",
-    );
+    const params = new URLSearchParams("q=pro&category=server&base=debian&arch=aarch64");
     const filter = filterFromParams(params);
     expect(filter).toEqual({
       query: "pro",
       category: "server",
       base: "debian",
       arch: "aarch64",
-      ramMb: 2048,
-      driveGb: 8,
       desktop: "",
-      media: "",
     });
     expect(paramsOfFilter(filter)).toEqual({
       q: "pro",
       category: "server",
       base: "debian",
       arch: "aarch64",
-      ram: "2048",
-      drive: "8",
     });
-    expect(filterFromParams(new URLSearchParams("category=&ram=x"))).toEqual(NO_FILTER);
+    expect(filterFromParams(new URLSearchParams("category="))).toEqual(NO_FILTER);
+    const former = new URLSearchParams("ram=2048&drive=8&media=usb");
+    expect(filterFromParams(former)).toEqual(NO_FILTER);
   });
 });
 
@@ -252,7 +250,7 @@ describe("edition name", () => {
   });
 });
 
-describe("desktop, medium and archives", () => {
+describe("desktop and archives", () => {
   const family = { id: "debian", name: "Debian", icon: "icons/debian.png" };
   const debian = [
     image("xfce", "debian", "13", { name: "Debian", edition: "live xfce", desktop: "xfce" }),
@@ -272,9 +270,8 @@ describe("desktop, medium and archives", () => {
       system.images.map((candidate) => candidate.id),
     );
 
-  it("keeps only images of the requested desktop or medium", () => {
+  it("keeps only images of the requested desktop", () => {
     expect(kept({ desktop: "xfce" })).toEqual(["xfce", "old"]);
-    expect(kept({ media: "sd" })).toEqual(["pi"]);
     expect(kept({ desktop: "kde" })).toEqual([]);
   });
 
@@ -282,17 +279,5 @@ describe("desktop, medium and archives", () => {
     expect(
       summaryOf(family, [debian[3] ?? named("u26"), debian[0] ?? named("u26")])?.latest.id,
     ).toBe("xfce");
-  });
-
-  it("infers the medium from a catalog that does not give it", () => {
-    expect(mediaOf(named("u26"))).toBe("usb");
-    expect(mediaOf({ ...named("u26"), usb_boot: false })).toBe("optical");
-  });
-
-  it("files under the USB drive an image Bonk starts from one, hybrid or in a vault", () => {
-    const optical = { ...named("u26"), media: "optical", usb_boot: false } as const;
-    expect(mediaOf(optical)).toBe("optical");
-    expect(mediaOf({ ...optical, hybrid: true })).toBe("usb");
-    expect(mediaOf({ ...optical, vault: true })).toBe("usb");
   });
 });

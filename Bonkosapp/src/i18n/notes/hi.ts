@@ -4,8 +4,6 @@ export const notesHi: Record<string, string> = {
   "90-day evaluation; hash computed from Microsoft's file, none is published":
     "90 दिन का मूल्यांकन; हैश Microsoft की फ़ाइल पर निकाला गया है, Microsoft कोई हैश प्रकाशित नहीं करता",
   "Alpha.": "Alpha।",
-  "Applied to an official Windows installation with the publisher's tool; no image to write.":
-    "प्रकाशक के टूल से आधिकारिक Windows इंस्टॉलेशन पर लागू होता है; लिखने के लिए कोई इमेज नहीं है।",
   "Build for AMD Zen processors (znver1).": "AMD Zen प्रोसेसर के लिए बिल्ड (znver1)।",
   "CAINE 15.0 is a beta.": "CAINE 15.0 एक beta संस्करण है।",
   "CD or virtual machine only: the file has no USB boot sector. Hash computed from the publisher's file; it matches the MD5 the publisher lists.":
@@ -66,9 +64,5 @@ export const notesHi: Record<string, string> = {
     "Ubuntu 18.04 LTS का मानक समर्थन 31 मई 2023 को समाप्त हुआ।",
   "Ubuntu 20.04 LTS standard support ended on 31 May 2025.":
     "Ubuntu 20.04 LTS का मानक समर्थन 31 मई 2025 को समाप्त हुआ।",
-  "Unofficial Windows 10 build by NTDEV; Windows 10 support has ended. Windows license and activation remain the user's.":
-    "NTDEV द्वारा बनाया गया गैर-आधिकारिक Windows 10 बिल्ड; Windows 10 का समर्थन समाप्त हो चुका है। Windows लाइसेंस और सक्रियण उपयोगकर्ता के ज़िम्मे हैं।",
-  "Unofficial Windows 11 build by NTDEV; Windows license and activation remain the user's. Core: no Windows Update or recovery, Defender disabled, meant for test virtual machines.":
-    "NTDEV द्वारा बनाया गया गैर-आधिकारिक Windows 11 बिल्ड; Windows लाइसेंस और सक्रियण उपयोगकर्ता के ज़िम्मे हैं। Core: बिना Windows Update या रिकवरी के, Defender बंद, परीक्षण वाली वर्चुअल मशीनों के लिए।",
   "Windows 10 support ended on 14 October 2025.": "Windows 10 का समर्थन 14 अक्टूबर 2025 को समाप्त हुआ।",
 };

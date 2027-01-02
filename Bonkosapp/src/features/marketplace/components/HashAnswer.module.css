@@ -1,0 +1,22 @@
+.answer {
+  font-size: 0.9375rem;
+}
+
+.answer p {
+  margin: 0.75rem 0 0;
+}
+
+.answer code {
+  overflow-wrap: anywhere;
+}
+
+.answer .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.links a {
+  padding: 0.375rem 0;
+}

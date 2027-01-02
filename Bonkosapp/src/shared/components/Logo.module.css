@@ -31,3 +31,10 @@
   width: 3.25rem;
   height: 3.25rem;
 }
+
+@media (max-width: 480px) {
+  .tile[data-size][data-compact] img {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
