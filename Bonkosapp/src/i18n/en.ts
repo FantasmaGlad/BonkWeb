@@ -348,9 +348,8 @@ export const en = {
       android: "For ARM64 phones, and x86_64 for Chromebooks, with a USB adapter, without root.",
     },
     terminalText:
-      "The repository of your package manager installs Bonk and keeps it up to date. With APT, DNF and Zypper, the software center lists it too. The Linux packages complete the `bonk` command in bash, zsh and fish.",
+      "The repository of your package manager provides Bonk and its updates. With APT, DNF and Zypper, the software center lists it too. The Linux packages complete the `bonk` command in bash, zsh and fish.",
     steps: { install: "Install", update: "Update", remove: "Remove" },
-    coming: "coming",
     scriptText:
       "The same installation in one command: the script checks the repository key, adds the repository, then installs Bonk.",
     cliText:

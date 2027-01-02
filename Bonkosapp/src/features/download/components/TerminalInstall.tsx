@@ -1,14 +1,14 @@
 import { localLogo } from "../../../data/logos";
-import { CHANNELS, isPublished } from "../../../data/packageManagers";
+import { PACKAGE_MANAGERS } from "../../../data/packageManagers";
 import { useText } from "../../../i18n/I18nProvider";
 import { CommandBlock } from "../../../shared/components/CommandBlock";
 import { Tabs } from "../../../shared/components/Tabs";
 import type { Machine } from "../../../types/machine";
-import type { ComingManager, PackageManager } from "../../../types/release";
+import type { PackageManager } from "../../../types/release";
 import { useInstallMethod } from "../hooks/useInstallMethod";
 import styles from "./TerminalInstall.module.css";
 
-const TABS = CHANNELS.map(({ anchor, name, logo }) => ({
+const TABS = PACKAGE_MANAGERS.map(({ anchor, name, logo }) => ({
   id: anchor,
   label: name,
   icon: localLogo(logo),
@@ -47,33 +47,21 @@ function Commands({ manager }: { manager: PackageManager }) {
   );
 }
 
-function Coming({ channel }: { channel: ComingManager }) {
-  const text = useText();
-  return (
-    <p className={styles.scope}>
-      {channel.scope} ·{" "}
-      <a href={channel.review} aria-label={`${channel.name}: ${text.install.coming}`}>
-        {text.install.coming}
-      </a>
-    </p>
-  );
-}
-
 export function TerminalInstall({ machine }: { machine: Machine }) {
   const text = useText();
-  const { channel, select } = useInstallMethod(machine);
-  if (!channel) {
+  const { manager, select } = useInstallMethod(machine);
+  if (!manager) {
     return null;
   }
   return (
     <Tabs
       label={text.install.sections.terminal}
       tabs={TABS}
-      selected={channel.anchor}
+      selected={manager.anchor}
       onSelect={select}
       anchored
     >
-      {isPublished(channel) ? <Commands manager={channel} /> : <Coming channel={channel} />}
+      <Commands manager={manager} />
     </Tabs>
   );
 }

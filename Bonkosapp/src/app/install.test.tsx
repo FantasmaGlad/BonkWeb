@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { CHANNELS, PACKAGE_MANAGERS, REPOSITORIES } from "../data/packageManagers";
+import { CLI_MANAGERS, PACKAGE_MANAGERS, REPOSITORIES } from "../data/packageManagers";
 import { APPS, CLIS, RELEASE } from "../data/releases";
 import { en } from "../i18n/en";
 import { fr } from "../i18n/fr";
@@ -55,10 +55,10 @@ describe("download and commands", () => {
       "winget",
       "chromebook",
     ]);
-    expect(CHANNELS.map(({ anchor }) => anchor)).toEqual(
+    expect(PACKAGE_MANAGERS.map(({ anchor }) => anchor)).toEqual(
       screen.getAllByRole("tab").map((tab) => tab.id),
     );
-    for (const channel of CHANNELS) {
+    for (const channel of PACKAGE_MANAGERS) {
       cleanup();
       open(`/fr/install/#${channel.anchor}`);
       expect(screen.getByRole("tab", { selected: true }).id).toBe(channel.anchor);
@@ -66,19 +66,17 @@ describe("download and commands", () => {
     }
   });
 
-  it("shows winget as coming, with its review and its logo, and no command", () => {
+  it("gives winget its commands by exact identifier, and no bonk-cli package", () => {
     const { container } = open("/fr/install/#winget");
-    const tab = screen.getByRole("tab", { selected: true });
-    expect(tab.textContent).toBe("winget");
-    expect(tab.querySelector("img")?.getAttribute("src")).toBe("/logos/winget.png");
+    expect(screen.getByRole("tab", { selected: true }).textContent).toBe("winget");
     const panel = screen.getByRole("tabpanel");
-    expect(panel.textContent).toBe("Windows 10+ · à venir");
-    expect(within(panel).getByRole("link", { name: "winget: à venir" }).getAttribute("href")).toBe(
-      "https://github.com/microsoft/winget-pkgs/pull/483307",
-    );
-    expect(panel.querySelector("pre")).toBeNull();
-    expect(container.textContent).not.toMatch(/winget (install|upgrade|uninstall)/);
-    expect(PACKAGE_MANAGERS.some(({ name }) => name === "winget")).toBe(false);
+    expect(panel.textContent).toContain("Windows 10+");
+    expect([...panel.querySelectorAll("pre")].map((command) => command.textContent)).toEqual([
+      "winget install --id FantasmaGlad.Bonk -e",
+      "winget upgrade --id FantasmaGlad.Bonk -e",
+      "winget uninstall --id FantasmaGlad.Bonk -e",
+    ]);
+    expect(container.querySelector("#cli")?.textContent).not.toContain("winget");
   });
 
   it("ignores an anchor that names no manager", () => {
@@ -130,6 +128,7 @@ describe("download and commands", () => {
       "Portage",
       "Homebrew",
       "Scoop",
+      "winget",
     ]);
     expect(terminal).toBe(
       `${text.install.sections.terminal}${text.install.sectionTexts.terminal(listLabel(names, language))}`,
@@ -141,7 +140,7 @@ describe("download and commands", () => {
   it("opens on the machine's manager and moves through the tabs with the keyboard", () => {
     browseAs(UBUNTU_FIREFOX, "Linux x86_64");
     open("/install/");
-    expect(screen.getAllByRole("tab").length).toBe(CHANNELS.length);
+    expect(screen.getAllByRole("tab").length).toBe(PACKAGE_MANAGERS.length);
     expect(screen.getByRole("tab", { selected: true }).textContent).toBe("APT");
     fireEvent.click(screen.getByRole("tab", { name: "pkg" }));
     expect(screen.getByRole("tabpanel").textContent).toContain("pkg delete bonk");
@@ -158,7 +157,7 @@ describe("download and commands", () => {
     const section = container.querySelector("#cli") as HTMLElement;
     expect(section.textContent).toContain("install.sh | sh");
     expect(section.textContent).toContain("install.ps1 | iex");
-    for (const manager of PACKAGE_MANAGERS) {
+    for (const manager of CLI_MANAGERS) {
       expect(section.textContent, manager.id).toContain(manager.cli);
     }
     for (const build of CLIS.flatMap((platform) => platform.builds)) {

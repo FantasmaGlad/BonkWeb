@@ -356,9 +356,8 @@ export const es: Dictionary = {
       android: "Para teléfonos ARM64, y x86_64 para Chromebooks, con un adaptador USB, sin root.",
     },
     terminalText:
-      "El repositorio de su gestor de paquetes instala Bonk y lo mantiene actualizado. Con APT, DNF y Zypper, el centro de software también lo muestra. Los paquetes de Linux completan el comando `bonk` en bash, zsh y fish.",
+      "El repositorio de su gestor de paquetes proporciona Bonk y sus actualizaciones. Con APT, DNF y Zypper, el centro de software también lo muestra. Los paquetes de Linux completan el comando `bonk` en bash, zsh y fish.",
     steps: { install: "Instalar", update: "Actualizar", remove: "Quitar" },
-    coming: "próximamente",
     scriptText:
       "La misma instalación en un solo comando: el script comprueba la clave del repositorio, añade el repositorio y después instala Bonk.",
     cliText:

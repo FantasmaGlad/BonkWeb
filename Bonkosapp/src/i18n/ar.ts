@@ -342,9 +342,8 @@ export const ar: Dictionary = {
       android: "لهواتف ARM64، وx86_64 لأجهزة Chromebook، مع محوّل USB، ودون root.",
     },
     terminalText:
-      "مستودع مدير الحزم لديك يثبّت Bonk ويبقيه محدّثًا. مع APT وDNF وZypper يظهر في مركز البرمجيات أيضًا. حزم Linux تكمل الأمر `bonk` في bash وzsh وfish.",
+      "مستودع مدير الحزم لديك يوفّر Bonk وتحديثاته. مع APT وDNF وZypper يظهر في مركز البرمجيات أيضًا. حزم Linux تكمل الأمر `bonk` في bash وzsh وfish.",
     steps: { install: "تثبيت", update: "تحديث", remove: "إزالة" },
-    coming: "قريبًا",
     scriptText:
       "التثبيت نفسه بأمر واحد: يتحقق السكربت من مفتاح المستودع، ويضيف المستودع، ثم يثبّت Bonk.",
     cliText:

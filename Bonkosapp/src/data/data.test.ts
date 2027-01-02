@@ -18,7 +18,7 @@ import {
   WRITE_COMMAND,
 } from "./commands";
 import { LOCAL_LOGOS } from "./logos";
-import { CHANNELS, PACKAGE_MANAGERS } from "./packageManagers";
+import { CLI_MANAGERS, PACKAGE_MANAGERS } from "./packageManagers";
 import {
   APP_PLATFORMS,
   CLI_PLATFORMS,
@@ -113,7 +113,7 @@ describe("latest release", () => {
     const logos = [...APP_PLATFORMS, ...CLI_PLATFORMS].flatMap((platform) => platform.logos);
     for (const logo of [
       ...logos,
-      ...CHANNELS.map((channel) => channel.logo),
+      ...PACKAGE_MANAGERS.map((channel) => channel.logo),
       ...OS_GROUPS.map((group) => group.logo),
       ...LOCAL_LOGOS,
     ]) {
@@ -123,11 +123,12 @@ describe("latest release", () => {
 });
 
 describe("package managers", () => {
-  it("give install, windowless, update and remove", () => {
+  it("give install, update and remove, and bonk-cli everywhere but on winget", () => {
     for (const manager of PACKAGE_MANAGERS) {
       expect(manager.install && manager.update && manager.remove, manager.id).toBeTruthy();
-      expect(manager.cli).toContain("bonk-cli");
     }
+    for (const { id, cli } of CLI_MANAGERS) expect(cli, id).toContain("bonk-cli");
+    expect(PACKAGE_MANAGERS.filter(({ cli }) => !cli).map(({ id }) => id)).toEqual(["winget"]);
   });
 
   it("removes the repository and the key with the package", () => {
