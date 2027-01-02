@@ -1,7 +1,7 @@
 import { PATHS } from "../../../app/routes";
 import { taxonomyOf } from "../../../data/categories";
 import { useText } from "../../../i18n/I18nProvider";
-import { Link } from "../../../router/Link";
+import { Link, plainClick } from "../../../router/Link";
 import { architecturesOf, desktopsOf } from "../../../shared/catalog/facets";
 import type { Catalog } from "../../../types/catalog";
 import type { CatalogFilter } from "../../../types/system";
@@ -90,8 +90,10 @@ function Categories({
               params={paramsOfFilter({ ...filter, category: value })}
               aria-current={filter.category === value ? "true" : undefined}
               onClick={(event) => {
-                event.preventDefault();
-                onChoose({ ...filter, category: value });
+                if (plainClick(event)) {
+                  event.preventDefault();
+                  onChoose({ ...filter, category: value });
+                }
               }}
             >
               {label} <span className={styles.count}>{count}</span>

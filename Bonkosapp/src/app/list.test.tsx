@@ -55,6 +55,13 @@ describe("list of the systems", () => {
     expect(await violations(container)).toEqual([]);
   });
 
+  it("leaves a category opened in a new tab to the browser", async () => {
+    open("/images/");
+    await ready();
+    expect(fireEvent.click(category(/^Office/), { ctrlKey: true })).toBe(true);
+    expect(address()).toBe("/images/");
+  });
+
   it("filters by category and by list, with the count each choice leaves", async () => {
     const { container } = open("/images/");
     await ready();
