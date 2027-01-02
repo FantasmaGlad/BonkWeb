@@ -1,4 +1,4 @@
-import { PACKAGE_MANAGERS, REPOSITORIES, SCRIPTS } from "../../../data/packageManagers";
+import { CLI_MANAGERS, REPOSITORIES, SCRIPTS } from "../../../data/packageManagers";
 import { CLIS } from "../../../data/releases";
 import { useLanguage, useText } from "../../../i18n/I18nProvider";
 import { listLabel } from "../../../shared/catalog/format";
@@ -61,7 +61,7 @@ export function CliOnly({ arch }: { arch: Arch | undefined }) {
         <InlineText text={text.cliRemove} />
       </p>
       <dl className={styles.commands}>
-        {PACKAGE_MANAGERS.map((manager) => (
+        {CLI_MANAGERS.map((manager) => (
           <div key={manager.id}>
             <dt>{manager.name}</dt>
             <dd>

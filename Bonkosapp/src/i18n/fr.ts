@@ -344,9 +344,8 @@ export const fr: Dictionary = {
         "Pour les téléphones ARM64, et x86_64 pour les Chromebooks, avec un adaptateur USB, sans root.",
     },
     terminalText:
-      "Le dépôt de votre gestionnaire de paquets installe Bonk et le tient à jour. Avec APT, DNF et Zypper, la logithèque le propose aussi. Les paquets Linux complètent la commande `bonk` dans bash, zsh et fish.",
+      "Le dépôt de votre gestionnaire de paquets fournit Bonk et ses mises à jour. Avec APT, DNF et Zypper, la logithèque le propose aussi. Les paquets Linux complètent la commande `bonk` dans bash, zsh et fish.",
     steps: { install: "Installer", update: "Mettre à jour", remove: "Retirer" },
-    coming: "à venir",
     scriptText:
       "La même installation en une commande : le script vérifie la clé du dépôt, ajoute le dépôt, puis installe Bonk.",
     cliText:

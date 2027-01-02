@@ -1,10 +1,12 @@
-import type { Channel, ComingManager, PackageManager } from "../types/release";
+import type { CliManager, PackageManager } from "../types/release";
 import { OVERLAY, PACKAGES as URL } from "./links";
 import { FREEBSD, MACOS, osRange, WINDOWS } from "./platforms";
 
 const KEY = "8DE680FFBE475B663E8B019A757866E34D67014B";
 
 const REMOVE_RPM_KEY = `sudo rpm -e $(rpm -qa 'gpg-pubkey*' | grep -i ${KEY.slice(-8).toLowerCase()})`;
+
+const WINGET_ID = "--id FantasmaGlad.Bonk -e";
 
 const APT: PackageManager = {
   id: "apt",
@@ -26,17 +28,7 @@ sudo apt install bonk`,
 sudo rm /etc/apt/sources.list.d/bonk.list /etc/apt/keyrings/bonk.gpg`,
 };
 
-const WINGET: ComingManager = {
-  id: "winget",
-  anchor: "winget",
-  name: "winget",
-  scope: osRange(WINDOWS),
-  os: "windows",
-  logo: "winget",
-  review: "https://github.com/microsoft/winget-pkgs/pull/483307",
-};
-
-export const CHANNELS: readonly Channel[] = [
+export const PACKAGE_MANAGERS: readonly PackageManager[] = [
   APT,
   {
     id: "dnf",
@@ -155,7 +147,17 @@ brew untap fantasmaglad/bonk`,
     update: `scoop uninstall bonk; scoop install ${URL}/scoop/bonk.json`,
     remove: "scoop uninstall bonk",
   },
-  WINGET,
+  {
+    id: "winget",
+    anchor: "winget",
+    logo: "winget",
+    name: "winget",
+    scope: osRange(WINDOWS),
+    os: "windows",
+    install: `winget install ${WINGET_ID}`,
+    update: `winget upgrade ${WINGET_ID}`,
+    remove: `winget uninstall ${WINGET_ID}`,
+  },
   {
     ...APT,
     id: "chromebook",
@@ -193,9 +195,9 @@ export const PACKAGE_SECTIONS = [
   ],
 ] as const;
 
-export const isPublished = (channel: Channel): channel is PackageManager => "install" in channel;
-
-export const PACKAGE_MANAGERS: readonly PackageManager[] = CHANNELS.filter(isPublished);
+export const CLI_MANAGERS: readonly CliManager[] = PACKAGE_MANAGERS.filter(
+  (manager): manager is CliManager => manager.cli !== undefined,
+);
 
 export const REPOSITORIES = PACKAGE_MANAGERS.filter(
   (manager, index) =>

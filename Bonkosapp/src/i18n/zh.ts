@@ -330,9 +330,8 @@ export const zh: Dictionary = {
       android: "适用于 ARM64 手机，以及用于 Chromebook 的 x86_64，需 USB 转接器，无需 root。",
     },
     terminalText:
-      "您的软件包管理器仓库会安装 Bonk 并保持其更新。使用 APT、DNF 和 Zypper 时，软件中心也会列出它。Linux 软件包会为 bash、zsh 和 fish 补全 `bonk` 命令。",
+      "您的软件包管理器仓库提供 Bonk 及其更新。使用 APT、DNF 和 Zypper 时，软件中心也会列出它。Linux 软件包会为 bash、zsh 和 fish 补全 `bonk` 命令。",
     steps: { install: "安装", update: "更新", remove: "卸载" },
-    coming: "即将推出",
     scriptText: "以一条命令完成同样的安装：脚本检查仓库密钥，添加仓库，然后安装 Bonk。",
     cliText: "适用于服务器和脚本：全部命令，无窗口，无图形库。它代替完整程序安装，名称相同。",
     cliScript: "安装脚本",
